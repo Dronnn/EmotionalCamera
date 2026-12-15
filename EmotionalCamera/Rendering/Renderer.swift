@@ -6,7 +6,6 @@
 //
 
 import CoreVideo
-import Foundation
 import Metal
 
 nonisolated enum RendererError: Error {
@@ -14,7 +13,7 @@ nonisolated enum RendererError: Error {
     case sprite(String)
 }
 
-/// Composites one frame: camera, far sprites, subject, near sprites, flat sprites, overlay items.
+/// Composites one frame: camera, far sprites, subject, selfie window, near sprites, flat sprites, overlay items.
 /// Not thread-safe: it belongs to the camera engine.
 nonisolated final class Renderer {
     static let width = 1080
@@ -29,6 +28,7 @@ nonisolated final class Renderer {
     private let subjectPipeline: any MTLRenderPipelineState
     private let spritePipeline: any MTLRenderPipelineState
     private let overlayPipeline: any MTLRenderPipelineState
+    private let windowPipeline: any MTLRenderPipelineState
     private let textureCache: CVMetalTextureCache
     private var fields: [ParticleField] = []
 
@@ -42,16 +42,20 @@ nonisolated final class Renderer {
         }
     }
 
+    struct Window {
+        var picture: any MTLTexture
+        var placement: Placement
+    }
+
     struct OverlayItem {
         var texture: any MTLTexture
         var placement: Particle
     }
 
     init() throws {
-        guard let device = MTLCreateSystemDefaultDevice(), let queue = device.makeCommandQueue(),
-              let shaders = Bundle.main.url(forResource: "Shaders", withExtension: "txt")
-        else { throw RendererError.setup }
-        let library = try device.makeLibrary(source: String(contentsOf: shaders, encoding: .utf8), options: nil)
+        guard let device = MTLCreateSystemDefaultDevice(), let queue = device.makeCommandQueue(), let library = device.makeDefaultLibrary() else {
+            throw RendererError.setup
+        }
         func pipeline(_ vertex: String, _ fragment: String) throws -> any MTLRenderPipelineState {
             let descriptor = MTLRenderPipelineDescriptor()
             descriptor.vertexFunction = library.makeFunction(name: vertex)
@@ -69,6 +73,7 @@ nonisolated final class Renderer {
         subjectPipeline = try pipeline("frameVertex", "subjectFragment")
         spritePipeline = try pipeline("spriteVertex", "spriteFragment")
         overlayPipeline = try pipeline("spriteVertex", "overlayFragment")
+        windowPipeline = try pipeline("spriteVertex", "windowFragment")
 
         var cache: CVMetalTextureCache?
         CVMetalTextureCacheCreate(nil, nil, device, nil, &cache)
@@ -93,7 +98,7 @@ nonisolated final class Renderer {
         return texture
     }
 
-    func draw(frame: any MTLTexture, mask: (any MTLTexture)?, time: Double, overlay: [OverlayItem] = [],
+    func draw(frame: any MTLTexture, mask: (any MTLTexture)?, time: Double, window: Window? = nil, overlay: [OverlayItem] = [],
               into target: any MTLTexture, using commands: any MTLCommandBuffer) {
         let pass = MTLRenderPassDescriptor()
         pass.colorAttachments[0].texture = target
@@ -122,6 +127,14 @@ nonisolated final class Renderer {
             encoder.setFragmentTexture(frame, index: 0)
             encoder.setFragmentTexture(mask, index: 1)
             encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
+        }
+        if let window {
+            var size = SIMD2(window.placement.width, window.placement.width * SelfieWindow.aspect)
+            encoder.setRenderPipelineState(windowPipeline)
+            encoder.setFragmentTexture(window.picture, index: 0)
+            encoder.setFragmentBytes(&size, length: MemoryLayout.size(ofValue: size), index: 0)
+            setInstances([Particle(center: window.placement.center, size: size, rotation: window.placement.rotation)], on: encoder)
+            encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4, instanceCount: 1)
         }
         draw(sorted(near) + flat, with: encoder)
 

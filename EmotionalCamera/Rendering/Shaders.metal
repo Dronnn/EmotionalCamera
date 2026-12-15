@@ -75,6 +75,21 @@ fragment float4 spriteFragment(SpriteVertex in [[stage_in]], texture2d_array<flo
     return color;
 }
 
+// The second camera in a rounded window. The picture fills the window and is cropped to its shape.
+fragment float4 windowFragment(SpriteVertex in [[stage_in]], texture2d<float> picture [[texture(0)]], constant float2 &size [[buffer(0)]]) {
+    float pictureAspect = float(picture.get_height()) / float(picture.get_width());
+    float windowAspect = size.y / size.x;
+    float2 crop = pictureAspect > windowAspect ? float2(1, windowAspect / pictureAspect) : float2(pictureAspect / windowAspect, 1);
+    float3 color = picture.sample(smooth, (in.uv - 0.5) * crop + 0.5).rgb;
+
+    float radius = 0.12 * min(size.x, size.y);
+    float2 corner = abs((in.uv - 0.5) * size) - size / 2 + radius;
+    float edge = length(max(corner, 0.0)) + min(max(corner.x, corner.y), 0.0) - radius;
+    float pixel = fwidth(edge);
+    float border = smoothstep(-0.007 - pixel, -0.007, edge);
+    return float4(mix(color, float3(1, 0.957, 0.894), border), 1) * (1 - smoothstep(-pixel, 0.0, edge));
+}
+
 fragment float4 overlayFragment(SpriteVertex in [[stage_in]], texture2d<float> image [[texture(0)]]) {
     return image.sample(smooth, in.uv) * in.opacity;
 }

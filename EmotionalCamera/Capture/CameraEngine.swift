@@ -22,17 +22,29 @@ actor CameraEngine {
 
     private let renderer: Renderer
     private let masker = SubjectMasker()
-    private let session = AVCaptureSession()
+    /// Both cameras can run at once.
+    nonisolated static var supportsWindow: Bool {
+        #if targetEnvironment(simulator)
+        true
+        #else
+        AVCaptureMultiCamSession.isMultiCamSupported
+        #endif
+    }
+
+    private let session = AVCaptureMultiCamSession.isMultiCamSupported ? AVCaptureMultiCamSession() : AVCaptureSession()
     private let videoOutput = AVCaptureVideoDataOutput()
+    private let windowOutput = AVCaptureVideoDataOutput()
     private let audioOutput = AVCaptureAudioDataOutput()
     private lazy var delegate = CaptureDelegate(engine: self)
     private var layer: CAMetalLayer?
-    private var isConfigured = false
 
     private var firstFrame: CMTime?
     private var mask: (value: SubjectMask, time: CMTime)?
     private var isMasking = false
     private var generation = 0
+
+    private var window: Placement?
+    private var windowFrame: CVReadOnlyPixelBuffer?
 
     private var recording: MovieWriter?
     private var isFinishing = false
@@ -42,13 +54,13 @@ actor CameraEngine {
 
     /// Keeps everything the GPU reads or writes alive until it is done.
     private final class PendingFrame {
-        let input: CVReadOnlyPixelBuffer
+        let inputs: [CVReadOnlyPixelBuffer]
         let textures: [CVMetalTexture]
         let time: CMTime
         var output: CVMutablePixelBuffer?
 
-        init(input: CVReadOnlyPixelBuffer, textures: [CVMetalTexture], time: CMTime, output: consuming CVMutablePixelBuffer?) {
-            self.input = input
+        init(inputs: [CVReadOnlyPixelBuffer], textures: [CVMetalTexture], time: CMTime, output: consuming CVMutablePixelBuffer?) {
+            self.inputs = inputs
             self.textures = textures
             self.time = time
             self.output = consume output
@@ -78,9 +90,16 @@ actor CameraEngine {
         renderer.tuning = tuning
     }
 
-    func start(_ position: AVCaptureDevice.Position, withMicrophone: Bool) throws {
+    func setWindow(_ placement: Placement) {
+        if window != nil { window = placement }
+    }
+
+    /// - Parameter window: place of the window with the other camera, or nil for one camera.
+    func start(_ position: AVCaptureDevice.Position, window: Placement?, withMicrophone: Bool) throws {
+        self.window = window
+        windowFrame = nil
         #if targetEnvironment(simulator)
-        startSimulatedCamera(position)
+        startSimulatedCameras(position)
         #else
         try configure(position, withMicrophone: withMicrophone)
         if !session.isRunning { session.startRunning() }
@@ -90,12 +109,11 @@ actor CameraEngine {
     func stop() {
         session.stopRunning()
         #if targetEnvironment(simulator)
-        simulatedCamera = nil
+        simulatedCameras = []
         #endif
     }
 
     private func configure(_ position: AVCaptureDevice.Position, withMicrophone: Bool) throws {
-        guard let camera = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: position) else { throw Failure.noCamera }
         session.beginConfiguration()
         defer { session.commitConfiguration() }
         session.automaticallyConfiguresCaptureDeviceForWideColor = false
@@ -103,55 +121,85 @@ actor CameraEngine {
         for case let input as AVCaptureDeviceInput in session.inputs where input.device.hasMediaType(.video) {
             session.removeInput(input)
         }
-        let input = try AVCaptureDeviceInput(device: camera)
-        guard session.canAddInput(input) else { throw Failure.noCamera }
-        session.addInput(input)
-
-        if !isConfigured {
-            videoOutput.videoSettings = [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA]
-            videoOutput.alwaysDiscardsLateVideoFrames = true
-            videoOutput.setSampleBufferDelegate(delegate, queue: queue)
-            audioOutput.setSampleBufferDelegate(delegate, queue: queue)
-            if session.canAddOutput(videoOutput) { session.addOutput(videoOutput) }
-            isConfigured = true
+        for output in [videoOutput, windowOutput] where session.outputs.contains(output) {
+            session.removeOutput(output)
         }
+        try connect(position, to: videoOutput, width: 1920)
+        if window != nil { try connect(position == .front ? .back : .front, to: windowOutput, width: 1280) }
+
         if withMicrophone, !session.outputs.contains(audioOutput), let microphone = AVCaptureDevice.default(for: .audio) {
             let input = try AVCaptureDeviceInput(device: microphone)
             if session.canAddInput(input), session.canAddOutput(audioOutput) {
+                audioOutput.setSampleBufferDelegate(delegate, queue: queue)
                 session.addInput(input)
                 session.addOutput(audioOutput)
             }
         }
 
-        // Full HD at 60 frames per second, the widest field of view first.
-        let formats = camera.formats.filter { format in
-            let size = format.formatDescription.dimensions
-            return size.width == 1920 && size.height == 1080
-                && format.supportedColorSpaces.contains(.sRGB)
-                && format.videoSupportedFrameRateRanges.contains { $0.maxFrameRate >= 60 }
-        }
-        guard let format = formats.max(by: { $0.videoFieldOfView < $1.videoFieldOfView }) else { throw Failure.noCamera }
-        try camera.lockForConfiguration()
-        camera.activeFormat = format
-        camera.activeColorSpace = .sRGB
-        camera.activeVideoMinFrameDuration = CMTime(value: 1, timescale: 60)
-        camera.activeVideoMaxFrameDuration = CMTime(value: 1, timescale: 60)
-        camera.unlockForConfiguration()
-
-        if let connection = videoOutput.connection(with: .video) {
-            if connection.isVideoRotationAngleSupported(90) { connection.videoRotationAngle = 90 }
-            if connection.isVideoMirroringSupported {
-                connection.automaticallyAdjustsVideoMirroring = false
-                connection.isVideoMirrored = position == .front
-            }
+        // Two cameras may ask for more than the hardware gives: slow down the window, never the main picture.
+        if window != nil, let session = session as? AVCaptureMultiCamSession, session.hardwareCost > 1,
+           let camera = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: position == .front ? .back : .front) {
+            try camera.lockForConfiguration()
+            camera.activeVideoMinFrameDuration = CMTime(value: 1, timescale: 30)
+            camera.unlockForConfiguration()
         }
         mask = nil
         generation += 1
     }
 
+    /// Connects a camera to an output: upright, 60 frames per second, the front camera mirrored.
+    private func connect(_ position: AVCaptureDevice.Position, to output: AVCaptureVideoDataOutput, width: Int32) throws {
+        guard let camera = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: position) else { throw Failure.noCamera }
+        let isMulti = session is AVCaptureMultiCamSession
+        // The widest field of view among the suitable formats.
+        let formats = camera.formats.filter { format in
+            let size = format.formatDescription.dimensions
+            return size.width == width && size.height * 16 == width * 9
+                && (!isMulti || format.isMultiCamSupported)
+                && format.supportedColorSpaces.contains(.sRGB)
+                && format.videoSupportedFrameRateRanges.contains { $0.maxFrameRate >= 60 }
+        }
+        guard let format = formats.max(by: { $0.videoFieldOfView < $1.videoFieldOfView }) else { throw Failure.noCamera }
+
+        let input = try AVCaptureDeviceInput(device: camera)
+        output.videoSettings = [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA]
+        output.alwaysDiscardsLateVideoFrames = true
+        output.setSampleBufferDelegate(delegate, queue: queue)
+        guard session.canAddInput(input), session.canAddOutput(output) else { throw Failure.noCamera }
+        session.addInputWithNoConnections(input)
+        session.addOutputWithNoConnections(output)
+
+        guard let port = input.ports(for: .video, sourceDeviceType: camera.deviceType, sourceDevicePosition: position).first else { throw Failure.noCamera }
+        let connection = AVCaptureConnection(inputPorts: [port], output: output)
+        guard session.canAddConnection(connection) else { throw Failure.noCamera }
+        session.addConnection(connection)
+        if connection.isVideoRotationAngleSupported(90) { connection.videoRotationAngle = 90 }
+        if connection.isVideoMirroringSupported {
+            connection.automaticallyAdjustsVideoMirroring = false
+            connection.isVideoMirrored = position == .front
+        }
+
+        try camera.lockForConfiguration()
+        camera.activeFormat = format
+        camera.activeColorSpace = .sRGB
+        camera.activeVideoMinFrameDuration = CMTime(value: 1, timescale: 60)
+        camera.activeVideoMaxFrameDuration = CMTime(value: 1, timescale: 30)
+        if !isMulti || width == 1920 { camera.activeVideoMaxFrameDuration = CMTime(value: 1, timescale: 60) }
+        camera.unlockForConfiguration()
+    }
+
     // MARK: - Frames
 
-    func consume(_ frame: CVReadOnlyPixelBuffer, at time: CMTime) {
+    func consume(_ frame: CVReadOnlyPixelBuffer, from output: ObjectIdentifier, at time: CMTime) {
+        if output == ObjectIdentifier(windowOutput) {
+            windowFrame = frame
+        } else {
+            consume(frame, at: time)
+        }
+    }
+
+    /// Main camera frames set the pace of the picture.
+    private func consume(_ frame: CVReadOnlyPixelBuffer, at time: CMTime) {
         updateMask(with: frame, at: time)
         // Three frames on the GPU is the limit; later ones are dropped.
         guard pending.count < 3, !isFinishing else { return }
@@ -181,6 +229,12 @@ actor CameraEngine {
             maskTexture = CVMetalTextureGetTexture(texture)
         }
 
+        var windowLayer: Renderer.Window?
+        if let window, let windowFrame, let texture = renderer.texture(from: windowFrame), let picture = CVMetalTextureGetTexture(texture) {
+            textures.append(texture)
+            windowLayer = Renderer.Window(picture: picture, placement: window)
+        }
+
         let drawable = layer?.nextDrawable()
         var output: CVMutablePixelBuffer?
         var target = drawable?.texture
@@ -193,7 +247,7 @@ actor CameraEngine {
         }
         guard let target else { return }
 
-        renderer.draw(frame: inputTexture, mask: maskTexture, time: (time - start).seconds, into: target, using: commands)
+        renderer.draw(frame: inputTexture, mask: maskTexture, time: (time - start).seconds, window: windowLayer, into: target, using: commands)
         if let drawable {
             if target !== drawable.texture, let blit = commands.makeBlitCommandEncoder() {
                 blit.copy(from: target, to: drawable.texture)
@@ -205,7 +259,7 @@ actor CameraEngine {
         frameNumber += 1
         let number = frameNumber
         if output != nil { recording?.startSessionIfNeeded(at: time) }
-        pending[number] = PendingFrame(input: frame, textures: textures, time: time, output: consume output)
+        pending[number] = PendingFrame(inputs: [frame, windowFrame].compactMap(\.self), textures: textures, time: time, output: consume output)
         commands.addCompletedHandler { [self] _ in
             queue.async { self.assumeIsolated { $0.complete(number) } }
         }
@@ -256,16 +310,20 @@ actor CameraEngine {
     }
 
     #if targetEnvironment(simulator)
-    private var simulatedCamera: SimulatedCamera?
+    private var simulatedCameras: [SimulatedCamera] = []
 
-    private func startSimulatedCamera(_ position: AVCaptureDevice.Position) {
-        simulatedCamera = SimulatedCamera(position: position, queue: queue) { [weak self] frame, mask, time in
+    private func startSimulatedCameras(_ position: AVCaptureDevice.Position) {
+        simulatedCameras = [SimulatedCamera(position: position, queue: queue) { [weak self] frame, mask, time in
             self?.assumeIsolated {
                 $0.mask = mask.map { ($0, time) }
                 $0.isMasking = true
                 $0.consume(frame, at: time)
             }
-        }
+        }]
+        guard window != nil else { return }
+        simulatedCameras.append(SimulatedCamera(position: position == .front ? .back : .front, queue: queue) { [weak self] frame, _, _ in
+            self?.assumeIsolated { $0.windowFrame = frame }
+        })
     }
     #endif
 }

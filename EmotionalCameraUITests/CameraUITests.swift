@@ -84,6 +84,30 @@ final class CameraUITests: XCTestCase {
     }
 
     @MainActor
+    func testSecondCameraWindowMovesTurnsAndScales() {
+        app.buttons["Open second camera"].tap()
+        let window = app.descendants(matching: .any)["selfieWindow"]
+        XCTAssertTrue(window.waitForExistence(timeout: 5))
+
+        let start = window.frame
+        let from = window.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        from.press(forDuration: 0.1, thenDragTo: from.withOffset(CGVector(dx: -120, dy: -90)))
+        XCTAssertLessThan(window.frame.midX, start.midX - 80)
+        XCTAssertLessThan(window.frame.midY, start.midY - 50)
+
+        let moved = window.frame
+        window.pinch(withScale: 1.6, velocity: 1.5)
+        XCTAssertGreaterThan(window.frame.width, moved.width * 1.2)
+
+        let scaled = window.frame
+        window.rotate(0.6, withVelocity: 1)
+        XCTAssertGreaterThan(window.frame.width, scaled.width * 1.05, "The tilted window needs a wider box")
+
+        app.buttons["Close second camera"].tap()
+        XCTAssertTrue(window.waitForNonExistence(timeout: 5))
+    }
+
+    @MainActor
     func testSwitchesToTheOtherCamera() {
         app.buttons["Switch camera"].tap()
         XCTAssertTrue(app.buttons["Record"].waitForExistence(timeout: 5))

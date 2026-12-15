@@ -24,7 +24,8 @@ nonisolated final class CaptureDelegate: NSObject, AVCaptureVideoDataOutputSampl
         } else if let image = sampleBuffer.imageBuffer {
             nonisolated(unsafe) let image = image
             let frame = CVReadOnlyPixelBuffer(unsafeBuffer: image)
-            engine?.assumeIsolated { $0.consume(frame, at: time) }
+            let source = ObjectIdentifier(output)
+            engine?.assumeIsolated { $0.consume(frame, from: source, at: time) }
         }
     }
 }

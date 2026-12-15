@@ -19,6 +19,9 @@ struct CameraView: View {
                 CameraPreview(engine: engine)
                     .ignoresSafeArea()
                     .accessibilityHidden(true)
+                GestureLayer(begin: model.beginMoving, change: model.move, end: model.endMoving, tap: { _ in })
+                    .ignoresSafeArea()
+                    .overlay { windowHandle }
             }
             switch model.phase {
             case .starting, .saving:
@@ -91,12 +94,35 @@ struct CameraView: View {
         .animation(.easeOut(duration: 0.16), value: isAdjusting)
     }
 
+    /// The window is part of the picture; this gives it a place for VoiceOver.
+    @ViewBuilder private var windowHandle: some View {
+        if model.isWindowOn {
+            GeometryReader { proxy in
+                let geometry = FrameGeometry(size: proxy.size), width = CGFloat(model.window.width) * geometry.scale
+                Color.clear
+                    .frame(width: width, height: width * CGFloat(SelfieWindow.aspect))
+                    .rotationEffect(.radians(Double(model.window.rotation)))
+                    .position(geometry.screen(model.window.center))
+                    .accessibilityElement()
+                    .accessibilityLabel(Text("Second camera"))
+                    .accessibilityIdentifier("selfieWindow")
+            }
+            .ignoresSafeArea()
+            .allowsHitTesting(false)
+        }
+    }
+
     private var topBar: some View {
         HStack {
             Button(model.isSoundOn ? "Turn sound off" : "Turn sound on", systemImage: model.isSoundOn ? "mic" : "mic.slash") {
                 model.isSoundOn.toggle()
             }
             Spacer()
+            if CameraEngine.supportsWindow {
+                Button(model.isWindowOn ? "Close second camera" : "Open second camera", systemImage: model.isWindowOn ? "pip.remove" : "pip") {
+                    Task { await model.toggleWindow() }
+                }
+            }
             Button("Switch camera", systemImage: "arrow.triangle.2.circlepath.camera") {
                 Task { await model.flip() }
             }

@@ -14,11 +14,14 @@ import Testing
 struct RendererTests {
     private let left = (x: 0.42, y: 0.5), right = (x: 0.58, y: 0.5), corner = (x: 0.05, y: 0.05)
 
-    private func render(_ emitters: [Emitter], withMask: Bool = true) throws -> (Double, Double) -> Pixel {
+    private func render(_ emitters: [Emitter], withMask: Bool = true, window: Placement? = nil) throws -> (Double, Double) -> Pixel {
         let renderer = try Renderer()
         try renderer.setEmitters(emitters)
         let frame = try #require(renderer.texture(from: makeBuffer { _, _ in (0, 0, 200) }))
         let mask = try #require(renderer.texture(from: makeMask { x, _ in x < 0.5 }))
+
+        let green = try #require(renderer.texture(from: makeBuffer { _, _ in (0, 200, 0) }))
+        let second = window.map { Renderer.Window(picture: CVMetalTextureGetTexture(green)!, placement: $0) }
 
         let descriptor = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: 270, height: 480, mipmapped: false)
         descriptor.usage = [.renderTarget, .shaderRead]
@@ -26,7 +29,7 @@ struct RendererTests {
         let target = try #require(renderer.device.makeTexture(descriptor: descriptor))
         let commands = try #require(renderer.queue.makeCommandBuffer())
         renderer.draw(frame: CVMetalTextureGetTexture(frame)!, mask: withMask ? CVMetalTextureGetTexture(mask) : nil,
-                      time: 0, into: target, using: commands)
+                      time: 0, window: second, into: target, using: commands)
         commands.commit()
         commands.waitUntilCompleted()
 
@@ -71,6 +74,24 @@ struct RendererTests {
     @Test func withoutMaskFarSpritesStayVisible() throws {
         let pixel = try render([heart(depth: 0.1)], withMask: false)
         #expect(isHeart(pixel(left.x, left.y)))
+    }
+
+    @Test func windowCoversTheSubjectButNotNearSprites() throws {
+        let window = Placement(center: [0.42, Renderer.height / 2], width: 0.3)
+        let alone = try render([], window: window)
+        #expect(alone(left.x, left.y).green > 180)
+        #expect(isFrame(alone(corner.x, corner.y)))
+        // Rounded: the corner of the rectangle shows the main camera.
+        #expect(isFrame(alone(0.42 - 0.148, 0.5 - 0.198 / Double(Renderer.height))))
+        let withHeart = try render([heart(depth: 0.8)], window: window)
+        #expect(isHeart(withHeart(left.x, left.y)))
+    }
+
+    @Test func windowTurns() throws {
+        let window = Placement(center: [0.5, Renderer.height / 2], width: 0.3, rotation: .pi / 2)
+        let pixel = try render([], window: window)
+        #expect(pixel(0.33, 0.5).green > 180)
+        #expect(isFrame(pixel(0.5, 0.5 + 0.19 / Double(Renderer.height))))
     }
 
     @Test func onlyFarSpritesNeedAMask() throws {

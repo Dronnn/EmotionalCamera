@@ -33,6 +33,11 @@ final class CameraModel {
         didSet { Task { [tuning] in await engine?.setTuning(tuning) } }
     }
 
+    /// The other camera in a window over the picture.
+    private(set) var isWindowOn = false
+    private(set) var window = SelfieWindow.start
+    private var isMovingWindow = false
+
     let engine: CameraEngine?
 
     init() {
@@ -60,7 +65,7 @@ final class CameraModel {
         hasMicrophone = await AVCaptureDevice.requestAccess(for: .audio)
         #endif
         do {
-            try await engine.start(position, withMicrophone: hasMicrophone)
+            try await engine.start(position, window: isWindowOn ? window : nil, withMicrophone: hasMicrophone)
             if phase == .starting || phase == .denied { phase = .ready }
         } catch {
             phase = .failed
@@ -76,6 +81,29 @@ final class CameraModel {
         guard phase == .ready else { return }
         position = position == .front ? .back : .front
         await start()
+    }
+
+    func toggleWindow() async {
+        guard phase == .ready, CameraEngine.supportsWindow else { return }
+        isWindowOn.toggle()
+        await start()
+    }
+
+    // MARK: - Gestures
+
+    func beginMoving(at point: SIMD2<Float>) {
+        isMovingWindow = isWindowOn && window.contains(point, aspect: SelfieWindow.aspect, slack: 0.04)
+    }
+
+    func move(_ change: GestureLayer.Change) {
+        guard isMovingWindow else { return }
+        window = window.moved(by: change.translation, scaledBy: change.scale, rotatedBy: change.rotation, around: change.anchor,
+                              widths: SelfieWindow.widths, height: Renderer.height)
+        Task { [window] in await engine?.setWindow(window) }
+    }
+
+    func endMoving() {
+        isMovingWindow = false
     }
 
     // MARK: - Effects
