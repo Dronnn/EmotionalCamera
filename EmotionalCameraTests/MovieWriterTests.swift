@@ -39,6 +39,21 @@ struct MovieWriterTests {
         return CMReadySampleBuffer(unsafeBuffer: sample)
     }
 
+    /// Reordered frames together with a missing one broke long recordings.
+    @Test func framesAreNotReordered() async throws {
+        defer { try? FileManager.default.removeItem(at: url) }
+        let writer = try MovieWriter(url: url, resolution: .fullHD, audioSettings: nil)
+        writer.startSessionIfNeeded(at: .zero)
+        let frame = try makeBuffer(width: 1080, height: 1920) { _, _ in (60, 90, 120) }
+        for index in 0..<60 where index % 7 != 3 {
+            try writer.append(frame, at: CMTime(value: CMTimeValue(index), timescale: 60))
+            try await Task.sleep(for: .milliseconds(8))
+        }
+        try await writer.finish()
+        let track = try #require(try await AVURLAsset(url: url).loadTracks(withMediaType: .video).first)
+        #expect(try await !track.load(.requiresFrameReordering))
+    }
+
     @Test func writesPictureAndSound() async throws {
         defer { try? FileManager.default.removeItem(at: url) }
         let movie = try await write(seconds: 1, withSound: true)

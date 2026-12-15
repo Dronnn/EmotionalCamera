@@ -17,10 +17,10 @@ nonisolated struct PictureArea: Equatable {
     init(safeSize: CGSize, insets: EdgeInsets) {
         self.insets = insets
         screen = CGSize(width: safeSize.width + insets.leading + insets.trailing, height: safeSize.height + insets.top + insets.bottom)
-        let width = min(screen.width, screen.height / CGFloat(Renderer.height))
+        let width = min(safeSize.width, screen.height / CGFloat(Renderer.height))
         let height = width * CGFloat(Renderer.height)
-        // Below the status bar when there is room, otherwise higher.
-        frame = CGRect(x: (screen.width - width) / 2, y: min(insets.top, screen.height - height), width: width, height: height)
+        // Below the status bar when there is room, otherwise higher. On iPhone Duo the status bar is at the side.
+        frame = CGRect(x: insets.leading + (safeSize.width - width) / 2, y: min(insets.top, screen.height - height), width: width, height: height)
     }
 
     /// Space below the picture down to the safe area.

@@ -64,10 +64,14 @@ struct ResultView: View {
                 }
             }
             .padding(.top, max(area.frame.minY, area.insets.top) + 11)
+            .padding(.leading, area.insets.leading)
+            .padding(.trailing, area.insets.trailing)
             VStack {
                 Spacer()
                 buttons.padding(.bottom, max(area.insets.bottom - 4, 12))
             }
+            .padding(.leading, area.insets.leading)
+            .padding(.trailing, area.insets.trailing)
             if export.progress != nil, !isAdjusting { ExportProgress(export: export) }
         }
         .ignoresSafeArea()

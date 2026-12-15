@@ -100,9 +100,9 @@
           "index": false,
           "target-membership": [
             "EmotionalCamera/frameworks",
-            "LockedCapture/frameworks",
-            "EmotionalCameraTests/frameworks",
             { "build-phase": "EmotionalCamera/copy/Embed Frameworks", "code-sign-on-copy": true, "header-preservation": "remove-on-copy" },
+            "EmotionalCameraTests/frameworks",
+            "LockedCapture/frameworks",
           ],
         },
       ],

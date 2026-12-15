@@ -18,4 +18,11 @@ struct PictureAreaTests {
         #expect(abs(area.frame.height / area.frame.width - 16.0 / 9) < 0.001)
         #expect(area.frame.width > width * 0.95)
     }
+
+    /// The status bar of iPhone Duo is at the side: the picture and the controls share the space next to it.
+    @Test func pictureStandsBesideTheStatusBar() {
+        let area = PictureArea(safeSize: CGSize(width: 406, height: 678), insets: EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 60))
+        #expect(abs(area.frame.midX - 203) < 0.001)
+        #expect(area.frame.maxX <= 406)
+    }
 }

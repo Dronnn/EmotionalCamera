@@ -16,11 +16,16 @@ struct CaptionEditor: View {
         VStack(spacing: 18) {
             HStack {
                 Spacer()
-                Button("Done") { done(caption) }
-                    .font(.system(size: 17, weight: .semibold))
-                    .foregroundStyle(Color.ivory)
-                    .frame(minHeight: 44)
+                Button { done(caption) } label: {
+                    Text("Done")
+                        .font(.system(size: 17, weight: .semibold))
+                        .foregroundStyle(Color.ivory)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(.rect)
+                }
             }
+            // In line with the buttons of the camera.
+            .padding(.top, 11)
             Spacer()
             CaptionField(caption: $caption)
                 .accessibilityLabel(Text("Your text"))

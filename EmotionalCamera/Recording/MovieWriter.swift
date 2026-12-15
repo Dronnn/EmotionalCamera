@@ -42,6 +42,8 @@ nonisolated final class MovieWriter {
             AVVideoCompressionPropertiesKey: [
                 AVVideoAverageBitRateKey: resolution.bitRate(resolution.codec),
                 AVVideoExpectedSourceFrameRateKey: 60,
+                // With reordered frames a missing frame can break the next fragment, and the whole recording with it (-16341).
+                AVVideoAllowFrameReorderingKey: false,
             ],
         ])
         // Without this the writer holds back one track to wait for the other, and live frames are lost.
