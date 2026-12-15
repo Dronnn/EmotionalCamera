@@ -219,7 +219,7 @@ final class CameraModel {
     }
 
     func add(_ sticker: Sticker, look: Int) {
-        guard let image = UIImage(named: sticker.looks[look])?.cgImage else { return }
+        guard let image = sticker.image(look: look) else { return }
         add(.sticker(id: sticker.id, look: look), image: image, width: 0.3)
     }
 

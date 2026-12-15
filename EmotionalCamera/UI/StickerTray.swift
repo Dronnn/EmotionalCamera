@@ -46,7 +46,7 @@ struct StickerTray: View {
         let look = model.look(of: sticker)
         return StickerTile(sprite: sticker.looks[look ?? 0], isSelected: look != nil)
             .onTapGesture { model.toggle(sticker) }
-            .onLongPressGesture { choosing = sticker }
+            .onLongPressGesture { if sticker.looks.count > 1 { choosing = sticker } }
             .popover(isPresented: Binding { choosing?.id == sticker.id } set: { if !$0 { choosing = nil } }) {
                 HStack(spacing: 12) {
                     ForEach(sticker.looks.indices, id: \.self) { index in

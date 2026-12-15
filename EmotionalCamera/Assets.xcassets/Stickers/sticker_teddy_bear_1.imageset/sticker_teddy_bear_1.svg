@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="10 10 220 220"><g stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" fill="#FFFFFF">
+<circle cx="66" cy="58" r="22" fill="#FFFFFF"/>
+<circle cx="174" cy="58" r="22" fill="#FFFFFF"/>
+<circle cx="66" cy="56" r="10" fill="#FFFFFF"/>
+<circle cx="174" cy="56" r="10" fill="#FFFFFF"/>
+<ellipse cx="64" cy="158" rx="16" ry="32" fill="#FFFFFF"/>
+<ellipse cx="176" cy="158" rx="16" ry="32" fill="#FFFFFF"/>
+<ellipse cx="120" cy="162" rx="50" ry="48" fill="#FFFFFF"/>
+<ellipse cx="120" cy="170" rx="29" ry="29" fill="#FFFFFF"/>
+<path d="M98 174C108 182 132 182 142 174" fill="none"  stroke-width="21" />
+<ellipse cx="84" cy="196" rx="27" ry="20" fill="#FFFFFF"/>
+<ellipse cx="156" cy="196" rx="27" ry="20" fill="#FFFFFF"/>
+<ellipse cx="84" cy="198" rx="12" ry="9" fill="#FFFFFF"/>
+<ellipse cx="156" cy="198" rx="12" ry="9" fill="#FFFFFF"/>
+<ellipse cx="120" cy="86" rx="54" ry="47" fill="#FFFFFF"/>
+<path d="M80 68C86 56 98 48 112 46" fill="none"  stroke-width="23.5" />
+<ellipse cx="120" cy="101" rx="22" ry="16" fill="#FFFFFF"/>
+<ellipse cx="120" cy="94" rx="8" ry="5.5" fill="#FFFFFF"/>
+<circle cx="99" cy="79" r="5.5" fill="#FFFFFF"/>
+<circle cx="141" cy="79" r="5.5" fill="#FFFFFF"/>
+<path d="M120 99C119 105 112 107 108 103M120 99C121 105 128 107 132 103" fill="none"  stroke-width="21" />
+<path d="M116 130C104 114 84 112 78 122C74 132 96 142 116 136Z" fill="#FFFFFF"/>
+<path d="M124 130C136 114 156 112 162 122C166 132 144 142 124 136Z" fill="#FFFFFF"/>
+<circle cx="120" cy="130" r="9" fill="#FFFFFF"/>
+<path d="M88 124C94 119 102 121 108 126" fill="none"  stroke-width="21" />
+</g>
+<defs>
+<linearGradient id="teddy_bear-v1-fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7B077"/><stop offset="0.5" stop-color="#CD8A4E"/><stop offset="1" stop-color="#A56233"/></linearGradient>
+<linearGradient id="teddy_bear-v1-bow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9C9C"/><stop offset="0.5" stop-color="#E85F71"/><stop offset="1" stop-color="#C53E59"/></linearGradient>
+</defs>
+<circle cx="66" cy="58" r="22" fill="url(#teddy_bear-v1-fur)"/>
+<circle cx="174" cy="58" r="22" fill="url(#teddy_bear-v1-fur)"/>
+<circle cx="66" cy="56" r="10" fill="#F4C99A"/>
+<circle cx="174" cy="56" r="10" fill="#F4C99A"/>
+<ellipse cx="64" cy="158" rx="16" ry="32" fill="url(#teddy_bear-v1-fur)"/>
+<ellipse cx="176" cy="158" rx="16" ry="32" fill="url(#teddy_bear-v1-fur)"/>
+<ellipse cx="120" cy="162" rx="50" ry="48" fill="url(#teddy_bear-v1-fur)"/>
+<ellipse cx="120" cy="170" rx="29" ry="29" fill="#F6D6AF"/>
+<path d="M98 174C108 182 132 182 142 174" fill="none" stroke="#C18A58" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="84" cy="196" rx="27" ry="20" fill="url(#teddy_bear-v1-fur)"/>
+<ellipse cx="156" cy="196" rx="27" ry="20" fill="url(#teddy_bear-v1-fur)"/>
+<ellipse cx="84" cy="198" rx="12" ry="9" fill="#F6D6AF"/>
+<ellipse cx="156" cy="198" rx="12" ry="9" fill="#F6D6AF"/>
+<ellipse cx="120" cy="86" rx="54" ry="47" fill="url(#teddy_bear-v1-fur)"/>
+<path d="M80 68C86 56 98 48 112 46" fill="none" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="5.5" stroke-linecap="round"/>
+<ellipse cx="120" cy="101" rx="22" ry="16" fill="#F8DDB8"/>
+<ellipse cx="120" cy="94" rx="8" ry="5.5" fill="#59342B"/>
+<circle cx="99" cy="79" r="5.5" fill="#4F2D26"/>
+<circle cx="141" cy="79" r="5.5" fill="#4F2D26"/>
+<path d="M120 99C119 105 112 107 108 103M120 99C121 105 128 107 132 103" fill="none" stroke="#6A4034" stroke-width="3" stroke-linecap="round"/>
+<path d="M116 130C104 114 84 112 78 122C74 132 96 142 116 136Z" fill="url(#teddy_bear-v1-bow)"/>
+<path d="M124 130C136 114 156 112 162 122C166 132 144 142 124 136Z" fill="url(#teddy_bear-v1-bow)"/>
+<circle cx="120" cy="130" r="9" fill="#C43C57"/>
+<path d="M88 124C94 119 102 121 108 126" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="10 10 220 220"><g stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" fill="#FFFFFF">
+<path d="M120 158C84 134 42 106 42 72C42 48 60 32 82 32C98 32 112 41 120 56C128 41 142 32 158 32C180 32 198 48 198 72C198 106 156 134 120 158Z" fill="#FFFFFF"/>
+<path d="M113 154C114 163 110 168 120 170C130 168 126 163 127 154Z" fill="#FFFFFF"/>
+<path d="M120 168C124 180 108 186 112 198C116 208 132 208 138 214" fill="none"  stroke-width="22" />
+<path d="M60 66C64 51 76 43 91 43" fill="none"  stroke-width="25" />
+<path d="M166 43C172 43 177 46 181 51" fill="none"  stroke-width="23" />
+<path d="M184 96C174 114 156 130 136 144" fill="none"  stroke-width="21.5" />
+<path d="M56 96C66 114 84 130 104 144" fill="none"  stroke-width="21.5" />
+</g>
+<defs>
+<linearGradient id="heart_balloon-v1-balloon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB8C2"/><stop offset="0.5" stop-color="#FF6F89"/><stop offset="1" stop-color="#D83B60"/></linearGradient>
+</defs>
+<path d="M120 158C84 134 42 106 42 72C42 48 60 32 82 32C98 32 112 41 120 56C128 41 142 32 158 32C180 32 198 48 198 72C198 106 156 134 120 158Z" fill="url(#heart_balloon-v1-balloon)"/>
+<path d="M113 154C114 163 110 168 120 170C130 168 126 163 127 154Z" fill="#C93657"/>
+<path d="M120 168C124 180 108 186 112 198C116 208 132 208 138 214" fill="none" stroke="#E0A45C" stroke-width="4" stroke-linecap="round"/>
+<path d="M60 66C64 51 76 43 91 43" fill="none" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="7" stroke-linecap="round"/>
+<path d="M166 43C172 43 177 46 181 51" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="5" stroke-linecap="round"/>
+<path d="M184 96C174 114 156 130 136 144" fill="none" stroke="#B52C50" stroke-opacity="0.3" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M56 96C66 114 84 130 104 144" fill="none" stroke="#B52C50" stroke-opacity="0.3" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

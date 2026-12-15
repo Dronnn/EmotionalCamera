@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="10 10 220 220"><g stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" fill="#FFFFFF">
+<ellipse cx="120" cy="78" rx="66" ry="50" fill="#FFFFFF"/>
+<ellipse cx="120" cy="78" rx="60" ry="44" fill="none"  stroke-width="21.5"/>
+<path d="M72 64C78 52 90 44 104 42" fill="none"  stroke-width="23" />
+<ellipse cx="120" cy="108" rx="82" ry="25" fill="#FFFFFF"/>
+<circle cx="92" cy="104" r="13" fill="#FFFFFF"/>
+<circle cx="122" cy="98" r="13" fill="#FFFFFF"/>
+<circle cx="152" cy="106" r="13" fill="#FFFFFF"/>
+<circle cx="108" cy="122" r="12" fill="#FFFFFF"/>
+<circle cx="138" cy="121" r="12" fill="#FFFFFF"/>
+<path d="M38 108C38 121 75 133 120 133C165 133 202 121 202 108L202 172C202 192 168 206 120 206C72 206 38 192 38 172Z" fill="#FFFFFF"/>
+<path d="M46 122C64 136 94 143 120 143C146 143 176 136 194 122" fill="none"  stroke-width="22" />
+<path d="M120 190C110 183 104 177 104 170C104 165 108 162 113 162C116 162 119 164 120 167C121 164 124 162 127 162C132 162 136 165 136 170C136 177 130 183 120 190Z" fill="#FFFFFF"/>
+<path d="M50 156C50 150 52 144 56 138" fill="none"  stroke-width="22" />
+<path d="M52 162C54 176 62 188 74 196M188 162C186 176 178 188 166 196" fill="none"  stroke-width="21" />
+<path d="M116 46C106 32 88 30 82 38C78 46 96 56 116 52Z" fill="#FFFFFF"/>
+<path d="M124 46C134 32 152 30 158 38C162 46 144 56 124 52Z" fill="#FFFFFF"/>
+<circle cx="120" cy="48" r="7" fill="#FFFFFF"/>
+<path d="M116 52C112 58 108 62 104 66C110 66 116 62 120 54Z" fill="#FFFFFF"/>
+<path d="M124 52C128 58 132 62 136 66C130 66 124 62 120 54Z" fill="#FFFFFF"/>
+</g>
+<defs>
+<linearGradient id="chocolate_box-v3-lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9DB0"/><stop offset="0.5" stop-color="#E85B7D"/><stop offset="1" stop-color="#C1335A"/></linearGradient>
+<linearGradient id="chocolate_box-v3-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F47A93"/><stop offset="0.5" stop-color="#DB4A6E"/><stop offset="1" stop-color="#B22F55"/></linearGradient>
+<linearGradient id="chocolate_box-v3-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEFB0"/><stop offset="0.5" stop-color="#F7C95C"/><stop offset="1" stop-color="#DE9E35"/></linearGradient>
+</defs>
+<ellipse cx="120" cy="78" rx="66" ry="50" fill="url(#chocolate_box-v3-lid)"/>
+<ellipse cx="120" cy="78" rx="60" ry="44" fill="none" stroke="#FFD782" stroke-width="3.5"/>
+<path d="M72 64C78 52 90 44 104 42" fill="none" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="120" cy="108" rx="82" ry="25" fill="#6E3340"/>
+<circle cx="92" cy="104" r="13" fill="#FFD68A"/>
+<circle cx="122" cy="98" r="13" fill="#713A2F"/>
+<circle cx="152" cy="106" r="13" fill="#FFE9D2"/>
+<circle cx="108" cy="122" r="12" fill="#E88D9A"/>
+<circle cx="138" cy="121" r="12" fill="#A65E3C"/>
+<path d="M38 108C38 121 75 133 120 133C165 133 202 121 202 108L202 172C202 192 168 206 120 206C72 206 38 192 38 172Z" fill="url(#chocolate_box-v3-body)"/>
+<path d="M46 122C64 136 94 143 120 143C146 143 176 136 194 122" fill="none" stroke="#FFD782" stroke-width="4" stroke-linecap="round"/>
+<path d="M120 190C110 183 104 177 104 170C104 165 108 162 113 162C116 162 119 164 120 167C121 164 124 162 127 162C132 162 136 165 136 170C136 177 130 183 120 190Z" fill="url(#chocolate_box-v3-gold)"/>
+<path d="M50 156C50 150 52 144 56 138" fill="none" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="4" stroke-linecap="round"/>
+<path d="M52 162C54 176 62 188 74 196M188 162C186 176 178 188 166 196" fill="none" stroke="#8F1F3E" stroke-opacity="0.3" stroke-width="3" stroke-linecap="round"/>
+<path d="M116 46C106 32 88 30 82 38C78 46 96 56 116 52Z" fill="url(#chocolate_box-v3-gold)"/>
+<path d="M124 46C134 32 152 30 158 38C162 46 144 56 124 52Z" fill="url(#chocolate_box-v3-gold)"/>
+<circle cx="120" cy="48" r="7" fill="#D99B35"/>
+<path d="M116 52C112 58 108 62 104 66C110 66 116 62 120 54Z" fill="#F2B94E"/>
+<path d="M124 52C128 58 132 62 136 66C130 66 124 62 120 54Z" fill="#F2B94E"/>
+</svg>

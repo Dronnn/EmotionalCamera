@@ -19,9 +19,10 @@ struct OverlayTests {
         GestureLayer.Change(translation: translation, scale: scale, rotation: rotation, anchor: anchor)
     }
 
-    @Test func stickersHaveThreeLooksThatExist() {
+    @Test func stickersHaveLooksThatExist() {
+        #expect(Set(Sticker.library.map(\.id)).count == Sticker.library.count)
         for sticker in Sticker.library {
-            #expect(sticker.looks.count == 3)
+            #expect((1...3).contains(sticker.looks.count))
             for look in sticker.looks { #expect(UIImage(named: look) != nil, "Missing \(look)") }
         }
     }
