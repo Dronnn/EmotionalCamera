@@ -54,6 +54,8 @@ actor CameraEngine {
 
     private var recording: MovieWriter?
     private var soundtrack = Soundtrack()
+    private let liveSound = LiveSound()
+    private var mixesEffects = true
     /// Without the microphone the effects are recorded alone: the end of the sound written so far.
     private var soundEnd: CMTime?
     private var recordsMicrophone = false
@@ -122,6 +124,7 @@ actor CameraEngine {
     func start(_ position: AVCaptureDevice.Position, window: Placement?, withMicrophone: Bool) throws {
         self.window = window
         windowFrame = nil
+        try? SoundSession.prepare()
         #if targetEnvironment(simulator)
         startSimulatedCameras(position)
         #else
@@ -142,6 +145,7 @@ actor CameraEngine {
         session.beginConfiguration()
         defer { session.commitConfiguration() }
         session.automaticallyConfiguresCaptureDeviceForWideColor = false
+        session.automaticallyConfiguresApplicationAudioSession = false
 
         for case let input as AVCaptureDeviceInput in session.inputs where input.device.hasMediaType(.video) {
             session.removeInput(input)
@@ -255,7 +259,7 @@ actor CameraEngine {
 
     func consume(sound: CMReadySampleBuffer<CMSampleBuffer.DynamicContent>, at time: CMTime) {
         guard !isFinishing, let recording, recordsMicrophone else { return }
-        guard let firstFrame, !soundtrack.isEmpty, renderer.tuning.sound > 0, var samples = SoundSamples(sound) else {
+        guard let firstFrame, mixesEffects, !soundtrack.isEmpty, renderer.tuning.sound > 0, var samples = SoundSamples(sound) else {
             try? recording.append(sound, at: time)
             return
         }
@@ -367,23 +371,31 @@ actor CameraEngine {
         maskAge = (0, 0, 0)
         let url = URL.temporaryDirectory.appending(path: "\(UUID().uuidString).mp4")
         recordsMicrophone = withSound && session.outputs.contains(audioOutput)
+        mixesEffects = !recordsMicrophone || !SoundSession.microphoneHearsEffects
         soundEnd = nil
         let effects: [String: Any] = [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: SoundBank.rate, AVNumberOfChannelsKey: 1]
         let sound = recordsMicrophone ? audioOutput.recommendedAudioSettingsForAssetWriter(writingTo: .mp4)
             : !soundtrack.isEmpty && renderer.tuning.sound > 0 ? effects : nil
         recording = try MovieWriter(url: url, width: Renderer.width, height: Renderer.heightInPixels, audioSettings: sound)
+        if let firstFrame {
+            // Starting the output takes a moment: not on the camera queue.
+            Task { [soundtrack, liveSound, tuning = renderer.tuning] in
+                try? await liveSound.play(soundtrack, since: firstFrame.seconds, tuning: tuning)
+            }
+        }
     }
 
     func finishRecording() async throws -> URL {
         guard let recording, !isFinishing else { throw Failure.notRecording }
         renderWaiting(leaving: 0)
         isFinishing = true
+        Task { [liveSound] in await liveSound.stop() }
         defer {
             self.recording = nil
             isFinishing = false
         }
         if !pending.isEmpty { await withCheckedContinuation { drained = $0 } }
-        Self.log.notice("Lost frames: late \(self.lost.late), GPU busy \(self.lost.busy), writer \(recording.droppedFrames); sounds \(recording.droppedSounds); mask off by \(1000 * self.maskAge.sum / Double(max(1, self.maskAge.count)), format: .fixed(precision: 1)) ms, at most \(1000 * self.maskAge.longest, format: .fixed(precision: 1)); heat \(ProcessInfo.processInfo.thermalState.rawValue)")
+        Self.log.notice("Lost frames: late \(self.lost.late), GPU busy \(self.lost.busy), writer \(recording.droppedFrames); sounds \(recording.droppedSounds); effects mixed \(self.mixesEffects); mask off by \(1000 * self.maskAge.sum / Double(max(1, self.maskAge.count)), format: .fixed(precision: 1)) ms, at most \(1000 * self.maskAge.longest, format: .fixed(precision: 1)); heat \(ProcessInfo.processInfo.thermalState.rawValue)")
         try await recording.finish()
         return recording.url
     }

@@ -48,6 +48,19 @@ struct SoundtrackTests {
         #expect(sound([Emitter(mechanic: .show([.peony]), seed: 5, depth: 0.1...0.1, size: 1...1)], at: 0, seconds: 2, tuning: .init(amount: 1, sound: 0)).allSatisfy { $0 == 0 })
     }
 
+    /// What is played during the recording is what is written to the video.
+    @Test func liveSoundIsTheRecordedSound() throws {
+        let emitters = [Emitter(mechanic: .show([.peony]), seed: 5, depth: 0.1...0.1, size: 1...1)]
+        let format = try #require(AVAudioFormat(standardFormatWithSampleRate: rate, channels: 1))
+        let tuning = EffectTuning(amount: 1, sound: 0.6)
+        for time in stride(from: 1.0, to: 4, by: 0.5) {
+            let buffer = try #require(LiveSound.buffer(Soundtrack(emitters), at: time, tuning: tuning, format: format))
+            var recorded = SoundSamples(silenceOf: Int(buffer.frameLength))
+            recorded.add(Soundtrack(emitters), at: time, tuning: tuning)
+            #expect(Array(UnsafeBufferPointer(start: buffer.floatChannelData![0], count: Int(buffer.frameLength))) == recorded.frames[0])
+        }
+    }
+
     @Test func limiterKeepsVoiceAndStopsClipping() {
         var samples: [Float] = [0.3, -0.7, 1.4, -3]
         Soundtrack.limit(&samples)

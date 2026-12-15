@@ -83,7 +83,6 @@ struct ResultView: View {
             }
         }
         .task {
-            try? AVAudioSession.sharedInstance().setCategory(.playAndRecord, options: [.defaultToSpeaker, .allowBluetoothHFP])
             await export.load()
             play()
         }
