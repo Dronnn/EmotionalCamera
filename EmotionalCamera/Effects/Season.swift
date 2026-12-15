@@ -20,8 +20,7 @@ nonisolated extension Effect {
     }
 
     private static let seasons = [
-        Season(first: 1201, last: 114, effects: ["snow", "tree", "bell"]),
-        Season(first: 115, last: 228, effects: ["snow"]),
+        Season(first: 1201, last: 114, effects: ["tree", "bell"]),
         Season(first: 201, last: 214, effects: ["rose_petals", "paper_hearts"]),
         Season(first: 301, last: 430, effects: ["tulips", "sakura"]),
         Season(first: 310, last: 317, effects: ["clover"]),
@@ -30,14 +29,17 @@ nonisolated extension Effect {
         Season(first: 1015, last: 1031, effects: ["halloween"]),
         Season(first: 1115, last: 1130, effects: ["harvest"]),
     ]
-    private static let first = ["hearts_glass", "confetti_foil"]
+    /// These three need no purchase, so they are always at hand.
+    private static let free = ["hearts_glass", "confetti_foil", "snow"]
     private static let always = ["fairy_lights", "firework_show", "balloons", "bubbles", "butterflies", "rose_petals"]
+
+    var isFree: Bool { Self.free.contains(id) }
 
     /// Effects that are shown at once. The rest of the library is behind the button at the end of the row.
     static func featured(on date: Date, in calendar: Calendar = .current) -> [Effect] {
         let day = calendar.component(.month, from: date) * 100 + calendar.component(.day, from: date)
         var seen = Set<String>()
-        return (first + seasons.filter { $0.contains(day) }.flatMap(\.effects) + always)
+        return (free + seasons.filter { $0.contains(day) }.flatMap(\.effects) + always)
             .filter { seen.insert($0).inserted }
             .compactMap { id in library.first { $0.id == id } }
     }

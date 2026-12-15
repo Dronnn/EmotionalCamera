@@ -23,6 +23,7 @@ struct CameraIntent: CameraCaptureIntent {
         var depth: Float?
         var sound: Float?
         var frame: Look?
+        var isPro: Bool?
     }
 
     static let title: LocalizedStringResource = "Open camera"

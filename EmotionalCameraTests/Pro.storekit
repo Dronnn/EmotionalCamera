@@ -1,0 +1,18 @@
+{
+  "identifier" : "7A1C3E52",
+  "nonRenewingSubscriptions" : [],
+  "products" : [
+    {
+      "displayPrice" : "9.99",
+      "familyShareable" : false,
+      "internalID" : "6A0B1C2D",
+      "localizations" : [ { "description" : "Every effect, frame and font, 4K, no watermark", "displayName" : "EmotionalCam Pro", "locale" : "en_US" } ],
+      "productID" : "com.mrmaier.EmotionalCamera.pro",
+      "referenceName" : "Pro",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {},
+  "subscriptionGroups" : [],
+  "version" : { "major" : 4, "minor" : 0 }
+}

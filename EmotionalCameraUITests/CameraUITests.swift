@@ -17,6 +17,7 @@ final class CameraUITests: XCTestCase {
         app = XCUIApplication()
         app.launchEnvironment["SKIP_INTRO"] = "1"
         app.launchEnvironment["DISABLE_TIPS"] = "1"
+        app.launchEnvironment["SIMULATED_PRO"] = "1"
         app.launch()
         XCTAssertTrue(app.buttons["Record"].waitForExistence(timeout: 20))
     }
@@ -218,16 +219,16 @@ final class CameraUITests: XCTestCase {
 
     @MainActor
     func testFrameStaysUntilTappedAgain() {
-        let frames = app.buttons["Frames"], polaroid = app.buttons["Polaroid"]
+        let frames = app.buttons["Frames"], museum = app.buttons["Museum"]
         for selected in [false, true] {
             app.buttons["Stickers"].tap()
             XCTAssertTrue(frames.waitForExistence(timeout: 5))
             waitUntilStill(frames)
             frames.tap()
-            XCTAssertTrue(polaroid.waitForExistence(timeout: 5))
-            expect(polaroid, selected: selected)
-            polaroid.tap()
-            expect(polaroid, selected: !selected)
+            XCTAssertTrue(museum.waitForExistence(timeout: 5))
+            expect(museum, selected: selected)
+            museum.tap()
+            expect(museum, selected: !selected)
             keepScreenshot(selected ? "frameoff" : "frameon")
             app.buttons["Done"].tap()
             XCTAssertTrue(frames.waitForNonExistence(timeout: 5))
@@ -320,5 +321,34 @@ final class CameraUITests: XCTestCase {
         app.buttons["Switch camera"].tap()
         XCTAssertTrue(app.buttons["Record"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["Switch camera"].isEnabled)
+    }
+
+    @MainActor
+    func testFreeVersionLocksEffectsAndMarksTheVideo() {
+        app.terminate()
+        app.launchEnvironment.removeValue(forKey: "SIMULATED_PRO")
+        app.launch()
+        let tree = app.buttons["Christmas Tree"], record = app.buttons["Record"]
+        XCTAssertTrue(record.waitForExistence(timeout: 10))
+        tree.tap()
+        XCTAssertTrue(tree.isSelected)
+        record.tap()
+        let alert = app.alerts["Turn off paid effects to record"]
+        XCTAssertTrue(alert.waitForExistence(timeout: 3))
+        keepScreenshot("locked")
+        alert.buttons["Turn off"].tap()
+        XCTAssertFalse(tree.isSelected)
+        record.tap()
+        XCTAssertTrue(app.buttons["Stop recording"].waitForExistence(timeout: 3))
+        app.buttons["Stop recording"].tap()
+        let mark = app.buttons["watermark"]
+        XCTAssertTrue(mark.waitForExistence(timeout: 10))
+        keepScreenshot("mark")
+        mark.tap()
+        XCTAssertTrue(app.staticTexts["EmotionalCam Pro"].waitForExistence(timeout: 3))
+        sleep(2)
+        keepScreenshot("pro")
+        app.buttons["Keep the free version"].tap()
+        XCTAssertTrue(app.buttons["removeMark"].waitForExistence(timeout: 3))
     }
 }

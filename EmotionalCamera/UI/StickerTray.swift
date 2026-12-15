@@ -69,6 +69,7 @@ struct StickerTray: View {
     private func tile(_ frame: PictureFrame) -> some View {
         let look = model.look(of: frame)
         return FrameTile(look: frame.looks[look ?? 0], isSelected: look != nil)
+            .locked(!model.isPro)
             .onTapGesture { model.toggle(frame) }
             .onLongPressGesture { choosingFrame = frame }
             .popover(isPresented: Binding { choosingFrame?.id == frame.id } set: { if !$0 { choosingFrame = nil } }) {
@@ -159,7 +160,7 @@ private struct FrameTile: View {
                         .frame(width: width * look.window.width, height: height * look.window.height)
                         .clipped()
                         .position(x: width * look.window.midX, y: height * look.window.midY)
-                    Image(look.sprite).resizable().frame(width: width, height: height)
+                    Image(look.thumbnail).resizable().frame(width: width, height: height)
                 }
             }
             .padding(3)

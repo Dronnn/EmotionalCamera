@@ -40,7 +40,7 @@ struct CameraView: View {
         .ignoresSafeArea(.keyboard)
         .overlay {
             if let editing {
-                CaptionEditor(caption: editing.caption) { caption in
+                CaptionEditor(caption: editing.caption, isPro: model.isPro) { caption in
                     model.set(caption, isNew: editing.isNew)
                     self.editing = nil
                 }
@@ -48,7 +48,17 @@ struct CameraView: View {
         }
         .sheet(isPresented: $isChoosingSticker) { StickerTray(model: model) }
         .statusBarHidden(model.isRecording)
+        .alert("Turn off paid effects to record", isPresented: $model.asksToTurnOffPaid) {
+            #if !LOCKED_CAPTURE
+            Button("Get Pro") { model.showsPro = true }
+            #endif
+            Button("Turn off") { model.turnOffPaid() }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Effects, frames and fonts with a lock can be tried, but not recorded in the free version.")
+        }
         #if !LOCKED_CAPTURE
+        .sheet(isPresented: $model.showsPro) { ProView(pro: model.pro) }
         .onChange(of: model.phase) { _, phase in
             guard phase == .ready else {
                 showsNews = false
@@ -103,9 +113,9 @@ struct CameraView: View {
 
     private var canRecord: Bool {
         #if !LOCKED_CAPTURE
-        if showsNews { return false }
+        if showsNews || model.showsPro { return false }
         #endif
-        return model.isCameraVisible && editing == nil && !isChoosingSticker
+        return model.isCameraVisible && editing == nil && !isChoosingSticker && !model.asksToTurnOffPaid
     }
 
     private func content(in area: PictureArea) -> some View {

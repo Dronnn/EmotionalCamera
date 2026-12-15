@@ -47,6 +47,23 @@ struct CapsuleGlyphStyle: ButtonStyle {
     }
 }
 
+extension View {
+    /// The mark of something that can be tried but not recorded in the free version.
+    func locked(_ isLocked: Bool) -> some View {
+        overlay(alignment: .topTrailing) {
+            if isLocked {
+                Image(systemName: "lock.fill")
+                    .font(.system(size: 9, weight: .bold))
+                    .foregroundStyle(Color.ivory)
+                    .frame(width: 18, height: 18)
+                    .background(Color(white: 0.12), in: .circle)
+                    .accessibilityHidden(true)
+            }
+        }
+        .accessibilityHint(isLocked ? Text("Paid") : Text(verbatim: ""))
+    }
+}
+
 /// A large button that takes the whole width.
 struct WideButtonStyle: ButtonStyle {
     let isMain: Bool

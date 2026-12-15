@@ -61,7 +61,7 @@ struct EffectLibraryTests {
         let date = try #require(calendar.date(from: DateComponents(year: 2026, month: month, day: day)))
         let ids = Effect.featured(on: date, in: calendar).map(\.id)
         #expect(ids.contains("tree") == isFeatured)
-        #expect(ids.prefix(2) == ["hearts_glass", "confetti_foil"])
+        #expect(ids.prefix(3) == ["hearts_glass", "confetti_foil", "snow"])
         #expect(Set(ids).count == ids.count)
     }
 

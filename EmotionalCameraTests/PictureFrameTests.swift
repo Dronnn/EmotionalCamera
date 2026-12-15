@@ -15,7 +15,7 @@ import Testing
 
 @MainActor
 struct PictureFrameTests {
-    private let polaroid = PictureFrame.library[0]
+    private let museum = PictureFrame.library[0]
 
     @Test func sceneJustCoversEachOpening() {
         for frame in PictureFrame.library {
@@ -33,16 +33,16 @@ struct PictureFrameTests {
 
     @Test func onlyOneFrameIsRemembered() throws {
         let model = CameraModel()
-        model.toggle(polaroid)
-        #expect(model.look(of: polaroid) == 0)
-        let postcard = PictureFrame.library[1]
-        model.choose(1, of: postcard)
-        #expect(model.look(of: polaroid) == nil)
+        model.toggle(museum)
+        #expect(model.look(of: museum) == 0)
+        let phone = PictureFrame.library[1]
+        model.choose(1, of: phone)
+        #expect(model.look(of: museum) == nil)
         let context = model.context
-        model.toggle(postcard)
+        model.toggle(phone)
         #expect(model.frame == nil)
         model.restore(context)
-        #expect(model.frame == postcard.looks[1])
+        #expect(model.frame == phone.looks[1])
         let old = Data(#"{"selfie":true,"looks":[]}"#.utf8)
         model.restore(try JSONDecoder().decode(CameraIntent.AppContext.self, from: old))
         #expect(model.frame == nil)
@@ -50,16 +50,16 @@ struct PictureFrameTests {
 
     @Test func bellFollowsTheFingersInsideTheFrame() throws {
         let model = CameraModel()
-        model.toggle(polaroid)
+        model.toggle(museum)
         model.choose(0, of: Effect.bell)
-        let look = polaroid.looks[0]
+        let look = museum.looks[0]
         let start = look.picture(try #require(model.bell).placement)
         model.beginMoving(at: start.center)
-        model.move(.init(translation: [-0.25, 0.9], scale: 0.5, anchor: start.center))
+        model.move(.init(translation: [-0.1, 0.5], scale: 0.5, anchor: start.center))
         model.endMoving()
         let moved = try #require(model.bell)
         let picture = look.picture(moved.placement)
-        #expect(distance(picture.center, start.center + [-0.25, 0.9]) < 0.0001)
+        #expect(distance(picture.center, start.center + [-0.1, 0.5]) < 0.0001)
         #expect(abs(picture.width - start.width / 2) < 0.0001)
         _ = model.tap(at: moved.placement.center)
         #expect(!model.isBellSelected)
@@ -68,9 +68,9 @@ struct PictureFrameTests {
     }
 
     /// Red increases to the right and green increases towards the bottom.
-    @Test func cornersAndStickerOnThePaper() async throws {
+    @Test func cornersAndStickerOnTheWall() async throws {
         let renderer = try Renderer()
-        let look = polaroid.looks[0]
+        let look = museum.looks[0]
         renderer.border = try await SpriteLoader().border(look, width: 1080, height: 1920, queue: renderer.queue)
         let image = try #require(Sticker.library[0].image(look: 0))
         let heart = Placement(center: [0.5, 0.93 * Renderer.height], width: 0.16)
@@ -92,17 +92,19 @@ struct PictureFrameTests {
             target.getBytes(&bytes, bytesPerRow: 4, from: MTLRegionMake2D(Int(x * 540), Int(y * 960), 1, 1), mipmapLevel: 0)
             return (bytes[2], bytes[1], bytes[0])
         }
-        for x in [0.11, 0.89] {
-            for y in [0.07, 0.85] {
+        for x in [0.22, 0.78] {
+            for y in [0.19, 0.76] {
                 let color = pixel(x, y)
-                #expect(abs(Double(color.red) / 255 - (x - look.window.minX) / look.window.width) < 0.01)
-                #expect(abs(Double(color.green) / 255 - (y - look.window.minY) / look.window.height) < 0.01)
+                #expect(abs(Double(color.red) / 255 - (x - look.window.minX) / look.window.width) < 0.015)
+                #expect(abs(Double(color.green) / 255 - (y - look.window.minY) / look.window.height) < 0.015)
                 #expect(color.blue == 0)
             }
         }
-        #expect(pixel(0.3, 0.93).blue > 160)
+        let gold = pixel(0.12, 0.3)
+        #expect(Int(gold.red) - Int(gold.blue) > 40)
         let sticker = pixel(0.5, 0.93)
         #expect(Int(sticker.red) - Int(sticker.green) > 60)
-        #expect(pixel(0, 0).red < 10)
+        let wall = pixel(0.9, 0.93)
+        #expect(wall.green > wall.red && wall.red < 60)
     }
 }

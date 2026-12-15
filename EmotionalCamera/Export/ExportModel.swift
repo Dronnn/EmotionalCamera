@@ -19,7 +19,7 @@ final class ExportModel {
     var resolutions: [Resolution] { Resolution.allCases.filter { $0.rawValue <= original.resolution.rawValue } }
     /// From 0 to 1 while a copy is being written.
     private(set) var progress: Double?
-    private var copy: (settings: ExportSettings, url: URL)?
+    private var copy: (settings: ExportSettings, isMarked: Bool, url: URL)?
     private var task: Task<URL, any Error>?
 
     init(source: URL) {
@@ -36,10 +36,10 @@ final class ExportModel {
         settings = original
     }
 
-    /// The video with the current settings. Without changes it is the recording itself, with no loss of quality.
-    func file() async throws -> URL {
-        if settings == original { return source }
-        if let copy, copy.settings == settings { return copy.url }
+    /// The video with the current settings. Without changes and the watermark it is the recording itself, with no loss of quality.
+    func file(marked: Bool) async throws -> URL {
+        if settings == original, !marked { return source }
+        if let copy, copy.settings == settings, copy.isMarked == marked { return copy.url }
         removeCopy()
         let settings = settings
         progress = 0
@@ -48,7 +48,7 @@ final class ExportModel {
             task = nil
         }
         let task = Task {
-            try await MovieExporter.export(source, with: settings) { value in
+            try await MovieExporter.export(source, with: settings, marked: marked) { value in
                 Task { @MainActor in
                     if self.progress != nil { self.progress = value }
                 }
@@ -56,7 +56,7 @@ final class ExportModel {
         }
         self.task = task
         let url = try await task.value
-        copy = (settings, url)
+        copy = (settings, marked, url)
         return url
     }
 

@@ -466,7 +466,7 @@ actor CameraEngine {
         renderWaiting(leaving: 0)
         lost = (0, 0)
         maskAge = (0, 0, 0)
-        let url = folder.appending(path: "\(UUID().uuidString).mp4")
+        let url = folder.appending(path: ([UUID().uuidString, look?.sprite].compactMap(\.self) + ["mp4"]).joined(separator: "."))
         recordsMicrophone = withSound && session.outputs.contains(audioOutput)
         mixesEffects = !recordsMicrophone || !SoundSession.microphoneHearsEffects
         soundEnd = nil

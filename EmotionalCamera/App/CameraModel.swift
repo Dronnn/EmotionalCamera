@@ -37,6 +37,16 @@ final class CameraModel {
     }
 
     private(set) var phase = Phase.starting
+    #if LOCKED_CAPTURE
+    private(set) var isPro = false
+    #else
+    let pro: Pro
+    var isPro: Bool { pro.isOwned }
+    var showsPro = false
+    #endif
+    /// Recording has to wait until paid things are off or bought.
+    var asksToTurnOffPaid = false
+
     private(set) var position = AVCaptureDevice.Position.front
     private(set) var hasMicrophone = false
     var isSoundOn = true
@@ -55,7 +65,7 @@ final class CameraModel {
     private var isSwitching = false
     private var wantsUltraHD = UserDefaults.standard.bool(forKey: "records4K")
     var canRecordUltraHD: Bool { !isWindowOn && CameraEngine.supportsUltraHD(position) }
-    var resolution: Resolution { wantsUltraHD && canRecordUltraHD ? .ultraHD : .fullHD }
+    var resolution: Resolution { isPro && wantsUltraHD && canRecordUltraHD ? .ultraHD : .fullHD }
     private(set) var window = SelfieWindow.start
 
     private(set) var frame: PictureFrame.Look?
@@ -95,7 +105,8 @@ final class CameraModel {
     /// A control can open the camera while a previous video is still on screen.
     private var previousResults: [URL] = []
 
-    init() {
+    init(pro: Pro = Pro()) {
+        self.pro = pro
         if launch.isFirst { phase = .welcome }
         if engine == nil { phase = .failed }
         #if targetEnvironment(simulator)
@@ -203,6 +214,12 @@ final class CameraModel {
 
     func toggleResolution() async {
         guard phase == .ready, canRecordUltraHD else { return }
+        #if !LOCKED_CAPTURE
+        guard isPro else {
+            showsPro = true
+            return
+        }
+        #endif
         await switchCameras {
             self.wantsUltraHD.toggle()
             UserDefaults.standard.set(self.wantsUltraHD, forKey: "records4K")
@@ -376,15 +393,20 @@ final class CameraModel {
         let image = caption.image()
         if isNew {
             if let image { add(.text(caption), image: image, width: min(0.8, Float(image.width) / 1500)) }
-        } else if let image, let index = items.firstIndex(where: { $0.id == selection }) {
-            items[index].placement.width *= Float(image.width) / Float(items[index].image.width)
-            items[index].content = .text(caption)
-            items[index].image = image
-            items[index].version += 1
-            applyItems()
+        } else if image != nil, let index = items.firstIndex(where: { $0.id == selection }) {
+            update(index, with: caption)
         } else {
             removeSelected()
         }
+    }
+
+    private func update(_ index: Int, with caption: Caption) {
+        guard let image = caption.image() else { return }
+        items[index].placement.width *= Float(image.width) / Float(items[index].image.width)
+        items[index].content = .text(caption)
+        items[index].image = image
+        items[index].version += 1
+        applyItems()
     }
 
     func removeSelected() {
@@ -506,12 +528,15 @@ final class CameraModel {
 
     var context: CameraIntent.AppContext {
         CameraIntent.AppContext(selfie: position == .front, looks: active.map { .init(id: $0.effect.id, index: $0.look) },
-                                amount: tuning.amount, size: tuning.size, depth: tuning.depth, sound: tuning.sound, frame: frameChoice)
+                                amount: tuning.amount, size: tuning.size, depth: tuning.depth, sound: tuning.sound, frame: frameChoice, isPro: isPro ? true : nil)
     }
 
     /// A later version may have different effects and looks.
     func restore(_ context: CameraIntent.AppContext) {
         guard !isRecording, phase != .saving else { return }
+        #if LOCKED_CAPTURE
+        isPro = context.isPro == true
+        #endif
         position = context.selfie ? .front : .back
         var restored = EffectTuning()
         if let amount = context.amount, EffectTuning.amounts.contains(amount) { restored.amount = amount }
@@ -532,10 +557,35 @@ final class CameraModel {
         applyEffects()
     }
 
+    // MARK: - Paid things
+
+    private var paidCaptions: [Int] {
+        items.indices.filter { if case let .text(caption) = items[$0].content { !caption.font.isFree } else { false } }
+    }
+
+    /// Everything can be tried on the camera, but not recorded.
+    var usesPaid: Bool {
+        !isPro && (active.contains { !$0.effect.isFree } || frame != nil || !paidCaptions.isEmpty)
+    }
+
+    func turnOffPaid() {
+        for (effect, _) in active where !effect.isFree { toggle(effect) }
+        setFrame(nil)
+        for index in paidCaptions {
+            guard case var .text(caption) = items[index].content else { continue }
+            caption.font = CaptionFont.library[0]
+            update(index, with: caption)
+        }
+    }
+
     // MARK: - Recording
 
     func startRecording() async {
         guard let engine, phase == .ready else { return }
+        guard !usesPaid else {
+            asksToTurnOffPaid = true
+            return
+        }
         phase = .recording(since: .now)
         await loading?.value
         await loadingFrame?.value
@@ -560,7 +610,9 @@ final class CameraModel {
             motion?.stopAccelerometerUpdates()
             await engine.stop()
             #if LOCKED_CAPTURE
-            savedToPhotos = await saveToPhotos(url) == .saved
+            let copy = isPro ? url : try? await MovieExporter.export(url, with: ExportSettings(), marked: true) { _ in }
+            savedToPhotos = if let copy { await saveToPhotos(copy) == .saved } else { false }
+            if let copy, copy != url { try? FileManager.default.removeItem(at: copy) }
             if savedToPhotos {
                 let saved = url.deletingPathExtension().appendingPathExtension("saved.mp4")
                 do {

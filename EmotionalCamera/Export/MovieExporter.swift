@@ -9,14 +9,18 @@ import AVFoundation
 
 /// Writes a copy of a video with other settings.
 nonisolated enum MovieExporter {
-    enum Failure: Error { case noVideo }
+    enum Failure: Error { case noVideo, noWatermark }
 
     @concurrent
-    static func export(_ source: URL, with settings: ExportSettings, progress: @escaping @Sendable (Double) -> Void) async throws -> URL {
+    static func export(_ source: URL, with settings: ExportSettings, marked: Bool = false, progress: @escaping @Sendable (Double) -> Void) async throws -> URL {
         let movie = AVURLAsset(url: source)
         let duration = try await movie.load(.duration)
         guard let picture = try await movie.loadTracks(withMediaType: .video).first else { throw Failure.noVideo }
         let sound = try await movie.loadTracks(withMediaType: .audio).first
+
+        let size = try await picture.load(.naturalSize)
+        let stamp = marked ? Watermark.Stamp(width: Int(size.width), height: Int(size.height), window: PictureFrame.window(of: source)) : nil
+        if marked, stamp == nil { throw Failure.noWatermark }
 
         let reader = try AVAssetReader(asset: movie)
         let start = CMTime(seconds: settings.trim?.lowerBound ?? 0, preferredTimescale: 48_000)
@@ -63,7 +67,7 @@ nonisolated enum MovieExporter {
                         try Task.checkCancellation()
                         let time = sample.presentationTimeStamp
                         guard time.isNumeric, let moment = pace.moment(for: time), moment < end else { continue }
-                        guard let frame = try Self.retimed(sample, at: moment) else { continue }
+                        guard let frame = try Self.retimed(sample, at: moment, stamp: stamp) else { continue }
                         try await picturePair.to.append(frame)
                         progress(min(1, (time - start).seconds / length))
                     }
@@ -121,10 +125,12 @@ nonisolated enum MovieExporter {
         }
     }
 
-    private static func retimed(_ sample: CMReadySampleBuffer<CMSampleBuffer.DynamicContent>, at time: CMTime) throws -> CMReadySampleBuffer<CMSampleBuffer.DynamicContent>? {
+    private static func retimed(_ sample: CMReadySampleBuffer<CMSampleBuffer.DynamicContent>, at time: CMTime, stamp: Watermark.Stamp?) throws -> CMReadySampleBuffer<CMSampleBuffer.DynamicContent>? {
         nonisolated(unsafe) var copy: CMSampleBuffer?
         try sample.withUnsafeSampleBuffer { sample in
             guard sample.numSamples > 0 else { return }
+            // The reader gives its own copy of every frame, so it can be changed.
+            if let stamp, let frame = sample.imageBuffer { stamp.apply(to: frame) }
             copy = try CMSampleBuffer(copying: sample, withNewTiming: [CMSampleTimingInfo(duration: .invalid, presentationTimeStamp: time, decodeTimeStamp: .invalid)])
         }
         guard let copy else { return nil }

@@ -1,5 +1,12 @@
 {
-  "images" : [ { "filename" : "frame_birthday_v1.svg", "idiom" : "universal" } ],
-  "info" : { "author" : "xcode", "version" : 1 },
-  "properties" : { "preserves-vector-representation" : true }
+  "images": [
+    {
+      "filename": "frame_birthday_v1.heic",
+      "idiom": "universal"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
 }

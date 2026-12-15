@@ -81,6 +81,7 @@ struct EffectStrip: View {
     private func tile(_ effect: Effect) -> some View {
         let look = model.look(of: effect)
         return LookTile(sprite: effect.looks[look ?? 0].cover, isSelected: look != nil, side: 48)
+            .locked(!model.isPro && !effect.isFree)
             .onTapGesture { model.toggle(effect) }
             .onLongPressGesture { choosing = effect }
             .popover(isPresented: Binding { choosing?.id == effect.id } set: { if !$0 { choosing = nil } }) {

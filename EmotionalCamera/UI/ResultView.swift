@@ -47,6 +47,10 @@ struct ResultView: View {
                 .overlay(alignment: .bottom) { progressBar }
                 .clipShape(.rect(cornerRadius: area.cornerRadius))
                 .placed(in: area)
+            if !model.isPro {
+                WatermarkView(window: PictureFrame.window(of: export.source)) { model.showsPro = true }
+                    .placed(in: area)
+            }
             VStack(spacing: 14) {
                 topBar
                 if showsSaved {
@@ -86,6 +90,7 @@ struct ResultView: View {
         .task {
             await export.load()
             play()
+            await model.pro.load()
         }
         .task(id: export.settings.trim) {
             while !Task.isCancelled {
@@ -97,6 +102,7 @@ struct ResultView: View {
             isSaved = false
             if old.trim != new.trim { play() }
         }
+        .onChange(of: model.isPro) { isSaved = false }
         .onDisappear {
             player.pause()
             export.cancel()
@@ -128,6 +134,13 @@ struct ResultView: View {
                 Button("Discard", role: .destructive) { Task { await model.discardResult() } }
             }
             Spacer()
+            if !model.isPro {
+                Button { model.showsPro = true } label: {
+                    if let price = model.pro.price { Text("Remove mark · \(price)") } else { Text("Remove mark") }
+                }
+                .buttonStyle(CapsuleGlyphStyle())
+                .accessibilityIdentifier("removeMark")
+            }
             Button("Export", systemImage: "slider.horizontal.3") { isAdjusting = true }
                 .buttonStyle(CapsuleGlyphStyle())
         }
@@ -172,7 +185,7 @@ struct ResultView: View {
     private func save() {
         Task {
             do {
-                let url = try await export.file()
+                let url = try await export.file(marked: !model.isPro)
                 isAdjusting = false
                 switch await model.saveToPhotos(url) {
                 case .saved:
@@ -193,7 +206,7 @@ struct ResultView: View {
     private func share() {
         Task {
             do {
-                let url = try await export.file()
+                let url = try await export.file(marked: !model.isPro)
                 if isAdjusting {
                     isAdjusting = false
                     // One sheet has to go before the next one can come.

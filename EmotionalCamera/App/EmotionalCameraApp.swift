@@ -39,6 +39,7 @@ struct EmotionalCameraApp: App {
                         }
                     }
                 }
+                .task { await model.pro.watch() }
                 .task(id: resultToShow) {
                     guard let url = resultToShow else { return }
                     locked.videos.removeAll { $0 == url }

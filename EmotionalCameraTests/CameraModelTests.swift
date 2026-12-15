@@ -12,7 +12,7 @@ import Testing
 
 @MainActor
 struct CameraModelTests {
-    private let model = CameraModel()
+    private let model = CameraModel(pro: Pro(isOwned: true))
     private let hearts = Effect.library[0], snow = Effect.library[2]
 
     @Test func tapTurnsEffectOnAndOff() throws {
@@ -110,7 +110,7 @@ struct CameraModelTests {
         await export.load()
         #expect(export.resolutions == [.hd, .fullHD, .ultraHD])
         #expect(export.settings.resolution == .ultraHD)
-        #expect(try await export.file() == url)
+        #expect(try await export.file(marked: false) == url)
         await model.discardResult()
         await model.toggleWindow()
         #expect(model.resolution == .fullHD)

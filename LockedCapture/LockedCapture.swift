@@ -57,6 +57,7 @@ struct LockedResultView: View {
         ZStack {
             PlayerView(player: player)
                 .accessibilityHidden(true)
+                .overlay { if !model.isPro { WatermarkView(window: PictureFrame.window(of: url)) } }
                 .clipShape(.rect(cornerRadius: area.cornerRadius))
                 .placed(in: area)
                 .ignoresSafeArea()

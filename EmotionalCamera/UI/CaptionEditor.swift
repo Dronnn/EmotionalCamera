@@ -9,6 +9,7 @@ import SwiftUI
 
 struct CaptionEditor: View {
     @State var caption: Caption
+    let isPro: Bool
     let done: (Caption) -> Void
 
     var body: some View {
@@ -33,14 +34,17 @@ struct CaptionEditor: View {
                 HStack(spacing: 10) {
                     ForEach(CaptionFont.library) { font in
                         Button { caption.font = font } label: {
-                            Text(font.title)
-                                .font(Font(font.uiFont(size: 19)))
+                            HStack(spacing: 6) {
+                                Text(font.title).font(Font(font.uiFont(size: 19)))
+                                if !isPro, !font.isFree { Image(systemName: "lock.fill").font(.system(size: 10)).opacity(0.7) }
+                            }
                                 .padding(.horizontal, 14)
                                 .frame(height: 44)
                                 .background(.white.opacity(caption.font == font ? 0.25 : 0.08), in: .capsule)
                         }
                         .foregroundStyle(Color.ivory)
                         .accessibilityAddTraits(caption.font == font ? .isSelected : [])
+                        .accessibilityHint(isPro || font.isFree ? Text(verbatim: "") : Text("Paid"))
                     }
                 }
             }

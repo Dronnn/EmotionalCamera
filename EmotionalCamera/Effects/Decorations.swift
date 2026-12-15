@@ -90,7 +90,7 @@ nonisolated extension ParticleField {
                 let y = 0.16 + level * 0.72
                 let wave = sin(time * 4 - level * 16 + x * 7)
                 let glow = 0.5 + 0.35 * wave + 0.15 * sin(time * 7 + u * 5)
-                place(Particle(center: point(x, y), size: .init(repeating: tree.height * 0.05), opacity: glow, light: 1,
+                place(Particle(center: point(x, y), size: .init(repeating: tree.height * 0.036), opacity: glow, light: 1,
                                slice: slices[0], tint: Self.colors[light % Self.colors.count]))
             }
             place(Particle(center: point(0, 0.061), size: .init(repeating: tree.height * 0.22), opacity: 0.3 + 0.15 * sin(time * 3), light: 1, slice: slices[0]))
