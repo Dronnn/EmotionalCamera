@@ -5,11 +5,10 @@
 //  Created by Andrew Maier on 15.12.2026.
 //
 
-import CoreVideo
 import SwiftUI
 import UIKit
 
-/// The name of the app over the videos of the free version.
+/// The name of the app in the picture of the free version, on the camera and in the recording.
 nonisolated enum Watermark {
     /// Room for the shadow, in shares of the width of the letters.
     private static let margin: CGFloat = 0.04
@@ -41,108 +40,35 @@ nonisolated enum Watermark {
         let window = window ?? CGRect(x: 0, y: 0, width: 1, height: 1)
         return CGPoint(x: window.minX + 0.05 * window.width - 0.29 * margin, y: min(0.77, window.maxY - 0.015) - height)
     }
-
-    /// Puts the mark on frames of a video while it is saved.
-    struct Stamp: Sendable {
-        private let left: Int
-        private let top: Int
-        private let width: Int
-        private let height: Int
-        /// Luma, two chroma values and coverage, all multiplied by the coverage.
-        private let pixels: [SIMD4<Float>]
-
-        init?(width: Int, height: Int, window: CGRect?) {
-            guard let image = Watermark.image(for: CGFloat(width)) else { return nil }
-            let origin = Watermark.origin(in: window, height: CGFloat(image.height) / CGFloat(height))
-            // Two pixels share one chroma value.
-            left = Int(origin.x * CGFloat(width)) / 2 * 2
-            top = Int(origin.y * CGFloat(height)) / 2 * 2
-            let columns = image.width / 2 * 2, rows = image.height / 2 * 2
-            self.width = columns
-            self.height = rows
-            guard left >= 0, top >= 0, left + columns <= width, top + rows <= height else { return nil }
-            var pixels = [SIMD4<Float>](repeating: .zero, count: columns * rows)
-            do {
-                try withPixels(width: image.width, height: image.height) { context in
-                    context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
-                } use: { bytes, bytesPerRow in
-                    for y in 0..<rows {
-                        let row = bytes.advanced(by: y * bytesPerRow).assumingMemoryBound(to: UInt8.self)
-                        for x in 0..<columns {
-                            // The mark is white with a black shadow, so all three colours are equal.
-                            let light = Float(row[x * 4]) / 255, cover = Float(row[x * 4 + 3]) / 255
-                            pixels[y * columns + x] = [16 * cover + 219 * light, 128 * cover, 128 * cover, cover]
-                        }
-                    }
-                }
-            } catch {
-                return nil
-            }
-            self.pixels = pixels
-        }
-
-        /// - Parameter frame: video range, two planes.
-        func apply(to frame: CVPixelBuffer) {
-            CVPixelBufferLockBaseAddress(frame, [])
-            defer { CVPixelBufferUnlockBaseAddress(frame, []) }
-            guard let luma = CVPixelBufferGetBaseAddressOfPlane(frame, 0)?.assumingMemoryBound(to: UInt8.self),
-                  let chroma = CVPixelBufferGetBaseAddressOfPlane(frame, 1)?.assumingMemoryBound(to: UInt8.self) else { return }
-            let lumaRow = CVPixelBufferGetBytesPerRowOfPlane(frame, 0), chromaRow = CVPixelBufferGetBytesPerRowOfPlane(frame, 1)
-            pixels.withUnsafeBufferPointer { pixels in
-                for y in 0..<height {
-                    for x in 0..<width {
-                        let mark = pixels[y * width + x], at = (top + y) * lumaRow + left + x
-                        luma[at] = UInt8(mark.x + Float(luma[at]) * (1 - mark.w) + 0.5)
-                    }
-                }
-                for y in stride(from: 0, to: height, by: 2) {
-                    for x in stride(from: 0, to: width, by: 2) {
-                        let i = y * width + x, mark = (pixels[i] + pixels[i + 1] + pixels[i + width] + pixels[i + width + 1]) / 4
-                        let at = (top + y) / 2 * chromaRow + left + x
-                        chroma[at] = UInt8(mark.y + Float(chroma[at]) * (1 - mark.w) + 0.5)
-                        chroma[at + 1] = UInt8(mark.z + Float(chroma[at + 1]) * (1 - mark.w) + 0.5)
-                    }
-                }
-            }
-        }
-    }
 }
 
-/// The same mark over the player. A tap opens the purchase.
-struct WatermarkView: View {
+/// The place of the mark over the camera and the player: the mark itself is a part of the picture. A tap opens the purchase.
+struct WatermarkButton: View {
     let window: CGRect?
-    var tap: (() -> Void)?
-    private static let image = Watermark.image(for: 1080)
+    let title: LocalizedStringResource
+    let tap: () -> Void
+    private static let size = Watermark.image(for: 1080).map { CGSize(width: $0.width, height: $0.height) } ?? .zero
 
     var body: some View {
         GeometryReader { proxy in
-            if let image = Self.image {
-                let scale = proxy.size.width / 1080, height = CGFloat(image.height) * scale
-                let origin = Watermark.origin(in: window, height: height / proxy.size.height)
-                let mark = Image(decorative: image, scale: 1).resizable().frame(width: CGFloat(image.width) * scale, height: height)
-                Group {
-                    if let tap {
-                        Button(action: tap) {
-                            HStack(spacing: 2) {
-                                mark
-                                Image(systemName: "chevron.right")
-                                    .font(.system(size: 10, weight: .bold))
-                                    .foregroundStyle(.white.opacity(0.82))
-                                    .shadow(color: .black.opacity(0.45), radius: 2, y: 1)
-                            }
-                            .frame(minHeight: 44)
-                            .contentShape(.rect)
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(Text("Remove watermark"))
-                        .accessibilityIdentifier("watermark")
-                    } else {
-                        mark.allowsHitTesting(false).accessibilityHidden(true)
-                    }
+            let scale = proxy.size.width / 1080, height = Self.size.height * scale
+            let origin = Watermark.origin(in: window, height: height / proxy.size.height)
+            Button(action: tap) {
+                HStack(spacing: 2) {
+                    Color.clear.frame(width: Self.size.width * scale, height: height)
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 10, weight: .bold))
+                        .foregroundStyle(.white.opacity(0.82))
+                        .shadow(color: .black.opacity(0.45), radius: 2, y: 1)
                 }
-                .frame(height: height)
-                .offset(x: origin.x * proxy.size.width, y: origin.y * proxy.size.height)
+                .frame(minHeight: 44)
+                .contentShape(.rect)
             }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Text(title))
+            .accessibilityIdentifier("watermark")
+            .frame(height: height)
+            .offset(x: origin.x * proxy.size.width, y: origin.y * proxy.size.height)
         }
     }
 }

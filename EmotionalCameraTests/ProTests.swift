@@ -61,45 +61,64 @@ struct ProTests {
         await model.suspend()
     }
 
-    @Test func savedVideoHasTheMarkOnlyInItsPlace() async throws {
-        let source = URL.temporaryDirectory.appending(path: "\(UUID().uuidString).mp4")
-        let writer = try MovieWriter(url: source, resolution: .fullHD, audioSettings: nil)
-        writer.startSessionIfNeeded(at: .zero)
-        let frame = try makeBuffer(width: 1080, height: 1920) { _, _ in (60, 90, 120) }
-        for index in 0..<30 {
-            try writer.append(frame, at: CMTime(value: CMTimeValue(index), timescale: 60))
-            try await Task.sleep(for: .milliseconds(8))
-        }
-        try await writer.finish()
-        let export = ExportModel(source: source)
-        await export.load()
-        let marked = try await export.file(marked: true)
-        #expect(marked != source)
-        defer {
-            export.removeCopy()
-            try? FileManager.default.removeItem(at: source)
-        }
-
-        let before = try await Self.picture(of: source), after = try await Self.picture(of: marked)
+    @Test func recordingHasTheMarkAndIsSavedAsItIs() async throws {
+        let free = CameraModel(pro: Pro(isOwned: false)), paid = CameraModel(pro: Pro(isOwned: true))
+        let marked = try await Self.record(with: free), clean = try await Self.record(with: paid)
+        defer { for url in [marked, clean] { try? FileManager.default.removeItem(at: url) } }
         let height = CGFloat(try #require(Watermark.image(for: 1080)).height)
         let origin = Watermark.origin(in: nil, height: height / 1920)
-        let place = CGRect(x: origin.x * 1080, y: origin.y * 1920, width: 1080 * 0.29 * 1.08, height: height).insetBy(dx: -4, dy: -4)
-        var inside = 0, outside = 0
-        for y in 0..<1920 { for x in 0..<1080 where abs(Int(before[(y * 1080 + x) * 4 + 1]) - Int(after[(y * 1080 + x) * 4 + 1])) > 12 {
-            if place.contains(CGPoint(x: x, y: y)) { inside += 1 } else { outside += 1 }
-        } }
-        #expect(inside > 3000)
-        #expect(outside == 0)
-        // After the purchase the same video is saved without the mark.
-        #expect(try await export.file(marked: false) == source)
+        let place = CGRect(x: origin.x * 1080, y: origin.y * 1920, width: 1080 * 0.29 * 1.08, height: height)
+        // Letters have many steep edges, the simulated camera has none there.
+        func edges(_ url: URL) async throws -> Int {
+            let picture = try await Self.picture(of: url)
+            var count = 0
+            for y in Int(place.minY)..<Int(place.maxY) { for x in Int(place.minX)..<Int(place.maxX) {
+                let at = (y * 1080 + x) * 4 + 1
+                if abs(Int(picture[at]) - Int(picture[at + 8])) > 40 { count += 1 }
+            } }
+            return count
+        }
+        let letters = try await edges(marked), empty = try await edges(clean)
+        #expect(letters > 1000 && letters > 5 * empty, "\(letters) and \(empty)")
+
+        let export = ExportModel(source: marked)
+        await export.load()
+        #expect(try await export.file() == marked)
+        #expect(export.progress == nil)
 
         // A cancelled copy is never given to Photos.
         export.settings.quality = .small
-        let saving = Task { try await export.file(marked: true) }
+        let saving = Task { try await export.file() }
         while export.progress == nil { await Task.yield() }
         export.removeCopy()
         await #expect(throws: CancellationError.self) { try await saving.value }
         #expect(export.progress == nil)
+    }
+
+    @Test func theMarkIsDrawnOnlyInItsPlace() throws {
+        let renderer = try Renderer()
+        func render() throws -> [UInt8] {
+            let input = try makeBuffer(width: 1080, height: 1920) { _, _ in (60, 90, 120) }, output = try makeBuffer(width: 1080, height: 1920) { _, _ in (0, 0, 0) }
+            let textures = try [input, output].map { try #require(renderer.texture(from: $0)) }
+            let commands = try #require(renderer.queue.makeCommandBuffer())
+            renderer.draw(frame: try #require(CVMetalTextureGetTexture(textures[0])), mask: nil, time: 0, into: try #require(CVMetalTextureGetTexture(textures[1])), using: commands)
+            commands.commit()
+            commands.waitUntilCompleted()
+            CVPixelBufferLockBaseAddress(output.pixels, .readOnly)
+            defer { CVPixelBufferUnlockBaseAddress(output.pixels, .readOnly) }
+            let data = try #require(CVPixelBufferGetBaseAddress(output.pixels)), row = CVPixelBufferGetBytesPerRow(output.pixels)
+            return (0..<1920).flatMap { y in (0..<1080).map { data.load(fromByteOffset: y * row + $0 * 4 + 1, as: UInt8.self) } }
+        }
+        let before = try render()
+        try renderer.setMark(true)
+        let after = try render()
+        let height = CGFloat(try #require(Watermark.image(for: 1080)).height), origin = Watermark.origin(in: nil, height: height / 1920)
+        let place = CGRect(x: origin.x * 1080, y: origin.y * 1920, width: 1080 * 0.29 * 1.08, height: height).insetBy(dx: -2, dy: -2)
+        let changed = before.indices.filter { before[$0] != after[$0] }
+        #expect(changed.count > 3000)
+        #expect(changed.allSatisfy { place.contains(CGPoint(x: $0 % 1080, y: $0 / 1080)) })
+        try renderer.setMark(false)
+        #expect(try render() == before)
     }
 
     @Test func markStaysInsideEveryFrame() throws {
@@ -109,7 +128,6 @@ struct ProTests {
             #expect(look.window.contains(CGRect(x: origin.x + 0.0116, y: origin.y, width: 0.29, height: height)))
             let recording = URL.temporaryDirectory.appending(path: "A.\(look.sprite).mp4")
             #expect(PictureFrame.window(of: recording) == look.window)
-            #expect(Watermark.Stamp(width: 1080, height: 1920, window: look.window) != nil)
         }
         #expect(PictureFrame.window(of: URL.temporaryDirectory.appending(path: "A.mp4")) == nil)
         #expect(PictureFrame.window(of: URL.temporaryDirectory.appending(path: "A.saved.mp4")) == nil)
@@ -139,6 +157,15 @@ struct ProTests {
             await pro.refresh()
         }
         #expect(!pro.isOwned)
+    }
+
+    private static func record(with model: CameraModel) async throws -> URL {
+        await model.start()
+        await model.startRecording()
+        try await Task.sleep(for: .seconds(1))
+        await model.stopRecording()
+        guard case let .result(url) = model.phase else { throw CameraEngine.Failure.notRecording }
+        return url
     }
 
     private static func picture(of movie: URL) async throws -> [UInt8] {

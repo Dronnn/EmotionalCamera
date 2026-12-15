@@ -59,7 +59,7 @@ struct ResultView: View {
                 .clipShape(.rect(cornerRadius: area.cornerRadius))
                 .placed(in: area)
             if !model.isPro {
-                WatermarkView(window: PictureFrame.window(of: export.source)) { model.showsPro = true }
+                WatermarkButton(window: PictureFrame.window(of: export.source), title: "Get Pro") { model.showsPro = true }
                     .placed(in: area)
             }
             VStack(spacing: 14) {
@@ -106,7 +106,6 @@ struct ResultView: View {
             await export.load()
             guard !Task.isCancelled else { return }
             play()
-            if !model.isPro, Recordings.canStart, ProcessInfo.processInfo.thermalState.rawValue < ProcessInfo.ThermalState.serious.rawValue { export.prepare(marked: true) }
             await model.pro.load()
         }
         .task(id: export.settings.trim) {
@@ -122,10 +121,6 @@ struct ResultView: View {
         }
         .onChange(of: export.isTrimming) { _, isTrimming in
             if !isTrimming { play() }
-        }
-        .onChange(of: model.isPro) {
-            (isSaved, isKept) = (false, false)
-            export.removeCopy()
         }
         .sheet(isPresented: $explainsPhotos, onDismiss: { saysWhy = false; save() }) { PhotosAccessView() }
         .onDisappear {
@@ -219,7 +214,7 @@ struct ResultView: View {
             defer { isSaving = false }
             do {
                 let isWhole = export.settings.trim == nil
-                let url = try await export.file(marked: !model.isPro)
+                let url = try await export.file()
                 isAdjusting = false
                 let outcome = await model.saveToPhotos(url)
                 isSaving = false
@@ -246,7 +241,7 @@ struct ResultView: View {
     private func share() {
         Task {
             do {
-                let url = try await export.file(marked: !model.isPro)
+                let url = try await export.file()
                 if isAdjusting {
                     isAdjusting = false
                     // One sheet has to go before the next one can come.

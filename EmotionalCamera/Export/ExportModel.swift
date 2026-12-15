@@ -29,7 +29,6 @@ final class ExportModel {
     private struct Copy {
         let id = UUID()
         let settings: ExportSettings
-        let isMarked: Bool
         let task: Task<URL, any Error>
     }
 
@@ -47,36 +46,34 @@ final class ExportModel {
         settings = original
     }
 
-    /// Starts writing the copy while the person watches the video, so that saving does not have to wait.
-    func prepare(marked: Bool) {
-        guard settings != original || marked, copy?.settings != settings || copy?.isMarked != marked else { return }
-        removeCopy()
-        written = 0
-        let settings = settings
-        let task = Task { [source] in
-            try await MovieExporter.export(source, with: settings, marked: marked) { value in
-                Task { @MainActor [weak self] in self?.written = value }
-            }
-        }
-        let new = Copy(settings: settings, isMarked: marked, task: task)
-        copy = new
-        Task {
-            // One that failed, for example in the background, is written again when it is needed.
-            if case .failure = await task.result, copy?.id == new.id { copy = nil }
-        }
-    }
-
-    /// The video with the current settings. Without changes and the watermark it is the recording itself, with no loss of quality.
-    func file(marked: Bool) async throws -> URL {
-        if settings == original, !marked { return source }
-        prepare(marked: marked)
-        guard let copy else { return source }
+    /// The video with the current settings. Without changes it is the recording itself: nothing is encoded again.
+    func file() async throws -> URL {
+        if settings == original { return source }
+        let copy = currentCopy()
         isWaiting = true
         defer { isWaiting = false }
         let url = try await copy.task.value
         // Cancelled in the last moment: the file is being removed.
         guard self.copy?.id == copy.id else { throw CancellationError() }
         return url
+    }
+
+    private func currentCopy() -> Copy {
+        if let copy, copy.settings == settings { return copy }
+        removeCopy()
+        written = 0
+        let task = Task { [source, settings] in
+            try await MovieExporter.export(source, with: settings) { value in
+                Task { @MainActor [weak self] in self?.written = value }
+            }
+        }
+        let new = Copy(settings: settings, task: task)
+        copy = new
+        Task {
+            // One that failed, for example in the background, is written again when it is needed.
+            if case .failure = await task.result, copy?.id == new.id { copy = nil }
+        }
+        return new
     }
 
     func removeCopy() {

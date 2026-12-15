@@ -138,7 +138,7 @@ struct CameraModelTests {
         await export.load()
         #expect(export.resolutions == [.hd, .fullHD, .ultraHD])
         #expect(export.settings.resolution == .ultraHD)
-        #expect(try await export.file(marked: false) == url)
+        #expect(try await export.file() == url)
         await model.discardResult()
         await model.toggleWindow()
         #expect(model.resolution == .fullHD)

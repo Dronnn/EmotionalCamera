@@ -51,6 +51,7 @@ nonisolated final class Renderer {
     private var overlayTextures: [OverlayLayer.Key: any MTLTexture] = [:]
     var tuning = EffectTuning()
     var border: Border?
+    private var mark: (any MTLTexture)?
 
     struct Border {
         let look: PictureFrame.Look
@@ -149,6 +150,16 @@ nonisolated final class Renderer {
                 context.draw(image, in: rect)
             }
         }
+    }
+
+    func setMark(_ isOn: Bool) throws {
+        guard isOn != (mark != nil) else { return }
+        guard isOn else {
+            mark = nil
+            return
+        }
+        guard let image = Watermark.image(for: CGFloat(Self.width)) else { throw RendererError.setup }
+        mark = try Self.makeTexture(width: image.width, height: image.height, queue: queue) { $0.draw(image, in: $1) }
     }
 
     static func makeTexture(width: Int, height: Int, queue: any MTLCommandQueue, draw: (CGContext, CGRect) -> Void) throws -> any MTLTexture {
@@ -285,6 +296,14 @@ nonisolated final class Renderer {
             guard let texture = overlayTextures[layer.key] else { continue }
             let placement = layer.placement, aspect = Float(texture.height) / Float(texture.width)
             drawPicture(texture, Particle(center: placement.center, size: [placement.width, placement.width * aspect], rotation: placement.rotation))
+        }
+
+        // Over everything, on whole pixels to stay sharp.
+        if let mark {
+            let origin = Watermark.origin(in: border?.look.window, height: CGFloat(mark.height) / CGFloat(Self.heightInPixels))
+            let corner = SIMD2(Float(origin.x) * Float(Self.width), Float(origin.y) * Float(Self.heightInPixels)).rounded(.down)
+            let size = SIMD2(Float(mark.width), Float(mark.height))
+            drawPicture(mark, Particle(center: (corner + size / 2) / Float(Self.width), size: size / Float(Self.width)))
         }
     }
 

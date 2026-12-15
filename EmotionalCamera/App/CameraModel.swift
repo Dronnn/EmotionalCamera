@@ -612,6 +612,11 @@ final class CameraModel {
         }
     }
 
+    /// The mark is a part of the recorded picture, so saving needs no second encoding.
+    func applyMark() async {
+        try? await engine?.setMark(!isPro)
+    }
+
     // MARK: - Recording
 
     func startRecording() async {
@@ -635,6 +640,7 @@ final class CameraModel {
             return
         }
         do {
+            try await engine.setMark(!isPro)
             #if LOCKED_CAPTURE
             let folder = session.sessionContentURL
             #else
@@ -684,9 +690,7 @@ final class CameraModel {
             motion?.stopAccelerometerUpdates()
             await engine.stop()
             #if LOCKED_CAPTURE
-            let copy = isPro ? url : try? await MovieExporter.export(url, with: ExportSettings(), marked: true) { _ in }
-            savedToPhotos = if let copy { await saveToPhotos(copy) == .saved } else { false }
-            if let copy, copy != url { try? FileManager.default.removeItem(at: copy) }
+            savedToPhotos = await saveToPhotos(url) == .saved
             if savedToPhotos {
                 let saved = url.deletingPathExtension().appendingPathExtension("saved.mp4")
                 do {

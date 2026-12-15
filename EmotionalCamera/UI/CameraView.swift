@@ -99,6 +99,7 @@ struct CameraView: View {
             }
         }
         #endif
+        .onChange(of: model.isPro, initial: true) { Task { await model.applyMark() } }
         .onChange(of: scenePhase, initial: true) { _, phase in
             Task {
                 switch phase {
@@ -151,6 +152,12 @@ struct CameraView: View {
                     LayerFrames(model: model)
                         .placed(in: area)
                         .opacity(model.isCameraVisible && editing == nil ? 1 : 0)
+                    #if !LOCKED_CAPTURE
+                    if !model.isPro, model.isCameraVisible, editing == nil {
+                        WatermarkButton(window: model.frame?.window, title: "Remove watermark") { model.showsPro = true }
+                            .placed(in: area)
+                    }
+                    #endif
                 }
                 .ignoresSafeArea()
             }

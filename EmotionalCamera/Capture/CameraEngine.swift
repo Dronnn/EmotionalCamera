@@ -155,6 +155,10 @@ actor CameraEngine {
         renderer.setOverlay(layers)
     }
 
+    func setMark(_ isOn: Bool) throws {
+        try renderer.setMark(isOn)
+    }
+
     func setWindow(_ placement: Placement) {
         if window != nil { window = placement }
     }
