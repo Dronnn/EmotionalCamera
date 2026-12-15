@@ -39,6 +39,8 @@ nonisolated final class MovieWriter {
                 AVVideoExpectedSourceFrameRateKey: 60,
             ],
         ])
+        // Without this the writer holds back one track to wait for the other, and live frames are lost.
+        videoInput.expectsMediaDataInRealTime = true
         let attributes = CVPixelBufferCreationAttributes(
             pixelFormatType: CVPixelFormatType(rawValue: kCVPixelFormatType_32BGRA),
             size: CVImageSize(width: width, height: height),
@@ -46,7 +48,9 @@ nonisolated final class MovieWriter {
         )
         video = writer.inputPixelBufferReceiver(for: videoInput, pixelBufferAttributes: attributes)
         audio = audioSettings.map { settings in
-            writer.inputReceiver(for: AVAssetWriterInput(mediaType: .audio, outputSettings: settings))
+            let input = AVAssetWriterInput(mediaType: .audio, outputSettings: settings)
+            input.expectsMediaDataInRealTime = true
+            return writer.inputReceiver(for: input)
         }
         try writer.start()
     }
