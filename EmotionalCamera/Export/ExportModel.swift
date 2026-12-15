@@ -14,6 +14,9 @@ final class ExportModel {
     let source: URL
     private(set) var duration = 0.0
     var settings = ExportSettings()
+    /// These settings keep the recorded file as it is.
+    private var original = ExportSettings()
+    var resolutions: [Resolution] { Resolution.allCases.filter { $0.rawValue <= original.resolution.rawValue } }
     /// From 0 to 1 while a copy is being written.
     private(set) var progress: Double?
     private var copy: (settings: ExportSettings, url: URL)?
@@ -24,12 +27,18 @@ final class ExportModel {
     }
 
     func load() async {
-        duration = (try? await AVURLAsset(url: source).load(.duration).seconds) ?? 0
+        let movie = AVURLAsset(url: source)
+        duration = (try? await movie.load(.duration).seconds) ?? 0
+        guard original.resolution != .ultraHD, let picture = try? await movie.loadTracks(withMediaType: .video).first,
+              let size = try? await picture.load(.naturalSize), Int(size.width) == Resolution.ultraHD.width
+        else { return }
+        original = ExportSettings(resolution: .ultraHD, format: .hevc)
+        settings = original
     }
 
     /// The video with the current settings. Without changes it is the recording itself, with no loss of quality.
     func file() async throws -> URL {
-        if settings.keepsOriginal { return source }
+        if settings == original { return source }
         if let copy, copy.settings == settings { return copy.url }
         removeCopy()
         let settings = settings

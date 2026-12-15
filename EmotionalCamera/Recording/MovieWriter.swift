@@ -25,7 +25,7 @@ nonisolated final class MovieWriter {
     private(set) var droppedFrames = 0
     private(set) var droppedSounds = 0
 
-    init(url: URL, resolution: RecordingResolution, frameRate: Int = 60, audioSettings: [String: Any]?) throws {
+    init(url: URL, resolution: Resolution, audioSettings: [String: Any]?) throws {
         self.url = url
         let writer = try AVAssetWriter(outputURL: url, fileType: .mp4)
         self.writer = writer
@@ -38,8 +38,8 @@ nonisolated final class MovieWriter {
             AVVideoHeightKey: resolution.height,
             AVVideoColorPropertiesKey: Self.colors,
             AVVideoCompressionPropertiesKey: [
-                AVVideoAverageBitRateKey: resolution.bitRate,
-                AVVideoExpectedSourceFrameRateKey: frameRate,
+                AVVideoAverageBitRateKey: resolution.bitRate(resolution.codec),
+                AVVideoExpectedSourceFrameRateKey: 60,
             ],
         ])
         // Without this the writer holds back one track to wait for the other, and live frames are lost.

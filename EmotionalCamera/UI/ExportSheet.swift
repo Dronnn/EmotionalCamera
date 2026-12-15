@@ -28,7 +28,7 @@ struct ExportSheet: View {
                 }
                 TrimStrip(export: export)
                 choice("Frames per second", ExportSettings.frameRates, $export.settings.frameRate) { Text(verbatim: "\($0)") }
-                choice("Resolution", ExportSettings.Resolution.allCases, $export.settings.resolution) { Text(verbatim: "\($0.rawValue)p") }
+                choice("Resolution", export.resolutions, $export.settings.resolution) { Text(verbatim: $0.title) }
                 choice("Quality", ExportSettings.Quality.allCases, $export.settings.quality) { quality in
                     switch quality {
                     case .small: Text("Small")

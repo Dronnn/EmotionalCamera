@@ -18,8 +18,8 @@ nonisolated enum RendererError: Error {
 /// Composites the camera, effects, picture frame and movable layers.
 /// Not thread-safe: it belongs to the camera engine.
 nonisolated final class Renderer {
-    static let width = RecordingResolution.fullHD.width
-    static let heightInPixels = RecordingResolution.fullHD.height
+    static let width = Resolution.fullHD.width
+    static let heightInPixels = Resolution.fullHD.height
     /// Frame height in frame widths.
     static let height = Float(heightInPixels) / Float(width)
 

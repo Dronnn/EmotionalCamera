@@ -7,12 +7,8 @@
 
 import AVFoundation
 
-/// How the finished video is saved or shared. The start values keep the recorded file as it is.
+/// How the finished video is saved or shared.
 nonisolated struct ExportSettings: Equatable, Sendable {
-    enum Resolution: Int, CaseIterable, Sendable {
-        case hd = 720, fullHD = 1080
-    }
-
     enum Quality: CaseIterable, Sendable {
         case small, medium, high
     }
@@ -30,15 +26,11 @@ nonisolated struct ExportSettings: Equatable, Sendable {
     var quality = Quality.high
     var format = Format.h264
 
-    var keepsOriginal: Bool { self == ExportSettings() }
-
-    var size: (width: Int, height: Int) { (resolution.rawValue, resolution.rawValue * 16 / 9) }
-
     /// Bits per second of the picture.
     var bitRate: Int {
         let frames: Double = switch frameRate { case 24: 0.5; case 30: 0.6; default: 1 }
         let detail: Double = switch quality { case .small: 0.25; case .medium: 0.5; case .high: 1 }
-        let rate = Double(RecordingResolution.fullHD.bitRate) * frames * detail * (resolution == .hd ? 0.5 : 1) * (format == .hevc ? 0.6 : 1)
+        let rate = Double(resolution.bitRate(format == .hevc ? .hevc : .h264)) * frames * detail
         return Int(rate)
     }
 

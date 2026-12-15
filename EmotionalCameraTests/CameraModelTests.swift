@@ -6,6 +6,7 @@
 //
 
 import AVFoundation
+import Foundation
 import Testing
 @testable import EmotionalCamera
 
@@ -91,5 +92,29 @@ struct CameraModelTests {
         let samples = UnsafeBufferPointer(start: buffer.floatChannelData![0], count: Int(buffer.frameLength))
         #expect(samples.contains { abs($0) > 0.05 })
         await model.discardResult()
+    }
+
+    @Test func recordsInUltraHD() async throws {
+        defer { UserDefaults.standard.removeObject(forKey: "records4K") }
+        await model.start()
+        await model.toggleResolution()
+        #expect(model.resolution == .ultraHD)
+        await model.startRecording()
+        try await Task.sleep(for: .seconds(1))
+        await model.stopRecording()
+        guard case let .result(url) = model.phase else {
+            Issue.record("No result: \(model.phase)")
+            return
+        }
+        let export = ExportModel(source: url)
+        await export.load()
+        #expect(export.resolutions == [.hd, .fullHD, .ultraHD])
+        #expect(export.settings.resolution == .ultraHD)
+        #expect(try await export.file() == url)
+        await model.discardResult()
+        await model.toggleWindow()
+        #expect(model.resolution == .fullHD)
+        await model.toggleWindow()
+        #expect(model.resolution == .ultraHD)
     }
 }

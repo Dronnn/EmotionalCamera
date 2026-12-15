@@ -53,6 +53,9 @@ final class CameraModel {
     /// The last picture. It hides the cameras while they change.
     private(set) var cover: CGImage?
     private var isSwitching = false
+    private var wantsUltraHD = UserDefaults.standard.bool(forKey: "records4K")
+    var canRecordUltraHD: Bool { !isWindowOn && CameraEngine.supportsUltraHD(position) }
+    var resolution: Resolution { wantsUltraHD && canRecordUltraHD ? .ultraHD : .fullHD }
     private(set) var window = SelfieWindow.start
 
     private(set) var frame: PictureFrame.Look?
@@ -150,7 +153,7 @@ final class CameraModel {
         guard phase == previous else { return }
         do {
             let camera = position
-            try await engine.start(camera, window: isWindowOn ? window : nil, withMicrophone: hasMicrophone)
+            try await engine.start(camera, window: isWindowOn ? window : nil, resolution: resolution, withMicrophone: hasMicrophone)
             await engine.waitForPicture()
             guard phase == previous else { return }
             phase = .ready
@@ -195,6 +198,14 @@ final class CameraModel {
             self.isWindowOn.toggle()
             // The window is for the selfie camera; the two can be swapped afterwards.
             if self.isWindowOn { self.position = .back }
+        }
+    }
+
+    func toggleResolution() async {
+        guard phase == .ready, canRecordUltraHD else { return }
+        await switchCameras {
+            self.wantsUltraHD.toggle()
+            UserDefaults.standard.set(self.wantsUltraHD, forKey: "records4K")
         }
     }
 

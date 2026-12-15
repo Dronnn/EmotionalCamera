@@ -20,7 +20,7 @@ nonisolated final class SimulatedCamera {
 
     private let task: Task<Void, Never>
 
-    init(position: AVCaptureDevice.Position, resolution: RecordingResolution = .fullHD, queue: DispatchSerialQueue, handler: @escaping Handler) {
+    init(position: AVCaptureDevice.Position, resolution: Resolution = .fullHD, queue: DispatchSerialQueue, handler: @escaping Handler) {
         let folder = URL(filePath: #filePath).appending(path: "../../../../SimulatorFootage").standardizedFileURL
         let name = position == .front ? "front" : "back"
         let picture = folder.appending(path: "\(name).mp4"), mask = folder.appending(path: "\(name)-mask.mp4")
@@ -89,7 +89,7 @@ nonisolated final class SimulatedCamera {
         }
     }
 
-    private static func figure(isFront: Bool, resolution: RecordingResolution) -> (frame: CVReadOnlyPixelBuffer, mask: SubjectMask) {
+    private static func figure(isFront: Bool, resolution: Resolution) -> (frame: CVReadOnlyPixelBuffer, mask: SubjectMask) {
         let size = CGRect(x: 0, y: 0, width: Renderer.width, height: Renderer.heightInPixels)
         let parts = [CGRect(x: 390, y: 980, width: 300, height: 380), CGRect(x: 190, y: -440, width: 700, height: 1400)]
         let frame = buffer(kCVPixelFormatType_32BGRA, resolution: resolution) { context in
@@ -105,7 +105,7 @@ nonisolated final class SimulatedCamera {
         return (frame, SubjectMask(buffer: mask, coverage: 0.3))
     }
 
-    private static func buffer(_ format: OSType, resolution: RecordingResolution = .fullHD, draw: (CGContext) -> Void) -> CVReadOnlyPixelBuffer {
+    private static func buffer(_ format: OSType, resolution: Resolution = .fullHD, draw: (CGContext) -> Void) -> CVReadOnlyPixelBuffer {
         let isMask = format == kCVPixelFormatType_OneComponent8
         let buffer = try! CVMutablePixelBuffer(CVPixelBufferCreationAttributes(
             pixelFormatType: CVPixelFormatType(rawValue: format),

@@ -41,7 +41,7 @@ struct MovieExporterTests {
             let url = try await MovieExporter.export(source, with: settings) { _ in }
             let movie = AVURLAsset(url: url)
             let track = try #require(try await movie.loadTracks(withMediaType: .video).first)
-            #expect(try await track.load(.naturalSize) == CGSize(width: settings.size.width, height: settings.size.height))
+            #expect(try await track.load(.naturalSize) == CGSize(width: settings.resolution.width, height: settings.resolution.height))
             #expect(try await track.load(.formatDescriptions).first?.mediaSubType.rawValue == codec)
             #expect(abs(try await movie.load(.duration).seconds - seconds) < 0.1)
             #expect(try await movie.loadTracks(withMediaType: .audio).count == 1)
@@ -66,10 +66,8 @@ struct MovieExporterTests {
 
     @Test func smallerSettingsGiveSmallerFiles() {
         let original = ExportSettings()
-        #expect(original.keepsOriginal)
         for smaller in [ExportSettings(trim: 1...5), .init(frameRate: 30), .init(resolution: .hd), .init(quality: .medium), .init(format: .hevc)] {
             #expect(smaller.estimatedSize(of: 10) < original.estimatedSize(of: 10))
-            #expect(!smaller.keepsOriginal)
         }
     }
 }

@@ -32,8 +32,8 @@ nonisolated enum MovieExporter {
         writer.shouldOptimizeForNetworkUse = true
         let pictureReceiver = writer.inputReceiver(for: AVAssetWriterInput(mediaType: .video, outputSettings: [
             AVVideoCodecKey: settings.format == .hevc ? AVVideoCodecType.hevc : .h264,
-            AVVideoWidthKey: settings.size.width,
-            AVVideoHeightKey: settings.size.height,
+            AVVideoWidthKey: settings.resolution.width,
+            AVVideoHeightKey: settings.resolution.height,
             AVVideoColorPropertiesKey: MovieWriter.colors,
             AVVideoCompressionPropertiesKey: [
                 AVVideoAverageBitRateKey: settings.bitRate,

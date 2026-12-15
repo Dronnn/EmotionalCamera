@@ -35,10 +35,17 @@ actor CameraEngine {
         #endif
     }
 
-    private let session = AVCaptureMultiCamSession.isMultiCamSupported ? AVCaptureMultiCamSession() : AVCaptureSession()
-    private let videoOutput = AVCaptureVideoDataOutput()
-    private let windowOutput = AVCaptureVideoDataOutput()
-    private let audioOutput = AVCaptureAudioDataOutput()
+    /// 4K at 60 frames per second works only in a session for one camera.
+    private static func makeSession(for resolution: Resolution) -> AVCaptureSession {
+        resolution != .ultraHD && AVCaptureMultiCamSession.isMultiCamSupported ? AVCaptureMultiCamSession() : AVCaptureSession()
+    }
+
+    private var session = makeSession(for: .fullHD)
+    private var resolution = Resolution.fullHD
+    private var look: PictureFrame.Look?
+    private var videoOutput = AVCaptureVideoDataOutput()
+    private var windowOutput = AVCaptureVideoDataOutput()
+    private var audioOutput = AVCaptureAudioDataOutput()
     private lazy var delegate = CaptureDelegate(engine: self)
     private var preview: PreviewPresenter?
 
@@ -131,11 +138,12 @@ actor CameraEngine {
 
     func setFrame(_ look: PictureFrame.Look?) async throws {
         try Task.checkCancellation()
+        self.look = look
         guard let look else {
             renderer.border = nil
             return
         }
-        let border = try await loader.border(look, width: Renderer.width, height: Renderer.heightInPixels, queue: renderer.queue)
+        let border = try await loader.border(look, width: resolution.width, height: resolution.height, queue: renderer.queue)
         try Task.checkCancellation()
         renderer.border = border
     }
@@ -149,7 +157,8 @@ actor CameraEngine {
     }
 
     /// - Parameter window: place of the window with the other camera, or nil for one camera.
-    func start(_ position: AVCaptureDevice.Position, window: Placement?, withMicrophone: Bool) throws {
+    func start(_ position: AVCaptureDevice.Position, window: Placement?, resolution: Resolution = .fullHD, withMicrophone: Bool) throws {
+        if resolution != self.resolution { change(to: resolution) }
         self.window = window
         windowFrame = nil
         framesBeforeStart = receivedFrames
@@ -162,6 +171,17 @@ actor CameraEngine {
         #endif
         isRunning = true
         updateLiveSound()
+    }
+
+    private func change(to resolution: Resolution) {
+        self.resolution = resolution
+        session.stopRunning()
+        session = Self.makeSession(for: resolution)
+        // Outputs cannot move: the old session still holds them when it goes away.
+        videoOutput = AVCaptureVideoDataOutput()
+        windowOutput = AVCaptureVideoDataOutput()
+        audioOutput = AVCaptureAudioDataOutput()
+        if let look { Task { try? await setFrame(look) } }
     }
 
     func stop() {
@@ -203,7 +223,7 @@ actor CameraEngine {
         for output in [videoOutput, windowOutput] where session.outputs.contains(output) {
             session.removeOutput(output)
         }
-        try connect(position, to: videoOutput, width: 1920)
+        try connect(position, to: videoOutput, width: Int32(resolution.height))
         if window != nil { try connect(position == .front ? .back : .front, to: windowOutput, width: 1280) }
 
         if withMicrophone, !session.outputs.contains(audioOutput), let microphone = AVCaptureDevice.default(for: .audio) {
@@ -227,18 +247,29 @@ actor CameraEngine {
         generation += 1
     }
 
+    private nonisolated static func formats(of camera: AVCaptureDevice, width: Int32) -> [AVCaptureDevice.Format] {
+        camera.formats.filter { format in
+            let size = format.formatDescription.dimensions
+            return size.width == width && size.height * 16 == width * 9
+                && format.supportedColorSpaces.contains(.sRGB)
+                && format.videoSupportedFrameRateRanges.contains { $0.maxFrameRate >= 60 }
+        }
+    }
+
+    nonisolated static func supportsUltraHD(_ position: AVCaptureDevice.Position) -> Bool {
+        #if targetEnvironment(simulator)
+        true
+        #else
+        AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: position).map { !formats(of: $0, width: 3840).isEmpty } ?? false
+        #endif
+    }
+
     /// Connects a camera to an output: upright, 60 frames per second, the front camera mirrored.
     private func connect(_ position: AVCaptureDevice.Position, to output: AVCaptureVideoDataOutput, width: Int32) throws {
         guard let camera = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: position) else { throw Failure.noCamera }
         let isMulti = session is AVCaptureMultiCamSession
         // The widest field of view among the suitable formats.
-        let formats = camera.formats.filter { format in
-            let size = format.formatDescription.dimensions
-            return size.width == width && size.height * 16 == width * 9
-                && (!isMulti || format.isMultiCamSupported)
-                && format.supportedColorSpaces.contains(.sRGB)
-                && format.videoSupportedFrameRateRanges.contains { $0.maxFrameRate >= 60 }
-        }
+        let formats = Self.formats(of: camera, width: width).filter { !isMulti || $0.isMultiCamSupported }
         guard let format = formats.max(by: { $0.videoFieldOfView < $1.videoFieldOfView }) else { throw Failure.noCamera }
 
         let input = try AVCaptureDeviceInput(device: camera)
@@ -264,7 +295,7 @@ actor CameraEngine {
         camera.activeColorSpace = .sRGB
         camera.activeVideoMinFrameDuration = CMTime(value: 1, timescale: 60)
         camera.activeVideoMaxFrameDuration = CMTime(value: 1, timescale: 30)
-        if !isMulti || width == 1920 { camera.activeVideoMaxFrameDuration = CMTime(value: 1, timescale: 60) }
+        if !isMulti || output === videoOutput { camera.activeVideoMaxFrameDuration = CMTime(value: 1, timescale: 60) }
         camera.unlockForConfiguration()
     }
 
@@ -442,7 +473,7 @@ actor CameraEngine {
         let effects: [String: Any] = [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: SoundBank.rate, AVNumberOfChannelsKey: 1]
         let sound = recordsMicrophone ? audioOutput.recommendedAudioSettingsForAssetWriter(writingTo: .mp4)
             : !soundtrack.isEmpty && renderer.tuning.sound > 0 ? effects : nil
-        recording = try MovieWriter(url: url, resolution: .fullHD, audioSettings: sound)
+        recording = try MovieWriter(url: url, resolution: resolution, audioSettings: sound)
     }
 
     func finishRecording() async throws -> URL {
@@ -463,7 +494,7 @@ actor CameraEngine {
     private var simulatedCameras: [SimulatedCamera] = []
 
     private func startSimulatedCameras(_ position: AVCaptureDevice.Position) {
-        simulatedCameras = [SimulatedCamera(position: position, queue: queue) { [weak self] frame, mask, time in
+        simulatedCameras = [SimulatedCamera(position: position, resolution: resolution, queue: queue) { [weak self] frame, mask, time in
             self?.assumeIsolated {
                 if let mask { $0.add(mask, at: time) }
                 $0.isMasking = true

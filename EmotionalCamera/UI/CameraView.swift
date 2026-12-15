@@ -237,6 +237,18 @@ struct CameraView: View {
             Button(model.isSoundOn ? "Turn sound off" : "Turn sound on", systemImage: model.isSoundOn && model.hasMicrophone ? "mic" : "mic.slash") {
                 model.isSoundOn.toggle()
             }
+            Button {
+                Task { await model.toggleResolution() }
+            } label: {
+                Text(verbatim: model.resolution == .ultraHD ? "4K" : "HD")
+                    .font(.system(size: 14, weight: .bold))
+                    .foregroundStyle(model.resolution == .ultraHD ? Color.blush : .ivory)
+                    .opacity(model.canRecordUltraHD ? 1 : 0.45)
+            }
+            .disabled(!model.canRecordUltraHD)
+            .accessibilityLabel(Text("Resolution"))
+            .accessibilityValue(Text(verbatim: model.resolution == .ultraHD ? "4K" : "HD"))
+            .accessibilityHint(model.isWindowOn ? Text("4K works with one camera only") : Text(verbatim: ""))
             Spacer()
             if CameraEngine.supportsWindow {
                 Button(model.isWindowOn ? "Close second camera" : "Open second camera", systemImage: model.isWindowOn ? "pip.remove" : "pip") {
