@@ -127,6 +127,8 @@ final class CameraUITests: XCTestCase {
         launch(previous: "")
         for title in ["Effects all around you", "Tap to turn on, hold to choose", "Make it yours"] {
             XCTAssertTrue(app.staticTexts[title].waitForExistence(timeout: 10))
+            waitUntilStill(app.staticTexts[title])
+            keepScreenshot("intro_\(title.prefix(4))")
             app.buttons["Next"].tap()
         }
         XCTAssertTrue(app.staticTexts["Send a feeling"].waitForExistence(timeout: 5))
@@ -149,6 +151,7 @@ final class CameraUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["What’s new"].waitForExistence(timeout: 10))
         let snow = app.buttons["Real snowflakes"]
         waitUntilStill(snow)
+        keepScreenshot("news")
         snow.tap()
         XCTAssertTrue(app.staticTexts["What’s new"].waitForNonExistence(timeout: 5))
         expect(app.buttons["Snow Globe"], selected: true)
