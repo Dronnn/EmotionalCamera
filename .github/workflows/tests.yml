@@ -24,6 +24,7 @@ jobs:
       - name: Test
         env:
           TEST_RUNNER_CI: 1
+        # One after another: all at once they block every thread of the small runner while they wait for the GPU.
         run: |
           set -o pipefail
           VERSION=$(xcrun --sdk iphonesimulator --show-sdk-version)
@@ -32,6 +33,7 @@ jobs:
             -scheme EmotionalCamera \
             -destination "platform=iOS Simulator,name=iPhone 18 Pro,OS=$VERSION" \
             -resultBundlePath tests.xcresult \
+            -parallel-testing-enabled NO \
             -retry-tests-on-failure -test-iterations 2 \
             CODE_SIGNING_ALLOWED=NO
       - name: Keep the report
