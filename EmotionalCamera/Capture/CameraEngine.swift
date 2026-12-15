@@ -56,6 +56,7 @@ actor CameraEngine {
     private var soundtrack = Soundtrack()
     private let liveSound = LiveSound()
     private var mixesEffects = true
+    private var isRunning = false
     /// Without the microphone the effects are recorded alone: the end of the sound written so far.
     private var soundEnd: CMTime?
     private var recordsMicrophone = false
@@ -106,10 +107,20 @@ actor CameraEngine {
     func setEffects(_ emitters: [Emitter]) throws {
         try renderer.setEmitters(emitters)
         soundtrack = Soundtrack(emitters)
+        updateLiveSound()
+    }
+
+    private func updateLiveSound() {
+        guard isRunning, let firstFrame else { return }
+        // Starting the output takes a moment: not on the camera queue.
+        Task { [soundtrack, liveSound, tuning = renderer.tuning] in
+            await liveSound.play(soundtrack, since: firstFrame.seconds, tuning: tuning)
+        }
     }
 
     func setTuning(_ tuning: EffectTuning) {
         renderer.tuning = tuning
+        updateLiveSound()
     }
 
     func setOverlay(_ layers: [OverlayLayer]) {
@@ -131,9 +142,13 @@ actor CameraEngine {
         try configure(position, withMicrophone: withMicrophone)
         if !session.isRunning { session.startRunning() }
         #endif
+        isRunning = true
+        updateLiveSound()
     }
 
     func stop() {
+        isRunning = false
+        Task { [liveSound] in await liveSound.stop() }
         session.stopRunning()
         waiting = []
         #if targetEnvironment(simulator)
@@ -269,7 +284,10 @@ actor CameraEngine {
 
     private func render(_ frame: CVReadOnlyPixelBuffer, window windowFrame: CVReadOnlyPixelBuffer?, at time: CMTime) throws {
         let start = firstFrame ?? time
-        firstFrame = start
+        if firstFrame == nil {
+            firstFrame = start
+            updateLiveSound()
+        }
         guard let input = renderer.texture(from: frame), let inputTexture = CVMetalTextureGetTexture(input),
               let commands = renderer.queue.makeCommandBuffer()
         else { return }
@@ -377,19 +395,12 @@ actor CameraEngine {
         let sound = recordsMicrophone ? audioOutput.recommendedAudioSettingsForAssetWriter(writingTo: .mp4)
             : !soundtrack.isEmpty && renderer.tuning.sound > 0 ? effects : nil
         recording = try MovieWriter(url: url, width: Renderer.width, height: Renderer.heightInPixels, audioSettings: sound)
-        if let firstFrame {
-            // Starting the output takes a moment: not on the camera queue.
-            Task { [soundtrack, liveSound, tuning = renderer.tuning] in
-                try? await liveSound.play(soundtrack, since: firstFrame.seconds, tuning: tuning)
-            }
-        }
     }
 
     func finishRecording() async throws -> URL {
         guard let recording, !isFinishing else { throw Failure.notRecording }
         renderWaiting(leaving: 0)
         isFinishing = true
-        Task { [liveSound] in await liveSound.stop() }
         defer {
             self.recording = nil
             isFinishing = false
