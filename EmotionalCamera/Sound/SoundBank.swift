@@ -19,6 +19,9 @@ nonisolated final class SoundBank: Sendable {
     let chimes: [[Float]]
     let glints: [[Float]]
     let rustles: [[Float]]
+    let bells: [[Float]]
+    let drops: [[Float]]
+    let breeze: [[Float]]
 
     private init() {
         var random = SplitMix(state: 2026)
@@ -84,6 +87,26 @@ nonisolated final class SoundBank: Sendable {
                 fast += bright * (white - fast)
                 slow += 0.1 * (white - slow)
                 return (fast - slow) * sin(.pi * x) * sin(.pi * x) * (0.6 + 0.4 * sin(t * (180 + 40 * Double(variant)) * 2 * .pi))
+            }
+        }
+        bells = [587.3, 784.0, 1174.7].map { pitch in
+            sound(3.2) { t in
+                let phase = 2 * Double.pi * pitch * t
+                let body = sin(phase) * exp(-t * 2.1) + 0.46 * sin(phase * 2.71) * exp(-t * 3.4)
+                let strike = 0.31 * sin(phase * 4.16) * exp(-t * 6) + 0.17 * sin(phase * 6.79) * exp(-t * 12)
+                return (body + strike) * 0.52 * min(1, t * 800)
+            }
+        }
+        drops = [460.0, 620, 790, 980].map { pitch in
+            sound(0.19) { t in
+                sin(2 * .pi * pitch * t * (1 + 2.3 * t)) * exp(-t * 29) * min(1, t * 300)
+            }
+        }
+        breeze = (0..<3).map { _ in
+            var air = 0.0
+            return sound(1.6) { t in
+                air += 0.075 * (noise() - air)
+                return air * sin(.pi * t / 1.6)
             }
         }
     }

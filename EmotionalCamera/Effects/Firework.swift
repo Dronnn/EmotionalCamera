@@ -91,27 +91,49 @@ nonisolated struct FireworkShow: Sendable {
     static let interval = 0.6
     private static let longest = 5.0
 
-    let kinds: [FireworkKind]
-    let seed: UInt64
+    private let sequence: [FireworkKind]
+    private let seed: UInt64
+
+    init(kinds: [FireworkKind], seed: UInt64) {
+        self.seed = seed
+        sequence = (0..<16).flatMap { lap in
+            var order = SplitMix(state: seed &+ UInt64(lap) &* 7919)
+            return kinds.shuffled(using: &order)
+        }
+    }
 
     /// Shells launched in the range of time, in order.
     func launches(in range: Range<Double>, tuning: EffectTuning) -> [FireworkShell] {
+        var result: [FireworkShell] = []
+        forEachLaunch(in: range, tuning: tuning) { result.append($0) }
+        return result
+    }
+
+    func forEachLaunch(in range: Range<Double>, tuning: EffectTuning, _ visit: (FireworkShell) -> Void) {
         let first = max(0, Int((range.lowerBound / Self.interval).rounded(.up))), end = Int((range.upperBound / Self.interval).rounded(.up))
-        guard first < end else { return [] }
-        return (first..<end).compactMap { shell($0, tuning: tuning) }
+        guard first < end else { return }
+        for index in first..<end {
+            if let shell = shell(index, tuning: tuning) { visit(shell) }
+        }
     }
 
     /// Shells in the air.
     func shells(at time: Double, tuning: EffectTuning) -> [FireworkShell] {
-        launches(in: (time - Self.longest)..<(time + 0.0001), tuning: tuning).filter { $0.end > time }
+        var result: [FireworkShell] = []
+        forEachShell(at: time, tuning: tuning) { result.append($0) }
+        return result
+    }
+
+    func forEachShell(at time: Double, tuning: EffectTuning, _ visit: (FireworkShell) -> Void) {
+        forEachLaunch(in: (time - Self.longest)..<(time + 0.0001), tuning: tuning) {
+            if $0.end > time { visit($0) }
+        }
     }
 
     private func shell(_ index: Int, tuning: EffectTuning) -> FireworkShell? {
         var random = SplitMix(state: seed &+ UInt64(index) &* 104_729)
         // Every kind comes once before any comes again; the sides alternate, so the subject covers little.
-        let lap = index / kinds.count
-        var order = SplitMix(state: seed &+ UInt64(lap) &* 7919)
-        let kind = kinds.shuffled(using: &order)[index % kinds.count]
+        let kind = sequence[index % sequence.count]
         let rank = Float.random(in: 0..<1, using: &random)
         let side = index.isMultiple(of: 2) ? Float.random(in: 0.13...0.34, using: &random) : .random(in: 0.66...0.87, using: &random)
         let shell = FireworkShell(

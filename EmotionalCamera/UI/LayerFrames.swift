@@ -5,6 +5,7 @@
 //  Created by Andrew Maier on 15.12.2026.
 //
 
+import CoreGraphics
 import SwiftUI
 
 /// The selection around a sticker or caption, and places of all layers for VoiceOver. Never part of the video.
@@ -23,6 +24,20 @@ struct LayerFrames: View {
                     .accessibilityIdentifier("selfieWindow")
                     .allowsHitTesting(false)
             }
+            if let bell = model.bell {
+                TimelineView(.animation(minimumInterval: 1.0 / 30, paused: model.isRecording || !model.isBellSelected)) { _ in
+                    let placement = bell.position(at: CameraModel.now)
+                    frame(placement, aspect: 1, in: geometry)
+                        .accessibilityElement()
+                        .accessibilityLabel(Text("Ring bell"))
+                        .accessibilityIdentifier("bell")
+                        .accessibilityAction { model.ringBell() }
+                        .allowsHitTesting(false)
+                    if model.isBellSelected, !model.isRecording {
+                        selection(placement, aspect: 1, in: geometry)
+                    }
+                }
+            }
             ForEach(model.items) { item in
                 frame(item.placement, aspect: item.aspect, in: geometry)
                     .accessibilityElement()
@@ -31,7 +46,7 @@ struct LayerFrames: View {
                     .allowsHitTesting(false)
             }
             if let item = model.selectedItem, !model.isRecording {
-                selection(item, in: geometry)
+                selection(item.placement, aspect: item.aspect, in: geometry)
             }
         }
         .coordinateSpace(.named(Self.space))
@@ -45,8 +60,8 @@ struct LayerFrames: View {
             .position(geometry.screen(placement.center))
     }
 
-    private func selection(_ item: OverlayItem, in geometry: FrameGeometry) -> some View {
-        let width = max(44, CGFloat(item.placement.width) * geometry.scale + 8), height = max(40, CGFloat(item.placement.width * item.aspect) * geometry.scale + 8)
+    private func selection(_ placement: Placement, aspect: Float, in geometry: FrameGeometry) -> some View {
+        let width = max(44, CGFloat(placement.width) * geometry.scale + 8), height = max(40, CGFloat(placement.width * aspect) * geometry.scale + 8)
         return RoundedRectangle(cornerRadius: 12)
             .strokeBorder(Color.ivory.opacity(0.95), lineWidth: 1.5)
             .shadow(color: .black.opacity(0.35), radius: 2)
@@ -59,19 +74,19 @@ struct LayerFrames: View {
             }
             .overlay(alignment: .bottomTrailing) {
                 HandleStyle.handle(Image(systemName: "arrow.triangle.2.circlepath"))
-                    .gesture(turning(item, center: geometry.screen(item.placement.center)))
+                    .gesture(turning(center: geometry.screen(placement.center)))
                     .offset(x: 22, y: 22)
                     .accessibilityElement()
                     .accessibilityLabel(Text("Turn and resize"))
                     .accessibilityIdentifier("turnHandle")
             }
             .frame(width: width, height: height)
-            .rotationEffect(.radians(Double(item.placement.rotation)))
-            .position(geometry.screen(item.placement.center))
+            .rotationEffect(.radians(Double(placement.rotation)))
+            .position(geometry.screen(placement.center))
     }
 
     /// The handle follows the finger around the centre of the item.
-    private func turning(_ item: OverlayItem, center: CGPoint) -> some Gesture {
+    private func turning(center: CGPoint) -> some Gesture {
         DragGesture(minimumDistance: 0, coordinateSpace: .named(Self.space))
             .onChanged { drag in
                 let from = lastTouch ?? drag.startLocation, to = drag.location

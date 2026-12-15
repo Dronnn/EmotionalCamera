@@ -17,6 +17,7 @@ nonisolated struct Particle: Sendable {
     var outset: Float = 1
     var light: Float = 0
     var slice: UInt32 = 0
+    var tint: UInt32 = 0xFFFFFF
 }
 
 nonisolated struct PlacedParticle: Sendable {
@@ -33,6 +34,7 @@ nonisolated struct ParticleField: Sendable {
         var slice: UInt32
         var origin: SIMD2<Float>
         var depth: Float
+        var speed: Float
         var phase: Float
         var tilt: Float
         var pace: Float
@@ -40,8 +42,8 @@ nonisolated struct ParticleField: Sendable {
     }
 
     let emitter: Emitter
-    private let slices: [UInt32]
-    private let height: Float
+    let slices: [UInt32]
+    let height: Float
     private let seeds: [Seed]
 
     /// - Parameters:
@@ -56,57 +58,91 @@ nonisolated struct ParticleField: Sendable {
         let travel = height + 2 * emitter.size.upperBound
         let columns = max(1, Int((Float(emitter.count) / travel).squareRoot().rounded()))
         let rows = (emitter.count + columns - 1) / columns
-        seeds = (0..<emitter.count).map { index in
+        let kinds = emitter.hasGlow ? slices.dropLast() : slices[...]
+        var seeds = (0..<emitter.count).map { index in
             // One sprite per cell keeps the whole frame covered.
             let cell = SIMD2(Float(index % columns), Float(index / columns))
             let jitter = SIMD2(Float.random(in: 0.1...0.9, using: &random), .random(in: 0.1...0.9, using: &random))
+            let depth = Float.random(in: 0...1, using: &random)
             return Seed(
-                slice: slices.randomElement(using: &random) ?? 0,
+                slice: 0,
                 origin: (cell + jitter) * SIMD2(1 / Float(columns), travel / Float(rows)),
-                depth: .random(in: 0...1, using: &random),
+                depth: depth,
+                speed: lerp(emitter.speed.lowerBound, emitter.speed.upperBound, depth),
                 phase: .random(in: 0...(2 * .pi), using: &random),
                 tilt: .random(in: -1...1, using: &random),
                 pace: .random(in: 0.75...1.25, using: &random),
                 rank: .random(in: 0..<1, using: &random)
             )
         }
+        // Thinning the field keeps a complete mix as long as there is room for one of each.
+        if case .fall = emitter.mechanic, !kinds.isEmpty {
+            seeds.sort { $0.rank < $1.rank }
+            let offset = Int(emitter.seed % UInt64(kinds.count))
+            for index in seeds.indices {
+                seeds[index].slice = kinds[(index + offset) % kinds.count]
+                seeds[index].rank = (Float(index) + seeds[index].rank) / Float(seeds.count)
+                // Keep a second copy half a lap away while the first leaves the frame.
+                if kinds.count > 1, index >= kinds.count, index < kinds.count * 2, emitter.drift == 0 {
+                    let first = seeds[index - kinds.count]
+                    seeds[index].origin.y = (first.origin.y + travel / 2).truncatingRemainder(dividingBy: travel)
+                    seeds[index].speed = first.speed
+                }
+            }
+        }
+        self.seeds = seeds
     }
 
     func particles(at time: Double, tuning: EffectTuning = EffectTuning(amount: 1)) -> [PlacedParticle] {
-        let placed: [PlacedParticle] = switch emitter.mechanic {
-        case .fall: fall(at: time, tuning: tuning)
-        case .firework: firework(at: time, tuning: tuning)
-        case .garland: garland(at: time, tuning: tuning)
-        case .show: []
+        var result: [PlacedParticle] = []
+        append(at: time, tuning: tuning, bell: nil, to: &result)
+        return result
+    }
+
+    func append(at time: Double, tuning: EffectTuning, bell: Placement?, to result: inout [PlacedParticle]) {
+        let seconds = Float(time.truncatingRemainder(dividingBy: 3600))
+        let shift = emitter.isBackdrop ? 0 : tuning.depth * 0.55
+        let outset = SpriteStore.outset(blur: emitter.blur)
+        func place(_ particle: Particle, _ depth: Float) {
+            var particle = particle
+            particle.opacity *= emitter.opacity
+            if emitter.isLight { particle.light = 1 }
+            particle.outset = outset
+            result.append(PlacedParticle(particle: particle, depth: depth + shift, isFlat: emitter.isFlat,
+                                         isVeil: emitter.isVeil, isLight: emitter.isLight))
+        }
+        func fixed(_ particle: Particle) { place(particle, emitter.depth.lowerBound) }
+        switch emitter.mechanic {
+        case .fall: fall(at: time, seconds: seconds, tuning: tuning, place)
+        case .firework: firework(at: time, tuning: tuning, fixed)
+        case .garland, .retro, .flags, .fir: garland(at: seconds, tuning: tuning, fixed)
+        case .tree: tree(at: seconds, tuning: tuning, fixed)
+        case .candles: candles(at: seconds, tuning: tuning, fixed)
+        case .icicles:
+            let size = 1.08 * tuning.size
+            let count = Int((1 / size).rounded(.up))
+            for index in 0..<count {
+                let x = 0.5 + (Float(index) - Float(count - 1) / 2) * size * 0.96
+                fixed(Particle(center: [x, size * 0.12], size: .init(repeating: size), slice: slices[0]))
+            }
+        case let .bell(kind):
+            hang(kind, at: bell ?? Bell(at: 0).position(at: time), fixed)
+        case .show: break
         case let .prop(x, y):
-            [place(Particle(center: [x, y], size: .init(repeating: emitter.size.upperBound * (emitter.isBackdrop ? 1 : tuning.size)), slice: slices[0]), depth: emitter.depth.lowerBound)]
-        }
-        guard tuning.depth != 0, !emitter.isBackdrop else { return placed }
-        return placed.map { placed in
-            var placed = placed
-            placed.depth += tuning.depth * 0.55
-            return placed
+            let size = emitter.size.upperBound * (emitter.isBackdrop ? 1 : tuning.size)
+            fixed(Particle(center: [x, y], size: .init(repeating: size), slice: slices[0]))
         }
     }
 
-    private func place(_ particle: Particle, depth: Float) -> PlacedParticle {
-        var particle = particle
-        particle.opacity *= emitter.opacity
-        particle.light = emitter.isLight ? 1 : 0
-        particle.outset = SpriteStore.outset(blur: emitter.blur)
-        return PlacedParticle(particle: particle, depth: depth, isFlat: emitter.isFlat, isVeil: emitter.isVeil, isLight: emitter.isLight)
-    }
-
-    private func fall(at time: Double, tuning: EffectTuning) -> [PlacedParticle] {
-        // A sprite at double size still leaves the frame completely.
+    private func fall(at time: Double, seconds: Float, tuning: EffectTuning, _ place: (Particle, Float) -> Void) {
         let margin = emitter.size.upperBound
         let travel = Double(height + 2 * margin)
-        return seeds.compactMap { seed -> PlacedParticle? in
-            guard seed.rank < tuning.amount else { return nil }
-            let seconds = Float(time.truncatingRemainder(dividingBy: 3600))
+        let padding = slices.count > 1 ? emitter.sway : 0
+        for seed in seeds {
+            guard seed.rank < tuning.amount else { break }
             let wave = sin(seed.phase + seconds * 0.9 * seed.pace)
-            let speed = lerp(emitter.speed.lowerBound, emitter.speed.upperBound, seed.depth)
-            let nearness = seed.depth + emitter.depthSway * sin(seed.phase * 2 + seconds * 0.5 * seed.pace)
+            let speed = seed.speed
+            let nearness = emitter.depthSway == 0 ? seed.depth : seed.depth + emitter.depthSway * sin(seed.phase * 2 + seconds * 0.5 * seed.pace)
             let size = max(0.004, lerp(emitter.size.lowerBound, emitter.size.upperBound, nearness)) * tuning.size
 
             let distance = Double(seed.origin.y) + Double(emitter.rises ? -speed : speed) * time
@@ -114,28 +150,39 @@ nonisolated struct ParticleField: Sendable {
             let y = Float(distance - lap * travel) - margin
             // A new column on every lap, so the pattern does not repeat.
             let column = Double(seed.origin.x) + lap * 0.618_034
-            let x = Float(column - column.rounded(.down)) + emitter.sway * wave
+            var x = padding + Float(column - column.rounded(.down)) * (1 - 2 * padding) + emitter.sway * wave
+            if emitter.drift != 0 {
+                let span = Double(1 + 2 * margin)
+                let offset = Double(seed.origin.x) + time * Double(speed * emitter.drift) / span
+                x = Float((offset - offset.rounded(.down)) * span) - margin + emitter.sway * wave
+            }
 
             let turn = emitter.flip == 0 ? 1 : abs(cos(seed.phase + seconds * emitter.flip * 2 * .pi * seed.pace))
+            let depth = lerp(emitter.depth.lowerBound, emitter.depth.upperBound, nearness)
+            let flutter = emitter.flip > 1 ? 0.18 * wave : 0
             let particle = Particle(
-                center: [x, y],
+                center: [x, y + flutter * 0.18],
                 size: [size * max(emitter.flipFloor, turn), size],
-                rotation: (seed.tilt * emitter.tilt + emitter.spin * seconds * (seed.tilt < 0 ? -1 : 1)) * .pi / 180,
+                rotation: (seed.tilt * emitter.tilt + emitter.spin * seconds * (seed.tilt < 0 ? -1 : 1)) * .pi / 180 + flutter,
+                opacity: emitter.isLight ? 0.66 + 0.34 * sin(seed.phase + seconds * seed.pace * 3) : 1,
                 slice: seed.slice
             )
-            return place(particle, depth: lerp(emitter.depth.lowerBound, emitter.depth.upperBound, nearness))
+            place(particle, depth)
+            if emitter.hasGlow, let glow = slices.last {
+                place(Particle(center: [x, y + size * 0.18], size: .init(repeating: size * 1.2), opacity: 0.42 + 0.1 * wave, light: 1, slice: glow), depth)
+            }
         }
     }
 
-    private func firework(at time: Double, tuning: EffectTuning) -> [PlacedParticle] {
+    private func firework(at time: Double, tuning: EffectTuning, _ place: (Particle) -> Void) {
         let interval = 0.75, life = 2.0
         let period = interval * Double(emitter.count)
-        return (0..<emitter.count).filter { seeds[$0].rank < tuning.amount }.compactMap { index -> PlacedParticle? in
+        for index in seeds.indices where seeds[index].rank < tuning.amount {
             let clock = time - Double(index) * interval
-            guard clock >= 0 else { return nil }
+            guard clock >= 0 else { continue }
             let lap = (clock / period).rounded(.down)
             let age = Float(clock - lap * period)
-            guard age < Float(life) else { return nil }
+            guard age < Float(life) else { continue }
 
             var random = SplitMix(state: emitter.seed &+ UInt64(index) &* 7919 &+ UInt64(lap) &* 104_729)
             let center = SIMD2(Float.random(in: 0.12...0.88, using: &random), .random(in: 0.12...(height * 0.6), using: &random))
@@ -147,47 +194,18 @@ nonisolated struct ParticleField: Sendable {
                 opacity: age < 1.1 ? 1 : max(0, 1 - (age - 1.1) / 0.9),
                 slice: slices[Int.random(in: 0..<slices.count, using: &random)]
             )
-            return place(particle, depth: emitter.depth.lowerBound)
+            place(particle)
         }
     }
 
     /// Moments when fireworks open, for the sound.
-    func bursts(in range: Range<Double>, tuning: EffectTuning) -> [(time: Double, seed: UInt64)] {
+    func bursts(in range: Range<Double>, tuning: EffectTuning, _ visit: (Double, Int) -> Void) {
         let interval = 0.75
         let first = max(0, Int((range.lowerBound / interval).rounded(.up))), end = Int((range.upperBound / interval).rounded(.up))
-        guard first < end else { return [] }
-        return (first..<end).filter { seeds[$0 % emitter.count].rank < tuning.amount }.map { (Double($0) * interval, UInt64($0)) }
-    }
-
-    /// The last sprite of the emitter is the wire, the others are lights.
-    private func garland(at time: Double, tuning: EffectTuning) -> [PlacedParticle] {
-        let strands: [[SIMD2<Float>]] = [
-            [[-0.05, 0.17], [0.27, 0.58], [0.58, 0.16]],
-            [[0.58, 0.16], [0.81, 0.53], [1.07, 0.19]],
-        ]
-        func point(_ strand: [SIMD2<Float>], _ t: Float) -> SIMD2<Float> {
-            let u = 1 - t
-            return u * u * strand[0] + 2 * u * t * strand[1] + t * t * strand[2]
+        guard first < end else { return }
+        for index in first..<end where seeds[index % emitter.count].rank < tuning.amount {
+            visit(Double(index) * interval, index)
         }
-        var result: [PlacedParticle] = []
-        let lights = slices.dropLast()
-        for strand in strands {
-            let steps = 28
-            for step in 0..<steps {
-                let a = point(strand, Float(step) / Float(steps)), b = point(strand, Float(step + 1) / Float(steps))
-                let wire = Particle(center: (a + b) / 2, size: [distance(a, b) * 1.08, 0.005], rotation: atan2(b.y - a.y, b.x - a.x), slice: slices.last!)
-                result.append(place(wire, depth: emitter.depth.lowerBound))
-            }
-            let count = max(1, Int((Float(emitter.count) * tuning.amount).rounded()))
-            for index in 0..<count {
-                let hook = point(strand, (Float(index) + 0.5) / Float(count))
-                let size = emitter.size.upperBound * tuning.size
-                let glow = 0.8 + 0.2 * sin(Float(time.truncatingRemainder(dividingBy: 3600)) * 2.2 + Float(index) * 1.9)
-                let light = Particle(center: hook + [0, size * 0.4], size: .init(repeating: size), opacity: glow, slice: lights[index % lights.count])
-                result.append(place(light, depth: emitter.depth.lowerBound))
-            }
-        }
-        return result
     }
 }
 

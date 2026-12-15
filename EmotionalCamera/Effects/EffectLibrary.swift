@@ -8,7 +8,14 @@
 import Foundation
 
 nonisolated extension Effect {
-    static let library: [Effect] = [glassHearts, foilConfetti, snow, fairyLights, fireworks, fireworkShow, flatHearts]
+    static let library: [Effect] = [
+        glassHearts, foilConfetti, snow, bell, tree, fairyLights, fireworks, fireworkShow,
+        ornaments, icicles, candyCanes, candles, lanterns, shootingStars,
+        flatHearts, paperHearts, roses, candy, teddyBears, pearls,
+        clover, eggs, tulips, sakura, flowers, butterflies, feathers,
+        fireflies, bubbles, seaBubbles, paperPlanes, balloons,
+        leaves, harvest, halloween, coins, medals, stars,
+    ]
 
     private static let glassHearts = Effect(id: "hearts_glass", title: "Glass Hearts", looks: [
         hearts(["heart_glass_front", "heart_glass_side", "heart_iridescent", "heart_pearl", "heart_lilac", "heart_deep"], cover: "heart_glass_front"),
@@ -25,45 +32,80 @@ nonisolated extension Effect {
     }
 
     private static let foilConfetti = Effect(id: "confetti_foil", title: "Champagne Confetti", looks: [
-        confetti(["foil_gold", "foil_silver", "foil_blush", "foil_gold_edge"], ribbons: ["ribbon_gold", "ribbon_blush"], cover: "foil_gold"),
-        confetti(["foil_gold", "foil_gold_edge"], ribbons: ["ribbon_gold"], cover: "ribbon_gold"),
-        confetti(["foil_blush", "foil_silver"], ribbons: ["ribbon_blush"], cover: "foil_blush"),
+        confetti([
+            "foil_gold", "foil_circle_silver", "foil_diamond_blush", "foil_square_gold", "foil_strip_silver",
+            "foil_blush", "foil_circle_gold", "foil_diamond_silver", "foil_square_blush", "foil_strip_gold",
+            "foil_silver", "foil_circle_blush", "foil_diamond_gold", "foil_square_silver", "foil_strip_blush",
+            "foil_gold_edge", "foil_bent_blush", "foil_bent_gold", "foil_heart_blush", "foil_star_silver",
+            "foil_heart_gold", "foil_star_blush", "foil_star_gold",
+        ], ribbons: ["ribbon_gold", "foil_curl_blush", "foil_wave_silver", "foil_serp_gold", "ribbon_blush", "foil_curl_gold"]),
+        confetti([
+            "paper_star_orange", "paper_square_green", "paper_circle_blue", "paper_strip_red", "paper_moon_blue",
+            "paper_triangle_green", "paper_bent_violet", "paper_circle_orange", "paper_strip_blue", "paper_star_violet",
+            "paper_triangle_red", "paper_square_violet",
+        ], ribbons: ["paper_curl_green", "paper_wave_red", "paper_serp_orange", "paper_curl_violet", "paper_wave_blue"]),
+        confetti([
+            "foil_heart_red", "foil_star_gold", "foil_heart_violet", "foil_star_blush", "foil_heart_gold",
+            "foil_star_silver", "foil_heart_blush",
+        ]),
     ])
 
-    private static func confetti(_ foil: [String], ribbons: [String], cover: String) -> Look {
-        Look(cover: cover, emitters: [
-            Emitter(sprites: foil, count: 70, seed: 21, depth: 0.05...0.45, size: 0.025...0.05, speed: 0.18...0.26, sway: 0.04, spin: 120, flip: 0.5, sound: .rustle),
-            Emitter(sprites: ribbons, count: 6, seed: 22, depth: 0.2...0.45, size: 0.1...0.14, speed: 0.15...0.18, sway: 0.04, spin: 24, tilt: 60),
-            Emitter(sprites: foil, count: 26, seed: 23, depth: 0.55...0.85, size: 0.055...0.095, speed: 0.3...0.38, sway: 0.05, spin: 140, flip: 0.5),
-            Emitter(sprites: ribbons, count: 4, seed: 24, depth: 0.6...0.8, size: 0.17...0.22, speed: 0.24...0.28, sway: 0.04, spin: 24, tilt: 60),
-            Emitter(sprites: foil, count: 3, seed: 25, depth: 0.95...1, size: 0.24...0.3, speed: 0.5...0.6, spin: 60, flip: 0.3, blur: 0.05, opacity: 0.9),
-        ])
+    private static func confetti(_ foil: [String], ribbons: [String] = []) -> Look {
+        var emitters = [
+            Emitter(sprites: foil, count: 80, seed: 21, depth: 0.05...0.45, size: 0.031...0.061, speed: 0.18...0.26, sway: 0.04, spin: 120, flip: 0.5, sound: .rustle),
+            Emitter(sprites: foil, count: 32, seed: 23, depth: 0.55...0.85, size: 0.06...0.105, speed: 0.3...0.38, sway: 0.05, spin: 140, flip: 0.5),
+            Emitter(sprites: Array(foil.prefix(3)), count: 3, seed: 25, depth: 0.95...1, size: 0.24...0.3, speed: 0.5...0.6, spin: 60, flip: 0.3, blur: 0.05, opacity: 0.9),
+        ]
+        if !ribbons.isEmpty {
+            emitters.append(Emitter(sprites: ribbons, count: 18, seed: 22, depth: 0.2...0.45, size: 0.1...0.14, speed: 0.15...0.18, sway: 0.04, spin: 24, tilt: 60))
+            emitters.append(Emitter(sprites: ribbons, count: 7, seed: 24, depth: 0.6...0.8, size: 0.15...0.2, speed: 0.24...0.28, sway: 0.04, spin: 24, tilt: 60))
+        }
+        return Look(cover: foil[0], emitters: emitters)
     }
 
     private static let snow = Effect(id: "snow", title: "Snow Globe", looks: [
-        snowfall(["flake_1", "flake_2", "flake_3"], cover: "flake_1"),
-        snowfall(["snow_grain"], cover: "snow_grain"),
-        snowfall(["snow_clump", "snow_grain"], cover: "snow_clump"),
+        snowfall([
+            "flake_fern", "flake_star", "flake_1", "flake_plate", "flake_twelve", "flake_sector", "flake_2",
+            "flake_stellar_plate", "flake_needles", "flake_lace", "flake_triangle", "flake_3", "flake_capped",
+        ]),
+        snowfall(["snow_clump", "snow_grain", "flake_star"]),
+        snowfall(["paper_flake_1", "paper_flake_2", "paper_flake_3"]),
     ])
 
-    private static func snowfall(_ flakes: [String], cover: String) -> Look {
-        Look(cover: cover, emitters: [
-            Emitter(sprites: ["snow_grain"], count: 110, seed: 5, depth: 0.02...0.45, size: 0.008...0.018, speed: 0.09...0.14, sway: 0.02, sound: .glints),
-            Emitter(sprites: flakes, count: 18, seed: 6, depth: 0.2...0.45, size: 0.025...0.045, speed: 0.1...0.13, sway: 0.03, spin: 20),
-            Emitter(sprites: ["snow_grain"], count: 16, seed: 11, depth: 0.55...0.8, size: 0.018...0.026, speed: 0.19...0.24, sway: 0.04),
-            Emitter(sprites: flakes, count: 14, seed: 12, depth: 0.6...0.85, size: 0.045...0.08, speed: 0.18...0.24, sway: 0.04, spin: 26),
-            Emitter(sprites: ["snow_clump"], count: 3, seed: 13, depth: 0.95...1, size: 0.16...0.24, speed: 0.34...0.42, blur: 0.05, opacity: 0.85),
+    private static func snowfall(_ flakes: [String]) -> Look {
+        Look(cover: flakes[0], emitters: [
+            Emitter(sprites: flakes, count: 95, seed: 5, depth: 0.02...0.25, size: 0.012...0.024, speed: 0.09...0.14, sway: 0.02, sound: .glints),
+            Emitter(sprites: flakes, count: 31, seed: 6, depth: 0.25...0.45, size: 0.035...0.06, speed: 0.1...0.13, sway: 0.03, spin: 20),
+            Emitter(sprites: flakes, count: 24, seed: 12, depth: 0.6...0.85, size: 0.046...0.09, speed: 0.18...0.24, sway: 0.04, spin: 26),
+            Emitter(sprites: Array(flakes.prefix(3)), count: 3, seed: 13, depth: 0.95...1, size: 0.16...0.24, speed: 0.34...0.42, blur: 0.05, opacity: 0.85),
         ])
     }
 
-    private static let fairyLights = Effect(id: "fairy_lights", title: "Fairy Lights", looks: [
-        lights(["bulb"], size: 0.085, cover: "bulb"),
-        lights(["bulb", "ornament_gold", "bulb", "ornament_blush"], size: 0.1, cover: "ornament_gold"),
-        lights(["bulb", "sprig_bell"], size: 0.1, cover: "sprig_bell"),
+    static let bell = Effect(id: "bell", title: "Bell", looks: [
+        hanging(.gold, ["bell_gold", "fir_twig", "fir_bow"]),
+        hanging(.silver, ["bell_silver", "bow_blush"]),
+        hanging(.sleigh, ["sleigh_bell"]),
     ])
 
-    private static func lights(_ sprites: [String], size: Float, cover: String) -> Look {
-        Look(cover: cover, emitters: [Emitter(mechanic: .garland, sprites: sprites + ["wire"], count: 11, depth: 0.1...0.1, size: size...size, sound: .glints)])
+    private static func hanging(_ kind: Bell.Kind, _ sprites: [String]) -> Look {
+        Look(cover: sprites[0], emitters: [Emitter(mechanic: .bell(kind), sprites: sprites + ["wire"], depth: 1...1, size: 1...1, isFlat: true)])
+    }
+
+    private static let tree = Effect(id: "tree", title: "Christmas Tree", looks: (1...3).map { index in
+        let tree = "tree_prop_tree_\(index)"
+        let sprites = [tree, "warm_light", "gifts_prop_gift_1", "gifts_prop_gift_2", "gifts_prop_gift_3"]
+        return Look(cover: tree, emitters: [Emitter(mechanic: .tree, sprites: sprites, count: 80, seed: 32, depth: 0.08...0.08, size: 1.18...1.18, sound: .glints)])
+    })
+
+    private static let fairyLights = Effect(id: "fairy_lights", title: "Fairy Lights", looks: [
+        strand(.retro, ["retro_bulb_red", "retro_bulb_yellow", "retro_bulb_green", "retro_bulb_blue", "retro_bulb_pink", "wire"], count: 13, size: 0.12),
+        strand(.flags, ["flag_green", "flag_red", "flag_blue", "flag_gold", "flag_blush", "wire"], count: 7, size: 0.115),
+        strand(.fir, ["fir", "ball_red", "ball_gold", "ball_green", "warm_light", "fir_bow"], count: 7, size: 0.085),
+        strand(.garland, ["bulb", "wire"], count: 11, size: 0.085),
+    ])
+
+    private static func strand(_ mechanic: Emitter.Mechanic, _ sprites: [String], count: Int, size: Float) -> Look {
+        Look(cover: sprites[0], emitters: [Emitter(mechanic: mechanic, sprites: sprites, count: count, depth: 0.1...0.1, size: size...size, sound: .glints)])
     }
 
     private static let fireworks = Effect(id: "fireworks", title: "Midnight Fireworks", looks: [

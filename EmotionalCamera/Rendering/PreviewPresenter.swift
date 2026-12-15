@@ -17,6 +17,7 @@ nonisolated final class PreviewPresenter: @unchecked Sendable {
     private let cache: CVMetalTextureCache
     private let queue = DispatchQueue(label: "camera.preview", qos: .userInteractive)
     private let isFree = DispatchSemaphore(value: 1)
+    private var ready: (any CAMetalDrawable)?
 
     init?(layer: CAMetalLayer, device: any MTLDevice) {
         var cache: CVMetalTextureCache?
@@ -27,14 +28,28 @@ nonisolated final class PreviewPresenter: @unchecked Sendable {
         self.commands = commands
     }
 
+    /// Fetch the next drawable while the camera renders the current one.
+    func takeDrawable() -> (any CAMetalDrawable)? {
+        guard isFree.wait(timeout: .now()) == .success else { return nil }
+        let drawable = ready
+        ready = nil
+        queue.async { [self] in
+            ready = layer.nextDrawable()
+            isFree.signal()
+        }
+        return drawable
+    }
+
     func show(_ frame: CVReadOnlyPixelBuffer) {
         guard isFree.wait(timeout: .now()) == .success else { return }
         queue.async { [self] in
+            let drawable = ready ?? layer.nextDrawable()
+            ready = nil
             var texture: CVMetalTexture?
             frame.withUnsafeBuffer { buffer in
                 _ = CVMetalTextureCacheCreateTextureFromImage(nil, cache, buffer, nil, .bgra8Unorm, CVPixelBufferGetWidth(buffer), CVPixelBufferGetHeight(buffer), 0, &texture)
             }
-            guard let texture, let source = CVMetalTextureGetTexture(texture), let drawable = layer.nextDrawable(),
+            guard let texture, let source = CVMetalTextureGetTexture(texture), let drawable,
                   let buffer = commands.makeCommandBuffer(), let blit = buffer.makeBlitCommandEncoder()
             else {
                 isFree.signal()

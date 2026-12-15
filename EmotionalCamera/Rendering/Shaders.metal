@@ -16,6 +16,7 @@ struct Particle {
     float outset;
     float light;
     uint slice;
+    uint tint;
 };
 
 struct FrameVertex {
@@ -29,6 +30,7 @@ struct SpriteVertex {
     float opacity [[flat]];
     float light [[flat]];
     uint slice [[flat]];
+    float3 tint [[flat]];
 };
 
 constexpr sampler smooth(filter::linear, mip_filter::linear, address::clamp_to_edge);
@@ -95,12 +97,14 @@ vertex SpriteVertex spriteVertex(uint id [[vertex_id]], uint instance [[instance
     out.opacity = particle.opacity;
     out.light = particle.light;
     out.slice = particle.slice;
+    out.tint = float3((particle.tint >> 16) & 255, (particle.tint >> 8) & 255, particle.tint & 255) / 255.0;
     return out;
 }
 
 // Sprites are premultiplied. Zero alpha turns normal blending into added light.
 fragment float4 spriteFragment(SpriteVertex in [[stage_in]], texture2d_array<float> sprites [[texture(0)]]) {
     float4 color = sprites.sample(smooth, in.uv, in.slice) * in.opacity;
+    color.rgb *= in.tint;
     color.a *= 1 - in.light;
     return color;
 }

@@ -24,7 +24,11 @@ nonisolated final class Renderer {
 
     let device: any MTLDevice
     let queue: any MTLCommandQueue
-    private let sprites: SpriteStore
+    let sprites: SpriteStore
+    private let framePass = MTLRenderPassDescriptor()
+    private let maskPass = MTLRenderPassDescriptor()
+    private var particles: [PlacedParticle] = []
+    private var batches = ParticleBatches()
     private let framePipeline: any MTLRenderPipelineState
     private let subjectPipeline: any MTLRenderPipelineState
     private let spritePipeline: any MTLRenderPipelineState
@@ -105,11 +109,17 @@ nonisolated final class Renderer {
     }
 
     func setEmitters(_ emitters: [Emitter]) throws {
-        shows = emitters.compactMap { emitter in
+        try apply(SpriteStore.prepare(emitters, keeping: sprites.slices, device: device))
+    }
+
+    func apply(_ update: SpriteStore.Update) throws {
+        try sprites.apply(update)
+        fields = update.fields
+        shows = fields.compactMap { field in
+            let emitter = field.emitter
             guard case let .show(kinds) = emitter.mechanic else { return nil }
             return (FireworkShow(kinds: kinds, seed: emitter.seed), emitter.depth.lowerBound)
         }
-        fields = try emitters.map { ParticleField($0, slices: try sprites.slices(for: $0.sprites, blur: $0.blur), height: Self.height) }
     }
 
     /// Images are loaded once; moving a layer only changes its placement.
@@ -150,69 +160,77 @@ nonisolated final class Renderer {
     }
 
     func draw(frame: any MTLTexture, mask: (any MTLTexture)?, time: Double, window: Window? = nil,
-              into target: any MTLTexture, using commands: any MTLCommandBuffer) {
-        let particles = fields.flatMap { $0.particles(at: time, tuning: tuning) }
-        let veils = particles.filter(\.isVeil).map(\.particle)
-        let hasLight = !shows.isEmpty || particles.contains { $0.isLight }
-        if veils.isEmpty && !hasLight { isSoftMaskFresh = true } else { updateSoftMask(with: mask, using: commands) }
+              bell: Placement? = nil, slot: Int = 0, into target: any MTLTexture, using commands: any MTLCommandBuffer) {
+        particles.removeAll(keepingCapacity: true)
+        for field in fields { field.append(at: time, tuning: tuning, bell: bell, to: &particles) }
+        batches.prepare(particles, slot: slot, device: device)
+        if batches.veils.isEmpty && batches.glow.isEmpty && shows.isEmpty {
+            isSoftMaskFresh = true
+        } else {
+            updateSoftMask(with: mask, using: commands)
+        }
 
-        let pass = MTLRenderPassDescriptor()
+        let pass = framePass
         pass.colorAttachments[0].texture = target
         pass.colorAttachments[0].loadAction = .dontCare
         pass.colorAttachments[0].storeAction = .store
+        defer { pass.colorAttachments[0].texture = nil }
         guard let encoder = commands.makeRenderCommandEncoder(descriptor: pass) else { return }
         defer { encoder.endEncoding() }
+        var height = Self.height
+        encoder.setVertexBytes(&height, length: MemoryLayout<Float>.size, index: 1)
 
-        var far: [PlacedParticle] = [], near: [PlacedParticle] = [], flat: [Particle] = [], glow: [Particle] = []
-        for placed in particles where !placed.isVeil {
-            if placed.isFlat { flat.append(placed.particle) }
-            else if placed.depth < Emitter.subjectDepth {
-                if placed.isLight { glow.append(placed.particle) } else { far.append(placed) }
-            }
-            else { near.append(placed) }
-        }
-        func sorted(_ particles: [PlacedParticle]) -> [Particle] {
-            particles.enumerated().sorted { ($0.element.depth, $0.offset) < ($1.element.depth, $1.offset) }.map(\.element.particle)
+        func draw(_ range: Range<Int>, _ pipeline: any MTLRenderPipelineState) {
+            guard !range.isEmpty, let buffer = batches.buffers[slot] else { return }
+            encoder.setRenderPipelineState(pipeline)
+            encoder.setFragmentTexture(sprites.texture, index: 0)
+            encoder.setVertexBuffer(buffer, offset: range.lowerBound * MemoryLayout<Particle>.stride, index: 0)
+            encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4, instanceCount: range.count)
         }
 
         encoder.setRenderPipelineState(framePipeline)
         encoder.setFragmentTexture(frame, index: 0)
         encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
 
-        if !veils.isEmpty {
+        if !batches.veils.isEmpty {
             setSoftMask(isActive: true, target: target, on: encoder)
-            draw(veils, pipeline: veilPipeline, with: encoder)
+            draw(batches.veils, veilPipeline)
         }
-        draw(sorted(far), with: encoder)
-        if let mask, !far.isEmpty {
+        draw(batches.far, spritePipeline)
+        if let mask, !batches.far.isEmpty {
             encoder.setRenderPipelineState(subjectPipeline)
             encoder.setFragmentTexture(frame, index: 0)
             encoder.setFragmentTexture(mask, index: 1)
             encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
         }
         // Light is added after the subject: it fades out around it and has no cut edge.
-        setSoftMask(isActive: true, target: target, on: encoder)
-        draw(glow, pipeline: lightPipeline, with: encoder)
+        if !batches.glow.isEmpty {
+            setSoftMask(isActive: true, target: target, on: encoder)
+            draw(batches.glow, lightPipeline)
+        }
         for (show, depth) in shows {
             setSoftMask(isActive: depth + tuning.depth * 0.55 < Emitter.subjectDepth, target: target, on: encoder)
-            draw(show.shells(at: time, tuning: tuning), at: time, with: encoder)
+            encoder.setRenderPipelineState(sparkPipeline)
+            show.forEachShell(at: time, tuning: tuning) { self.draw($0, at: time, with: encoder) }
         }
         if let window {
             var size = SIMD2(window.placement.width, window.placement.width * SelfieWindow.aspect)
             encoder.setRenderPipelineState(windowPipeline)
             encoder.setFragmentTexture(window.picture, index: 0)
             encoder.setFragmentBytes(&size, length: MemoryLayout.size(ofValue: size), index: 0)
-            setInstances([Particle(center: window.placement.center, size: size, rotation: window.placement.rotation)], on: encoder)
+            var particle = Particle(center: window.placement.center, size: size, rotation: window.placement.rotation)
+            encoder.setVertexBytes(&particle, length: MemoryLayout<Particle>.stride, index: 0)
             encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4, instanceCount: 1)
         }
-        draw(sorted(near) + flat, with: encoder)
+        draw(batches.near, spritePipeline)
 
         for layer in overlay {
             guard let texture = overlayTextures[layer.key] else { continue }
             let placement = layer.placement, aspect = Float(texture.height) / Float(texture.width)
             encoder.setRenderPipelineState(overlayPipeline)
             encoder.setFragmentTexture(texture, index: 0)
-            setInstances([Particle(center: placement.center, size: [placement.width, placement.width * aspect], rotation: placement.rotation)], on: encoder)
+            var particle = Particle(center: placement.center, size: [placement.width, placement.width * aspect], rotation: placement.rotation)
+            encoder.setVertexBytes(&particle, length: MemoryLayout<Particle>.stride, index: 0)
             encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4, instanceCount: 1)
         }
     }
@@ -224,20 +242,21 @@ nonisolated final class Renderer {
         encoder.setFragmentBytes(&size, length: MemoryLayout.size(ofValue: size), index: 0)
     }
 
-    private func draw(_ shells: [FireworkShell], at time: Double, with encoder: any MTLRenderCommandEncoder) {
-        guard !shells.isEmpty else { return }
-        encoder.setRenderPipelineState(sparkPipeline)
-        for shell in shells {
-            for (part, count) in ShellUniforms.parts(of: shell, at: time) {
-                var uniforms = ShellUniforms(shell, part: part, time: time, height: Self.height)
-                encoder.setVertexBytes(&uniforms, length: MemoryLayout.size(ofValue: uniforms), index: 0)
-                encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4, instanceCount: count)
-            }
+    private func draw(_ shell: FireworkShell, at time: Double, with encoder: any MTLRenderCommandEncoder) {
+        func draw(_ part: ShellUniforms.Part, _ count: Int) {
+            var uniforms = ShellUniforms(shell, part: part, time: time, height: Self.height)
+            encoder.setVertexBytes(&uniforms, length: MemoryLayout.size(ofValue: uniforms), index: 0)
+            encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4, instanceCount: count)
         }
+        let age = Float(time - shell.launch) - shell.rise
+        if age < 0 { return draw(.rise, 16) }
+        draw(.stars, Int(shell.kind.stars * shell.kind.segments) * (shell.kind.split > 0 ? 4 : 1))
+        if age < 0.22 { draw(.flash, 1) }
+        if shell.kind.shape == .palm, age < 1.4 { draw(.trunk, 26) }
     }
 
     private func updateSoftMask(with mask: (any MTLTexture)?, using commands: any MTLCommandBuffer) {
-        let pass = MTLRenderPassDescriptor()
+        let pass = maskPass
         pass.colorAttachments[0].texture = softMask
         pass.colorAttachments[0].loadAction = isSoftMaskFresh ? .clear : .load
         pass.colorAttachments[0].storeAction = .store
@@ -252,24 +271,50 @@ nonisolated final class Renderer {
         encoder.setFragmentTexture(mask, index: 0)
         encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
     }
+}
 
-    private func draw(_ particles: [Particle], pipeline: (any MTLRenderPipelineState)? = nil, with encoder: any MTLRenderCommandEncoder) {
-        guard !particles.isEmpty else { return }
-        encoder.setRenderPipelineState(pipeline ?? spritePipeline)
-        encoder.setFragmentTexture(sprites.texture, index: 0)
-        setInstances(particles, on: encoder)
-        encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4, instanceCount: particles.count)
+/// A stable counting sort. The camera reuses a slot only after its command buffer completes.
+private nonisolated struct ParticleBatches {
+    private static let middle = 257, flat = 514
+    private var offsets = [Int](repeating: 0, count: flat + 1)
+    private(set) var buffers: [(any MTLBuffer)?] = [nil, nil, nil]
+
+    var veils: Range<Int> { 0..<offsets[0] }
+    var far: Range<Int> { offsets[0]..<offsets[Self.middle - 1] }
+    var glow: Range<Int> { far.upperBound..<offsets[Self.middle] }
+    var near: Range<Int> { glow.upperBound..<offsets[Self.flat] }
+
+    private static func bucket(_ value: PlacedParticle) -> Int {
+        if value.isVeil { return 0 }
+        if value.isFlat { return flat }
+        let depth = Int((value.depth - Emitter.subjectDepth) * 240)
+        if value.depth < Emitter.subjectDepth {
+            return value.isLight ? middle : max(1, middle - 1 + depth)
+        }
+        return min(flat - 1, middle + 1 + depth)
     }
 
-    private func setInstances(_ particles: [Particle], on encoder: any MTLRenderCommandEncoder) {
-        let length = particles.count * MemoryLayout<Particle>.stride
-        if length <= 4096 {
-            encoder.setVertexBytes(particles, length: length, index: 0)
-        } else {
-            encoder.setVertexBuffer(device.makeBuffer(bytes: particles, length: length), offset: 0, index: 0)
+    mutating func prepare(_ values: [PlacedParticle], slot: Int, device: any MTLDevice) {
+        offsets.withUnsafeMutableBufferPointer { $0.update(repeating: 0) }
+        guard !values.isEmpty else { return }
+        let length = MemoryLayout<Particle>.stride * values.count
+        if (buffers[slot]?.length ?? 0) < length {
+            buffers[slot] = device.makeBuffer(length: max(65536, length * 2), options: .storageModeShared)
         }
-        var height = Self.height
-        encoder.setVertexBytes(&height, length: MemoryLayout<Float>.size, index: 1)
+        guard let buffer = buffers[slot] else { return }
+        for value in values { offsets[Self.bucket(value)] += 1 }
+        var start = 0
+        for index in offsets.indices {
+            let count = offsets[index]
+            offsets[index] = start
+            start += count
+        }
+        let particles = buffer.contents().bindMemory(to: Particle.self, capacity: values.count)
+        for value in values {
+            let index = Self.bucket(value)
+            particles[offsets[index]] = value.particle
+            offsets[index] += 1
+        }
     }
 }
 
@@ -294,15 +339,5 @@ private nonisolated struct ShellUniforms {
         (speed, spread, drag, gravity) = (kind.speed, kind.spread, kind.drag, kind.gravity)
         (life, trail, width, split) = (kind.life, kind.trail, kind.width, kind.split)
         (from, to) = ((kind.from.x, kind.from.y, kind.from.z), (kind.to.x, kind.to.y, kind.to.z))
-    }
-
-    /// What is visible at this moment and how many pieces it has.
-    static func parts(of shell: FireworkShell, at time: Double) -> [(Part, Int)] {
-        let age = Float(time - shell.launch) - shell.rise
-        if age < 0 { return [(.rise, 16)] }
-        var parts = [(Part.stars, Int(shell.kind.stars * shell.kind.segments) * (shell.kind.split > 0 ? 4 : 1))]
-        if age < 0.22 { parts.append((.flash, 1)) }
-        if shell.kind.shape == .palm, age < 1.4 { parts.append((.trunk, 26)) }
-        return parts
     }
 }
