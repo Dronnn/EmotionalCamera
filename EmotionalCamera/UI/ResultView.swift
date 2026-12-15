@@ -139,7 +139,7 @@ struct ResultView: View {
             Spacer()
             if !model.isPro {
                 Button { model.showsPro = true } label: {
-                    if let price = model.pro.price { Text("Remove mark · \(price)") } else { Text("Remove mark") }
+                    if let price = model.pro.price { Text("Get Pro · \(price)") } else { Text("Get Pro") }
                 }
                 .buttonStyle(CapsuleGlyphStyle())
                 .accessibilityIdentifier("removeMark")

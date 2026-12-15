@@ -5,6 +5,7 @@
 //  Created by Andrew Maier on 15.12.2026.
 //
 
+import Pictures
 import SwiftUI
 
 struct WhatsNewView: View {
@@ -48,7 +49,7 @@ struct WhatsNewView: View {
     private func row(_ card: NewsCard) -> some View {
         let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout()) : AnyLayout(HStackLayout(spacing: 14))
         return layout {
-            Image(card.picture).resizable().scaledToFit().frame(width: 92, height: 92).accessibilityHidden(true)
+            Image(card.picture, bundle: .pictures).resizable().scaledToFit().frame(width: 92, height: 92).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 5) {
                 Text(card.title).font(.system(size: titleSize, weight: .semibold))
                 Text(card.text).font(.system(size: textSize)).foregroundStyle(Color.ivory.opacity(0.78))

@@ -5,6 +5,7 @@
 //  Created by Andrew Maier on 15.12.2026.
 //
 
+import Pictures
 import UIKit
 
 struct Sticker: Identifiable {
@@ -23,7 +24,7 @@ struct Sticker: Identifiable {
 
     /// The assets are vectors, so the picture stays sharp when the sticker is made larger.
     func image(look: Int) -> CGImage? {
-        guard let picture = UIImage(named: looks[look]) else { return nil }
+        guard let picture = UIImage(named: looks[look], in: .pictures, with: nil) else { return nil }
         let size = CGSize(width: 900, height: 900), format = UIGraphicsImageRendererFormat()
         format.scale = 1
         return UIGraphicsImageRenderer(size: size, format: format).image { _ in picture.draw(in: CGRect(origin: .zero, size: size)) }.cgImage

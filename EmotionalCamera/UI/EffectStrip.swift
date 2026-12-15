@@ -5,6 +5,7 @@
 //  Created by Andrew Maier on 15.12.2026.
 //
 
+import Pictures
 import SwiftUI
 #if !LOCKED_CAPTURE
 import TipKit
@@ -36,17 +37,21 @@ struct EffectStrip: View {
     }
 
     var body: some View {
-        ScrollView(.horizontal) {
-            LazyHStack(spacing: 10) {
-                ForEach(shown) { effect in
-                    tile(effect)
+        HStack(spacing: 8) {
+            ScrollView(.horizontal) {
+                LazyHStack(spacing: 10) {
+                    ForEach(shown) { effect in
+                        tile(effect)
+                    }
                 }
-                moreButton
+                .padding(.leading, 20)
+                .padding(.trailing, 8)
+                .padding(.vertical, 6)
             }
-            .padding(.horizontal, 20)
-            .padding(.vertical, 6)
+            .scrollIndicators(.hidden)
+            // Always in sight: six effects are not all there is.
+            moreButton.padding(.trailing, 14)
         }
-        .scrollIndicators(.hidden)
         #if !LOCKED_CAPTURE
         .popoverTip(model.isRecording || choosing != nil ? nil : LookTip(), arrowEdge: .bottom)
         .tipBackground(Color.ivory)
@@ -119,7 +124,7 @@ struct LookTile: View {
     let side: CGFloat
 
     var body: some View {
-        Image(sprite)
+        Image(sprite, bundle: .pictures)
             .resizable()
             .scaledToFit()
             .padding(side * 0.14)

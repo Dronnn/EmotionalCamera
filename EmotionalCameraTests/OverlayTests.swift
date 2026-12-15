@@ -5,6 +5,7 @@
 //  Created by Andrew Maier on 15.12.2026.
 //
 
+import Pictures
 import simd
 import Testing
 import UIKit
@@ -23,7 +24,7 @@ struct OverlayTests {
         #expect(Set(Sticker.library.map(\.id)).count == Sticker.library.count)
         for sticker in Sticker.library {
             #expect((1...3).contains(sticker.looks.count))
-            for look in sticker.looks { #expect(UIImage(named: look) != nil, "Missing \(look)") }
+            for look in sticker.looks { #expect(UIImage(named: look, in: .pictures, with: nil) != nil, "Missing \(look)") }
         }
     }
 

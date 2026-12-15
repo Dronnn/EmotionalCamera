@@ -53,10 +53,10 @@ extension View {
         overlay(alignment: .topTrailing) {
             if isLocked {
                 Image(systemName: "lock.fill")
-                    .font(.system(size: 9, weight: .bold))
-                    .foregroundStyle(Color.ivory)
-                    .frame(width: 18, height: 18)
-                    .background(Color(white: 0.12), in: .circle)
+                    .font(.system(size: 11, weight: .bold))
+                    .foregroundStyle(Color.midnight)
+                    .frame(width: 22, height: 22)
+                    .background(Color.ivory, in: .circle)
                     .accessibilityHidden(true)
             }
         }

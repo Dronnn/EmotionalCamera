@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import Pictures
 import Testing
 import UIKit
 @testable import EmotionalCamera
@@ -20,7 +21,7 @@ struct EffectLibraryTests {
         #expect(effect.looks.count == (effect.id == "fairy_lights" ? 4 : 3))
         for look in effect.looks {
             for name in look.emitters.flatMap(\.sprites) + [look.cover] {
-                #expect(UIImage(named: name) != nil, "Missing sprite \(name)")
+                #expect(UIImage(named: name, in: .pictures, with: nil) != nil, "Missing sprite \(name)")
             }
         }
     }

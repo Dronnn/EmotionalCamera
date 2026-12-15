@@ -5,6 +5,7 @@
 //  Created by Andrew Maier on 15.12.2026.
 //
 
+import Pictures
 import SwiftUI
 
 /// A picture has one frame and any number of stickers.
@@ -134,7 +135,7 @@ private struct StickerTile: View {
     let isSelected: Bool
 
     var body: some View {
-        Image(sprite)
+        Image(sprite, bundle: .pictures)
             .resizable()
             .scaledToFit()
             .padding(4)
@@ -155,13 +156,13 @@ private struct FrameTile: View {
             .overlay {
                 GeometryReader { proxy in
                     let width = proxy.size.width, height = proxy.size.height
-                    Image("welcome_selfie")
+                    Image("welcome_selfie", bundle: .pictures)
                         .resizable()
                         .scaledToFill()
                         .frame(width: width * look.window.width, height: height * look.window.height)
                         .clipped()
                         .position(x: width * look.window.midX, y: height * look.window.midY)
-                    Image(look.thumbnail).resizable().frame(width: width, height: height)
+                    Image(look.thumbnail, bundle: .pictures).resizable().frame(width: width, height: height)
                 }
             }
             .padding(3)

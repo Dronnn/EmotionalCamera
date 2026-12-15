@@ -5,6 +5,7 @@
 //  Created by Andrew Maier on 15.12.2026.
 //
 
+import Pictures
 import StoreKit
 import SwiftUI
 
@@ -19,7 +20,7 @@ struct ProView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
-                Image("welcome_selfie")
+                Image("welcome_selfie", bundle: .pictures)
                     .resizable()
                     .scaledToFill()
                     .frame(height: 430, alignment: .top)

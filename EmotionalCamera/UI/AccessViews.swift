@@ -6,6 +6,7 @@
 //
 
 import CoreGraphics
+import Pictures
 import SwiftUI
 import UIKit
 
@@ -91,7 +92,7 @@ struct WelcomeView: View {
     }
 
     private func card(_ name: String, width: CGFloat, height: CGFloat) -> some View {
-        Image(name)
+        Image(name, bundle: .pictures)
             .resizable()
             .scaledToFill()
             .frame(width: width, height: height)
@@ -100,7 +101,7 @@ struct WelcomeView: View {
     }
 
     private func sprite(_ name: String, _ size: CGFloat, x: CGFloat, y: CGFloat, angle: Double) -> some View {
-        Image(name).resizable().scaledToFit().frame(width: size, height: size).rotationEffect(.degrees(angle)).offset(x: x, y: y)
+        Image(name, bundle: .pictures).resizable().scaledToFit().frame(width: size, height: size).rotationEffect(.degrees(angle)).offset(x: x, y: y)
     }
 
     private func reason(_ title: LocalizedStringResource, _ text: LocalizedStringResource, icon: String) -> some View {

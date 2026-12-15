@@ -7,6 +7,7 @@
 
 import CoreGraphics
 import Foundation
+import Pictures
 import SwiftUI
 
 struct OnboardingView: View {
@@ -82,7 +83,7 @@ struct OnboardingView: View {
     private func picture(_ index: Int) -> some View {
         GeometryReader { proxy in
             let size = proxy.size
-            Image(index == 2 ? "welcome_dog" : "welcome_selfie")
+            Image(index == 2 ? "welcome_dog" : "welcome_selfie", bundle: .pictures)
                 .resizable()
                 .scaledToFill()
                 .frame(width: size.width, height: size.height)
@@ -127,15 +128,15 @@ struct OnboardingView: View {
 
     private var decorations: some View {
         ZStack {
-            Image("welcome_selfie").resizable().scaledToFill()
+            Image("welcome_selfie", bundle: .pictures).resizable().scaledToFill()
                 .frame(width: 104, height: 140)
                 .clipShape(.rect(cornerRadius: 16))
                 .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(Color.ivory, lineWidth: 4) }
                 .rotationEffect(.degrees(-9))
                 .offset(x: -109, y: -126)
-            Image("sticker_red_heart_1").resizable().scaledToFit().frame(width: 78).rotationEffect(.degrees(12)).offset(x: 131, y: -87)
-            Image("sticker_gold_star_1").resizable().scaledToFit().frame(width: 64).offset(x: -139, y: 52)
-            Image("sticker_ribbon_bow_1").resizable().scaledToFit().frame(width: 84).rotationEffect(.degrees(16)).offset(x: 121, y: 87)
+            Image("sticker_red_heart_1", bundle: .pictures).resizable().scaledToFit().frame(width: 78).rotationEffect(.degrees(12)).offset(x: 131, y: -87)
+            Image("sticker_gold_star_1", bundle: .pictures).resizable().scaledToFit().frame(width: 64).offset(x: -139, y: 52)
+            Image("sticker_ribbon_bow_1", bundle: .pictures).resizable().scaledToFit().frame(width: 84).rotationEffect(.degrees(16)).offset(x: 121, y: 87)
             Text("Miss you!").font(.system(size: 46, weight: .bold)).foregroundStyle(.white).offset(y: 167)
         }
         .shadow(color: .black.opacity(0.55), radius: 5, y: 3)

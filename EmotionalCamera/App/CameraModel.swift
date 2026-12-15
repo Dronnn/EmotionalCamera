@@ -599,6 +599,12 @@ final class CameraModel {
         stopsWhenPrepared = false
         await loading?.value
         await loadingFrame?.value
+        // Something paid may have been turned on meanwhile.
+        guard !usesPaid else {
+            isPreparing = false
+            asksToTurnOffPaid = true
+            return
+        }
         do {
             #if LOCKED_CAPTURE
             let folder = session.sessionContentURL

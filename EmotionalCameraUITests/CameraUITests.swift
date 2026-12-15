@@ -246,9 +246,9 @@ final class CameraUITests: XCTestCase {
     /// Tiles outside the screen may not exist yet.
     @MainActor
     private func scrollEffects(to tile: XCUIElement) {
-        let row = app.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.92))
+        let row = app.coordinate(withNormalizedOffset: CGVector(dx: 0.72, dy: 0.92))
         for _ in 0..<15 where !tile.exists || !app.frame.contains(tile.frame) {
-            row.press(forDuration: 0.02, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.15, dy: 0.92)))
+            row.press(forDuration: 0.02, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.08, dy: 0.92)))
         }
     }
 

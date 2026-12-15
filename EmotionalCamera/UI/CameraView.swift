@@ -288,15 +288,17 @@ private struct TuningPanel: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            row("Amount", value: $tuning.amount, in: EffectTuning.amounts, low: "circle", high: "circle.grid.3x3")
-            row("Size", value: $tuning.size, in: EffectTuning.sizes, low: "minus", high: "plus")
-            row("Depth", value: $tuning.depth, in: EffectTuning.depths, low: "person.fill", high: "person")
-            row("Sound", value: $tuning.sound, in: EffectTuning.sounds, low: "speaker.slash", high: "speaker.wave.2")
+            row("Amount", value: $tuning.amount, in: EffectTuning.amounts, low: icon("circle"), high: icon("circle.grid.3x3"))
+            row("Size", value: $tuning.size, in: EffectTuning.sizes, low: icon("minus"), high: icon("plus"))
+            row("Depth", value: $tuning.depth, in: EffectTuning.depths, low: Text("In front"), high: Text("Behind"))
+            row("Sound", value: $tuning.sound, in: EffectTuning.sounds, low: icon("speaker.slash"), high: icon("speaker.wave.2"))
         }
         .padding(.horizontal, 24)
     }
 
-    private func row(_ title: LocalizedStringResource, value: Binding<Float>, in range: ClosedRange<Float>, low: String, high: String) -> some View {
+    private func icon(_ name: String) -> Text { Text(Image(systemName: name)) }
+
+    private func row(_ title: LocalizedStringResource, value: Binding<Float>, in range: ClosedRange<Float>, low: Text, high: Text) -> some View {
         HStack(spacing: 12) {
             Text(title)
                 .font(.system(size: 13, weight: .medium))
@@ -305,9 +307,9 @@ private struct TuningPanel: View {
             Slider(value: value, in: range) {
                 Text(title)
             } minimumValueLabel: {
-                Image(systemName: low)
+                low
             } maximumValueLabel: {
-                Image(systemName: high)
+                high
             }
             .font(.system(size: 13))
             .tint(.blush)

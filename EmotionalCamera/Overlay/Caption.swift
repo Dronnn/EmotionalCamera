@@ -5,6 +5,7 @@
 //  Created by Andrew Maier on 15.12.2026.
 //
 
+import Pictures
 import UIKit
 
 struct Caption: Equatable {
@@ -98,7 +99,7 @@ nonisolated struct CaptionFont: Identifiable, Equatable, Sendable {
 
     /// Free fonts with Cyrillic letters that come with the app.
     private static let registered: Void = {
-        for url in Bundle.main.urls(forResourcesWithExtension: "ttf", subdirectory: nil) ?? [] {
+        for url in Bundle.pictures.urls(forResourcesWithExtension: "ttf", subdirectory: nil) ?? [] {
             CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
         }
     }()
