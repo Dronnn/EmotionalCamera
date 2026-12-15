@@ -92,11 +92,6 @@ actor CameraEngine {
     // MARK: - Setup
 
     func attach(_ layer: sending CAMetalLayer) {
-        layer.device = renderer.device
-        layer.pixelFormat = .bgra8Unorm
-        layer.colorspace = CGColorSpace(name: CGColorSpace.sRGB)
-        layer.framebufferOnly = false
-        layer.drawableSize = CGSize(width: Renderer.width, height: Renderer.heightInPixels)
         preview = PreviewPresenter(layer: layer, device: renderer.device)
     }
 
