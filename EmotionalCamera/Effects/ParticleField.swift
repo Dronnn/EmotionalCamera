@@ -13,7 +13,8 @@ nonisolated struct Particle: Sendable {
     var size: SIMD2<Float>
     var rotation: Float = 0
     var opacity: Float = 1
-    var blur: Float = 0
+    /// The quad is larger than the sprite: its texture has a transparent border.
+    var outset: Float = 1
     var light: Float = 0
     var slice: UInt32 = 0
 }
@@ -89,6 +90,7 @@ nonisolated struct ParticleField: Sendable {
         var particle = particle
         particle.opacity *= emitter.opacity
         particle.light = emitter.isLight ? 1 : 0
+        particle.outset = SpriteStore.outset(blur: emitter.blur)
         return PlacedParticle(particle: particle, depth: depth, isFlat: emitter.isFlat)
     }
 
@@ -116,7 +118,6 @@ nonisolated struct ParticleField: Sendable {
                 center: [x, y],
                 size: [size * max(emitter.flipFloor, turn), size],
                 rotation: (seed.tilt * emitter.tilt + emitter.spin * seconds * (seed.tilt < 0 ? -1 : 1)) * .pi / 180,
-                blur: emitter.blur,
                 slice: seed.slice
             )
             return place(particle, depth: lerp(emitter.depth.lowerBound, emitter.depth.upperBound, nearness))

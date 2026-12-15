@@ -83,6 +83,20 @@ struct RendererTests {
         #expect(!renderer.needsSubject)
     }
 
+    /// A sprite at the lens must fade out smoothly: no blocks and no cut edges.
+    @Test func blurredSpritesHaveNoHardEdges() throws {
+        var emitter = heart(depth: 1)
+        emitter.blur = 0.05
+        let pixel = try render([emitter])
+        let row = (0..<270).map { Int(pixel((Double($0) + 0.5) / 270, 0.5).red) }
+        let steps = zip(row, row.dropFirst()).map { abs($0 - $1) }
+        #expect(row[135] > 200)
+        #expect(steps.max()! < 20)
+        let sharp = try render([heart(depth: 1)])
+        let sharpRow = (0..<270).map { Int(sharp((Double($0) + 0.5) / 270, 0.5).red) }
+        #expect(zip(sharpRow, sharpRow.dropFirst()).map { abs($0 - $1) }.max()! > 60)
+    }
+
     @Test func unknownSpriteIsAnError() throws {
         let renderer = try Renderer()
         #expect(throws: RendererError.self) {

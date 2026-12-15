@@ -80,7 +80,7 @@ nonisolated final class Renderer {
     }
 
     func setEmitters(_ emitters: [Emitter]) throws {
-        fields = try emitters.map { ParticleField($0, slices: try sprites.slices(for: $0.sprites), height: Self.height) }
+        fields = try emitters.map { ParticleField($0, slices: try sprites.slices(for: $0.sprites, blur: $0.blur), height: Self.height) }
     }
 
     /// The texture shares memory with the pixel buffer. Keep the returned object until the GPU is done.

@@ -55,6 +55,7 @@ nonisolated struct Emitter: Sendable {
     /// Narrowest width while flipping.
     var flipFloor: Float = 0.2
     var tilt: Float = 180
+    /// Softness of sprites close to the lens, as a share of their size. 0.05 is a strong blur.
     var blur: Float = 0
     var opacity: Float = 1
     var isLight = false

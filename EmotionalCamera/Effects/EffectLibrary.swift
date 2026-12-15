@@ -20,7 +20,7 @@ nonisolated extension Effect {
         let far = Emitter(sprites: sprites, count: 30, seed: 7, depth: 0.05...0.4, size: 0.045...0.09, speed: 0.09...0.14, sway: 0.03, spin: 14, flip: 0.08, flipFloor: 0.55, tilt: 25)
         let middle = Emitter(sprites: sprites, count: 6, seed: 8, depth: 0.4...0.6, depthSway: 0.6, size: 0.09...0.13, speed: 0.14...0.17, sway: 0.05, spin: 14, flip: 0.08, flipFloor: 0.55, tilt: 25)
         let near = Emitter(sprites: sprites, count: 10, seed: 9, depth: 0.6...0.8, size: 0.1...0.16, speed: 0.2...0.26, sway: 0.04, spin: 18, flip: 0.08, flipFloor: 0.55, tilt: 25)
-        let lens = Emitter(sprites: sprites, count: 2, seed: 10, depth: 0.95...1, size: 0.36...0.44, speed: 0.32...0.36, sway: 0.03, spin: 10, tilt: 20, blur: 4.5, opacity: 0.92)
+        let lens = Emitter(sprites: sprites, count: 2, seed: 10, depth: 0.95...1, size: 0.36...0.44, speed: 0.32...0.36, sway: 0.03, spin: 10, tilt: 20, blur: 0.05, opacity: 0.92)
         return Look(cover: cover, emitters: [far, middle, near, lens])
     }
 
@@ -36,7 +36,7 @@ nonisolated extension Effect {
             Emitter(sprites: ribbons, count: 6, seed: 22, depth: 0.2...0.45, size: 0.1...0.14, speed: 0.15...0.18, sway: 0.04, spin: 24, tilt: 60),
             Emitter(sprites: foil, count: 26, seed: 23, depth: 0.55...0.85, size: 0.055...0.095, speed: 0.3...0.38, sway: 0.05, spin: 140, flip: 0.5),
             Emitter(sprites: ribbons, count: 4, seed: 24, depth: 0.6...0.8, size: 0.17...0.22, speed: 0.24...0.28, sway: 0.04, spin: 24, tilt: 60),
-            Emitter(sprites: foil, count: 3, seed: 25, depth: 0.95...1, size: 0.24...0.3, speed: 0.5...0.6, spin: 60, flip: 0.3, blur: 4.5, opacity: 0.9),
+            Emitter(sprites: foil, count: 3, seed: 25, depth: 0.95...1, size: 0.24...0.3, speed: 0.5...0.6, spin: 60, flip: 0.3, blur: 0.05, opacity: 0.9),
         ])
     }
 
@@ -52,7 +52,7 @@ nonisolated extension Effect {
             Emitter(sprites: flakes, count: 18, seed: 6, depth: 0.2...0.45, size: 0.025...0.045, speed: 0.1...0.13, sway: 0.03, spin: 20),
             Emitter(sprites: ["snow_grain"], count: 16, seed: 11, depth: 0.55...0.8, size: 0.018...0.026, speed: 0.19...0.24, sway: 0.04),
             Emitter(sprites: flakes, count: 14, seed: 12, depth: 0.6...0.85, size: 0.045...0.08, speed: 0.18...0.24, sway: 0.04, spin: 26),
-            Emitter(sprites: ["snow_clump"], count: 3, seed: 13, depth: 0.95...1, size: 0.16...0.24, speed: 0.34...0.42, blur: 4.5, opacity: 0.85),
+            Emitter(sprites: ["snow_clump"], count: 3, seed: 13, depth: 0.95...1, size: 0.16...0.24, speed: 0.34...0.42, blur: 0.05, opacity: 0.85),
         ])
     }
 
