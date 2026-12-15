@@ -46,6 +46,19 @@ struct PlacementTests {
         #expect(placement.contains(point, aspect: 0.3))
     }
 
+    /// A new window keeps a gap to the edges of the screen. Afterwards it may be moved anywhere.
+    @Test(arguments: [CGSize(width: 375, height: 812), CGSize(width: 402, height: 874), CGSize(width: 440, height: 956)])
+    func newWindowHasAMargin(size: CGSize) {
+        let geometry = FrameGeometry(size: size), start = SelfieWindow.start
+        let half = SIMD2(start.width, start.width * SelfieWindow.aspect) / 2
+        let topLeft = geometry.screen(start.center - half), bottomRight = geometry.screen(start.center + half)
+        #expect(topLeft.x >= 16)
+        #expect(bottomRight.x <= size.width - 16)
+        // Below the buttons at the top, above the shutter.
+        #expect(topLeft.y >= 120)
+        #expect(bottomRight.y <= size.height - 260)
+    }
+
     @Test(arguments: [CGSize(width: 402, height: 874), CGSize(width: 375, height: 667)])
     func screenAndFramePointsMatch(size: CGSize) {
         let geometry = FrameGeometry(size: size)

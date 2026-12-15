@@ -37,6 +37,6 @@ nonisolated struct Placement: Equatable, Sendable {
 nonisolated enum SelfieWindow {
     /// Height divided by width.
     static let aspect: Float = 4.0 / 3
-    static let start = Placement(center: [0.74, 0.46], width: 0.36)
+    static let start = Placement(center: [0.7, 0.48], width: 0.32)
     static let widths: ClosedRange<Float> = 0.15...1.2
 }

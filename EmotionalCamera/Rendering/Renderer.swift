@@ -5,6 +5,7 @@
 //  Created by Andrew Maier on 15.12.2026.
 //
 
+import CoreGraphics
 import CoreVideo
 import Metal
 
@@ -32,6 +33,8 @@ nonisolated final class Renderer {
     private let textureCache: CVMetalTextureCache
     private var fields: [ParticleField] = []
 
+    private var overlay: [OverlayLayer] = []
+    private var overlayTextures: [OverlayLayer.Key: any MTLTexture] = [:]
     var tuning = EffectTuning()
 
     /// Far sprites need a subject mask.
@@ -45,11 +48,6 @@ nonisolated final class Renderer {
     struct Window {
         var picture: any MTLTexture
         var placement: Placement
-    }
-
-    struct OverlayItem {
-        var texture: any MTLTexture
-        var placement: Particle
     }
 
     init() throws {
@@ -88,6 +86,33 @@ nonisolated final class Renderer {
         fields = try emitters.map { ParticleField($0, slices: try sprites.slices(for: $0.sprites, blur: $0.blur), height: Self.height) }
     }
 
+    /// Images are loaded once; moving a layer only changes its placement.
+    func setOverlay(_ layers: [OverlayLayer]) {
+        overlay = layers
+        let keys = Set(layers.map(\.key))
+        overlayTextures = overlayTextures.filter { keys.contains($0.key) }
+        for layer in layers where overlayTextures[layer.key] == nil {
+            overlayTextures[layer.key] = try? makeTexture(from: layer.image)
+        }
+    }
+
+    private func makeTexture(from image: CGImage) throws -> (any MTLTexture)? {
+        let descriptor = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: image.width, height: image.height, mipmapped: true)
+        descriptor.usage = .shaderRead
+        guard let texture = device.makeTexture(descriptor: descriptor), let commands = queue.makeCommandBuffer() else { return nil }
+        try withPixels(width: image.width, height: image.height) { context in
+            context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+        } use: { bytes, bytesPerRow in
+            texture.replace(region: MTLRegionMake2D(0, 0, image.width, image.height), mipmapLevel: 0, withBytes: bytes, bytesPerRow: bytesPerRow)
+        }
+        if texture.mipmapLevelCount > 1, let encoder = commands.makeBlitCommandEncoder() {
+            encoder.generateMipmaps(for: texture)
+            encoder.endEncoding()
+        }
+        commands.commit()
+        return texture
+    }
+
     /// The texture shares memory with the pixel buffer. Keep the returned object until the GPU is done.
     func texture(from buffer: borrowing some CVPixelBufferRepresentable & ~Copyable) -> CVMetalTexture? {
         var texture: CVMetalTexture?
@@ -98,7 +123,7 @@ nonisolated final class Renderer {
         return texture
     }
 
-    func draw(frame: any MTLTexture, mask: (any MTLTexture)?, time: Double, window: Window? = nil, overlay: [OverlayItem] = [],
+    func draw(frame: any MTLTexture, mask: (any MTLTexture)?, time: Double, window: Window? = nil,
               into target: any MTLTexture, using commands: any MTLCommandBuffer) {
         let pass = MTLRenderPassDescriptor()
         pass.colorAttachments[0].texture = target
@@ -138,10 +163,12 @@ nonisolated final class Renderer {
         }
         draw(sorted(near) + flat, with: encoder)
 
-        for item in overlay {
+        for layer in overlay {
+            guard let texture = overlayTextures[layer.key] else { continue }
+            let placement = layer.placement, aspect = Float(texture.height) / Float(texture.width)
             encoder.setRenderPipelineState(overlayPipeline)
-            encoder.setFragmentTexture(item.texture, index: 0)
-            setInstances([item.placement], on: encoder)
+            encoder.setFragmentTexture(texture, index: 0)
+            setInstances([Particle(center: placement.center, size: [placement.width, placement.width * aspect], rotation: placement.rotation)], on: encoder)
             encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4, instanceCount: 1)
         }
     }

@@ -36,6 +36,16 @@ final class CameraUITests: XCTestCase {
         XCTAssertTrue(element.wait(for: \.isSelected, toEqual: selected, timeout: 5), line: line)
     }
 
+    /// A tap on a sheet that is still sliding in is lost.
+    @MainActor
+    private func waitUntilStill(_ element: XCUIElement) {
+        var last = CGRect.null
+        for _ in 0..<20 where element.frame != last {
+            last = element.frame
+            RunLoop.current.run(until: .now + 0.2)
+        }
+    }
+
     @MainActor
     func testLongPressOffersThreeLooks() {
         let hearts = app.buttons["Glass Hearts"]
@@ -103,8 +113,39 @@ final class CameraUITests: XCTestCase {
         window.rotate(0.6, withVelocity: 1)
         XCTAssertGreaterThan(window.frame.width, scaled.width * 1.05, "The tilted window needs a wider box")
 
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.lifetime = .keepAlways
+        add(shot)
         app.buttons["Close second camera"].tap()
         XCTAssertTrue(window.waitForNonExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testStickerAndCaptionInOneFrame() {
+        app.buttons["Stickers"].tap()
+        let heart = app.buttons["Heart"]
+        XCTAssertTrue(heart.waitForExistence(timeout: 5))
+        waitUntilStill(heart)
+        heart.tap()
+        expect(heart, selected: true)
+        app.buttons["Done"].tap()
+
+        app.buttons["Text"].tap()
+        XCTAssertTrue(app.buttons["Gold"].waitForExistence(timeout: 5))
+        app.typeText("Hello")
+        app.buttons["Gold"].tap()
+        app.buttons["Done"].tap()
+
+        let layers = app.descendants(matching: .any).matching(identifier: "layer")
+        XCTAssertTrue(layers.element(boundBy: 1).waitForExistence(timeout: 5))
+        XCTAssertEqual(layers.count, 2)
+
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.lifetime = .keepAlways
+        add(shot)
+        app.buttons["Remove"].tap()
+        XCTAssertTrue(layers.element(boundBy: 1).waitForNonExistence(timeout: 5))
+        XCTAssertEqual(layers.count, 1)
     }
 
     @MainActor

@@ -90,6 +90,10 @@ actor CameraEngine {
         renderer.tuning = tuning
     }
 
+    func setOverlay(_ layers: [OverlayLayer]) {
+        renderer.setOverlay(layers)
+    }
+
     func setWindow(_ placement: Placement) {
         if window != nil { window = placement }
     }

@@ -11,6 +11,14 @@ struct CameraView: View {
     @Bindable var model: CameraModel
     @Environment(\.scenePhase) private var scenePhase
     @State private var isAdjusting = false
+    @State private var isChoosingSticker = false
+    @State private var editing: Editing?
+
+    private struct Editing: Identifiable {
+        let id = UUID()
+        let caption: Caption
+        let isNew: Bool
+    }
 
     var body: some View {
         ZStack {
@@ -19,9 +27,12 @@ struct CameraView: View {
                 CameraPreview(engine: engine)
                     .ignoresSafeArea()
                     .accessibilityHidden(true)
-                GestureLayer(begin: model.beginMoving, change: model.move, end: model.endMoving, tap: { _ in })
-                    .ignoresSafeArea()
-                    .overlay { windowHandle }
+                GestureLayer(begin: model.beginMoving, change: model.move, end: model.endMoving, tap: { point in
+                    if !model.isRecording, let caption = model.tap(at: point) { editing = Editing(caption: caption, isNew: false) }
+                })
+                .ignoresSafeArea()
+                LayerFrames(model: model)
+                    .opacity(model.isCameraVisible ? 1 : 0)
             }
             switch model.phase {
             case .starting, .saving:
@@ -36,6 +47,15 @@ struct CameraView: View {
                 ContentUnavailableView("The camera is unavailable", systemImage: "video.slash")
             }
         }
+        .overlay {
+            if let editing {
+                CaptionEditor(caption: editing.caption) { caption in
+                    model.set(caption, isNew: editing.isNew)
+                    self.editing = nil
+                }
+            }
+        }
+        .sheet(isPresented: $isChoosingSticker) { StickerTray(model: model) }
         .statusBarHidden(model.isRecording)
         .onChange(of: scenePhase, initial: true) { _, phase in
             Task {
@@ -57,7 +77,15 @@ struct CameraView: View {
             }
             Spacer()
             HStack {
-                Color.clear.frame(width: 44, height: 44)
+                HStack(spacing: 4) {
+                    Button("Stickers", systemImage: "face.smiling") { isChoosingSticker = true }
+                    Button("Text", systemImage: "textformat") { editing = Editing(caption: Caption(), isNew: true) }
+                }
+                .labelStyle(.iconOnly)
+                .buttonStyle(GlyphButtonStyle())
+                .frame(width: 92)
+                .opacity(model.isRecording ? 0 : 1)
+                .disabled(model.isRecording)
                 Spacer()
                 ShutterButton(isRecording: model.isRecording) {
                     Task { await model.startRecording() }
@@ -70,8 +98,9 @@ struct CameraView: View {
                     .buttonStyle(GlyphButtonStyle())
                     .opacity(model.isRecording ? 0 : 1)
                     .disabled(model.isRecording)
+                    .frame(width: 92, alignment: .trailing)
             }
-            .padding(.horizontal, 26)
+            .padding(.horizontal, 22)
 
             Group {
                 if isAdjusting {
@@ -92,24 +121,6 @@ struct CameraView: View {
         }
         .animation(.easeOut(duration: 0.16), value: model.isRecording)
         .animation(.easeOut(duration: 0.16), value: isAdjusting)
-    }
-
-    /// The window is part of the picture; this gives it a place for VoiceOver.
-    @ViewBuilder private var windowHandle: some View {
-        if model.isWindowOn {
-            GeometryReader { proxy in
-                let geometry = FrameGeometry(size: proxy.size), width = CGFloat(model.window.width) * geometry.scale
-                Color.clear
-                    .frame(width: width, height: width * CGFloat(SelfieWindow.aspect))
-                    .rotationEffect(.radians(Double(model.window.rotation)))
-                    .position(geometry.screen(model.window.center))
-                    .accessibilityElement()
-                    .accessibilityLabel(Text("Second camera"))
-                    .accessibilityIdentifier("selfieWindow")
-            }
-            .ignoresSafeArea()
-            .allowsHitTesting(false)
-        }
     }
 
     private var topBar: some View {
