@@ -15,6 +15,8 @@ final class CameraUITests: XCTestCase {
     override func setUp() async throws {
         continueAfterFailure = false
         app = XCUIApplication()
+        app.launchEnvironment["SKIP_INTRO"] = "1"
+        app.launchEnvironment["DISABLE_TIPS"] = "1"
         app.launch()
         XCTAssertTrue(app.buttons["Record"].waitForExistence(timeout: 20))
     }
@@ -110,6 +112,46 @@ final class CameraUITests: XCTestCase {
         keepScreenshot("export")
         app.buttons.matching(identifier: "Share").allElementsBoundByIndex.last { $0.isHittable }?.tap()
         XCTAssertTrue(app.otherElements["ActivityListView"].waitForExistence(timeout: 30))
+    }
+
+    @MainActor
+    private func launch(previous: String) {
+        app.terminate()
+        app.launchEnvironment.removeValue(forKey: "SKIP_INTRO")
+        app.launchEnvironment["SIMULATED_VERSION"] = previous
+        app.launch()
+    }
+
+    @MainActor
+    func testOnboardingLeadsToTheCamera() {
+        launch(previous: "")
+        for title in ["Effects all around you", "Tap to turn on, hold to choose", "Make it yours"] {
+            XCTAssertTrue(app.staticTexts[title].waitForExistence(timeout: 10))
+            app.buttons["Next"].tap()
+        }
+        XCTAssertTrue(app.staticTexts["Send a feeling"].waitForExistence(timeout: 5))
+        app.buttons["Continue"].tap()
+        XCTAssertTrue(app.buttons["Record"].waitForExistence(timeout: 10))
+    }
+
+    @MainActor
+    func testSkipGoesToTheAccessPage() {
+        launch(previous: "")
+        XCTAssertTrue(app.buttons["Skip"].waitForExistence(timeout: 10))
+        app.buttons["Skip"].tap()
+        XCTAssertTrue(app.staticTexts["Send a feeling"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Continue"].exists)
+    }
+
+    @MainActor
+    func testNewsCardTurnsOnSnow() {
+        launch(previous: "0.9")
+        XCTAssertTrue(app.staticTexts["What’s new"].waitForExistence(timeout: 10))
+        let snow = app.buttons["Real snowflakes"]
+        waitUntilStill(snow)
+        snow.tap()
+        XCTAssertTrue(app.staticTexts["What’s new"].waitForNonExistence(timeout: 5))
+        expect(app.buttons["Snow Globe"], selected: true)
     }
 
     @MainActor

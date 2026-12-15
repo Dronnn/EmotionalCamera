@@ -6,6 +6,13 @@
 //
 
 import AVFoundation
+import CoreGraphics
+import Foundation
+#if LOCKED_CAPTURE
+import LockedCameraCapture
+#else
+import TipKit
+#endif
 import Observation
 import Photos
 import UIKit
@@ -13,8 +20,10 @@ import UIKit
 @Observable
 final class CameraModel {
     enum Phase: Equatable {
+        #if !LOCKED_CAPTURE
         /// The first launch: explains why the camera and the microphone are needed.
         case welcome
+        #endif
         case starting
         case ready
         case recording(since: Date)
@@ -50,10 +59,22 @@ final class CameraModel {
         case item(OverlayItem.ID)
     }
 
-    let engine: CameraEngine?
+    let engine = try? CameraEngine()
+
+    #if LOCKED_CAPTURE
+    let session: LockedCameraCaptureSession
+
+    init(session: LockedCameraCaptureSession) {
+        self.session = session
+        if engine == nil { phase = .failed }
+    }
+    #else
+    let launch = Launch.current()
+    /// A control can open the camera while a previous video is still on screen.
+    private var previousResults: [URL] = []
 
     init() {
-        engine = try? CameraEngine()
+        if launch.isFirst { phase = .welcome }
         if engine == nil { phase = .failed }
         #if targetEnvironment(simulator)
         let names = ProcessInfo.processInfo.environment["SIMULATED_EFFECTS"]?.split(separator: ",") ?? []
@@ -61,6 +82,7 @@ final class CameraModel {
         isWindowOn = names.contains("window")
         #endif
     }
+    #endif
 
     var isRecording: Bool {
         if case .recording = phase { true } else { false }
@@ -70,48 +92,52 @@ final class CameraModel {
 
     // MARK: - Camera
 
-    /// The system asks only after the person has read why.
     func welcomeOrStart() async {
-        #if targetEnvironment(simulator)
-        if let state = ProcessInfo.processInfo.environment["SIMULATED_ACCESS"], phase == .starting {
-            if state == "unknown" { phase = .welcome; return }
+        guard phase == .starting || phase == .ready || phase == .denied else { return }
+        #if targetEnvironment(simulator) && !LOCKED_CAPTURE
+        if let state = ProcessInfo.processInfo.environment["SIMULATED_ACCESS"] {
+            if state == "unknown", phase == .starting { phase = .welcome; return }
             if state == "denied" { phase = .denied; return }
         }
-        #else
+        #elseif !LOCKED_CAPTURE
         if AVCaptureDevice.authorizationStatus(for: .video) == .notDetermined {
             phase = .welcome
             return
         }
         #endif
-        if phase != .welcome, phase != .denied || canStart { await start() }
-    }
-
-    private var canStart: Bool {
-        #if targetEnvironment(simulator)
-        false
-        #else
-        AVCaptureDevice.authorizationStatus(for: .video) == .authorized
-        #endif
+        await start()
     }
 
     func start() async {
-        guard let engine else { return }
+        guard let engine, !isRecording, phase != .saving else { return }
         // The camera rests while a result is played.
-        if case .result = phase { return }
-        #if !targetEnvironment(simulator)
+        let previous = phase
+        if case .result = previous { return }
+        #if targetEnvironment(simulator)
+        hasMicrophone = ProcessInfo.processInfo.environment["SIMULATED_ACCESS"] != "silent"
+        #elseif LOCKED_CAPTURE
+        guard AVCaptureDevice.authorizationStatus(for: .video) == .authorized else {
+            phase = .denied
+            return
+        }
+        hasMicrophone = AVCaptureDevice.authorizationStatus(for: .audio) == .authorized
+        #else
         guard await AVCaptureDevice.requestAccess(for: .video) else {
             phase = .denied
             return
         }
         hasMicrophone = await AVCaptureDevice.requestAccess(for: .audio)
-        #else
-        hasMicrophone = ProcessInfo.processInfo.environment["SIMULATED_ACCESS"] != "silent"
         #endif
+        guard phase == previous else { return }
         do {
-            try await engine.start(position, window: isWindowOn ? window : nil, withMicrophone: hasMicrophone)
-            if [.welcome, .starting, .denied].contains(phase) { phase = .ready }
+            let camera = position
+            try await engine.start(camera, window: isWindowOn ? window : nil, withMicrophone: hasMicrophone)
+            guard phase == previous else { return }
+            phase = .ready
+            // A control may have chosen the other camera during startup.
+            if previous == .starting, camera != position { await start() }
         } catch {
-            phase = .failed
+            if phase == previous { phase = .failed }
         }
     }
 
@@ -120,10 +146,26 @@ final class CameraModel {
         await engine?.stop()
     }
 
+    func openCamera(selfie: Bool) async {
+        let requested: AVCaptureDevice.Position = selfie ? .front : .back
+        guard !isRecording, phase != .saving else { return }
+        #if !LOCKED_CAPTURE
+        if case let .result(url) = phase {
+            previousResults.append(url)
+            position = requested
+            phase = .starting
+            await start()
+            return
+        }
+        #endif
+        guard position != requested else { return }
+        position = requested
+        if phase == .ready { await start() }
+    }
+
     func flip() async {
         guard phase == .ready else { return }
-        position = position == .front ? .back : .front
-        await start()
+        await openCamera(selfie: position != .front)
     }
 
     func toggleWindow() async {
@@ -261,6 +303,13 @@ final class CameraModel {
 
     // MARK: - Effects
 
+    #if !LOCKED_CAPTURE
+    func turnOn(_ id: String) {
+        guard let effect = Effect.library.first(where: { $0.id == id }), look(of: effect) == nil else { return }
+        choose(0, of: effect)
+    }
+    #endif
+
     func look(of effect: Effect) -> Int? {
         active.first { $0.effect.id == effect.id }?.look
     }
@@ -280,6 +329,9 @@ final class CameraModel {
             active[index].look = look
         } else {
             active.append((effect, look))
+            #if !LOCKED_CAPTURE
+            LookTip.turnedOn.sendDonation()
+            #endif
         }
         applyEffects()
     }
@@ -289,13 +341,45 @@ final class CameraModel {
         Task { try? await engine?.setEffects(emitters) }
     }
 
+    // MARK: - Camera controls
+
+    var context: CameraIntent.AppContext {
+        CameraIntent.AppContext(selfie: position == .front, looks: active.map { .init(id: $0.effect.id, index: $0.look) },
+                                amount: tuning.amount, size: tuning.size, depth: tuning.depth, sound: tuning.sound)
+    }
+
+    /// A later version may have different effects and looks.
+    func restore(_ context: CameraIntent.AppContext) {
+        guard !isRecording, phase != .saving else { return }
+        position = context.selfie ? .front : .back
+        var restored = EffectTuning()
+        if let amount = context.amount, EffectTuning.amounts.contains(amount) { restored.amount = amount }
+        if let size = context.size, EffectTuning.sizes.contains(size) { restored.size = size }
+        if let depth = context.depth, EffectTuning.depths.contains(depth) { restored.depth = depth }
+        if let sound = context.sound, EffectTuning.sounds.contains(sound) { restored.sound = sound }
+        if tuning != restored { tuning = restored }
+        guard self.context.looks != context.looks else { return }
+        var seen = Set<String>()
+        active = context.looks.compactMap { look in
+            guard let effect = Effect.library.first(where: { $0.id == look.id }),
+                  effect.looks.indices.contains(look.index), seen.insert(look.id).inserted else { return nil }
+            return (effect, look.index)
+        }
+        applyEffects()
+    }
+
     // MARK: - Recording
 
     func startRecording() async {
         guard let engine, phase == .ready else { return }
         phase = .recording(since: .now)
         do {
-            try await engine.startRecording(withSound: isSoundOn && hasMicrophone)
+            #if LOCKED_CAPTURE
+            let folder = session.sessionContentURL
+            #else
+            let folder = URL.temporaryDirectory
+            #endif
+            try await engine.startRecording(in: folder, withSound: isSoundOn && hasMicrophone)
         } catch {
             phase = .ready
         }
@@ -307,15 +391,46 @@ final class CameraModel {
         do {
             let url = try await engine.finishRecording()
             await engine.stop()
+            #if LOCKED_CAPTURE
+            savedToPhotos = await saveToPhotos(url) == .saved
+            if savedToPhotos {
+                let saved = url.deletingPathExtension().appendingPathExtension("saved.mp4")
+                do {
+                    try FileManager.default.moveItem(at: url, to: saved)
+                    phase = .result(saved)
+                    return
+                } catch {
+                    // Keep the original when the file cannot be renamed.
+                }
+            }
+            #endif
             phase = .result(url)
         } catch {
             phase = .ready
         }
     }
 
+    #if LOCKED_CAPTURE
+    private(set) var savedToPhotos = false
+    #else
+    func showResult(_ url: URL) async {
+        if case let .result(previous) = phase, previous != url { previousResults.append(previous) }
+        phase = .result(url)
+        await engine?.stop()
+    }
+    #endif
+
     func discardResult() async {
         guard case let .result(url) = phase else { return }
+        #if LOCKED_CAPTURE
+        if savedToPhotos { try? FileManager.default.removeItem(at: url) }
+        #else
         try? FileManager.default.removeItem(at: url)
+        if let previous = previousResults.popLast() {
+            phase = .result(previous)
+            return
+        }
+        #endif
         phase = .starting
         await start()
     }
@@ -325,7 +440,11 @@ final class CameraModel {
     }
 
     func saveToPhotos(_ url: URL) async -> Saving {
+        #if LOCKED_CAPTURE
+        guard PHPhotoLibrary.authorizationStatus(for: .addOnly) == .authorized else { return .noAccess }
+        #else
         guard await PHPhotoLibrary.requestAuthorization(for: .addOnly) == .authorized else { return .noAccess }
+        #endif
         do {
             try await PHPhotoLibrary.shared().performChanges { @Sendable in
                 _ = PHAssetChangeRequest.creationRequestForAssetFromVideo(atFileURL: url)

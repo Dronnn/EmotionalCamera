@@ -381,13 +381,13 @@ actor CameraEngine {
 
     // MARK: - Recording
 
-    func startRecording(withSound: Bool) throws {
+    func startRecording(in folder: URL, withSound: Bool) throws {
         guard recording == nil else { return }
         // Frames from before the touch are not part of the video.
         renderWaiting(leaving: 0)
         lost = (0, 0)
         maskAge = (0, 0, 0)
-        let url = URL.temporaryDirectory.appending(path: "\(UUID().uuidString).mp4")
+        let url = folder.appending(path: "\(UUID().uuidString).mp4")
         recordsMicrophone = withSound && session.outputs.contains(audioOutput)
         mixesEffects = !recordsMicrophone || !SoundSession.microphoneHearsEffects
         soundEnd = nil

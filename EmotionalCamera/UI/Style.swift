@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-extension Color {
+nonisolated extension Color {
     static let ivory = Color(red: 1, green: 0.957, blue: 0.894)
     static let blush = Color(red: 0.91, green: 0.651, blue: 0.71)
     static let capture = Color(red: 1, green: 0.286, blue: 0.247)

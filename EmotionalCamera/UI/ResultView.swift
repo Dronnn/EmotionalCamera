@@ -36,6 +36,7 @@ struct ResultView: View {
     init(model: CameraModel, url: URL, area: PictureArea) {
         self.model = model
         self.area = area
+        _isSaved = State(initialValue: url.lastPathComponent.hasSuffix(".saved.mp4"))
         _export = State(initialValue: ExportModel(source: url))
     }
 
@@ -245,23 +246,4 @@ private struct ShareSheet: UIViewControllerRepresentable {
     }
 
     func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
-}
-
-struct PlayerView: UIViewRepresentable {
-    let player: AVPlayer
-
-    func makeUIView(context: Context) -> LayerView {
-        let view = LayerView()
-        view.backgroundColor = .black
-        let layer = view.layer as! AVPlayerLayer
-        layer.player = player
-        layer.videoGravity = .resizeAspectFill
-        return view
-    }
-
-    func updateUIView(_ view: LayerView, context: Context) {}
-
-    final class LayerView: UIView {
-        override class var layerClass: AnyClass { AVPlayerLayer.self }
-    }
 }

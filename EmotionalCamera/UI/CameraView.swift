@@ -5,6 +5,10 @@
 //  Created by Andrew Maier on 15.12.2026.
 //
 
+import AppIntents
+import AVKit
+import Combine
+import Foundation
 import SwiftUI
 
 struct CameraView: View {
@@ -13,6 +17,13 @@ struct CameraView: View {
     @State private var isAdjusting = false
     @State private var isChoosingSticker = false
     @State private var editing: Editing?
+    #if !targetEnvironment(simulator)
+    @State private var contextUpdate: Task<Void, Never>?
+    #endif
+    #if !LOCKED_CAPTURE
+    @State private var showsNews = false
+    @State private var checkedNews = false
+    #endif
 
     private struct Editing: Identifiable {
         let id = UUID()
@@ -37,15 +48,64 @@ struct CameraView: View {
         }
         .sheet(isPresented: $isChoosingSticker) { StickerTray(model: model) }
         .statusBarHidden(model.isRecording)
+        #if !LOCKED_CAPTURE
+        .onChange(of: model.phase) { _, phase in
+            guard phase == .ready else {
+                showsNews = false
+                return
+            }
+            guard !checkedNews else { return }
+            checkedNews = true
+            showsNews = !model.launch.news.isEmpty
+            model.launch.remember()
+        }
+        .sheet(isPresented: $showsNews) {
+            WhatsNewView(launch: model.launch, choose: model.turnOn)
+        }
+        #endif
+        .onCameraCaptureEvent(isEnabled: canRecord) { event in
+            guard event.phase == .ended else { return }
+            Task {
+                if model.isRecording { await model.stopRecording() } else { await model.startRecording() }
+            }
+        }
+        #if !targetEnvironment(simulator)
+        .onReceive(NotificationCenter.default.publisher(for: CameraIntent.requested)) { request in
+            guard let selfie = request.object as? Bool else { return }
+            Task { await model.openCamera(selfie: selfie) }
+        }
+        .onChange(of: model.context) { old, context in
+            contextUpdate?.cancel()
+            contextUpdate = Task {
+                // A drag on a slider only needs one update.
+                if old.selfie == context.selfie, old.looks == context.looks {
+                    try? await Task.sleep(for: .milliseconds(150))
+                }
+                guard !Task.isCancelled else { return }
+                try? await CameraIntent.updateAppContext(context)
+            }
+        }
+        #endif
         .onChange(of: scenePhase, initial: true) { _, phase in
             Task {
                 switch phase {
-                case .active: await model.welcomeOrStart()
+                case .active:
+                    #if !targetEnvironment(simulator)
+                    if let context = try? await CameraIntent.appContext { model.restore(context) }
+                    #endif
+                    await model.welcomeOrStart()
                 case .background: await model.suspend()
                 default: break
                 }
             }
         }
+    }
+
+    private var canRecord: Bool {
+        #if !LOCKED_CAPTURE
+        if showsNews { return false }
+        #endif
+        return model.isCameraVisible && editing == nil && !isChoosingSticker
     }
 
     private func content(in area: PictureArea) -> some View {
@@ -67,16 +127,31 @@ struct CameraView: View {
                 .ignoresSafeArea()
             }
             switch model.phase {
+            #if !LOCKED_CAPTURE
             case .welcome:
-                WelcomeView { Task { await model.start() } }
+                if model.launch.isFirst {
+                    OnboardingView { Task { await model.start() } }
+                        .onAppear { model.launch.remember() }
+                } else {
+                    WelcomeView { Task { await model.start() } }
+                }
+            #endif
             case .starting, .saving:
                 ProgressView().tint(.ivory)
             case .ready, .recording:
                 controls(in: area).opacity(editing == nil ? 1 : 0)
             case let .result(url):
-                ResultView(model: model, url: url, area: area)
+                #if LOCKED_CAPTURE
+                LockedResultView(model: model, url: url, area: area)
+                #else
+                ResultView(model: model, url: url, area: area).id(url)
+                #endif
             case .denied:
+                #if LOCKED_CAPTURE
+                UnlockCameraView(session: model.session)
+                #else
                 CameraOffView()
+                #endif
             case .failed:
                 ContentUnavailableView("The camera is unavailable", systemImage: "video.slash")
             }
@@ -256,6 +331,8 @@ private struct ShutterButton: View {
     }
 }
 
+#if !LOCKED_CAPTURE
 #Preview {
     CameraView(model: CameraModel())
 }
+#endif

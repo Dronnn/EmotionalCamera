@@ -5,7 +5,11 @@
 //  Created by Andrew Maier on 15.12.2026.
 //
 
+import CoreGraphics
 import SwiftUI
+import UIKit
+
+#if !LOCKED_CAPTURE
 
 private struct NightBackground: View {
     var body: some View {
@@ -18,18 +22,28 @@ private struct NightBackground: View {
 struct WelcomeView: View {
     let start: () -> Void
 
+    @ScaledMetric(relativeTo: .largeTitle) private var titleSize = 34
+    @ScaledMetric private var textSize = 17
+
     var body: some View {
-        VStack(spacing: 0) {
-            ViewThatFits(in: .vertical) {
-                pictures.frame(height: 330)
-                pictures.scaleEffect(0.7).frame(height: 231)
-                pictures.scaleEffect(0.5).frame(height: 165)
+        GeometryReader { proxy in
+            ScrollView {
+                content(height: proxy.size.height)
             }
+            .scrollBounceBehavior(.basedOnSize)
+        }
+        .background { NightBackground() }
+    }
+
+    private func content(height: CGFloat) -> some View {
+        let scale = min(1, max(0.45, (height - 456) / 330))
+        return VStack(spacing: 0) {
+            pictures.scaleEffect(scale).frame(height: 330 * scale)
             Spacer(minLength: 12)
             VStack(spacing: 8) {
-                Text("Send a feeling").font(.system(size: 34, weight: .bold))
+                Text("Send a feeling").font(.system(size: titleSize, weight: .bold))
                 Text("Short video messages with hearts, snow and confetti around you.")
-                    .font(.system(size: 17))
+                    .font(.system(size: textSize))
                     .foregroundStyle(Color.ivory.opacity(0.75))
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: 270)
@@ -39,18 +53,20 @@ struct WelcomeView: View {
                 reason("Microphone", "To record your voice with the video", icon: "mic")
             }
             .padding(.top, 30)
+            PageDots(page: 3).padding(.top, 18)
             Button("Continue", action: start)
                 .buttonStyle(WideButtonStyle(isMain: true))
-                .padding(.top, 34)
+                .padding(.top, 18)
             Text("Videos stay on your iPhone until you share them.")
-                .font(.system(size: 13))
+                .font(.footnote)
                 .foregroundStyle(Color.ivory.opacity(0.6))
                 .padding(.top, 18)
                 .padding(.bottom, 24)
         }
         .foregroundStyle(Color.ivory)
         .padding(.horizontal, 24)
-        .background { NightBackground() }
+        .multilineTextAlignment(.center)
+        .frame(minHeight: height)
     }
 
     private var pictures: some View {
@@ -91,9 +107,10 @@ struct WelcomeView: View {
                 .frame(width: 44, height: 44)
                 .background(Color.blush.opacity(0.2), in: .circle)
             VStack(alignment: .leading, spacing: 3) {
-                Text(title).font(.system(size: 16, weight: .semibold))
-                Text(text).font(.system(size: 14)).foregroundStyle(Color.ivory.opacity(0.7))
+                Text(title).font(.callout.weight(.semibold))
+                Text(text).font(.subheadline).foregroundStyle(Color.ivory.opacity(0.7))
             }
+            .multilineTextAlignment(.leading)
             Spacer(minLength: 0)
         }
         .padding(.horizontal, 14)
@@ -131,6 +148,11 @@ struct CameraOffView: View {
     }
 }
 
+private func openSettings() {
+    if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+}
+#endif
+
 /// Recording works without the microphone, so this is only a note.
 struct SilentNote: View {
     var body: some View {
@@ -141,6 +163,7 @@ struct SilentNote: View {
                 Text("Microphone is off in Settings").font(.system(size: 13)).foregroundStyle(Color.ivory.opacity(0.7))
             }
             Spacer(minLength: 0)
+            #if !LOCKED_CAPTURE
             Button("Settings", action: openSettings)
                 .font(.system(size: 14, weight: .semibold))
                 .foregroundStyle(Color.midnight)
@@ -148,14 +171,11 @@ struct SilentNote: View {
                 .frame(height: 34)
                 .background(Color.blush, in: .capsule)
                 .frame(minHeight: 44)
+            #endif
         }
         .foregroundStyle(Color.ivory)
         .padding(.horizontal, 16)
         .frame(height: 64)
         .background(Color.midnight.opacity(0.9), in: .rect(cornerRadius: 20))
     }
-}
-
-private func openSettings() {
-    UIApplication.shared.open(URL(string: UIApplication.openSettingsURLString)!)
 }

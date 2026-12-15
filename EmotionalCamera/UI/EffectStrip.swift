@@ -6,6 +6,20 @@
 //
 
 import SwiftUI
+#if !LOCKED_CAPTURE
+import TipKit
+
+nonisolated struct LookTip: Tip {
+    static let turnedOn = Event(id: "turnedOnEffect", donationLimit: .init(maximumCount: 2))
+
+    var title: Text { Text("Hold an effect").foregroundStyle(Color.midnight) }
+    var message: Text? { Text("Choose another look: gold, bright paper or hearts.").foregroundStyle(Color.midnight) }
+
+    var rules: [Rule] {
+        #Rule(Self.turnedOn) { $0.donations.count >= 2 }
+    }
+}
+#endif
 
 /// Effects in one row. Tap: a random look, tap again: off, long press: choose a look.
 struct EffectStrip: View {
@@ -23,6 +37,13 @@ struct EffectStrip: View {
             .padding(.vertical, 6)
         }
         .scrollIndicators(.hidden)
+        #if !LOCKED_CAPTURE
+        .popoverTip(model.isRecording || choosing != nil ? nil : LookTip(), arrowEdge: .bottom)
+        .tipBackground(Color.ivory)
+        .onChange(of: choosing?.id) { _, id in
+            if id != nil { LookTip().invalidate(reason: .actionPerformed) }
+        }
+        #endif
     }
 
     private func tile(_ effect: Effect) -> some View {
