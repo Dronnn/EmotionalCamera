@@ -34,6 +34,8 @@ struct CaptionEditor: View {
                         Text("Your text").font(Font(caption.font.uiFont(size: 42))).foregroundStyle(Color.ivory.opacity(0.35)).allowsHitTesting(false).accessibilityHidden(true)
                     }
                 }
+                // A long text takes the free room and scrolls, the buttons stay where they are.
+                .layoutPriority(1)
             Spacer()
             ScrollView(.horizontal) {
                 HStack(spacing: 10) {
@@ -90,10 +92,8 @@ private struct CaptionField: UIViewRepresentable {
     @Binding var caption: Caption
 
     func makeUIView(context: Context) -> UITextView {
-        let view = UITextView()
+        let view = TextView()
         view.backgroundColor = .clear
-        view.isScrollEnabled = false
-        view.clipsToBounds = false
         view.tintColor = UIColor(Color.blush)
         view.autocorrectionType = .no
         view.delegate = context.coordinator
@@ -115,10 +115,21 @@ private struct CaptionField: UIViewRepresentable {
 
     func sizeThatFits(_ proposal: ProposedViewSize, uiView: UITextView, context: Context) -> CGSize? {
         let width = proposal.width ?? 320
-        return CGSize(width: width, height: uiView.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude)).height)
+        let height = uiView.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude)).height
+        return CGSize(width: width, height: min(height, proposal.height ?? height))
     }
 
     func makeCoordinator() -> Coordinator { Coordinator(caption: $caption) }
+
+    /// Curls and shadows may reach beyond the edges until the text is so long that it scrolls.
+    private final class TextView: UITextView {
+        override func layoutSubviews() {
+            super.layoutSubviews()
+            let scrolls = contentSize.height > bounds.height + 1
+            if clipsToBounds != scrolls { clipsToBounds = scrolls }
+            if !scrolls, contentOffset != .zero { contentOffset = .zero }
+        }
+    }
 
     final class Coordinator: NSObject, UITextViewDelegate {
         var caption: Binding<Caption>

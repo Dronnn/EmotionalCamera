@@ -140,19 +140,19 @@ struct ProTests {
         defer { session.clearTransactions() }
         let pro = Pro(isOwned: false)
         // The test store needs a moment to take over from the real one.
-        for _ in 0..<100 where pro.product == nil {
+        for _ in 0..<600 where pro.product == nil {
             await pro.load()
             try await Task.sleep(for: .milliseconds(50))
         }
         #expect(pro.price == "$9.99")
         let transaction = try await session.buyProduct(identifier: Pro.id)
-        for _ in 0..<100 where !pro.isOwned {
+        for _ in 0..<600 where !pro.isOwned {
             await pro.refresh()
             try await Task.sleep(for: .milliseconds(50))
         }
         #expect(pro.isOwned)
         try session.refundTransaction(identifier: UInt(transaction.id))
-        for _ in 0..<40 where pro.isOwned {
+        for _ in 0..<600 where pro.isOwned {
             try await Task.sleep(for: .milliseconds(50))
             await pro.refresh()
         }

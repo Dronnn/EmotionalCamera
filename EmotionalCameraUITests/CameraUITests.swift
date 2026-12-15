@@ -354,6 +354,20 @@ final class CameraUITests: XCTestCase {
     }
 
     @MainActor
+    func testLongCaptionKeepsTheButtons() {
+        XCTAssertTrue(app.buttons["Text"].waitForExistence(timeout: 10))
+        app.buttons["Text"].tap()
+        if app.buttons["Continue"].waitForExistence(timeout: 1) { app.buttons["Continue"].tap() }
+        app.typeText("Happy birthday to you and to everybody who came to our big party today, we love you all very much")
+        sleep(1)
+        keepScreenshot("longcaption")
+        let done = app.buttons["Done"]
+        XCTAssertTrue(app.frame.contains(done.frame) && done.isHittable)
+        done.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["layer"].firstMatch.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
     func testFreeVersionLocksEffectsAndMarksTheVideo() {
         app.terminate()
         app.launchEnvironment.removeValue(forKey: "SIMULATED_PRO")

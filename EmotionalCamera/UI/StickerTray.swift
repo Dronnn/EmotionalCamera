@@ -26,9 +26,9 @@ struct StickerTray: View {
                 .padding(3)
                 .background(Color.ivory.opacity(0.12), in: .capsule)
                 Spacer()
-                Button("Done") { dismiss() }
+                Button { dismiss() } label: { Text("Done").padding(.horizontal, 14) }
                     .buttonStyle(WideButtonStyle(isMain: false, height: 40))
-                    .frame(width: 70)
+                    .fixedSize()
             }
             .padding(.horizontal, 14)
             .padding(.top, 22)
@@ -59,7 +59,8 @@ struct StickerTray: View {
             Text(title)
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(selected ? Color.midnight : .ivory)
-                .frame(width: 88, height: 34)
+                .padding(.horizontal, 12)
+                .frame(minWidth: 88, minHeight: 34)
                 .background(selected ? Color.blush : .clear, in: .capsule)
                 .contentShape(.capsule)
         }

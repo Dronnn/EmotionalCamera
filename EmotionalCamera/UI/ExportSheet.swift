@@ -21,9 +21,9 @@ struct ExportSheet: View {
                     Text("Export settings").font(.system(size: 17, weight: .semibold))
                     HStack {
                         Spacer()
-                        Button("Done") { dismiss() }
+                        Button { dismiss() } label: { Text("Done").padding(.horizontal, 14) }
                             .buttonStyle(WideButtonStyle(isMain: false, height: 40))
-                            .frame(width: 70)
+                            .fixedSize()
                     }
                 }
                 TrimStrip(export: export)
