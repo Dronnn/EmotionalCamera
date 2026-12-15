@@ -17,6 +17,8 @@ final class ExportModel {
     /// These settings keep the recorded file as it is.
     private var original = ExportSettings()
     var resolutions: [Resolution] { Resolution.allCases.filter { $0.rawValue <= original.resolution.rawValue } }
+    /// A finger is on a handle: the player waits until it is lifted.
+    var isTrimming = false
     /// From 0 to 1 while a copy is being written.
     private(set) var progress: Double?
     private var copy: (settings: ExportSettings, isMarked: Bool, url: URL)?

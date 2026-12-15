@@ -55,7 +55,10 @@ struct CameraView: View {
             Button("Turn off") { model.turnOffPaid() }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("Effects, frames and fonts with a lock can be tried, but not recorded in the free version.")
+            Text("Everything with a lock can be tried, but not recorded in the free version.")
+        }
+        .alert("The video is not saved", isPresented: $model.lostRecording) {} message: {
+            Text("Check the free space on your iPhone and try again.")
         }
         #if !LOCKED_CAPTURE
         .sheet(isPresented: $model.showsPro) { ProView(pro: model.pro) }
@@ -101,7 +104,12 @@ struct CameraView: View {
                 switch phase {
                 case .active:
                     #if !targetEnvironment(simulator)
-                    if let context = try? await CameraIntent.appContext { model.restore(context) }
+                    let context = try? await CameraIntent.appContext
+                    if let context { model.restore(context) }
+                    #if !LOCKED_CAPTURE
+                    // The camera on the Lock Screen knows about Pro only from here.
+                    if context != model.context { try? await CameraIntent.updateAppContext(model.context) }
+                    #endif
                     #endif
                     await model.welcomeOrStart()
                 case .background: await model.suspend()
@@ -351,7 +359,7 @@ private struct ShutterButton: View {
                     if isRecording { stop() } else { start() }
                 }
                 .onEnded { _ in
-                    if isRecording, let pressed, pressed.timeIntervalSinceNow < -0.4 { stop() }
+                    if let pressed, pressed.timeIntervalSinceNow < -0.4 { stop() }
                     pressed = nil
                 }
         )

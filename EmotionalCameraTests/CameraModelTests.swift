@@ -94,6 +94,34 @@ struct CameraModelTests {
         await model.discardResult()
     }
 
+    /// A heavy frame is still loading when the finger leaves the button.
+    @Test func stopDuringPreparationEndsTheRecording() async throws {
+        await model.start()
+        model.toggle(PictureFrame.library[0])
+        let start = Task { await model.startRecording() }
+        await Task.yield()
+        #expect(!model.isRecording, "The time starts with the first frame, not with the touch")
+        await model.stopRecording()
+        await start.value
+        #expect(!model.isRecording)
+        #expect(!model.lostRecording)
+        await model.discardResult()
+    }
+
+    @Test func recordingWaitsForTheCameraChange() async {
+        await model.start()
+        let change = Task { await model.flip() }
+        await Task.yield()
+        await model.startRecording()
+        #expect(!model.isRecording)
+        await change.value
+        #expect(model.position == .back)
+        await model.startRecording()
+        #expect(model.isRecording)
+        await model.stopRecording()
+        await model.discardResult()
+    }
+
     @Test func recordsInUltraHD() async throws {
         defer { UserDefaults.standard.removeObject(forKey: "records4K") }
         await model.start()

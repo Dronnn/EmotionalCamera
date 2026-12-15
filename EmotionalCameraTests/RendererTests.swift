@@ -168,4 +168,15 @@ struct RendererTests {
             try renderer.setEmitters([Emitter(sprites: ["no_such_sprite"], depth: 0...0, size: 1...1)])
         }
     }
+
+    @Test func treesAreLoadedOnce() throws {
+        let effect = try #require(Effect.library.first { $0.id == "tree" })
+        let renderer = try Renderer(), emitters = effect.looks[0].emitters
+        try renderer.setEmitters(emitters)
+        let first = try #require(renderer.tree?.texture)
+        try renderer.setEmitters(emitters + [Emitter(sprites: ["flat_heart_red"], depth: 0...0, size: 1...1)])
+        #expect(renderer.tree?.texture === first)
+        try renderer.setEmitters([])
+        #expect(renderer.tree == nil)
+    }
 }

@@ -33,7 +33,7 @@ struct ProView: View {
                     VStack(alignment: .leading, spacing: 12) {
                         line("No watermark")
                         line("Every effect, now and later")
-                        line("Every frame and font")
+                        line("Every sticker, frame and font")
                         line("Record and save in 4K")
                     }
                     VStack(spacing: 10) {
@@ -60,6 +60,12 @@ struct ProView: View {
                             .foregroundStyle(Color.blush)
                             .frame(minHeight: 44)
                             .disabled(isBusy)
+                        HStack(spacing: 20) {
+                            Link("Privacy Policy", destination: .privacyPolicy)
+                            Link("Support", destination: .support)
+                        }
+                        .foregroundStyle(Color.ivory.opacity(0.7))
+                        .frame(minHeight: 44)
                     }
                     .font(.system(size: 13))
                 }

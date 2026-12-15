@@ -101,6 +101,7 @@ struct StickerTray: View {
     private func tile(_ sticker: Sticker) -> some View {
         let look = model.look(of: sticker)
         return StickerTile(sprite: sticker.looks[look ?? 0], isSelected: look != nil)
+            .locked(!model.isPro && !sticker.isFree)
             .onTapGesture { model.toggle(sticker) }
             .onLongPressGesture { if sticker.looks.count > 1 { choosing = sticker } }
             .popover(isPresented: Binding { choosing?.id == sticker.id } set: { if !$0 { choosing = nil } }) {

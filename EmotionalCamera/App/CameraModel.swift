@@ -63,6 +63,11 @@ final class CameraModel {
     /// The last picture. It hides the cameras while they change.
     private(set) var cover: CGImage?
     private var isSwitching = false
+    /// Between the touch and the first recorded frame: effects and frames may still be loading.
+    private var isPreparing = false
+    private var stopsWhenPrepared = false
+    /// The writer stopped, usually because the storage is full.
+    var lostRecording = false
     private var wantsUltraHD = UserDefaults.standard.bool(forKey: "records4K")
     var canRecordUltraHD: Bool { !isWindowOn && CameraEngine.supportsUltraHD(position) }
     var resolution: Resolution { isPro && wantsUltraHD && canRecordUltraHD ? .ultraHD : .fullHD }
@@ -232,7 +237,7 @@ final class CameraModel {
             change()
             return
         }
-        guard !isSwitching else { return }
+        guard !isSwitching, !isPreparing else { return }
         isSwitching = true
         defer { isSwitching = false }
         let still = await engine?.still()
@@ -393,15 +398,14 @@ final class CameraModel {
         let image = caption.image()
         if isNew {
             if let image { add(.text(caption), image: image, width: min(0.8, Float(image.width) / 1500)) }
-        } else if image != nil, let index = items.firstIndex(where: { $0.id == selection }) {
-            update(index, with: caption)
+        } else if let image, let index = items.firstIndex(where: { $0.id == selection }) {
+            update(index, with: caption, image: image)
         } else {
             removeSelected()
         }
     }
 
-    private func update(_ index: Int, with caption: Caption) {
-        guard let image = caption.image() else { return }
+    private func update(_ index: Int, with caption: Caption, image: CGImage) {
         items[index].placement.width *= Float(image.width) / Float(items[index].image.width)
         items[index].content = .text(caption)
         items[index].image = image
@@ -563,46 +567,57 @@ final class CameraModel {
         items.indices.filter { if case let .text(caption) = items[$0].content { !caption.font.isFree } else { false } }
     }
 
+    private var paidStickers: [Sticker] {
+        Sticker.library.filter { !$0.isFree && look(of: $0) != nil }
+    }
+
     /// Everything can be tried on the camera, but not recorded.
     var usesPaid: Bool {
-        !isPro && (active.contains { !$0.effect.isFree } || frame != nil || !paidCaptions.isEmpty)
+        !isPro && (active.contains { !$0.effect.isFree } || frame != nil || !paidCaptions.isEmpty || !paidStickers.isEmpty)
     }
 
     func turnOffPaid() {
         for (effect, _) in active where !effect.isFree { toggle(effect) }
         setFrame(nil)
+        paidStickers.forEach(toggle)
         for index in paidCaptions {
             guard case var .text(caption) = items[index].content else { continue }
             caption.font = CaptionFont.library[0]
-            update(index, with: caption)
+            if let image = caption.image() { update(index, with: caption, image: image) }
         }
     }
 
     // MARK: - Recording
 
     func startRecording() async {
-        guard let engine, phase == .ready else { return }
+        guard let engine, phase == .ready, !isSwitching, !isPreparing else { return }
         guard !usesPaid else {
             asksToTurnOffPaid = true
             return
         }
-        phase = .recording(since: .now)
+        isPreparing = true
+        stopsWhenPrepared = false
         await loading?.value
         await loadingFrame?.value
-        guard isRecording else { return }
         do {
             #if LOCKED_CAPTURE
             let folder = session.sessionContentURL
             #else
             let folder = URL.temporaryDirectory
             #endif
-            try await engine.startRecording(in: folder, withSound: isSoundOn && hasMicrophone)
+            try await engine.startRecording(in: folder, withSound: isSoundOn && hasMicrophone) { [weak self] in
+                Task { await self?.stopRecording() }
+            }
+            phase = .recording(since: .now)
         } catch {
-            phase = .ready
+            lostRecording = true
         }
+        isPreparing = false
+        if stopsWhenPrepared { await stopRecording() }
     }
 
     func stopRecording() async {
+        if isPreparing { stopsWhenPrepared = true }
         guard let engine, isRecording else { return }
         phase = .saving
         do {
@@ -625,8 +640,11 @@ final class CameraModel {
             }
             #endif
             phase = .result(url)
+        } catch CameraEngine.Failure.notRecording {
+            phase = .ready
         } catch {
             phase = .ready
+            lostRecording = true
         }
     }
 

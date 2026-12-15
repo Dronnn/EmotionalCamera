@@ -61,7 +61,11 @@ struct WelcomeView: View {
                 .font(.footnote)
                 .foregroundStyle(Color.ivory.opacity(0.6))
                 .padding(.top, 18)
-                .padding(.bottom, 24)
+            Link("Privacy Policy", destination: .privacyPolicy)
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(Color.blush)
+                .frame(minHeight: 44)
+                .padding(.bottom, 8)
         }
         .foregroundStyle(Color.ivory)
         .padding(.horizontal, 24)

@@ -330,6 +330,11 @@ final class CameraUITests: XCTestCase {
         app.launch()
         let tree = app.buttons["Christmas Tree"], record = app.buttons["Record"]
         XCTAssertTrue(record.waitForExistence(timeout: 10))
+        app.buttons["Stickers"].tap()
+        XCTAssertTrue(app.buttons["Done"].waitForExistence(timeout: 5))
+        sleep(1)
+        keepScreenshot("stickerlocks")
+        app.buttons["Done"].tap()
         tree.tap()
         XCTAssertTrue(tree.isSelected)
         record.tap()

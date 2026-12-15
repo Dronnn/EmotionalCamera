@@ -100,7 +100,10 @@ struct ResultView: View {
         }
         .onChange(of: export.settings) { old, new in
             isSaved = false
-            if old.trim != new.trim { play() }
+            if old.trim != new.trim, !export.isTrimming { play() }
+        }
+        .onChange(of: export.isTrimming) { _, isTrimming in
+            if !isTrimming { play() }
         }
         .onChange(of: model.isPro) { isSaved = false }
         .onDisappear {

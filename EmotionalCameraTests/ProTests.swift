@@ -19,9 +19,10 @@ struct ProTests {
         try #require(Effect.library.first { $0.id == id })
     }
 
-    @Test func threeEffectsAndThreeFontsAreFree() {
+    @Test func threeOfEachAreFree() {
         #expect(Effect.library.filter(\.isFree).map(\.id).sorted() == ["confetti_foil", "hearts_glass", "snow"])
         #expect(CaptionFont.library.filter(\.isFree).map(\.title) == ["Vibes", "Caveat", "Marck"])
+        #expect(Sticker.library.filter(\.isFree).map(\.id) == ["red_heart", "gold_star", "ribbon_bow"])
     }
 
     @Test func paidThingsAreShownButNotRecorded() async throws {
@@ -32,6 +33,7 @@ struct ProTests {
         model.toggle(try effect("tree"))
         model.toggle(PictureFrame.library[0])
         model.set(Caption(text: "Hi", font: CaptionFont.library[5]), isNew: true)
+        model.add(Sticker.library[3], look: 0)
         #expect(model.active.count == 2)
         #expect(model.usesPaid)
         await model.startRecording()

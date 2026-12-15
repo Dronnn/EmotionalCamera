@@ -161,9 +161,13 @@ private struct TrimStrip: View {
                     .onChanged { drag in
                         let start = grabbed ?? range
                         grabbed = start
+                        export.isTrimming = true
                         move(start, drag.translation.width)
                     }
-                    .onEnded { _ in grabbed = nil }
+                    .onEnded { _ in
+                        grabbed = nil
+                        export.isTrimming = false
+                    }
             )
             .accessibilityElement()
             .accessibilityLabel(Text(title))

@@ -111,17 +111,18 @@ nonisolated struct CaptionFont: Identifiable, Equatable, Sendable {
 
 struct CaptionColor: Identifiable, Equatable {
     let id: String
+    let title: LocalizedStringResource
     let uiColor: UIColor
 
     static let library = [
-        CaptionColor(id: "Ivory", uiColor: UIColor(red: 1, green: 0.957, blue: 0.894, alpha: 1)),
-        CaptionColor(id: "White", uiColor: .white),
-        CaptionColor(id: "Blush", uiColor: UIColor(red: 0.957, green: 0.71, blue: 0.769, alpha: 1)),
-        CaptionColor(id: "Red", uiColor: UIColor(red: 0.886, green: 0.231, blue: 0.306, alpha: 1)),
-        CaptionColor(id: "Gold", uiColor: UIColor(red: 0.91, green: 0.749, blue: 0.4, alpha: 1)),
-        CaptionColor(id: "Mint", uiColor: UIColor(red: 0.667, green: 0.886, blue: 0.784, alpha: 1)),
-        CaptionColor(id: "Sky", uiColor: UIColor(red: 0.6, green: 0.78, blue: 0.965, alpha: 1)),
-        CaptionColor(id: "Lilac", uiColor: UIColor(red: 0.776, green: 0.702, blue: 0.949, alpha: 1)),
-        CaptionColor(id: "Black", uiColor: UIColor(white: 0.08, alpha: 1)),
+        CaptionColor(id: "ivory", title: "Ivory", uiColor: UIColor(red: 1, green: 0.957, blue: 0.894, alpha: 1)),
+        CaptionColor(id: "white", title: "White", uiColor: .white),
+        CaptionColor(id: "blush", title: "Blush", uiColor: UIColor(red: 0.957, green: 0.71, blue: 0.769, alpha: 1)),
+        CaptionColor(id: "red", title: "Red", uiColor: UIColor(red: 0.886, green: 0.231, blue: 0.306, alpha: 1)),
+        CaptionColor(id: "gold", title: "Gold", uiColor: UIColor(red: 0.91, green: 0.749, blue: 0.4, alpha: 1)),
+        CaptionColor(id: "mint", title: "Mint", uiColor: UIColor(red: 0.667, green: 0.886, blue: 0.784, alpha: 1)),
+        CaptionColor(id: "sky", title: "Sky", uiColor: UIColor(red: 0.6, green: 0.78, blue: 0.965, alpha: 1)),
+        CaptionColor(id: "lilac", title: "Lilac", uiColor: UIColor(red: 0.776, green: 0.702, blue: 0.949, alpha: 1)),
+        CaptionColor(id: "black", title: "Black", uiColor: UIColor(white: 0.08, alpha: 1)),
     ]
 }

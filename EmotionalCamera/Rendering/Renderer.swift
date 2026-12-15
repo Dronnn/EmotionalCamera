@@ -116,15 +116,20 @@ nonisolated final class Renderer {
         self.queue = queue
     }
 
+    private(set) var tree: (name: String, texture: any MTLTexture)?
+
     func setEmitters(_ emitters: [Emitter]) throws {
-        try apply(SpriteStore.prepare(emitters, keeping: sprites.slices, queue: queue))
+        try apply(SpriteStore.prepare(emitters, keeping: sprites.slices, loadedTree: tree?.name, queue: queue))
     }
 
     func apply(_ update: SpriteStore.Update) throws {
         try sprites.apply(update)
         fields = update.fields
-        trees = update.trees.flatMap { picture in
-            fields.first { if case .trees = $0.emitter.mechanic { true } else { false } }.map { (picture, $0) }
+        tree = update.tree.flatMap { new in
+            (new.texture ?? (tree?.name == new.name ? tree?.texture : nil)).map { (new.name, $0) }
+        }
+        trees = tree.flatMap { tree in
+            fields.first { if case .trees = $0.emitter.mechanic { true } else { false } }.map { (tree.texture, $0) }
         }
         shows = fields.compactMap { field in
             let emitter = field.emitter

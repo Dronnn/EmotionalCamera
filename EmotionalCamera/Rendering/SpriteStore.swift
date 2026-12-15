@@ -19,6 +19,12 @@ nonisolated final class SpriteStore {
     private let queue: any MTLCommandQueue
     private(set) var slices: [Key: UInt32] = [:]
 
+    /// The large picture of the trees. Without a texture the loaded one stays.
+    struct Tree {
+        let name: String
+        let texture: (any MTLTexture)?
+    }
+
     struct Key: Hashable, Sendable {
         var name: String
         var blur: Float
@@ -51,7 +57,7 @@ nonisolated final class SpriteStore {
         let slices: [Key: UInt32]
         let uploads: [UInt32]
         let staging: (any MTLTexture)?
-        let trees: (any MTLTexture)?
+        let tree: Tree?
     }
 
     /// Keep sets of matching parts together. Give each shower one kind before adding more.
@@ -86,7 +92,7 @@ nonisolated final class SpriteStore {
         return result
     }
 
-    static func prepare(_ emitters: [Emitter], keeping previous: [Key: UInt32], queue: any MTLCommandQueue) throws -> Update {
+    static func prepare(_ emitters: [Emitter], keeping previous: [Key: UInt32], loadedTree: String?, queue: any MTLCommandQueue) throws -> Update {
         let slices = allocation(for: emitters, keeping: previous)
         let fields = emitters.compactMap { emitter -> ParticleField? in
             let indices = emitter.sprites.compactMap { slices[Key(name: $0, blur: emitter.blur)] }
@@ -99,12 +105,13 @@ nonisolated final class SpriteStore {
             }
             return ParticleField(emitter, slices: indices, height: Renderer.height)
         }
-        let trees = try emitters.lazy.compactMap { if case let .trees(picture) = $0.mechanic { picture } else { nil } }.first.map { name in
+        let tree = try emitters.lazy.compactMap { if case let .trees(picture) = $0.mechanic { picture } else { nil } }.first.map { name in
+            if name == loadedTree { return Tree(name: name, texture: nil) }
             guard let image = UIImage(named: name)?.cgImage else { throw RendererError.sprite(name) }
-            return try Renderer.makeTexture(width: image.width, height: image.height, queue: queue) { $0.draw(image, in: $1) }
+            return Tree(name: name, texture: try Renderer.makeTexture(width: image.width, height: image.height, queue: queue) { $0.draw(image, in: $1) })
         }
         let missing = slices.filter { previous[$0.key] == nil }
-        guard !missing.isEmpty else { return Update(fields: fields, slices: slices, uploads: [], staging: nil, trees: trees) }
+        guard !missing.isEmpty else { return Update(fields: fields, slices: slices, uploads: [], staging: nil, tree: tree) }
         let descriptor = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: side, height: side, mipmapped: true)
         descriptor.textureType = .type2DArray
         descriptor.arrayLength = missing.count
@@ -116,7 +123,7 @@ nonisolated final class SpriteStore {
             try autoreleasepool { try load(key, into: staging, at: uploads.count) }
             uploads.append(slice)
         }
-        return Update(fields: fields, slices: slices, uploads: uploads, staging: staging, trees: trees)
+        return Update(fields: fields, slices: slices, uploads: uploads, staging: staging, tree: tree)
     }
 
     /// The same queue reads and replaces slices. Earlier frames finish with their old pixels.
@@ -178,9 +185,9 @@ actor SpriteLoader {
         return Renderer.Border(look: look, texture: texture)
     }
 
-    func prepare(_ emitters: [Emitter], keeping slices: [SpriteStore.Key: UInt32], queue: any MTLCommandQueue) throws -> sending SpriteStore.Update {
+    func prepare(_ emitters: [Emitter], keeping slices: [SpriteStore.Key: UInt32], loadedTree: String?, queue: any MTLCommandQueue) throws -> sending SpriteStore.Update {
         try Task.checkCancellation()
-        return try SpriteStore.prepare(emitters, keeping: slices, queue: queue)
+        return try SpriteStore.prepare(emitters, keeping: slices, loadedTree: loadedTree, queue: queue)
     }
 }
 

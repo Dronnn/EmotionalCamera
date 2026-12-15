@@ -19,6 +19,8 @@ struct Sticker: Identifiable {
         self.looks = (1...looks).map { "sticker_\(id)_\($0)" }
     }
 
+    var isFree: Bool { Self.library.prefix(3).contains { $0.id == id } }
+
     /// The assets are vectors, so the picture stays sharp when the sticker is made larger.
     func image(look: Int) -> CGImage? {
         guard let picture = UIImage(named: looks[look]) else { return nil }

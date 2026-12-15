@@ -69,7 +69,7 @@ struct CaptionEditor: View {
                             .frame(maxWidth: .infinity, minHeight: 44)
                             .contentShape(.rect)
                     }
-                    .accessibilityLabel(Text(color.id))
+                    .accessibilityLabel(Text(color.title))
                     .accessibilityAddTraits(caption.color == color ? .isSelected : [])
                 }
             }

@@ -81,3 +81,8 @@ struct WideButtonStyle: ButtonStyle {
             .opacity(configuration.isPressed ? 0.7 : isEnabled ? 1 : 0.6)
     }
 }
+
+extension URL {
+    static let privacyPolicy = URL(string: "https://github.com/Dronnn/EmotionalCamera/blob/main/PRIVACY.md")!
+    static let support = URL(string: "https://github.com/Dronnn/EmotionalCamera/blob/main/SUPPORT.md")!
+}

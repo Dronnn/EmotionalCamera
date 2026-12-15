@@ -21,6 +21,8 @@ nonisolated final class MovieWriter {
     private let video: AVAssetWriterInput.PixelBufferReceiver
     private let audio: AVAssetWriterInput.SampleBufferReceiver?
     private var start: CMTime?
+    var hasFailed: Bool { writer.status == .failed }
+    var isEmpty: Bool { start == nil }
     var hasSound: Bool { audio != nil }
     private(set) var droppedFrames = 0
     private(set) var droppedSounds = 0
@@ -77,6 +79,11 @@ nonisolated final class MovieWriter {
     func append(_ sound: CMReadySampleBuffer<CMSampleBuffer.DynamicContent>, at time: CMTime) throws {
         guard let audio, let start, time >= start else { return }
         if try !audio.appendImmediately(sound) { droppedSounds += 1 }
+    }
+
+    func cancel() {
+        writer.cancelWriting()
+        try? FileManager.default.removeItem(at: url)
     }
 
     func finish() async throws {
