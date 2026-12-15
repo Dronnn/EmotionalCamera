@@ -5,6 +5,7 @@
 //  Created by Andrew Maier on 15.12.2026.
 //
 
+import Foundation
 import Testing
 import UIKit
 @testable import EmotionalCamera
@@ -52,5 +53,25 @@ struct EffectLibraryTests {
     @Test func allSpritesFitIntoOneTexture() throws {
         let emitters = Effect.library.flatMap(\.looks).flatMap(\.emitters)
         try Renderer().setEmitters(emitters)
+    }
+
+    @Test(arguments: [(12, 1, true), (12, 31, true), (1, 14, true), (1, 15, false), (7, 4, false)])
+    func treeIsFeaturedAroundTheNewYear(month: Int, day: Int, isFeatured: Bool) throws {
+        let calendar = Calendar(identifier: .gregorian)
+        let date = try #require(calendar.date(from: DateComponents(year: 2026, month: month, day: day)))
+        let ids = Effect.featured(on: date, in: calendar).map(\.id)
+        #expect(ids.contains("tree") == isFeatured)
+        #expect(ids.prefix(2) == ["hearts_glass", "confetti_foil"])
+        #expect(Set(ids).count == ids.count)
+    }
+
+    /// A wrong name in a season would silently hide an effect.
+    @Test func seasonsNameRealEffects() throws {
+        let calendar = Calendar(identifier: .gregorian)
+        let start = try #require(calendar.date(from: DateComponents(year: 2026, month: 1, day: 1)))
+        let ids = Set((0..<365).flatMap { day in
+            Effect.featured(on: start.addingTimeInterval(Double(day) * 86_400 + 43_200), in: calendar).map(\.id)
+        })
+        #expect(ids.count == 19)
     }
 }

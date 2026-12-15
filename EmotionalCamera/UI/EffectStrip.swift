@@ -25,13 +25,23 @@ nonisolated struct LookTip: Tip {
 struct EffectStrip: View {
     let model: CameraModel
     @State private var choosing: Effect?
+    @State private var showsAll = false
+    private let featured = Effect.featured(on: .now)
+
+    /// An effect that is on never hides.
+    private var shown: [Effect] {
+        featured + Effect.library.filter { effect in
+            (showsAll || model.look(of: effect) != nil) && !featured.contains { $0.id == effect.id }
+        }
+    }
 
     var body: some View {
         ScrollView(.horizontal) {
             LazyHStack(spacing: 10) {
-                ForEach(Effect.library) { effect in
+                ForEach(shown) { effect in
                     tile(effect)
                 }
+                moreButton
             }
             .padding(.horizontal, 20)
             .padding(.vertical, 6)
@@ -44,6 +54,28 @@ struct EffectStrip: View {
             if id != nil { LookTip().invalidate(reason: .actionPerformed) }
         }
         #endif
+    }
+
+    private var moreButton: some View {
+        Button {
+            withAnimation(.snappy) { showsAll.toggle() }
+        } label: {
+            Group {
+                if showsAll {
+                    Image(systemName: "chevron.left")
+                } else {
+                    Text(verbatim: "+\(Effect.library.count - shown.count)").monospacedDigit()
+                }
+            }
+            .font(.system(size: 16, weight: .semibold))
+            .foregroundStyle(Color.ivory)
+            .frame(width: 48, height: 48)
+            .background(Color.ivory.opacity(0.14), in: .rect(cornerRadius: 11))
+            .padding(3)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(showsAll ? Text("Fewer effects") : Text("More effects"))
     }
 
     private func tile(_ effect: Effect) -> some View {

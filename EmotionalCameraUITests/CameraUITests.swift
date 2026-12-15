@@ -235,9 +235,40 @@ final class CameraUITests: XCTestCase {
     }
 
     @MainActor
+    private func showAllEffects(until tile: XCUIElement) {
+        let more = app.buttons["More effects"]
+        scrollEffects(to: more)
+        more.tap()
+        scrollEffects(to: tile)
+    }
+
+    /// Tiles outside the screen may not exist yet.
+    @MainActor
+    private func scrollEffects(to tile: XCUIElement) {
+        let row = app.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.92))
+        for _ in 0..<15 where !tile.exists || !app.frame.contains(tile.frame) {
+            row.press(forDuration: 0.02, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.15, dy: 0.92)))
+        }
+    }
+
+    @MainActor
+    func testMoreEffectsOpenTheWholeLibrary() {
+        let medals = app.buttons["Medals"], fewer = app.buttons["Fewer effects"]
+        XCTAssertFalse(medals.exists)
+        showAllEffects(until: medals)
+        medals.tap()
+        expect(medals, selected: true)
+        keepScreenshot("more")
+        scrollEffects(to: fewer)
+        fewer.tap()
+        XCTAssertTrue(app.buttons["More effects"].waitForExistence(timeout: 5))
+        XCTAssertTrue(medals.exists)
+    }
+
+    @MainActor
     func testSelectionIsAroundTheBell() {
         let tile = app.buttons["Bell"], bell = app.descendants(matching: .any)["bell"].firstMatch
-        XCTAssertTrue(tile.waitForExistence(timeout: 5))
+        if !tile.waitForExistence(timeout: 2) { showAllEffects(until: tile) }
         tile.tap()
         let remove = app.buttons["Remove"]
         XCTAssertTrue(remove.waitForExistence(timeout: 5))
