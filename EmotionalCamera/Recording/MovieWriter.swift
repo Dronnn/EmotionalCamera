@@ -10,7 +10,6 @@ import AVFoundation
 /// Writes composited frames and microphone samples to an MP4 file with their capture timestamps.
 /// Not thread-safe: it belongs to the camera engine.
 nonisolated final class MovieWriter {
-    static let bitRate = 20_000_000
     static let colors = [
         AVVideoColorPrimariesKey: AVVideoColorPrimaries_ITU_R_709_2,
         AVVideoTransferFunctionKey: AVVideoTransferFunction_ITU_R_709_2,
@@ -26,7 +25,7 @@ nonisolated final class MovieWriter {
     private(set) var droppedFrames = 0
     private(set) var droppedSounds = 0
 
-    init(url: URL, width: Int, height: Int, audioSettings: [String: Any]?) throws {
+    init(url: URL, resolution: RecordingResolution, frameRate: Int = 60, audioSettings: [String: Any]?) throws {
         self.url = url
         let writer = try AVAssetWriter(outputURL: url, fileType: .mp4)
         self.writer = writer
@@ -34,20 +33,20 @@ nonisolated final class MovieWriter {
         writer.movieFragmentInterval = CMTime(seconds: 10, preferredTimescale: 600)
 
         let videoInput = AVAssetWriterInput(mediaType: .video, outputSettings: [
-            AVVideoCodecKey: AVVideoCodecType.h264,
-            AVVideoWidthKey: width,
-            AVVideoHeightKey: height,
+            AVVideoCodecKey: resolution.codec,
+            AVVideoWidthKey: resolution.width,
+            AVVideoHeightKey: resolution.height,
             AVVideoColorPropertiesKey: Self.colors,
             AVVideoCompressionPropertiesKey: [
-                AVVideoAverageBitRateKey: Self.bitRate,
-                AVVideoExpectedSourceFrameRateKey: 60,
+                AVVideoAverageBitRateKey: resolution.bitRate,
+                AVVideoExpectedSourceFrameRateKey: frameRate,
             ],
         ])
         // Without this the writer holds back one track to wait for the other, and live frames are lost.
         videoInput.expectsMediaDataInRealTime = true
         let attributes = CVPixelBufferCreationAttributes(
             pixelFormatType: CVPixelFormatType(rawValue: kCVPixelFormatType_32BGRA),
-            size: CVImageSize(width: width, height: height),
+            size: CVImageSize(width: resolution.width, height: resolution.height),
             compatibility: .metalTexture
         )
         video = writer.inputPixelBufferReceiver(for: videoInput, pixelBufferAttributes: attributes)

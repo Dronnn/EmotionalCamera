@@ -14,7 +14,7 @@ struct MovieWriterTests {
 
     private func write(seconds: Double, withSound: Bool) async throws -> AVURLAsset {
         let sound: [String: Any] = [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: 48_000, AVNumberOfChannelsKey: 1]
-        let writer = try MovieWriter(url: url, width: 1080, height: 1920, audioSettings: withSound ? sound : nil)
+        let writer = try MovieWriter(url: url, resolution: .fullHD, audioSettings: withSound ? sound : nil)
         let start = CMTime(seconds: 100, preferredTimescale: 600)
         let frame = try makeBuffer(width: 1080, height: 1920) { x, _ in (UInt8(x * 255), 80, 120) }
         for index in 0..<Int(seconds * 60) {
@@ -54,7 +54,7 @@ struct MovieWriterTests {
     func losesNoFramesWhenSoundIsLate(delay: Double) async throws {
         defer { try? FileManager.default.removeItem(at: url) }
         let sound: [String: Any] = [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: 48_000, AVNumberOfChannelsKey: 1]
-        let writer = try MovieWriter(url: url, width: 1080, height: 1920, audioSettings: sound)
+        let writer = try MovieWriter(url: url, resolution: .fullHD, audioSettings: sound)
         let start = CMTime(seconds: 100, preferredTimescale: 48_000)
         let frames = try (0..<8).map { step in
             try makeBuffer(width: 1080, height: 1920) { x, y in (UInt8(x * 255), UInt8(y * 255), UInt8(step * 30)) }

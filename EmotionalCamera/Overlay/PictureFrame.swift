@@ -14,6 +14,30 @@ nonisolated struct PictureFrame: Identifiable, Sendable {
         let sprite: String
         /// The opening for the picture, in shares of the frame's width and height.
         let window: CGRect
+
+        /// The smallest 9:16 picture covering the opening.
+        var scene: CGRect {
+            let side = max(window.width, window.height)
+            return CGRect(x: window.midX - side / 2, y: window.midY - side / 2, width: side, height: side)
+        }
+
+        /// Gestures and the selection use whole picture widths.
+        func picture(_ placement: Placement) -> Placement {
+            let origin = SIMD2(Float(scene.minX), Float(scene.minY) * Renderer.height)
+            return Placement(center: origin + placement.center * Float(scene.width),
+                             width: placement.width * Float(scene.width), rotation: placement.rotation)
+        }
+
+        func contains(_ point: SIMD2<Float>) -> Bool {
+            window.contains(CGPoint(x: CGFloat(point.x), y: CGFloat(point.y / Renderer.height)))
+        }
+
+        func inScene(_ placement: Placement) -> Placement {
+            let x = min(max(CGFloat(placement.center.x), window.minX), window.maxX)
+            let y = min(max(CGFloat(placement.center.y / Renderer.height), window.minY), window.maxY)
+            return Placement(center: [Float((x - scene.minX) / scene.width), Float((y - scene.minY) / scene.height) * Renderer.height],
+                             width: placement.width / Float(scene.width), rotation: placement.rotation)
+        }
     }
 
     let id: String

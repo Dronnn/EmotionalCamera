@@ -15,7 +15,7 @@ struct MovieExporterTests {
     private func recording() async throws -> URL {
         let url = URL.temporaryDirectory.appending(path: "\(UUID().uuidString).mp4")
         let settings: [String: Any] = [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: 48_000, AVNumberOfChannelsKey: 1]
-        let writer = try MovieWriter(url: url, width: 1080, height: 1920, audioSettings: settings)
+        let writer = try MovieWriter(url: url, resolution: .fullHD, audioSettings: settings)
         let frames = try (0..<4).map { step in try makeBuffer(width: 1080, height: 1920) { x, y in (UInt8(x * 255), UInt8(y * 255), UInt8(step * 60)) } }
         for index in 0..<120 {
             let time = CMTime(value: CMTimeValue(index), timescale: 60)

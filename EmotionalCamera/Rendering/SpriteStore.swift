@@ -51,6 +51,7 @@ nonisolated final class SpriteStore {
         let slices: [Key: UInt32]
         let uploads: [UInt32]
         let staging: (any MTLTexture)?
+        let trees: (any MTLTexture)?
     }
 
     /// Keep sets of matching parts together. Give each shower one kind before adding more.
@@ -85,7 +86,7 @@ nonisolated final class SpriteStore {
         return result
     }
 
-    static func prepare(_ emitters: [Emitter], keeping previous: [Key: UInt32], device: any MTLDevice) throws -> Update {
+    static func prepare(_ emitters: [Emitter], keeping previous: [Key: UInt32], queue: any MTLCommandQueue) throws -> Update {
         let slices = allocation(for: emitters, keeping: previous)
         let fields = emitters.compactMap { emitter -> ParticleField? in
             let indices = emitter.sprites.compactMap { slices[Key(name: $0, blur: emitter.blur)] }
@@ -98,20 +99,24 @@ nonisolated final class SpriteStore {
             }
             return ParticleField(emitter, slices: indices, height: Renderer.height)
         }
+        let trees = try emitters.lazy.compactMap { if case let .trees(picture) = $0.mechanic { picture } else { nil } }.first.map { name in
+            guard let image = UIImage(named: name)?.cgImage else { throw RendererError.sprite(name) }
+            return try Renderer.makeTexture(width: image.width, height: image.height, queue: queue) { $0.draw(image, in: $1) }
+        }
         let missing = slices.filter { previous[$0.key] == nil }
-        guard !missing.isEmpty else { return Update(fields: fields, slices: slices, uploads: [], staging: nil) }
+        guard !missing.isEmpty else { return Update(fields: fields, slices: slices, uploads: [], staging: nil, trees: trees) }
         let descriptor = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: side, height: side, mipmapped: true)
         descriptor.textureType = .type2DArray
         descriptor.arrayLength = missing.count
         descriptor.storageMode = .shared
-        guard let staging = device.makeTexture(descriptor: descriptor) else { throw RendererError.setup }
+        guard let staging = queue.device.makeTexture(descriptor: descriptor) else { throw RendererError.setup }
         var uploads: [UInt32] = []
         for (key, slice) in missing {
             try Task.checkCancellation()
             try autoreleasepool { try load(key, into: staging, at: uploads.count) }
             uploads.append(slice)
         }
-        return Update(fields: fields, slices: slices, uploads: uploads, staging: staging)
+        return Update(fields: fields, slices: slices, uploads: uploads, staging: staging, trees: trees)
     }
 
     /// The same queue reads and replaces slices. Earlier frames finish with their old pixels.
@@ -160,9 +165,22 @@ nonisolated final class SpriteStore {
 
 /// Serial so even rapid look changes have only one set of images being decoded.
 actor SpriteLoader {
-    func prepare(_ emitters: [Emitter], keeping slices: [SpriteStore.Key: UInt32], device: any MTLDevice) throws -> sending SpriteStore.Update {
+    func border(_ look: PictureFrame.Look, width: Int, height: Int, queue: any MTLCommandQueue) throws -> sending Renderer.Border {
         try Task.checkCancellation()
-        return try SpriteStore.prepare(emitters, keeping: slices, device: device)
+        guard let image = UIImage(named: look.sprite) else { throw RendererError.sprite(look.sprite) }
+        let texture = try Renderer.makeTexture(width: width, height: height, queue: queue) { context, rect in
+            context.translateBy(x: 0, y: rect.height)
+            context.scaleBy(x: 1, y: -1)
+            UIGraphicsPushContext(context)
+            image.draw(in: rect)
+            UIGraphicsPopContext()
+        }
+        return Renderer.Border(look: look, texture: texture)
+    }
+
+    func prepare(_ emitters: [Emitter], keeping slices: [SpriteStore.Key: UInt32], queue: any MTLCommandQueue) throws -> sending SpriteStore.Update {
+        try Task.checkCancellation()
+        return try SpriteStore.prepare(emitters, keeping: slices, queue: queue)
     }
 }
 

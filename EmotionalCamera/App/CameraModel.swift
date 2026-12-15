@@ -17,6 +17,7 @@ import TipKit
 #endif
 import Observation
 import Photos
+import SwiftUI
 import UIKit
 
 @Observable
@@ -49,7 +50,14 @@ final class CameraModel {
 
     /// The other camera in a window over the picture.
     private(set) var isWindowOn = false
+    /// The last picture. It hides the cameras while they change.
+    private(set) var cover: CGImage?
+    private var isSwitching = false
     private(set) var window = SelfieWindow.start
+
+    private(set) var frame: PictureFrame.Look?
+    private var frameChoice: CameraIntent.AppContext.Look?
+    private var loadingFrame: Task<Void, Never>?
 
     /// Stickers and captions, the last one is on top.
     private(set) var items: [OverlayItem] = []
@@ -143,6 +151,7 @@ final class CameraModel {
         do {
             let camera = position
             try await engine.start(camera, window: isWindowOn ? window : nil, withMicrophone: hasMicrophone)
+            await engine.waitForPicture()
             guard phase == previous else { return }
             phase = .ready
             listenForShakes()
@@ -172,8 +181,7 @@ final class CameraModel {
         }
         #endif
         guard position != requested else { return }
-        position = requested
-        if phase == .ready { await start() }
+        await switchCameras { self.position = requested }
     }
 
     func flip() async {
@@ -183,18 +191,38 @@ final class CameraModel {
 
     func toggleWindow() async {
         guard phase == .ready, CameraEngine.supportsWindow else { return }
-        isWindowOn.toggle()
-        // The window is for the selfie camera; the two can be swapped afterwards.
-        if isWindowOn { position = .back }
+        await switchCameras {
+            self.isWindowOn.toggle()
+            // The window is for the selfie camera; the two can be swapped afterwards.
+            if self.isWindowOn { self.position = .back }
+        }
+    }
+
+    /// The picture blurs, the cameras change behind it, and the new picture appears when it is ready.
+    private func switchCameras(_ change: () -> Void) async {
+        guard phase == .ready else {
+            change()
+            return
+        }
+        guard !isSwitching else { return }
+        isSwitching = true
+        defer { isSwitching = false }
+        let still = await engine?.still()
+        withAnimation(.easeOut(duration: 0.2)) { cover = still }
+        try? await Task.sleep(for: .milliseconds(200))
+        change()
         await start()
+        withAnimation(.easeInOut(duration: 0.4)) { cover = nil }
     }
 
     // MARK: - Gestures
 
     private func layer(at point: SIMD2<Float>) -> Layer? {
         if let item = items.last(where: { $0.placement.contains(point, aspect: $0.aspect, slack: 0.04) }) { return .item(item.id) }
-        if let bell, bell.position(at: Self.now).contains(point, aspect: 1, slack: 0.04) { return .bell }
-        return isWindowOn && window.contains(point, aspect: SelfieWindow.aspect, slack: 0.04) ? .window : nil
+        let hitsWindow = isWindowOn && window.contains(point, aspect: SelfieWindow.aspect, slack: 0.04)
+        if frame != nil, hitsWindow { return .window }
+        if let bell, frame?.contains(point) != false, bellPlacement(bell.position(at: Self.now)).contains(point, aspect: 1, slack: 0.04) { return .bell }
+        return hitsWindow ? .window : nil
     }
 
     func beginMoving(at point: SIMD2<Float>) {
@@ -211,7 +239,7 @@ final class CameraModel {
         }
         switch moving {
         case .bell:
-            if let bell { moveBell(to: moved(bell.placement, OverlayItem.widths)) }
+            if let bell { moveBell(to: moved(bellPlacement(bell.placement), OverlayItem.widths)) }
         case .window:
             window = moved(window, SelfieWindow.widths)
             Task { [window] in await engine?.setWindow(window) }
@@ -231,7 +259,7 @@ final class CameraModel {
                             widths: OverlayItem.widths, height: Renderer.height)
         }
         if isBellSelected, let bell {
-            moveBell(to: turned(bell.placement))
+            moveBell(to: turned(bellPlacement(bell.placement)))
         } else if let index = items.firstIndex(where: { $0.id == selection }) {
             items[index].placement = turned(items[index].placement)
             applyItems()
@@ -264,9 +292,13 @@ final class CameraModel {
 
     static var now: Double { CMClockGetTime(CMClockGetHostTimeClock()).seconds }
 
+    func bellPlacement(_ placement: Placement) -> Placement {
+        frame?.picture(placement) ?? placement
+    }
+
     private func moveBell(to placement: Placement) {
         guard var bell else { return }
-        bell.move(to: placement, at: Self.now)
+        bell.move(to: frame?.inScene(placement) ?? placement, at: Self.now)
         self.bell = bell
         Task { [bell] in await engine?.setBell(bell, strike: false) }
     }
@@ -368,6 +400,43 @@ final class CameraModel {
         Task { await engine?.setOverlay(layers) }
     }
 
+    // MARK: - Picture frames
+
+    func look(of frame: PictureFrame) -> Int? {
+        frameChoice?.id == frame.id ? frameChoice?.index : nil
+    }
+
+    func toggle(_ frame: PictureFrame) {
+        setFrame(look(of: frame) == nil ? .init(id: frame.id, index: 0) : nil)
+    }
+
+    func choose(_ look: Int, of frame: PictureFrame) {
+        setFrame(.init(id: frame.id, index: look))
+    }
+
+    private func setFrame(_ choice: CameraIntent.AppContext.Look?) {
+        guard frameChoice != choice else { return }
+        if let choice, let frame = PictureFrame.library.first(where: { $0.id == choice.id }), frame.looks.indices.contains(choice.index) {
+            frameChoice = choice
+            self.frame = frame.looks[choice.index]
+        } else {
+            frameChoice = nil
+            frame = nil
+        }
+        if let bell, let frame {
+            let placement = frame.picture(bell.placement)
+            if !frame.contains(placement.center) { moveBell(to: placement) }
+        }
+        loadingFrame?.cancel()
+        loadingFrame = Task { [weak self, engine, frame] in
+            do {
+                try await engine?.setFrame(frame)
+            } catch {
+                if !Task.isCancelled { self?.setFrame(nil) }
+            }
+        }
+    }
+
     // MARK: - Effects
 
     #if !LOCKED_CAPTURE
@@ -426,7 +495,7 @@ final class CameraModel {
 
     var context: CameraIntent.AppContext {
         CameraIntent.AppContext(selfie: position == .front, looks: active.map { .init(id: $0.effect.id, index: $0.look) },
-                                amount: tuning.amount, size: tuning.size, depth: tuning.depth, sound: tuning.sound)
+                                amount: tuning.amount, size: tuning.size, depth: tuning.depth, sound: tuning.sound, frame: frameChoice)
     }
 
     /// A later version may have different effects and looks.
@@ -439,6 +508,7 @@ final class CameraModel {
         if let depth = context.depth, EffectTuning.depths.contains(depth) { restored.depth = depth }
         if let sound = context.sound, EffectTuning.sounds.contains(sound) { restored.sound = sound }
         if tuning != restored { tuning = restored }
+        setFrame(context.frame)
         guard self.context.looks != context.looks else { return }
         var seen = Set<String>()
         active = context.looks.compactMap { look in
@@ -457,6 +527,7 @@ final class CameraModel {
         guard let engine, phase == .ready else { return }
         phase = .recording(since: .now)
         await loading?.value
+        await loadingFrame?.value
         guard isRecording else { return }
         do {
             #if LOCKED_CAPTURE

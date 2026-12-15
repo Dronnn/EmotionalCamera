@@ -92,20 +92,18 @@ nonisolated extension Effect {
     }
 
     private static let tree = Effect(id: "tree", title: "Christmas Tree", looks: [
-        trees("tree_decorated", gifts: ["gift", "gift", "gift"]),
-        trees("tree_lights", gifts: ["gift", "gift", "gift"]),
-        trees("tree_prop_tree_1", gifts: ["gifts_prop_gift_1", "gifts_prop_gift_2", "gifts_prop_gift_3"]),
+        trees(1, gifts: [1, 3, 1]), trees(2, gifts: [3, 1, 3]), trees(3, gifts: [3, 2, 3]),
     ])
 
-    private static func trees(_ tree: String, gifts: [String]) -> Look {
-        func gift(_ sprite: String, x: Float, y: Float, size: Float) -> Emitter {
-            Emitter(mechanic: .prop(x: x, y: y), sprites: [sprite], depth: 0.62...0.62, size: size...size)
+    private static func trees(_ look: Int, gifts: [Int]) -> Look {
+        func gift(_ index: Int, x: Float, y: Float, size: Float) -> Emitter {
+            Emitter(mechanic: .prop(x: x, y: y), sprites: ["gifts_prop_gift_\(gifts[index])"], depth: 0.62...0.62, size: size...size)
         }
-        return Look(cover: tree, emitters: [
-            Emitter(mechanic: .tree, sprites: [tree, "warm_light"], count: 110, seed: 32, depth: 0.08...0.08, size: 1.5...1.5, sound: .glints),
-            gift(gifts[0], x: 0.86, y: 1.64, size: 0.3),
-            gift(gifts[1], x: 0.64, y: 1.69, size: 0.2),
-            gift(gifts[2], x: 0.13, y: 1.68, size: 0.22),
+        return Look(cover: "fir_tree_\(look)", emitters: [
+            Emitter(mechanic: .trees(picture: "fir_tree_\(look)"), sprites: ["warm_light"], count: 110, seed: 32, depth: 0.08...0.08, size: 1.22...1.22, sound: .glints),
+            gift(0, x: 0.87, y: 1.65, size: 0.26),
+            gift(1, x: 0.68, y: 1.69, size: 0.18),
+            gift(2, x: 0.12, y: 1.68, size: 0.2),
         ])
     }
 

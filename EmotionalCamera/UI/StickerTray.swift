@@ -7,39 +7,94 @@
 
 import SwiftUI
 
-/// All stickers. Tap: a random look, tap again: off, long press: choose a look, which also adds another copy.
+/// A picture has one frame and any number of stickers.
 struct StickerTray: View {
     let model: CameraModel
+    @State private var showsFrames = false
     @State private var choosing: Sticker?
+    @State private var choosingFrame: PictureFrame?
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         VStack(spacing: 12) {
-            ZStack {
-                Text("Stickers").font(.system(size: 17, weight: .semibold)).accessibilityAddTraits(.isHeader)
-                HStack {
-                    Spacer()
-                    Button("Done") { dismiss() }
-                        .buttonStyle(WideButtonStyle(isMain: false, height: 40))
-                        .frame(width: 70)
+            HStack {
+                HStack(spacing: 0) {
+                    segment("Stickers", frames: false)
+                    segment("Frames", frames: true)
                 }
+                .padding(3)
+                .background(Color.ivory.opacity(0.12), in: .capsule)
+                Spacer()
+                Button("Done") { dismiss() }
+                    .buttonStyle(WideButtonStyle(isMain: false, height: 40))
+                    .frame(width: 70)
             }
             .padding(.horizontal, 14)
             .padding(.top, 22)
             ScrollView {
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 4), spacing: 10) {
-                    ForEach(Sticker.library) { sticker in
-                        tile(sticker)
+                    if showsFrames {
+                        ForEach(PictureFrame.library) { frame in tile(frame) }
+                    } else {
+                        ForEach(Sticker.library) { sticker in tile(sticker) }
                     }
                 }
                 .padding(.horizontal, 16)
                 .padding(.bottom, 24)
             }
+            .id(showsFrames)
         }
         .foregroundStyle(Color.ivory)
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
         .presentationBackground(Color.midnight)
+    }
+
+    private func segment(_ title: LocalizedStringResource, frames: Bool) -> some View {
+        let selected = showsFrames == frames
+        return Button {
+            showsFrames = frames
+        } label: {
+            Text(title)
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(selected ? Color.midnight : .ivory)
+                .frame(width: 88, height: 34)
+                .background(selected ? Color.blush : .clear, in: .capsule)
+                .contentShape(.capsule)
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+
+    private func tile(_ frame: PictureFrame) -> some View {
+        let look = model.look(of: frame)
+        return FrameTile(look: frame.looks[look ?? 0], isSelected: look != nil)
+            .onTapGesture { model.toggle(frame) }
+            .onLongPressGesture { choosingFrame = frame }
+            .popover(isPresented: Binding { choosingFrame?.id == frame.id } set: { if !$0 { choosingFrame = nil } }) {
+                HStack(spacing: 8) {
+                    ForEach(frame.looks.indices, id: \.self) { index in
+                        Button {
+                            model.choose(index, of: frame)
+                            choosingFrame = nil
+                        } label: {
+                            FrameTile(look: frame.looks[index], isSelected: look == index).frame(width: 72)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(Text("Look \(index + 1)"))
+                    }
+                }
+                .padding(16)
+                .presentationCompactAdaptation(.popover)
+                .presentationBackground(Color.midnight)
+            }
+            .sensoryFeedback(.selection, trigger: look)
+            .accessibilityElement()
+            .accessibilityLabel(Text(frame.title))
+            .accessibilityValue(look.map { Text("Look \($0 + 1)") } ?? Text("Off"))
+            .accessibilityAddTraits(look == nil ? .isButton : [.isButton, .isSelected])
+            .accessibilityAction { model.toggle(frame) }
+            .accessibilityAction(named: Text("Choose a look")) { choosingFrame = frame }
     }
 
     private func tile(_ sticker: Sticker) -> some View {
@@ -84,6 +139,31 @@ private struct StickerTile: View {
             .aspectRatio(1, contentMode: .fit)
             .background(isSelected ? Color.blush.opacity(0.25) : .clear, in: .rect(cornerRadius: 18))
             .overlay { RoundedRectangle(cornerRadius: 18).strokeBorder(isSelected ? Color.blush : .clear, lineWidth: 2) }
+            .contentShape(.rect)
+    }
+}
+
+private struct FrameTile: View {
+    let look: PictureFrame.Look
+    let isSelected: Bool
+
+    var body: some View {
+        Color.black
+            .aspectRatio(9.0 / 16, contentMode: .fit)
+            .overlay {
+                GeometryReader { proxy in
+                    let width = proxy.size.width, height = proxy.size.height
+                    Image("welcome_selfie")
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: width * look.window.width, height: height * look.window.height)
+                        .clipped()
+                        .position(x: width * look.window.midX, y: height * look.window.midY)
+                    Image(look.sprite).resizable().frame(width: width, height: height)
+                }
+            }
+            .padding(3)
+            .overlay { RoundedRectangle(cornerRadius: 6).strokeBorder(isSelected ? Color.blush : .clear, lineWidth: 2) }
             .contentShape(.rect)
     }
 }

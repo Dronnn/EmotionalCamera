@@ -8,17 +8,18 @@
 import CoreGraphics
 import CoreVideo
 import Metal
+import MetalPerformanceShaders
 
 nonisolated enum RendererError: Error {
     case setup
     case sprite(String)
 }
 
-/// Composites one frame: camera, far sprites, subject, selfie window, near sprites, flat sprites, overlay items.
+/// Composites the camera, effects, picture frame and movable layers.
 /// Not thread-safe: it belongs to the camera engine.
 nonisolated final class Renderer {
-    static let width = 1080
-    static let heightInPixels = 1920
+    static let width = RecordingResolution.fullHD.width
+    static let heightInPixels = RecordingResolution.fullHD.height
     /// Frame height in frame widths.
     static let height = Float(heightInPixels) / Float(width)
 
@@ -43,11 +44,18 @@ nonisolated final class Renderer {
     private var isSoftMaskFresh = true
     private let textureCache: CVMetalTextureCache
     private var fields: [ParticleField] = []
+    private var trees: (picture: any MTLTexture, field: ParticleField)?
     private var shows: [(show: FireworkShow, depth: Float)] = []
 
     private var overlay: [OverlayLayer] = []
     private var overlayTextures: [OverlayLayer.Key: any MTLTexture] = [:]
     var tuning = EffectTuning()
+    var border: Border?
+
+    struct Border {
+        let look: PictureFrame.Look
+        let texture: any MTLTexture
+    }
 
     /// Far sprites need a subject mask.
     var needsSubject: Bool {
@@ -109,12 +117,15 @@ nonisolated final class Renderer {
     }
 
     func setEmitters(_ emitters: [Emitter]) throws {
-        try apply(SpriteStore.prepare(emitters, keeping: sprites.slices, device: device))
+        try apply(SpriteStore.prepare(emitters, keeping: sprites.slices, queue: queue))
     }
 
     func apply(_ update: SpriteStore.Update) throws {
         try sprites.apply(update)
         fields = update.fields
+        trees = update.trees.flatMap { picture in
+            fields.first { if case .trees = $0.emitter.mechanic { true } else { false } }.map { (picture, $0) }
+        }
         shows = fields.compactMap { field in
             let emitter = field.emitter
             guard case let .show(kinds) = emitter.mechanic else { return nil }
@@ -128,24 +139,28 @@ nonisolated final class Renderer {
         let keys = Set(layers.map(\.key))
         overlayTextures = overlayTextures.filter { keys.contains($0.key) }
         for layer in layers where overlayTextures[layer.key] == nil {
-            overlayTextures[layer.key] = try? makeTexture(from: layer.image)
+            let image = layer.image
+            overlayTextures[layer.key] = try? Self.makeTexture(width: image.width, height: image.height, queue: queue) { context, rect in
+                context.draw(image, in: rect)
+            }
         }
     }
 
-    private func makeTexture(from image: CGImage) throws -> (any MTLTexture)? {
-        let descriptor = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: image.width, height: image.height, mipmapped: true)
+    static func makeTexture(width: Int, height: Int, queue: any MTLCommandQueue, draw: (CGContext, CGRect) -> Void) throws -> any MTLTexture {
+        let descriptor = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: width, height: height, mipmapped: true)
         descriptor.usage = .shaderRead
-        guard let texture = device.makeTexture(descriptor: descriptor), let commands = queue.makeCommandBuffer() else { return nil }
-        try withPixels(width: image.width, height: image.height) { context in
-            context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+        guard let texture = queue.device.makeTexture(descriptor: descriptor) else { throw RendererError.setup }
+        try withPixels(width: width, height: height) { context in
+            draw(context, CGRect(x: 0, y: 0, width: width, height: height))
         } use: { bytes, bytesPerRow in
-            texture.replace(region: MTLRegionMake2D(0, 0, image.width, image.height), mipmapLevel: 0, withBytes: bytes, bytesPerRow: bytesPerRow)
+            texture.replace(region: MTLRegionMake2D(0, 0, width, height), mipmapLevel: 0, withBytes: bytes, bytesPerRow: bytesPerRow)
         }
-        if texture.mipmapLevelCount > 1, let encoder = commands.makeBlitCommandEncoder() {
+        if texture.mipmapLevelCount > 1 {
+            guard let commands = queue.makeCommandBuffer(), let encoder = commands.makeBlitCommandEncoder() else { throw RendererError.setup }
             encoder.generateMipmaps(for: texture)
             encoder.endEncoding()
+            commands.commit()
         }
-        commands.commit()
         return texture
     }
 
@@ -172,7 +187,8 @@ nonisolated final class Renderer {
 
         let pass = framePass
         pass.colorAttachments[0].texture = target
-        pass.colorAttachments[0].loadAction = .dontCare
+        pass.colorAttachments[0].loadAction = border == nil ? .dontCare : .clear
+        pass.colorAttachments[0].clearColor = MTLClearColorMake(0, 0, 0, 1)
         pass.colorAttachments[0].storeAction = .store
         defer { pass.colorAttachments[0].texture = nil }
         guard let encoder = commands.makeRenderCommandEncoder(descriptor: pass) else { return }
@@ -188,14 +204,40 @@ nonisolated final class Renderer {
             encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4, instanceCount: range.count)
         }
 
+        func drawPicture(_ texture: any MTLTexture, _ particle: Particle) {
+            var particle = particle
+            encoder.setRenderPipelineState(overlayPipeline)
+            encoder.setFragmentTexture(texture, index: 0)
+            encoder.setVertexBytes(&particle, length: MemoryLayout<Particle>.stride, index: 0)
+            encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
+        }
+
+        let width = Double(target.width), heightInPixels = Double(target.height)
+        if let look = border?.look {
+            let scene = look.scene, window = look.window
+            encoder.setViewport(MTLViewport(originX: scene.minX * width, originY: scene.minY * heightInPixels,
+                                            width: scene.width * width, height: scene.height * heightInPixels, znear: 0, zfar: 1))
+            let x = Int(window.minX * width), y = Int(window.minY * heightInPixels)
+            encoder.setScissorRect(MTLScissorRect(x: x, y: y, width: Int((window.maxX * width).rounded(.up)) - x,
+                                                  height: Int((window.maxY * heightInPixels).rounded(.up)) - y))
+        }
+
         encoder.setRenderPipelineState(framePipeline)
         encoder.setFragmentTexture(frame, index: 0)
         encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
 
         if !batches.veils.isEmpty {
-            setSoftMask(isActive: true, target: target, on: encoder)
+            encoder.setFragmentTexture(softMask, index: 1)
             draw(batches.veils, veilPipeline)
         }
+        func drawTrees(near: Bool) {
+            guard let trees, near == (trees.field.emitter.depth.lowerBound + tuning.depth * 0.55 >= Emitter.subjectDepth) else { return }
+            let width = Float(trees.picture.width) / Float(trees.picture.height)
+            for tree in trees.field.trees(tuning: tuning) {
+                drawPicture(trees.picture, Particle(center: [tree.x, Self.height - tree.height / 2], size: [tree.height * width, tree.height]))
+            }
+        }
+        drawTrees(near: false)
         draw(batches.far, spritePipeline)
         if let mask, !batches.far.isEmpty {
             encoder.setRenderPipelineState(subjectPipeline)
@@ -205,15 +247,17 @@ nonisolated final class Renderer {
         }
         // Light is added after the subject: it fades out around it and has no cut edge.
         if !batches.glow.isEmpty {
-            setSoftMask(isActive: true, target: target, on: encoder)
+            encoder.setFragmentTexture(softMask, index: 1)
             draw(batches.glow, lightPipeline)
         }
         for (show, depth) in shows {
-            setSoftMask(isActive: depth + tuning.depth * 0.55 < Emitter.subjectDepth, target: target, on: encoder)
+            var behind: Float = depth + tuning.depth * 0.55 < Emitter.subjectDepth ? 1 : 0
+            encoder.setFragmentTexture(softMask, index: 1)
+            encoder.setFragmentBytes(&behind, length: MemoryLayout<Float>.size, index: 0)
             encoder.setRenderPipelineState(sparkPipeline)
             show.forEachShell(at: time, tuning: tuning) { self.draw($0, at: time, with: encoder) }
         }
-        if let window {
+        func drawWindow(_ window: Window) {
             var size = SIMD2(window.placement.width, window.placement.width * SelfieWindow.aspect)
             encoder.setRenderPipelineState(windowPipeline)
             encoder.setFragmentTexture(window.picture, index: 0)
@@ -222,24 +266,41 @@ nonisolated final class Renderer {
             encoder.setVertexBytes(&particle, length: MemoryLayout<Particle>.stride, index: 0)
             encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4, instanceCount: 1)
         }
+        if border == nil, let window { drawWindow(window) }
+        drawTrees(near: true)
         draw(batches.near, spritePipeline)
+
+        if let border {
+            encoder.setViewport(MTLViewport(originX: 0, originY: 0, width: width, height: heightInPixels, znear: 0, zfar: 1))
+            encoder.setScissorRect(MTLScissorRect(x: 0, y: 0, width: target.width, height: target.height))
+            drawPicture(border.texture, Particle(center: [0.5, height / 2], size: [1, height]))
+            if let window { drawWindow(window) }
+        }
 
         for layer in overlay {
             guard let texture = overlayTextures[layer.key] else { continue }
             let placement = layer.placement, aspect = Float(texture.height) / Float(texture.width)
-            encoder.setRenderPipelineState(overlayPipeline)
-            encoder.setFragmentTexture(texture, index: 0)
-            var particle = Particle(center: placement.center, size: [placement.width, placement.width * aspect], rotation: placement.rotation)
-            encoder.setVertexBytes(&particle, length: MemoryLayout<Particle>.stride, index: 0)
-            encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4, instanceCount: 1)
+            drawPicture(texture, Particle(center: placement.center, size: [placement.width, placement.width * aspect], rotation: placement.rotation))
         }
     }
 
-    /// - Parameter isActive: false for light in front of the subject.
-    private func setSoftMask(isActive: Bool, target: any MTLTexture, on encoder: any MTLRenderCommandEncoder) {
-        var size = SIMD3(Float(target.width), Float(target.height), isActive ? 1 : 0)
-        encoder.setFragmentTexture(softMask, index: 1)
-        encoder.setFragmentBytes(&size, length: MemoryLayout.size(ofValue: size), index: 0)
+    func smallCopy(of picture: any MTLTexture, using commands: any MTLCommandBuffer) -> (any MTLTexture)? {
+        let descriptor = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: 270, height: 480, mipmapped: false)
+        descriptor.usage = [.shaderRead, .shaderWrite]
+        descriptor.storageMode = .shared
+        guard let copy = device.makeTexture(descriptor: descriptor) else { return nil }
+        MPSImageBilinearScale(device: device).encode(commandBuffer: commands, sourceTexture: picture, destinationTexture: copy)
+        return copy
+    }
+
+    static func image(of texture: any MTLTexture) -> CGImage? {
+        let info = CGImageAlphaInfo.noneSkipFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue
+        guard let space = CGColorSpace(name: CGColorSpace.sRGB),
+              let context = CGContext(data: nil, width: texture.width, height: texture.height, bitsPerComponent: 8, bytesPerRow: 0, space: space, bitmapInfo: info),
+              let data = context.data
+        else { return nil }
+        texture.getBytes(data, bytesPerRow: context.bytesPerRow, from: MTLRegionMake2D(0, 0, texture.width, texture.height), mipmapLevel: 0)
+        return context.makeImage()
     }
 
     private func draw(_ shell: FireworkShell, at time: Double, with encoder: any MTLRenderCommandEncoder) {

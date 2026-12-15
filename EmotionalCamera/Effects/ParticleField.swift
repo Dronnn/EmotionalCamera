@@ -116,7 +116,7 @@ nonisolated struct ParticleField: Sendable {
         case .fall: fall(at: time, seconds: seconds, tuning: tuning, place)
         case .firework: firework(at: time, tuning: tuning, fixed)
         case .garland, .retro, .flags, .fir: garland(at: seconds, tuning: tuning, fixed)
-        case .tree: trees(at: seconds, tuning: tuning, fixed)
+        case .trees: trees(at: seconds, tuning: tuning, fixed)
         case .candles: candles(at: seconds, tuning: tuning, fixed)
         case .icicles:
             let size = 1.08 * tuning.size

@@ -7,6 +7,7 @@
 
 import CoreVideo
 import Metal
+import MetalPerformanceShaders
 import QuartzCore
 
 /// Shows recorded frames on its own queue. Waiting for the screen never delays the camera or the file:
@@ -14,6 +15,7 @@ import QuartzCore
 nonisolated final class PreviewPresenter: @unchecked Sendable {
     private let layer: CAMetalLayer
     private let commands: any MTLCommandQueue
+    private let scale: MPSImageBilinearScale
     private let cache: CVMetalTextureCache
     private let queue = DispatchQueue(label: "camera.preview", qos: .userInteractive)
     private let isFree = DispatchSemaphore(value: 1)
@@ -23,6 +25,7 @@ nonisolated final class PreviewPresenter: @unchecked Sendable {
         var cache: CVMetalTextureCache?
         CVMetalTextureCacheCreate(nil, nil, device, nil, &cache)
         guard let cache, let commands = device.makeCommandQueue() else { return nil }
+        scale = MPSImageBilinearScale(device: device)
         self.layer = layer
         self.cache = cache
         self.commands = commands
@@ -50,13 +53,21 @@ nonisolated final class PreviewPresenter: @unchecked Sendable {
                 _ = CVMetalTextureCacheCreateTextureFromImage(nil, cache, buffer, nil, .bgra8Unorm, CVPixelBufferGetWidth(buffer), CVPixelBufferGetHeight(buffer), 0, &texture)
             }
             guard let texture, let source = CVMetalTextureGetTexture(texture), let drawable,
-                  let buffer = commands.makeCommandBuffer(), let blit = buffer.makeBlitCommandEncoder()
+                  let buffer = commands.makeCommandBuffer()
             else {
                 isFree.signal()
                 return
             }
-            blit.copy(from: source, to: drawable.texture)
-            blit.endEncoding()
+            if source.width == drawable.texture.width {
+                guard let blit = buffer.makeBlitCommandEncoder() else {
+                    isFree.signal()
+                    return
+                }
+                blit.copy(from: source, to: drawable.texture)
+                blit.endEncoding()
+            } else {
+                scale.encode(commandBuffer: buffer, sourceTexture: source, destinationTexture: drawable.texture)
+            }
             buffer.present(drawable)
             nonisolated(unsafe) let kept = texture
             buffer.addCompletedHandler { [self] _ in

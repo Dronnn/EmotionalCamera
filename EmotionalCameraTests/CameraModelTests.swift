@@ -73,6 +73,7 @@ struct CameraModelTests {
     /// Without a microphone the video still has the sound of the effects.
     @Test func recordsTheSoundOfEffects() async throws {
         model.choose(0, of: try #require(Effect.library.first { $0.id == "firework_show" }))
+        model.tuning.sound = 0.6
         await model.start()
         try await Task.sleep(for: .seconds(0.5))
         await model.startRecording()

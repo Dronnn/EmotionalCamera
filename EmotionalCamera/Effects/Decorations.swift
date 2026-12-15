@@ -67,32 +67,34 @@ nonisolated extension ParticleField {
 
     private static let colors: [UInt32] = [0xFFFFFF, 0xFF5473, 0xFFFFFF, 0x57FFAB, 0xFFFFFF, 0x74ABFF]
 
-    /// A tall tree at the right and a smaller one at the left, so a person in the middle does not cover both.
-    func trees(at time: Float, tuning: EffectTuning, _ place: (Particle) -> Void) {
-        let size = min(1.8, emitter.size.upperBound * tuning.size)
-        let count = max(2, Int(Float(emitter.count) * tuning.amount))
-        tree(size: size * 0.68, x: 0.07, lights: count * 2 / 5, at: time + 1.7, place)
-        tree(size: size, x: 0.91, lights: count - count * 2 / 5, at: time, place)
+    /// Horizontal centres and heights of the trees. A person in the middle does not cover both.
+    func trees(tuning: EffectTuning) -> [(x: Float, height: Float)] {
+        let size = min(1.7, emitter.size.upperBound * tuning.size)
+        return [(0.08, size * 0.74), (0.9, size)]
     }
 
-    private func tree(size: Float, x: Float, lights: Int, at time: Float, _ place: (Particle) -> Void) {
-        let center = SIMD2<Float>(x, height - size * 0.46)
-        func point(_ x: Float, _ y: Float) -> SIMD2<Float> {
-            center + SIMD2(x, y - 0.5) * size
+    /// Lights and the glow of the stars. The trees themselves are drawn under them.
+    func trees(at time: Float, tuning: EffectTuning, _ place: (Particle) -> Void) {
+        let count = max(2, Int(Float(emitter.count) * tuning.amount))
+        for (index, tree) in trees(tuning: tuning).enumerated() {
+            let time = time + Float(index) * 1.7
+            let lights = index == 0 ? count * 2 / 5 : count - count * 2 / 5
+            func point(_ x: Float, _ y: Float) -> SIMD2<Float> {
+                [tree.x + x * tree.height, height + (y - 1) * tree.height]
+            }
+            for light in 0..<lights {
+                // More room for lights on the wider branches at the foot.
+                let level = ((Float(light) + 0.5) / Float(lights)).squareRoot()
+                let u = Float(light) * 0.618034
+                let x = (u - u.rounded(.down) - 0.5) * 0.58 * level
+                let y = 0.16 + level * 0.72
+                let wave = sin(time * 4 - level * 16 + x * 7)
+                let glow = 0.5 + 0.35 * wave + 0.15 * sin(time * 7 + u * 5)
+                place(Particle(center: point(x, y), size: .init(repeating: tree.height * 0.05), opacity: glow, light: 1,
+                               slice: slices[0], tint: Self.colors[light % Self.colors.count]))
+            }
+            place(Particle(center: point(0, 0.061), size: .init(repeating: tree.height * 0.22), opacity: 0.3 + 0.15 * sin(time * 3), light: 1, slice: slices[0]))
         }
-        place(Particle(center: center, size: .init(repeating: size), slice: slices[0]))
-        for index in 0..<lights {
-            // More room for lights on the wider branches at the foot.
-            let level = ((Float(index) + 0.5) / Float(lights)).squareRoot()
-            let u = Float(index) * 0.618034
-            let x = (u - u.rounded(.down) - 0.5) * 0.65 * level
-            let y = 0.2 + level * 0.7
-            let wave = sin(time * 4 - level * 16 + x * 7)
-            let glow = 0.59 + 0.25 * wave + 0.16 * sin(time * 7 + u * 5)
-            place(Particle(center: point(x, y), size: .init(repeating: size * 0.065), opacity: glow, light: 1,
-                           slice: slices[1], tint: Self.colors[index % Self.colors.count]))
-        }
-        place(Particle(center: point(0, 0.115), size: .init(repeating: size * 0.24), opacity: 0.45 + 0.15 * sin(time * 3), light: 1, slice: slices[1]))
     }
 
     func candles(at time: Float, tuning: EffectTuning, _ place: (Particle) -> Void) {

@@ -78,7 +78,7 @@ struct CameraView: View {
             contextUpdate?.cancel()
             contextUpdate = Task {
                 // A drag on a slider only needs one update.
-                if old.selfie == context.selfie, old.looks == context.looks {
+                if old.selfie == context.selfie, old.looks == context.looks, old.frame == context.frame {
                     try? await Task.sleep(for: .milliseconds(150))
                 }
                 guard !Task.isCancelled else { return }
@@ -112,10 +112,20 @@ struct CameraView: View {
         ZStack {
             if let engine = model.engine {
                 Group {
-                    CameraPreview(engine: engine)
-                        .accessibilityHidden(true)
-                        .clipShape(.rect(cornerRadius: area.cornerRadius))
-                        .placed(in: area)
+                    ZStack {
+                        CameraPreview(engine: engine)
+                            .opacity(model.isCameraVisible ? 1 : 0)
+                            .animation(.easeOut(duration: 0.3), value: model.isCameraVisible)
+                        if let cover = model.cover {
+                            Image(decorative: cover, scale: 1)
+                                .resizable()
+                                .blur(radius: 24, opaque: true)
+                                .transition(.opacity)
+                        }
+                    }
+                    .accessibilityHidden(true)
+                    .clipShape(.rect(cornerRadius: area.cornerRadius))
+                    .placed(in: area)
                     GestureLayer(begin: model.beginMoving, change: model.move, end: model.endMoving, tap: { point in
                         if let caption = model.tap(at: point) { editing = Editing(caption: caption, isNew: false) }
                     })

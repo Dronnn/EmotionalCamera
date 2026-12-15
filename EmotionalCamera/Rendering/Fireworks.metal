@@ -40,6 +40,7 @@ constant uint glitters = 1, blinks = 2, crackles = 4;
 
 struct Spark {
     float4 position [[position]];
+    float2 scene;
     float3 color;
     float opacity;
     // Distance along the line beyond its head, and across it, in half widths.
@@ -199,6 +200,7 @@ vertex Spark sparkVertex(uint id [[vertex_id]], uint instance [[instance_id]], c
 
     Spark out;
     out.position = opacityA + opacityB <= 0 ? float4(2, 2, 0, 1) : float4(point.x * 2 - 1, 1 - point.y / shell.height * 2, 0, 1);
+    out.scene = float2(point.x, point.y / shell.height);
     out.color = color;
     out.opacity = atTail ? opacityB : opacityA;
     out.local = float2(atTail ? -(len + tail) : head, side * reach) / half_;
@@ -210,13 +212,13 @@ vertex Spark sparkVertex(uint id [[vertex_id]], uint instance [[instance_id]], c
 constexpr sampler soft(filter::linear, address::clamp_to_edge);
 
 // Added light with zero alpha. It fades out smoothly towards the subject: there is no outline to see.
-fragment float4 sparkFragment(Spark in [[stage_in]], texture2d<float> softMask [[texture(1)]], constant float3 &target [[buffer(0)]]) {
+fragment float4 sparkFragment(Spark in [[stage_in]], texture2d<float> softMask [[texture(1)]], constant float &behind [[buffer(0)]]) {
     float beyond = in.local.x > 0 ? in.local.x : max(0.0, -in.local.x - in.tail);
     float d = length(float2(beyond, in.local.y));
     float light = in.isFlash
         ? power(max(0.0, 1 - d), 2.5)
         : 1 - smoothstep(0.6, 1.4, d) + 0.32 * exp(-d * d / 3) + 0.1 * exp(-d * d / 10) * (1 - smoothstep(4.5, 6.0, d));
     float3 color = in.isFlash ? mix(in.color, float3(1), light) : in.color;
-    float subject = target.z * softMask.sample(soft, in.position.xy / target.xy).r;
+    float subject = behind * softMask.sample(soft, in.scene).r;
     return float4(color * light * in.opacity * (1 - smoothstep(0.08, 0.75, subject)), 0);
 }

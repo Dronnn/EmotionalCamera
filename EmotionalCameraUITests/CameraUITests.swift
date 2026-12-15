@@ -217,6 +217,38 @@ final class CameraUITests: XCTestCase {
     }
 
     @MainActor
+    func testFrameStaysUntilTappedAgain() {
+        let frames = app.buttons["Frames"], polaroid = app.buttons["Polaroid"]
+        for selected in [false, true] {
+            app.buttons["Stickers"].tap()
+            XCTAssertTrue(frames.waitForExistence(timeout: 5))
+            waitUntilStill(frames)
+            frames.tap()
+            XCTAssertTrue(polaroid.waitForExistence(timeout: 5))
+            expect(polaroid, selected: selected)
+            polaroid.tap()
+            expect(polaroid, selected: !selected)
+            keepScreenshot(selected ? "frameoff" : "frameon")
+            app.buttons["Done"].tap()
+            XCTAssertTrue(frames.waitForNonExistence(timeout: 5))
+        }
+    }
+
+    @MainActor
+    func testSelectionIsAroundTheBell() {
+        let tile = app.buttons["Bell"], bell = app.descendants(matching: .any)["bell"].firstMatch
+        XCTAssertTrue(tile.waitForExistence(timeout: 5))
+        tile.tap()
+        let remove = app.buttons["Remove"]
+        XCTAssertTrue(remove.waitForExistence(timeout: 5))
+        keepScreenshot("bell")
+        XCTAssertEqual(remove.frame.midX, bell.frame.minX, accuracy: 60)
+        XCTAssertEqual(remove.frame.midY, bell.frame.minY, accuracy: 60)
+        remove.tap()
+        XCTAssertTrue(remove.waitForNonExistence(timeout: 5))
+    }
+
+    @MainActor
     func testStickerAndCaptionInOneFrame() {
         app.buttons["Stickers"].tap()
         let heart = app.buttons["Heart"]

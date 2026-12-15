@@ -38,7 +38,7 @@ nonisolated struct ExportSettings: Equatable, Sendable {
     var bitRate: Int {
         let frames: Double = switch frameRate { case 24: 0.5; case 30: 0.6; default: 1 }
         let detail: Double = switch quality { case .small: 0.25; case .medium: 0.5; case .high: 1 }
-        let rate = Double(MovieWriter.bitRate) * frames * detail * (resolution == .hd ? 0.5 : 1) * (format == .hevc ? 0.6 : 1)
+        let rate = Double(RecordingResolution.fullHD.bitRate) * frames * detail * (resolution == .hd ? 0.5 : 1) * (format == .hevc ? 0.6 : 1)
         return Int(rate)
     }
 

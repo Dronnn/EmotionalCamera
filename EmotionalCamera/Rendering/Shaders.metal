@@ -27,6 +27,7 @@ struct FrameVertex {
 struct SpriteVertex {
     float4 position [[position]];
     float2 uv;
+    float2 scene;
     float opacity [[flat]];
     float light [[flat]];
     uint slice [[flat]];
@@ -94,6 +95,7 @@ vertex SpriteVertex spriteVertex(uint id [[vertex_id]], uint instance [[instance
     SpriteVertex out;
     out.position = float4(point.x * 2 - 1, 1 - point.y / height * 2, 0, 1);
     out.uv = uv;
+    out.scene = float2(point.x, point.y / height);
     out.opacity = particle.opacity;
     out.light = particle.light;
     out.slice = particle.slice;
@@ -125,19 +127,17 @@ fragment float4 softMaskFragment(FrameVertex in [[stage_in]], texture2d<float> m
 
 fragment float4 veilFragment(SpriteVertex in [[stage_in]],
                              texture2d_array<float> sprites [[texture(0)]],
-                             texture2d<float> softMask [[texture(1)]],
-                             constant float2 &target [[buffer(0)]]) {
+                             texture2d<float> softMask [[texture(1)]]) {
     float4 color = sprites.sample(smooth, in.uv, in.slice) * in.opacity;
-    return color * (1 - smoothstep(0.02, 0.45, softMask.sample(smooth, in.position.xy / target).r));
+    return color * (1 - smoothstep(0.02, 0.45, softMask.sample(smooth, in.scene).r));
 }
 
 // A glowing sprite behind the subject: light fades out towards it instead of being cut.
 fragment float4 lightFragment(SpriteVertex in [[stage_in]],
                               texture2d_array<float> sprites [[texture(0)]],
-                              texture2d<float> softMask [[texture(1)]],
-                              constant float3 &target [[buffer(0)]]) {
+                              texture2d<float> softMask [[texture(1)]]) {
     float3 color = sprites.sample(smooth, in.uv, in.slice).rgb * in.opacity;
-    return float4(color * (1 - smoothstep(0.08, 0.75, target.z * softMask.sample(smooth, in.position.xy / target.xy).r)), 0);
+    return float4(color * (1 - smoothstep(0.08, 0.75, softMask.sample(smooth, in.scene).r)), 0);
 }
 
 // The second camera in a rounded window. The picture fills the window and is cropped to its shape.

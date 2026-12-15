@@ -37,16 +37,17 @@ struct DecorationTests {
         for look in tree.looks {
             let emitter = try #require(look.emitters.first)
             let particles = field(emitter).particles(at: 0)
-            let trunks = particles.filter { $0.particle.slice == 0 }.map(\.particle)
-            let lights = particles.filter { $0.particle.slice == 1 && $0.particle.size.x < 0.15 }
-            #expect(trunks.count == 2)
+            let trees = field(emitter).trees(tuning: .init(amount: 1))
+            let lights = particles.filter { $0.particle.size.x < 0.1 }
+            #expect(trees.count == 2)
             #expect(lights.count == emitter.count)
             #expect(Set(lights.map(\.particle.tint)).count > 2)
             #expect(particles.allSatisfy { $0.depth < Emitter.subjectDepth })
             for light in lights {
-                #expect(trunks.contains { trunk in
-                    let offset = (light.particle.center - trunk.center) / trunk.size.x
-                    return abs(offset.x) <= (offset.y + 0.32) * 0.56 && offset.y < 0.41
+                #expect(trees.contains { tree in
+                    let x = abs(light.particle.center.x - tree.x) / tree.height
+                    let y = 1 - (Renderer.height - light.particle.center.y) / tree.height
+                    return y < 0.9 && x <= (y - 0.08) * 0.4
                 })
             }
         }

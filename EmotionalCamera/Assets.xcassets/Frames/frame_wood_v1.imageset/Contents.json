@@ -1,4 +1,5 @@
 {
   "images" : [ { "filename" : "frame_wood_v1.svg", "idiom" : "universal" } ],
-  "info" : { "author" : "xcode", "version" : 1 }
+  "info" : { "author" : "xcode", "version" : 1 },
+  "properties" : { "preserves-vector-representation" : true }
 }

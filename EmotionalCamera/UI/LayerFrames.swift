@@ -26,15 +26,17 @@ struct LayerFrames: View {
             }
             if let bell = model.bell {
                 TimelineView(.animation(minimumInterval: 1.0 / 30, paused: model.isRecording || !model.isBellSelected)) { _ in
-                    let placement = bell.position(at: CameraModel.now)
-                    frame(placement, aspect: 1, in: geometry)
-                        .accessibilityElement()
-                        .accessibilityLabel(Text("Ring bell"))
-                        .accessibilityIdentifier("bell")
-                        .accessibilityAction { model.ringBell() }
-                        .allowsHitTesting(false)
-                    if model.isBellSelected, !model.isRecording {
-                        selection(placement, aspect: 1, in: geometry)
+                    let placement = model.bellPlacement(bell.position(at: CameraModel.now))
+                    ZStack {
+                        frame(placement, aspect: 1, in: geometry)
+                            .accessibilityElement()
+                            .accessibilityLabel(Text("Ring bell"))
+                            .accessibilityIdentifier("bell")
+                            .accessibilityAction { model.ringBell() }
+                            .allowsHitTesting(false)
+                        if model.isBellSelected, !model.isRecording {
+                            selection(placement, aspect: 1, in: geometry)
+                        }
                     }
                 }
             }

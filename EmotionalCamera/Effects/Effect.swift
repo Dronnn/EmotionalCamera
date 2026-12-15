@@ -32,7 +32,9 @@ nonisolated struct Emitter: Sendable {
         case show([FireworkKind])
         /// Decorations along the top edge.
         case garland, retro, flags, fir, icicles
-        case tree, candles
+        /// Trees at both sides. The picture is too large for a sprite.
+        case trees(picture: String)
+        case candles
         case bell(Bell.Kind)
         /// One object at a fixed place.
         case prop(x: Float, y: Float)
@@ -87,7 +89,7 @@ nonisolated struct EffectTuning: Equatable, Sendable {
     /// -1: everything behind the subject, 0: as designed, 1: everything in front.
     var depth: Float = 0
     /// Loudness of the effects in the video, 0...1. The voice is not changed.
-    var sound: Float = 0.08
+    var sound: Float = 0.05
 
     static let amounts: ClosedRange<Float> = 0.15...1
     static let sizes: ClosedRange<Float> = 0.5...2

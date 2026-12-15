@@ -69,6 +69,8 @@ actor CameraEngine {
     private var isFinishing = false
     private let pending = [PendingFrame(), PendingFrame(), PendingFrame()]
     private(set) var receivedFrames = 0
+    private var framesBeforeStart = 0
+    private var stillRequest: CheckedContinuation<CGImage?, Never>?
     /// Frames missing in the current recording: late at the camera and skipped because the GPU was busy.
     private var lost = (late: 0, busy: 0)
     /// Time between a frame and its mask: how many frames, the sum and the longest, in seconds.
@@ -83,6 +85,7 @@ actor CameraEngine {
         var textures: [CVMetalTexture] = []
         var time = CMTime.zero
         var output: CVMutablePixelBuffer?
+        var still: (any MTLTexture)?
     }
 
     init() throws {
@@ -99,7 +102,7 @@ actor CameraEngine {
         try Task.checkCancellation()
         self.bell = bell
         await soundsReady.value
-        let update = try await loader.prepare(emitters, keeping: renderer.sprites.slices, device: renderer.device)
+        let update = try await loader.prepare(emitters, keeping: renderer.sprites.slices, queue: renderer.queue)
         try Task.checkCancellation()
         try renderer.apply(update)
         soundtrack = Soundtrack(emitters, motion: self.bell, since: firstFrame?.seconds ?? 0, continuing: soundtrack)
@@ -126,6 +129,17 @@ actor CameraEngine {
         updateLiveSound()
     }
 
+    func setFrame(_ look: PictureFrame.Look?) async throws {
+        try Task.checkCancellation()
+        guard let look else {
+            renderer.border = nil
+            return
+        }
+        let border = try await loader.border(look, width: Renderer.width, height: Renderer.heightInPixels, queue: renderer.queue)
+        try Task.checkCancellation()
+        renderer.border = border
+    }
+
     func setOverlay(_ layers: [OverlayLayer]) {
         renderer.setOverlay(layers)
     }
@@ -138,6 +152,7 @@ actor CameraEngine {
     func start(_ position: AVCaptureDevice.Position, window: Placement?, withMicrophone: Bool) throws {
         self.window = window
         windowFrame = nil
+        framesBeforeStart = receivedFrames
         try? SoundSession.prepare()
         #if targetEnvironment(simulator)
         startSimulatedCameras(position)
@@ -157,6 +172,23 @@ actor CameraEngine {
         #if targetEnvironment(simulator)
         simulatedCameras = []
         #endif
+    }
+
+    /// A small copy of the next picture on the screen. It covers the change of cameras.
+    func still() async -> CGImage? {
+        guard isRunning, stillRequest == nil else { return nil }
+        Task {
+            try? await Task.sleep(for: .milliseconds(200))
+            stillRequest.take()?.resume(returning: nil)
+        }
+        return await withCheckedContinuation { stillRequest = $0 }
+    }
+
+    /// Waits until the started cameras deliver pictures and the exposure has settled.
+    func waitForPicture() async {
+        for _ in 0..<120 where receivedFrames < framesBeforeStart + 6 || (window != nil && windowFrame == nil) {
+            try? await Task.sleep(for: .milliseconds(16))
+        }
     }
 
     private func configure(_ position: AVCaptureDevice.Position, withMicrophone: Bool) throws {
@@ -329,6 +361,7 @@ actor CameraEngine {
 
         renderer.draw(frame: inputTexture, mask: maskTexture, time: (time - start).seconds, window: windowLayer,
                       bell: bell?.position(at: time.seconds), slot: slot, into: target, using: commands)
+        pending.still = stillRequest == nil ? nil : renderer.smallCopy(of: target, using: commands)
         if let drawable {
             commands.present(drawable)
         }
@@ -364,6 +397,9 @@ actor CameraEngine {
         frame.frame = nil
         frame.window = nil
         frame.textures.removeAll(keepingCapacity: true)
+        if let still = frame.still.take() {
+            stillRequest.take()?.resume(returning: Renderer.image(of: still))
+        }
         if let output = frame.output.take() {
             let picture = CVReadOnlyPixelBuffer(output)
             try? recording?.append(picture, at: frame.time)
@@ -406,7 +442,7 @@ actor CameraEngine {
         let effects: [String: Any] = [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: SoundBank.rate, AVNumberOfChannelsKey: 1]
         let sound = recordsMicrophone ? audioOutput.recommendedAudioSettingsForAssetWriter(writingTo: .mp4)
             : !soundtrack.isEmpty && renderer.tuning.sound > 0 ? effects : nil
-        recording = try MovieWriter(url: url, width: Renderer.width, height: Renderer.heightInPixels, audioSettings: sound)
+        recording = try MovieWriter(url: url, resolution: .fullHD, audioSettings: sound)
     }
 
     func finishRecording() async throws -> URL {

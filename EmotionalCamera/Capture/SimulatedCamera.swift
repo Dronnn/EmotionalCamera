@@ -7,6 +7,9 @@
 
 #if targetEnvironment(simulator)
 import AVFoundation
+import CoreGraphics
+import CoreMedia
+import CoreVideo
 
 /// The simulator has no camera: looped clips replace it, one for each side, with a ready subject mask.
 ///
@@ -17,7 +20,7 @@ nonisolated final class SimulatedCamera {
 
     private let task: Task<Void, Never>
 
-    init(position: AVCaptureDevice.Position, queue: DispatchSerialQueue, handler: @escaping Handler) {
+    init(position: AVCaptureDevice.Position, resolution: RecordingResolution = .fullHD, queue: DispatchSerialQueue, handler: @escaping Handler) {
         let folder = URL(filePath: #filePath).appending(path: "../../../../SimulatorFootage").standardizedFileURL
         let name = position == .front ? "front" : "back"
         let picture = folder.appending(path: "\(name).mp4"), mask = folder.appending(path: "\(name)-mask.mp4")
@@ -25,7 +28,7 @@ nonisolated final class SimulatedCamera {
             queue.async { handler(frame, mask, CMClockGetTime(CMClockGetHostTimeClock())) }
         }
         task = Task.detached {
-            if FileManager.default.fileExists(atPath: picture.path()) {
+            if resolution == .fullHD, FileManager.default.fileExists(atPath: picture.path()) {
                 while !Task.isCancelled {
                     do {
                         try await Self.play(picture, mask: mask, deliver: deliver)
@@ -34,7 +37,7 @@ nonisolated final class SimulatedCamera {
                     }
                 }
             } else {
-                let figure = Self.figure(isFront: position == .front)
+                let figure = Self.figure(isFront: position == .front, resolution: resolution)
                 while !Task.isCancelled {
                     deliver(figure.frame, figure.mask)
                     try? await Task.sleep(for: .seconds(1.0 / 60))
@@ -86,10 +89,10 @@ nonisolated final class SimulatedCamera {
         }
     }
 
-    private static func figure(isFront: Bool) -> (frame: CVReadOnlyPixelBuffer, mask: SubjectMask) {
+    private static func figure(isFront: Bool, resolution: RecordingResolution) -> (frame: CVReadOnlyPixelBuffer, mask: SubjectMask) {
         let size = CGRect(x: 0, y: 0, width: Renderer.width, height: Renderer.heightInPixels)
         let parts = [CGRect(x: 390, y: 980, width: 300, height: 380), CGRect(x: 190, y: -440, width: 700, height: 1400)]
-        let frame = buffer(kCVPixelFormatType_32BGRA) { context in
+        let frame = buffer(kCVPixelFormatType_32BGRA, resolution: resolution) { context in
             context.setFillColor(isFront ? CGColor(srgbRed: 0.36, green: 0.33, blue: 0.42, alpha: 1) : CGColor(srgbRed: 0.25, green: 0.38, blue: 0.36, alpha: 1))
             context.fill(size)
             context.setFillColor(CGColor(srgbRed: 0.86, green: 0.7, blue: 0.62, alpha: 1))
@@ -102,23 +105,25 @@ nonisolated final class SimulatedCamera {
         return (frame, SubjectMask(buffer: mask, coverage: 0.3))
     }
 
-    private static func buffer(_ format: OSType, draw: (CGContext) -> Void) -> CVReadOnlyPixelBuffer {
+    private static func buffer(_ format: OSType, resolution: RecordingResolution = .fullHD, draw: (CGContext) -> Void) -> CVReadOnlyPixelBuffer {
         let isMask = format == kCVPixelFormatType_OneComponent8
         let buffer = try! CVMutablePixelBuffer(CVPixelBufferCreationAttributes(
             pixelFormatType: CVPixelFormatType(rawValue: format),
-            size: CVImageSize(width: Renderer.width, height: Renderer.heightInPixels),
+            size: CVImageSize(width: resolution.width, height: resolution.height),
             compatibility: .metalTexture
         ))
         buffer.withUnsafeBuffer { buffer in
             CVPixelBufferLockBaseAddress(buffer, [])
             defer { CVPixelBufferUnlockBaseAddress(buffer, []) }
             let context = CGContext(
-                data: CVPixelBufferGetBaseAddress(buffer), width: Renderer.width, height: Renderer.heightInPixels,
+                data: CVPixelBufferGetBaseAddress(buffer), width: resolution.width, height: resolution.height,
                 bitsPerComponent: 8, bytesPerRow: CVPixelBufferGetBytesPerRow(buffer),
                 space: isMask ? CGColorSpaceCreateDeviceGray() : CGColorSpace(name: CGColorSpace.sRGB)!,
                 bitmapInfo: isMask ? CGImageAlphaInfo.none.rawValue : CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue
             )!
-            context.clear(CGRect(x: 0, y: 0, width: Renderer.width, height: Renderer.heightInPixels))
+            context.clear(CGRect(x: 0, y: 0, width: resolution.width, height: resolution.height))
+            let scale = CGFloat(resolution.width) / CGFloat(Renderer.width)
+            context.scaleBy(x: scale, y: scale)
             draw(context)
         }
         return CVReadOnlyPixelBuffer(buffer)
