@@ -10,7 +10,6 @@ import SwiftUI
 struct CaptionEditor: View {
     @State var caption: Caption
     let done: (Caption) -> Void
-    @FocusState private var isTyping: Bool
 
     var body: some View {
         VStack(spacing: 18) {
@@ -22,11 +21,13 @@ struct CaptionEditor: View {
                     .frame(minHeight: 44)
             }
             Spacer()
-            TextField("Your text", text: $caption.text, axis: .vertical)
-                .font(Font(caption.font.uiFont(size: 42)))
-                .foregroundStyle(Color(uiColor: caption.color.uiColor))
-                .multilineTextAlignment(.center)
-                .focused($isTyping)
+            CaptionField(caption: $caption)
+                .accessibilityLabel(Text("Your text"))
+                .overlay {
+                    if caption.text.isEmpty {
+                        Text("Your text").font(Font(caption.font.uiFont(size: 42))).foregroundStyle(Color.ivory.opacity(0.35)).allowsHitTesting(false).accessibilityHidden(true)
+                    }
+                }
             Spacer()
             ScrollView(.horizontal) {
                 HStack(spacing: 10) {
@@ -44,6 +45,16 @@ struct CaptionEditor: View {
                 }
             }
             .scrollIndicators(.hidden)
+            Slider(value: $caption.weight) {
+                Text("Weight")
+            } minimumValueLabel: {
+                Text(verbatim: "A").font(.system(size: 20, weight: .light))
+            } maximumValueLabel: {
+                Text(verbatim: "A").font(.system(size: 24, weight: .heavy))
+            }
+            .tint(.blush)
+            .foregroundStyle(Color.ivory)
+            .padding(.horizontal, 10)
             HStack(spacing: 0) {
                 ForEach(CaptionColor.library) { color in
                     Button { caption.color = color } label: {
@@ -62,6 +73,47 @@ struct CaptionEditor: View {
         .padding(.horizontal, 20)
         .padding(.bottom, 10)
         .background(.black.opacity(0.6))
-        .onAppear { isTyping = true }
+    }
+}
+
+/// The text as it will look in the video, with its weight and shadow.
+private struct CaptionField: UIViewRepresentable {
+    @Binding var caption: Caption
+
+    func makeUIView(context: Context) -> UITextView {
+        let view = UITextView()
+        view.backgroundColor = .clear
+        view.isScrollEnabled = false
+        view.clipsToBounds = false
+        view.tintColor = UIColor(Color.blush)
+        view.autocorrectionType = .no
+        view.delegate = context.coordinator
+        view.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        DispatchQueue.main.async { view.becomeFirstResponder() }
+        return view
+    }
+
+    func updateUIView(_ view: UITextView, context: Context) {
+        context.coordinator.caption = $caption
+        // Letters that are still being composed must not be replaced.
+        guard view.markedTextRange == nil else { return }
+        let attributes = caption.attributes(size: 42), selection = view.selectedRange
+        view.attributedText = NSAttributedString(string: caption.text, attributes: attributes)
+        view.typingAttributes = attributes
+        view.selectedRange = selection
+        view.textAlignment = .center
+    }
+
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: UITextView, context: Context) -> CGSize? {
+        let width = proposal.width ?? 320
+        return CGSize(width: width, height: uiView.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude)).height)
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator(caption: $caption) }
+
+    final class Coordinator: NSObject, UITextViewDelegate {
+        var caption: Binding<Caption>
+        init(caption: Binding<Caption>) { self.caption = caption }
+        func textViewDidChange(_ view: UITextView) { caption.wrappedValue.text = view.text }
     }
 }

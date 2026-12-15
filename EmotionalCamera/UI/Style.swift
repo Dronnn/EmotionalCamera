@@ -29,3 +29,38 @@ struct GlyphButtonStyle: ButtonStyle {
             .opacity(configuration.isPressed ? 0.6 : 1)
     }
 }
+
+/// A charcoal capsule with a title over the video.
+struct CapsuleGlyphStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.system(size: 15, weight: .medium))
+            .foregroundStyle(Color.ivory)
+            .padding(.horizontal, 14)
+            .frame(height: 36)
+            .background(.black.opacity(0.35), in: .capsule)
+            .background(.ultraThinMaterial, in: .capsule)
+            .overlay { Capsule().strokeBorder(Color.ivory.opacity(0.35), lineWidth: 0.5) }
+            .frame(minHeight: 44)
+            .contentShape(.rect)
+            .opacity(configuration.isPressed ? 0.6 : 1)
+    }
+}
+
+/// A large button that takes the whole width.
+struct WideButtonStyle: ButtonStyle {
+    let isMain: Bool
+    var height: CGFloat = 54
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.system(size: 17, weight: .semibold))
+            .foregroundStyle(isMain ? Color.midnight : .ivory)
+            .frame(maxWidth: .infinity)
+            .frame(height: height)
+            .background(isMain ? Color.blush : Color(white: 0.2), in: .capsule)
+            .contentShape(.capsule)
+            .opacity(configuration.isPressed ? 0.7 : isEnabled ? 1 : 0.6)
+    }
+}

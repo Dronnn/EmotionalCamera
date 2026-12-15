@@ -13,6 +13,8 @@ import UIKit
 @Observable
 final class CameraModel {
     enum Phase: Equatable {
+        /// The first launch: explains why the camera and the microphone are needed.
+        case welcome
         case starting
         case ready
         case recording(since: Date)
@@ -68,6 +70,30 @@ final class CameraModel {
 
     // MARK: - Camera
 
+    /// The system asks only after the person has read why.
+    func welcomeOrStart() async {
+        #if targetEnvironment(simulator)
+        if let state = ProcessInfo.processInfo.environment["SIMULATED_ACCESS"], phase == .starting {
+            if state == "unknown" { phase = .welcome; return }
+            if state == "denied" { phase = .denied; return }
+        }
+        #else
+        if AVCaptureDevice.authorizationStatus(for: .video) == .notDetermined {
+            phase = .welcome
+            return
+        }
+        #endif
+        if phase != .welcome, phase != .denied || canStart { await start() }
+    }
+
+    private var canStart: Bool {
+        #if targetEnvironment(simulator)
+        false
+        #else
+        AVCaptureDevice.authorizationStatus(for: .video) == .authorized
+        #endif
+    }
+
     func start() async {
         guard let engine else { return }
         // The camera rests while a result is played.
@@ -78,10 +104,12 @@ final class CameraModel {
             return
         }
         hasMicrophone = await AVCaptureDevice.requestAccess(for: .audio)
+        #else
+        hasMicrophone = ProcessInfo.processInfo.environment["SIMULATED_ACCESS"] != "silent"
         #endif
         do {
             try await engine.start(position, window: isWindowOn ? window : nil, withMicrophone: hasMicrophone)
-            if phase == .starting || phase == .denied { phase = .ready }
+            if [.welcome, .starting, .denied].contains(phase) { phase = .ready }
         } catch {
             phase = .failed
         }
@@ -135,6 +163,15 @@ final class CameraModel {
         case nil:
             break
         }
+    }
+
+    /// The handle of the selection: turns and scales around the centre.
+    func turnSelected(scaledBy scale: Float, rotatedBy angle: Float) {
+        guard let index = items.firstIndex(where: { $0.id == selection }) else { return }
+        let placement = items[index].placement
+        items[index].placement = placement.moved(by: .zero, scaledBy: scale, rotatedBy: angle, around: placement.center,
+                                                 widths: OverlayItem.widths, height: Renderer.height)
+        applyItems()
     }
 
     func endMoving() {
@@ -258,7 +295,7 @@ final class CameraModel {
         guard let engine, phase == .ready else { return }
         phase = .recording(since: .now)
         do {
-            try await engine.startRecording(withSound: isSoundOn)
+            try await engine.startRecording(withSound: isSoundOn && hasMicrophone)
         } catch {
             phase = .ready
         }
@@ -283,15 +320,19 @@ final class CameraModel {
         await start()
     }
 
-    func saveToPhotos(_ url: URL) async -> Bool {
-        guard await PHPhotoLibrary.requestAuthorization(for: .addOnly) == .authorized else { return false }
+    enum Saving {
+        case saved, noAccess, failed
+    }
+
+    func saveToPhotos(_ url: URL) async -> Saving {
+        guard await PHPhotoLibrary.requestAuthorization(for: .addOnly) == .authorized else { return .noAccess }
         do {
             try await PHPhotoLibrary.shared().performChanges { @Sendable in
                 _ = PHAssetChangeRequest.creationRequestForAssetFromVideo(atFileURL: url)
             }
-            return true
+            return .saved
         } catch {
-            return false
+            return .failed
         }
     }
 }

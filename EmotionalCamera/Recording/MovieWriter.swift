@@ -10,6 +10,13 @@ import AVFoundation
 /// Writes composited frames and microphone samples to an MP4 file with their capture timestamps.
 /// Not thread-safe: it belongs to the camera engine.
 nonisolated final class MovieWriter {
+    static let bitRate = 20_000_000
+    static let colors = [
+        AVVideoColorPrimariesKey: AVVideoColorPrimaries_ITU_R_709_2,
+        AVVideoTransferFunctionKey: AVVideoTransferFunction_ITU_R_709_2,
+        AVVideoYCbCrMatrixKey: AVVideoYCbCrMatrix_ITU_R_709_2,
+    ]
+
     let url: URL
     private let writer: AVAssetWriter
     private let video: AVAssetWriterInput.PixelBufferReceiver
@@ -30,13 +37,9 @@ nonisolated final class MovieWriter {
             AVVideoCodecKey: AVVideoCodecType.h264,
             AVVideoWidthKey: width,
             AVVideoHeightKey: height,
-            AVVideoColorPropertiesKey: [
-                AVVideoColorPrimariesKey: AVVideoColorPrimaries_ITU_R_709_2,
-                AVVideoTransferFunctionKey: AVVideoTransferFunction_ITU_R_709_2,
-                AVVideoYCbCrMatrixKey: AVVideoYCbCrMatrix_ITU_R_709_2,
-            ],
+            AVVideoColorPropertiesKey: Self.colors,
             AVVideoCompressionPropertiesKey: [
-                AVVideoAverageBitRateKey: 20_000_000,
+                AVVideoAverageBitRateKey: Self.bitRate,
                 AVVideoExpectedSourceFrameRateKey: 60,
             ],
         ])

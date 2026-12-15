@@ -36,6 +36,14 @@ final class CameraUITests: XCTestCase {
         XCTAssertTrue(element.wait(for: \.isSelected, toEqual: selected, timeout: 5), line: line)
     }
 
+    @MainActor
+    private func keepScreenshot(_ name: String) {
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = name
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+
     /// A tap on a sheet that is still sliding in is lost.
     @MainActor
     private func waitUntilStill(_ element: XCUIElement) {
@@ -85,11 +93,56 @@ final class CameraUITests: XCTestCase {
     }
 
     @MainActor
+    func testExportSettingsChangeTheSizeAndShare() {
+        app.buttons["Record"].press(forDuration: 2)
+        XCTAssertTrue(app.buttons["Export"].waitForExistence(timeout: 15))
+        keepScreenshot("result")
+        app.buttons["Export"].tap()
+        let size = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'About'")).firstMatch
+        XCTAssertTrue(size.waitForExistence(timeout: 5))
+        waitUntilStill(size)
+        let original = size.label
+        app.buttons["30"].tap()
+        app.buttons["720p"].tap()
+        app.buttons["Small"].tap()
+        XCTAssertTrue(app.buttons["Small"].isSelected)
+        XCTAssertNotEqual(size.label, original)
+        keepScreenshot("export")
+        app.buttons.matching(identifier: "Share").allElementsBoundByIndex.last { $0.isHittable }?.tap()
+        XCTAssertTrue(app.otherElements["ActivityListView"].waitForExistence(timeout: 30))
+    }
+
+    @MainActor
+    func testFirstLaunchExplainsTheAccess() {
+        app.terminate()
+        app.launchEnvironment["SIMULATED_ACCESS"] = "unknown"
+        app.launch()
+        XCTAssertTrue(app.staticTexts["Send a feeling"].waitForExistence(timeout: 10))
+        app.buttons["Continue"].tap()
+        XCTAssertTrue(app.buttons["Record"].waitForExistence(timeout: 10))
+    }
+
+    @MainActor
+    func testWithoutAccess() {
+        app.terminate()
+        app.launchEnvironment["SIMULATED_ACCESS"] = "denied"
+        app.launch()
+        XCTAssertTrue(app.buttons["Open Settings"].waitForExistence(timeout: 10))
+        app.terminate()
+        app.launchEnvironment["SIMULATED_ACCESS"] = "silent"
+        app.launch()
+        XCTAssertTrue(app.staticTexts["Video will have no sound"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["Record"].isEnabled)
+    }
+
+    @MainActor
     func testSlidersReplaceTheEffects() {
         app.buttons["Adjust effects"].tap()
         XCTAssertTrue(app.sliders["Amount"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.sliders["Size"].exists)
         XCTAssertTrue(app.sliders["Depth"].exists)
+        XCTAssertTrue(app.sliders["Sound"].exists)
+        keepScreenshot("sliders")
         XCTAssertFalse(app.buttons["Glass Hearts"].exists)
     }
 
@@ -113,9 +166,7 @@ final class CameraUITests: XCTestCase {
         window.rotate(0.6, withVelocity: 1)
         XCTAssertGreaterThan(window.frame.width, scaled.width * 1.05, "The tilted window needs a wider box")
 
-        let shot = XCTAttachment(screenshot: app.screenshot())
-        shot.lifetime = .keepAlways
-        add(shot)
+        keepScreenshot("window")
         app.buttons["Close second camera"].tap()
         XCTAssertTrue(window.waitForNonExistence(timeout: 5))
     }
@@ -128,21 +179,29 @@ final class CameraUITests: XCTestCase {
         waitUntilStill(heart)
         heart.tap()
         expect(heart, selected: true)
+        keepScreenshot("stickers")
         app.buttons["Done"].tap()
 
         app.buttons["Text"].tap()
         XCTAssertTrue(app.buttons["Gold"].waitForExistence(timeout: 5))
         app.typeText("Hello")
         app.buttons["Gold"].tap()
+        app.sliders["Weight"].adjust(toNormalizedSliderPosition: 0.8)
+        keepScreenshot("caption")
         app.buttons["Done"].tap()
 
         let layers = app.descendants(matching: .any).matching(identifier: "layer")
         XCTAssertTrue(layers.element(boundBy: 1).waitForExistence(timeout: 5))
         XCTAssertEqual(layers.count, 2)
 
-        let shot = XCTAttachment(screenshot: app.screenshot())
-        shot.lifetime = .keepAlways
-        add(shot)
+        keepScreenshot("layers")
+
+        let caption = layers.matching(NSPredicate(format: "label == 'Hello'")).firstMatch, before = caption.frame
+        let handle = app.descendants(matching: .any)["turnHandle"].coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        handle.press(forDuration: 0.1, thenDragTo: handle.withOffset(CGVector(dx: 40, dy: 60)))
+        keepScreenshot("turned")
+        XCTAssertGreaterThan(caption.frame.height, before.height * 1.2, "The handle turns and scales")
+        XCTAssertEqual(caption.frame.midX, before.midX, accuracy: 8)
         app.buttons["Remove"].tap()
         XCTAssertTrue(layers.element(boundBy: 1).waitForNonExistence(timeout: 5))
         XCTAssertEqual(layers.count, 1)

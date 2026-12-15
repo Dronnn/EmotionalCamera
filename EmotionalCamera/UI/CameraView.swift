@@ -21,32 +21,12 @@ struct CameraView: View {
     }
 
     var body: some View {
-        ZStack {
-            Color.black.ignoresSafeArea()
-            if let engine = model.engine {
-                CameraPreview(engine: engine)
-                    .ignoresSafeArea()
-                    .accessibilityHidden(true)
-                GestureLayer(begin: model.beginMoving, change: model.move, end: model.endMoving, tap: { point in
-                    if !model.isRecording, let caption = model.tap(at: point) { editing = Editing(caption: caption, isNew: false) }
-                })
-                .ignoresSafeArea()
-                LayerFrames(model: model)
-                    .opacity(model.isCameraVisible ? 1 : 0)
-            }
-            switch model.phase {
-            case .starting, .saving:
-                ProgressView().tint(.ivory)
-            case .ready, .recording:
-                controls
-            case let .result(url):
-                ResultView(model: model, url: url)
-            case .denied:
-                denied
-            case .failed:
-                ContentUnavailableView("The camera is unavailable", systemImage: "video.slash")
-            }
+        GeometryReader { proxy in
+            content(in: PictureArea(safeSize: proxy.size, insets: proxy.safeAreaInsets))
         }
+        .background(.black)
+        // The keyboard covers the picture instead of squeezing it.
+        .ignoresSafeArea(.keyboard)
         .overlay {
             if let editing {
                 CaptionEditor(caption: editing.caption) { caption in
@@ -60,7 +40,7 @@ struct CameraView: View {
         .onChange(of: scenePhase, initial: true) { _, phase in
             Task {
                 switch phase {
-                case .active: await model.start()
+                case .active: await model.welcomeOrStart()
                 case .background: await model.suspend()
                 default: break
                 }
@@ -68,12 +48,53 @@ struct CameraView: View {
         }
     }
 
-    private var controls: some View {
+    private func content(in area: PictureArea) -> some View {
+        ZStack {
+            if let engine = model.engine {
+                Group {
+                    CameraPreview(engine: engine)
+                        .accessibilityHidden(true)
+                        .clipShape(.rect(cornerRadius: area.cornerRadius))
+                        .placed(in: area)
+                    GestureLayer(begin: model.beginMoving, change: model.move, end: model.endMoving, tap: { point in
+                        if !model.isRecording, let caption = model.tap(at: point) { editing = Editing(caption: caption, isNew: false) }
+                    })
+                    .placed(in: area)
+                    LayerFrames(model: model)
+                        .placed(in: area)
+                        .opacity(model.isCameraVisible && editing == nil ? 1 : 0)
+                }
+                .ignoresSafeArea()
+            }
+            switch model.phase {
+            case .welcome:
+                WelcomeView { Task { await model.start() } }
+            case .starting, .saving:
+                ProgressView().tint(.ivory)
+            case .ready, .recording:
+                controls(in: area).opacity(editing == nil ? 1 : 0)
+            case let .result(url):
+                ResultView(model: model, url: url, area: area)
+            case .denied:
+                CameraOffView()
+            case .failed:
+                ContentUnavailableView("The camera is unavailable", systemImage: "video.slash")
+            }
+        }
+    }
+
+    private func controls(in area: PictureArea) -> some View {
         VStack(spacing: 0) {
-            if case let .recording(since) = model.phase {
-                RecordingTime(since: since)
-            } else {
-                topBar
+            Group {
+                if case let .recording(since) = model.phase {
+                    RecordingTime(since: since)
+                } else {
+                    topBar
+                }
+            }
+            .padding(.top, max(0, area.frame.minY - area.insets.top) + 11)
+            if !model.hasMicrophone, model.isSoundOn, !model.isRecording {
+                SilentNote().padding(.horizontal, 20).padding(.top, 8)
             }
             Spacer()
             HStack {
@@ -100,7 +121,9 @@ struct CameraView: View {
                     .disabled(model.isRecording)
                     .frame(width: 92, alignment: .trailing)
             }
-            .padding(.horizontal, 22)
+            .padding(.horizontal, 18)
+            // The shutter stands on the picture, the effects below it when there is room.
+            .padding(.bottom, isAdjusting ? 8 : max(0, area.roomBelow - 70) + 16)
 
             Group {
                 if isAdjusting {
@@ -109,14 +132,15 @@ struct CameraView: View {
                     EffectStrip(model: model)
                 }
             }
-            .frame(height: isAdjusting ? 160 : 84)
+            .frame(height: isAdjusting ? 156 : 70)
             .opacity(model.isRecording ? 0 : 1)
             .disabled(model.isRecording)
         }
-        .background {
-            LinearGradient(stops: [.init(color: .clear, location: 0.7), .init(color: .midnight.opacity(0.72), location: 1)], startPoint: .top, endPoint: .bottom)
+        .background(alignment: .bottom) {
+            LinearGradient(colors: [.clear, .midnight.opacity(0.85)], startPoint: .top, endPoint: .bottom)
+                .frame(height: 330)
                 .ignoresSafeArea()
-                .opacity(model.isRecording ? 0 : 1)
+                .opacity(isAdjusting && !model.isRecording ? 1 : 0)
                 .allowsHitTesting(false)
         }
         .animation(.easeOut(duration: 0.16), value: model.isRecording)
@@ -125,7 +149,7 @@ struct CameraView: View {
 
     private var topBar: some View {
         HStack {
-            Button(model.isSoundOn ? "Turn sound off" : "Turn sound on", systemImage: model.isSoundOn ? "mic" : "mic.slash") {
+            Button(model.isSoundOn ? "Turn sound off" : "Turn sound on", systemImage: model.isSoundOn && model.hasMicrophone ? "mic" : "mic.slash") {
                 model.isSoundOn.toggle()
             }
             Spacer()
@@ -140,19 +164,7 @@ struct CameraView: View {
         }
         .labelStyle(.iconOnly)
         .buttonStyle(GlyphButtonStyle())
-        .padding(.horizontal, 18)
-    }
-
-    private var denied: some View {
-        ContentUnavailableView {
-            Label("Camera access is off", systemImage: "video.slash")
-        } description: {
-            Text("Allow access in Settings to record a video message.")
-        } actions: {
-            Link("Open Settings", destination: URL(string: UIApplication.openSettingsURLString)!)
-                .buttonStyle(.borderedProminent)
-                .tint(.blush)
-        }
+        .padding(.horizontal, 14)
     }
 }
 

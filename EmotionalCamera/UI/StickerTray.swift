@@ -14,27 +14,37 @@ struct StickerTray: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        NavigationStack {
+        VStack(spacing: 12) {
+            ZStack {
+                Text("Stickers").font(.system(size: 17, weight: .semibold)).accessibilityAddTraits(.isHeader)
+                HStack {
+                    Spacer()
+                    Button("Done") { dismiss() }
+                        .buttonStyle(WideButtonStyle(isMain: false, height: 40))
+                        .frame(width: 70)
+                }
+            }
+            .padding(.horizontal, 14)
+            .padding(.top, 22)
             ScrollView {
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 78), spacing: 12)], spacing: 12) {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 4), spacing: 10) {
                     ForEach(Sticker.library) { sticker in
                         tile(sticker)
                     }
                 }
-                .padding(16)
-            }
-            .navigationTitle("Stickers")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                Button("Done") { dismiss() }
+                .padding(.horizontal, 16)
+                .padding(.bottom, 24)
             }
         }
+        .foregroundStyle(Color.ivory)
         .presentationDetents([.medium, .large])
+        .presentationDragIndicator(.visible)
+        .presentationBackground(Color.midnight)
     }
 
     private func tile(_ sticker: Sticker) -> some View {
         let look = model.look(of: sticker)
-        return LookTile(sprite: sticker.looks[look ?? 0], isSelected: look != nil, side: 72)
+        return StickerTile(sprite: sticker.looks[look ?? 0], isSelected: look != nil)
             .onTapGesture { model.toggle(sticker) }
             .onLongPressGesture { choosing = sticker }
             .popover(isPresented: Binding { choosing?.id == sticker.id } set: { if !$0 { choosing = nil } }) {
@@ -44,7 +54,7 @@ struct StickerTray: View {
                             model.add(sticker, look: index)
                             choosing = nil
                         } label: {
-                            LookTile(sprite: sticker.looks[index], isSelected: false, side: 72)
+                            StickerTile(sprite: sticker.looks[index], isSelected: false).frame(width: 84)
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel(Text("Look \(index + 1)"))
@@ -52,11 +62,28 @@ struct StickerTray: View {
                 }
                 .padding(16)
                 .presentationCompactAdaptation(.popover)
+                .presentationBackground(Color.midnight)
             }
             .accessibilityElement()
             .accessibilityLabel(Text(sticker.title))
             .accessibilityAddTraits(look == nil ? .isButton : [.isButton, .isSelected])
             .accessibilityAction { model.toggle(sticker) }
             .accessibilityAction(named: Text("Choose a look")) { choosing = sticker }
+    }
+}
+
+private struct StickerTile: View {
+    let sprite: String
+    let isSelected: Bool
+
+    var body: some View {
+        Image(sprite)
+            .resizable()
+            .scaledToFit()
+            .padding(4)
+            .aspectRatio(1, contentMode: .fit)
+            .background(isSelected ? Color.blush.opacity(0.25) : .clear, in: .rect(cornerRadius: 18))
+            .overlay { RoundedRectangle(cornerRadius: 18).strokeBorder(isSelected ? Color.blush : .clear, lineWidth: 2) }
+            .contentShape(.rect)
     }
 }
