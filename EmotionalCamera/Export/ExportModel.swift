@@ -19,10 +19,19 @@ final class ExportModel {
     var resolutions: [Resolution] { Resolution.allCases.filter { $0.rawValue <= original.resolution.rawValue } }
     /// A finger is on a handle: the player waits until it is lifted.
     var isTrimming = false
-    /// From 0 to 1 while a copy is being written.
-    private(set) var progress: Double?
-    private var copy: (settings: ExportSettings, isMarked: Bool, url: URL)?
-    private var task: Task<URL, any Error>?
+    /// The copy that is being written or is ready.
+    private var copy: Copy?
+    private var written = 0.0
+    private var isWaiting = false
+    /// From 0 to 1 while the person waits for the copy.
+    var progress: Double? { isWaiting ? written : nil }
+
+    private struct Copy {
+        let id = UUID()
+        let settings: ExportSettings
+        let isMarked: Bool
+        let task: Task<URL, any Error>
+    }
 
     init(source: URL) {
         self.source = source
@@ -38,36 +47,41 @@ final class ExportModel {
         settings = original
     }
 
+    /// Starts writing the copy while the person watches the video, so that saving does not have to wait.
+    func prepare(marked: Bool) {
+        guard settings != original || marked, copy?.settings != settings || copy?.isMarked != marked else { return }
+        removeCopy()
+        written = 0
+        let settings = settings
+        let task = Task { [source] in
+            try await MovieExporter.export(source, with: settings, marked: marked) { value in
+                Task { @MainActor [weak self] in self?.written = value }
+            }
+        }
+        let new = Copy(settings: settings, isMarked: marked, task: task)
+        copy = new
+        Task {
+            // One that failed, for example in the background, is written again when it is needed.
+            if case .failure = await task.result, copy?.id == new.id { copy = nil }
+        }
+    }
+
     /// The video with the current settings. Without changes and the watermark it is the recording itself, with no loss of quality.
     func file(marked: Bool) async throws -> URL {
         if settings == original, !marked { return source }
-        if let copy, copy.settings == settings, copy.isMarked == marked { return copy.url }
-        removeCopy()
-        let settings = settings
-        progress = 0
-        defer {
-            progress = nil
-            task = nil
-        }
-        let task = Task {
-            try await MovieExporter.export(source, with: settings, marked: marked) { value in
-                Task { @MainActor in
-                    if self.progress != nil { self.progress = value }
-                }
-            }
-        }
-        self.task = task
-        let url = try await task.value
-        copy = (settings, marked, url)
-        return url
-    }
-
-    func cancel() {
-        task?.cancel()
+        prepare(marked: marked)
+        guard let copy else { return source }
+        isWaiting = true
+        defer { isWaiting = false }
+        return try await copy.task.value
     }
 
     func removeCopy() {
-        if let copy { try? FileManager.default.removeItem(at: copy.url) }
-        copy = nil
+        guard let copy else { return }
+        self.copy = nil
+        copy.task.cancel()
+        Task {
+            if let url = try? await copy.task.value { try? FileManager.default.removeItem(at: url) }
+        }
     }
 }

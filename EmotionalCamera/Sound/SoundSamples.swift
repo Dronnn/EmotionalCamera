@@ -10,8 +10,6 @@ import CoreMedia
 
 /// Sound as numbers: from a microphone buffer, through the mixer, to the movie writer.
 nonisolated struct SoundSamples {
-    typealias Buffer = CMReadySampleBuffer<CMSampleBuffer.DynamicContent>
-
     var rate: Double
     var channels: Int
     /// The left channel, or the only one; the effects are added to all channels alike.
@@ -36,49 +34,48 @@ nonisolated struct SoundSamples {
         }
     }
 
-    init?(_ buffer: Buffer) {
+    init?(_ sound: Sound) {
         self.init(silenceOf: 0)
-        guard read(buffer) else { return nil }
+        guard read(sound) else { return nil }
     }
 
     /// Reuse the channel buffers as long as the microphone format stays the same.
-    mutating func read(_ buffer: Buffer) -> Bool {
-        buffer.withUnsafeSampleBuffer { sample in
-            guard let input = sample.formatDescription?.audioStreamBasicDescription, let data = sample.dataBuffer,
-                  input.mFormatID == kAudioFormatLinearPCM, input.mChannelsPerFrame > 0,
-                  input.mFormatFlags & kAudioFormatFlagIsBigEndian == 0,
-                  input.mFormatFlags & kAudioFormatFlagIsNonInterleaved == 0 || input.mChannelsPerFrame == 1
-            else { return false }
-            let isFloat = input.mFormatFlags & kAudioFormatFlagIsFloat != 0
-            let count = sample.numSamples
-            guard input.mBitsPerChannel == (isFloat ? 32 : 16),
-                  data.dataLength == count * Int(input.mChannelsPerFrame) * (isFloat ? 4 : 2)
-            else { return false }
-            if rate != input.mSampleRate || channels != Int(input.mChannelsPerFrame) {
-                rate = input.mSampleRate
-                channels = Int(input.mChannelsPerFrame)
-                frames = Array(repeating: [], count: channels)
-                format = AVAudioFormat(commonFormat: .pcmFormatInt16, sampleRate: rate, channels: input.mChannelsPerFrame, interleaved: true)
-            }
-            do {
-                try data.withContiguousStorage { bytes in
-                    for channel in frames.indices {
-                        if frames[channel].count != count { frames[channel] = [Float](repeating: 0, count: count) }
-                        frames[channel].withUnsafeMutableBufferPointer { samples in
-                            if isFloat {
-                                let values = bytes.bindMemory(to: Float.self)
-                                for index in 0..<count { samples[index] = values[index * channels + channel] }
-                            } else {
-                                let values = bytes.bindMemory(to: Int16.self)
-                                for index in 0..<count { samples[index] = Float(values[index * channels + channel]) / 32768 }
-                            }
+    mutating func read(_ sound: Sound) -> Bool {
+        let sample = sound.sample
+        guard let input = sample.formatDescription?.audioStreamBasicDescription, let data = sample.dataBuffer,
+              input.mFormatID == kAudioFormatLinearPCM, input.mChannelsPerFrame > 0,
+              input.mFormatFlags & kAudioFormatFlagIsBigEndian == 0,
+              input.mFormatFlags & kAudioFormatFlagIsNonInterleaved == 0 || input.mChannelsPerFrame == 1
+        else { return false }
+        let isFloat = input.mFormatFlags & kAudioFormatFlagIsFloat != 0
+        let count = sample.numSamples
+        guard input.mBitsPerChannel == (isFloat ? 32 : 16),
+              data.dataLength == count * Int(input.mChannelsPerFrame) * (isFloat ? 4 : 2)
+        else { return false }
+        if rate != input.mSampleRate || channels != Int(input.mChannelsPerFrame) {
+            rate = input.mSampleRate
+            channels = Int(input.mChannelsPerFrame)
+            frames = Array(repeating: [], count: channels)
+            format = AVAudioFormat(commonFormat: .pcmFormatInt16, sampleRate: rate, channels: input.mChannelsPerFrame, interleaved: true)
+        }
+        do {
+            try data.withContiguousStorage { bytes in
+                for channel in frames.indices {
+                    if frames[channel].count != count { frames[channel] = [Float](repeating: 0, count: count) }
+                    frames[channel].withUnsafeMutableBufferPointer { samples in
+                        if isFloat {
+                            let values = bytes.bindMemory(to: Float.self)
+                            for index in 0..<count { samples[index] = values[index * channels + channel] }
+                        } else {
+                            let values = bytes.bindMemory(to: Int16.self)
+                            for index in 0..<count { samples[index] = Float(values[index * channels + channel]) / 32768 }
                         }
                     }
                 }
-                return true
-            } catch {
-                return false
             }
+            return true
+        } catch {
+            return false
         }
     }
 
@@ -90,7 +87,7 @@ nonisolated struct SoundSamples {
     }
 
     /// 16-bit interleaved samples.
-    func buffer(at time: CMTime) throws -> Buffer {
+    func buffer(at time: CMTime) throws -> Sound {
         let count = frames[0].count
         guard let format else { throw RendererError.setup }
         let data = try CMBlockBuffer(length: count * channels * MemoryLayout<Int16>.stride, flags: .assureMemoryNow)
@@ -102,6 +99,6 @@ nonisolated struct SoundSamples {
         }
         let sample = try CMSampleBuffer(dataBuffer: data, formatDescription: format.formatDescription, numSamples: count,
                                         presentationTimeStamp: time, packetDescriptions: [])
-        return Buffer(unsafeBuffer: sample)
+        return Sound(sample)
     }
 }

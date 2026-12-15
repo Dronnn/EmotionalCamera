@@ -55,7 +55,7 @@ final class Pro {
     func refresh() async {
         #if !TEST_PURCHASE
         var found = false
-        for await case let .verified(transaction) in Transaction.currentEntitlements(for: Self.id) where transaction.revocationDate == nil {
+        for await case let .verified(transaction) in Transaction.currentEntitlements where transaction.productID == Self.id && transaction.revocationDate == nil {
             found = true
         }
         set(found)

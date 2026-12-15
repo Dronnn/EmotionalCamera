@@ -43,15 +43,13 @@ nonisolated final class PreviewPresenter: @unchecked Sendable {
         return drawable
     }
 
-    func show(_ frame: CVReadOnlyPixelBuffer) {
+    func show(_ frame: Picture) {
         guard isFree.wait(timeout: .now()) == .success else { return }
         queue.async { [self] in
             let drawable = ready ?? layer.nextDrawable()
             ready = nil
             var texture: CVMetalTexture?
-            frame.withUnsafeBuffer { buffer in
-                _ = CVMetalTextureCacheCreateTextureFromImage(nil, cache, buffer, nil, .bgra8Unorm, CVPixelBufferGetWidth(buffer), CVPixelBufferGetHeight(buffer), 0, &texture)
-            }
+            CVMetalTextureCacheCreateTextureFromImage(nil, cache, frame.pixels, nil, .bgra8Unorm, CVPixelBufferGetWidth(frame.pixels), CVPixelBufferGetHeight(frame.pixels), 0, &texture)
             guard let texture, let source = CVMetalTextureGetTexture(texture), let drawable,
                   let buffer = commands.makeCommandBuffer()
             else {

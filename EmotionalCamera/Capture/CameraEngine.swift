@@ -55,12 +55,12 @@ actor CameraEngine {
     private var masks: [(value: SubjectMask, time: CMTime)] = []
     private var isMasking = false
     /// A mask is ready a moment after its frame. Frames wait for it, otherwise the outline lags behind a moving head.
-    private var waiting: [(frame: CVReadOnlyPixelBuffer, window: CVReadOnlyPixelBuffer?, time: CMTime)] = []
+    private var waiting: [(frame: Picture, window: Picture?, time: CMTime)] = []
     private static let framesToWait = 2
     private var generation = 0
 
     private var window: Placement?
-    private var windowFrame: CVReadOnlyPixelBuffer?
+    private var windowFrame: Picture?
 
     private var recording: MovieWriter?
     private var onFailure: (@Sendable () -> Void)?
@@ -89,11 +89,11 @@ actor CameraEngine {
 
     /// Keeps everything the GPU reads or writes alive until it is done.
     private final class PendingFrame {
-        var frame: CVReadOnlyPixelBuffer?
-        var window: CVReadOnlyPixelBuffer?
+        var frame: Picture?
+        var window: Picture?
         var textures: [CVMetalTexture] = []
         var time = CMTime.zero
-        var output: CVMutablePixelBuffer?
+        var output: Picture?
         var still: (any MTLTexture)?
     }
 
@@ -314,7 +314,7 @@ actor CameraEngine {
 
     // MARK: - Frames
 
-    func consume(_ frame: CVReadOnlyPixelBuffer, from output: ObjectIdentifier, at time: CMTime) {
+    func consume(_ frame: Picture, from output: ObjectIdentifier, at time: CMTime) {
         if output == ObjectIdentifier(windowOutput) {
             windowFrame = frame
         } else {
@@ -323,7 +323,7 @@ actor CameraEngine {
     }
 
     /// Main camera frames set the pace of the picture.
-    private func consume(_ frame: CVReadOnlyPixelBuffer, at time: CMTime) {
+    private func consume(_ frame: Picture, at time: CMTime) {
         receivedFrames += 1
         guard !isFinishing else { return }
         updateMask(with: frame, at: time)
@@ -357,7 +357,7 @@ actor CameraEngine {
         if output == ObjectIdentifier(videoOutput) { lost.late += 1 }
     }
 
-    func consume(sound: CMReadySampleBuffer<CMSampleBuffer.DynamicContent>, at time: CMTime) {
+    func consume(sound: Sound, at time: CMTime) {
         guard !isFinishing, let recording, recordsMicrophone else { return }
         guard let firstFrame, mixesEffects, !soundtrack.isEmpty, renderer.tuning.sound > 0, samples.read(sound) else {
             record { try recording.append(sound, at: time) }
@@ -367,7 +367,7 @@ actor CameraEngine {
         if let mixed = try? samples.buffer(at: time) { record { try recording.append(mixed, at: time) } }
     }
 
-    private func render(_ frame: CVReadOnlyPixelBuffer, window windowFrame: CVReadOnlyPixelBuffer?, at time: CMTime, slot: Int) throws {
+    private func render(_ frame: Picture, window windowFrame: Picture?, at time: CMTime, slot: Int) throws {
         let start = firstFrame ?? time
         if firstFrame == nil {
             firstFrame = start
@@ -398,14 +398,14 @@ actor CameraEngine {
         }
 
         // While recording, the finished frame goes to the screen from `complete`: waiting for a drawable here would cost frames.
-        var output: CVMutablePixelBuffer?
+        var output: Picture?
         var target = drawable?.texture
         if let recording {
-            let buffer = try recording.makeBuffer()
-            guard let texture = renderer.texture(from: buffer) else { return }
+            let picture = try recording.makePicture()
+            guard let texture = renderer.texture(from: picture) else { return }
             pending.textures.append(texture)
             target = CVMetalTextureGetTexture(texture)
-            output = consume buffer
+            output = picture
         }
         guard let target else { return }
 
@@ -423,7 +423,7 @@ actor CameraEngine {
         pending.frame = frame
         pending.window = windowFrame
         pending.time = time
-        pending.output = consume output
+        pending.output = output
         commands.addCompletedHandler { [self] commands in
             // In the background the GPU refuses the work: such a frame has no picture.
             let isDrawn = commands.error == nil
@@ -453,8 +453,7 @@ actor CameraEngine {
             stillRequest.take()?.resume(returning: isDrawn ? Renderer.image(of: still) : nil)
         }
         if !isDrawn { lost.undrawn += 1 }
-        if let output = frame.output.take(), isDrawn {
-            let picture = CVReadOnlyPixelBuffer(output)
+        if let picture = frame.output.take(), isDrawn {
             record { try recording?.append(picture, at: frame.time) }
             preview?.show(picture)
         }
@@ -464,7 +463,7 @@ actor CameraEngine {
         }
     }
 
-    private func updateMask(with frame: CVReadOnlyPixelBuffer, at time: CMTime) {
+    private func updateMask(with frame: Picture, at time: CMTime) {
         guard renderer.needsSubject, !isMasking else { return }
         isMasking = true
         let current = generation

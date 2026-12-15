@@ -27,7 +27,9 @@ struct CameraIntent: CameraCaptureIntent {
     }
 
     static let title: LocalizedStringResource = "Open camera"
-    static let supportedModes: IntentModes = .foreground
+    static let openAppWhenRun = true
+    @available(iOS 26, *)
+    static var supportedModes: IntentModes { .foreground }
     static let requested = Notification.Name("CameraRequested")
 
     @Parameter(title: "Selfie", default: false)

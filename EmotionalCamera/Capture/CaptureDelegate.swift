@@ -23,12 +23,10 @@ nonisolated final class CaptureDelegate: NSObject, AVCaptureVideoDataOutputSampl
     func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer, from connection: AVCaptureConnection) {
         let time = sampleBuffer.presentationTimeStamp
         if output is AVCaptureAudioDataOutput {
-            nonisolated(unsafe) let sample = sampleBuffer
-            let sound = CMReadySampleBuffer<CMSampleBuffer.DynamicContent>(unsafeBuffer: sample)
+            let sound = Sound(sampleBuffer)
             engine?.assumeIsolated { $0.consume(sound: sound, at: time) }
         } else if let image = sampleBuffer.imageBuffer {
-            nonisolated(unsafe) let image = image
-            let frame = CVReadOnlyPixelBuffer(unsafeBuffer: image)
+            let frame = Picture(image)
             let source = ObjectIdentifier(output)
             engine?.assumeIsolated { $0.consume(frame, from: source, at: time) }
         }

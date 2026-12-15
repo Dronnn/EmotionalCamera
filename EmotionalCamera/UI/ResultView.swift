@@ -6,6 +6,7 @@
 //
 
 import AVKit
+import Photos
 import SwiftUI
 
 /// Plays the finished clip. From here it can be saved, shared or recorded again.
@@ -22,6 +23,8 @@ struct ResultView: View {
     @State private var showsSaved = false
     @State private var problem: Problem?
     @State private var isConfirming = false
+    @State private var explainsPhotos = false
+    @State private var knowsAboutPhotos = false
     @State private var isAdjusting = false
     @State private var shared: SharedFile?
 
@@ -98,6 +101,7 @@ struct ResultView: View {
         .task {
             await export.load()
             play()
+            if !model.isPro, Recordings.canStart, ProcessInfo.processInfo.thermalState.rawValue < ProcessInfo.ThermalState.serious.rawValue { export.prepare(marked: true) }
             await model.pro.load()
         }
         .task(id: export.settings.trim) {
@@ -108,15 +112,19 @@ struct ResultView: View {
         }
         .onChange(of: export.settings) { old, new in
             isSaved = false
+            export.removeCopy()
             if old.trim != new.trim, !export.isTrimming { play() }
         }
         .onChange(of: export.isTrimming) { _, isTrimming in
             if !isTrimming { play() }
         }
-        .onChange(of: model.isPro) { (isSaved, isKept) = (false, false) }
+        .onChange(of: model.isPro) {
+            (isSaved, isKept) = (false, false)
+            export.removeCopy()
+        }
+        .sheet(isPresented: $explainsPhotos, onDismiss: save) { PhotosAccessView() }
         .onDisappear {
             player.pause()
-            export.cancel()
             export.removeCopy()
         }
     }
@@ -194,6 +202,12 @@ struct ResultView: View {
     }
 
     private func save() {
+        // The system asks only once: say first why.
+        if !knowsAboutPhotos, PHPhotoLibrary.authorizationStatus(for: .addOnly) == .notDetermined {
+            (knowsAboutPhotos, isAdjusting) = (true, false)
+            explainsPhotos = true
+            return
+        }
         Task {
             do {
                 let isWhole = export.settings.trim == nil
@@ -254,7 +268,7 @@ struct ExportProgress: View {
                 ProgressView(value: export.progress ?? 0).tint(.blush)
                 Text(export.progress ?? 0, format: .percent.precision(.fractionLength(0)))
                     .font(.system(size: 15).monospacedDigit())
-                Button("Cancel") { export.cancel() }
+                Button("Cancel") { export.removeCopy() }
                     .font(.system(size: 17, weight: .medium))
                     .frame(minHeight: 44)
             }

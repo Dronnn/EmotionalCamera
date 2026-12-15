@@ -64,11 +64,11 @@ actor LiveSound {
         if player.engine == nil { engine.attach(player) }
         player.stop()
         if !engine.isRunning {
-            try engine.connectNode(player, to: engine.mainMixerNode, format: format)
+            engine.connect(player, to: engine.mainMixerNode, format: format)
             try engine.start()
         }
         end = Self.now + Self.step
-        try player.playAudio(at: AVAudioTime(hostTime: AVAudioTime.hostTime(forSeconds: end)))
+        player.play(at: AVAudioTime(hostTime: AVAudioTime.hostTime(forSeconds: end)))
     }
 
     func stop() {

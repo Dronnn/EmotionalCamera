@@ -18,8 +18,8 @@ nonisolated final class MovieWriter {
 
     let url: URL
     private let writer: AVAssetWriter
-    private let video: AVAssetWriterInput.PixelBufferReceiver
-    private let audio: AVAssetWriterInput.SampleBufferReceiver?
+    private let video: AVAssetWriterInputPixelBufferAdaptor
+    private let audio: AVAssetWriterInput?
     private var start: CMTime?
     var hasFailed: Bool { writer.status == .failed }
     private(set) var isEmpty = true
@@ -48,23 +48,29 @@ nonisolated final class MovieWriter {
         ])
         // Without this the writer holds back one track to wait for the other, and live frames are lost.
         videoInput.expectsMediaDataInRealTime = true
-        let attributes = CVPixelBufferCreationAttributes(
-            pixelFormatType: CVPixelFormatType(rawValue: kCVPixelFormatType_32BGRA),
-            size: CVImageSize(width: resolution.width, height: resolution.height),
-            compatibility: .metalTexture
-        )
-        video = writer.inputPixelBufferReceiver(for: videoInput, pixelBufferAttributes: attributes)
+        video = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: videoInput, sourcePixelBufferAttributes: [
+            kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA,
+            kCVPixelBufferWidthKey as String: resolution.width,
+            kCVPixelBufferHeightKey as String: resolution.height,
+            kCVPixelBufferMetalCompatibilityKey as String: true,
+        ])
         audio = audioSettings.map { settings in
             let input = AVAssetWriterInput(mediaType: .audio, outputSettings: settings)
             input.expectsMediaDataInRealTime = true
-            return writer.inputReceiver(for: input)
+            return input
         }
-        try writer.start()
+        for input in [videoInput, audio].compactMap(\.self) {
+            guard writer.canAdd(input) else { throw RendererError.setup }
+            writer.add(input)
+        }
+        guard writer.startWriting() else { throw writer.error ?? RendererError.setup }
     }
 
-    func makeBuffer() throws -> CVMutablePixelBuffer {
-        guard let pool = video.pixelBufferPool else { throw RendererError.setup }
-        return try pool.makeMutablePixelBuffer()
+    func makePicture() throws -> Picture {
+        var pixels: CVPixelBuffer?
+        if let pool = video.pixelBufferPool { CVPixelBufferPoolCreatePixelBuffer(nil, pool, &pixels) }
+        guard let pixels else { throw RendererError.setup }
+        return Picture(pixels)
     }
 
     /// Call when a frame is sent to the GPU, so that sound recorded meanwhile is kept.
@@ -74,13 +80,27 @@ nonisolated final class MovieWriter {
         writer.startSession(atSourceTime: time)
     }
 
-    func append(_ frame: CVReadOnlyPixelBuffer, at time: CMTime) throws {
-        if try video.appendImmediately(frame, with: time) { isEmpty = false } else { droppedFrames += 1 }
+    func append(_ frame: Picture, at time: CMTime) throws {
+        if try isReady(video.assetWriterInput) {
+            guard video.append(frame.pixels, withPresentationTime: time) else { throw writer.error ?? RendererError.setup }
+            isEmpty = false
+        } else {
+            droppedFrames += 1
+        }
     }
 
-    func append(_ sound: CMReadySampleBuffer<CMSampleBuffer.DynamicContent>, at time: CMTime) throws {
+    func append(_ sound: Sound, at time: CMTime) throws {
         guard let audio, let start, time >= start else { return }
-        if try !audio.appendImmediately(sound) { droppedSounds += 1 }
+        if try isReady(audio) {
+            guard audio.append(sound.sample) else { throw writer.error ?? RendererError.setup }
+        } else {
+            droppedSounds += 1
+        }
+    }
+
+    private func isReady(_ input: AVAssetWriterInput) throws -> Bool {
+        if writer.status != .writing { throw writer.error ?? RendererError.setup }
+        return input.isReadyForMoreMediaData
     }
 
     func cancel() {
@@ -89,9 +109,11 @@ nonisolated final class MovieWriter {
     }
 
     func finish() async throws {
-        video.finish()
-        audio?.finish()
-        await writer.finishWriting()
-        if let error = writer.error { throw error }
+        if writer.status == .writing {
+            video.assetWriterInput.markAsFinished()
+            audio?.markAsFinished()
+            await writer.finishWriting()
+        }
+        guard writer.status == .completed else { throw writer.error ?? RendererError.setup }
     }
 }

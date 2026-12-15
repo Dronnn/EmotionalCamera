@@ -19,6 +19,34 @@ private struct NightBackground: View {
     }
 }
 
+/// Before the first saving: why the photo library is needed. The system asks after Continue.
+struct PhotosAccessView: View {
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        VStack(spacing: 14) {
+            Image(systemName: "photo.badge.plus")
+                .font(.system(size: 44))
+                .foregroundStyle(Color.blush)
+                .accessibilityHidden(true)
+            Text("Save to Photos").font(.title2.bold())
+            Text("The video goes to your photo library. EmotionalCam can only add videos there and never sees your photos.")
+                .foregroundStyle(Color.ivory.opacity(0.75))
+                .fixedSize(horizontal: false, vertical: true)
+            Button("Continue") { dismiss() }
+                .buttonStyle(WideButtonStyle(isMain: true))
+                .padding(.top, 10)
+        }
+        .foregroundStyle(Color.ivory)
+        .multilineTextAlignment(.center)
+        .padding(24)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background { NightBackground() }
+        .presentationDetents([.medium])
+        .interactiveDismissDisabled()
+    }
+}
+
 /// First launch: why the camera and the microphone are needed. The system asks after Continue.
 struct WelcomeView: View {
     let start: () -> Void

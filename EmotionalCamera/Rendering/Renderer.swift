@@ -170,12 +170,11 @@ nonisolated final class Renderer {
     }
 
     /// The texture shares memory with the pixel buffer. Keep the returned object until the GPU is done.
-    func texture(from buffer: borrowing some CVPixelBufferRepresentable & ~Copyable) -> CVMetalTexture? {
+    func texture(from picture: Picture) -> CVMetalTexture? {
+        let buffer = picture.pixels
         var texture: CVMetalTexture?
-        buffer.withUnsafeBuffer { buffer in
-            let format: MTLPixelFormat = CVPixelBufferGetPixelFormatType(buffer) == kCVPixelFormatType_OneComponent8 ? .r8Unorm : .bgra8Unorm
-            CVMetalTextureCacheCreateTextureFromImage(nil, textureCache, buffer, nil, format, CVPixelBufferGetWidth(buffer), CVPixelBufferGetHeight(buffer), 0, &texture)
-        }
+        let format: MTLPixelFormat = CVPixelBufferGetPixelFormatType(buffer) == kCVPixelFormatType_OneComponent8 ? .r8Unorm : .bgra8Unorm
+        CVMetalTextureCacheCreateTextureFromImage(nil, textureCache, buffer, nil, format, CVPixelBufferGetWidth(buffer), CVPixelBufferGetHeight(buffer), 0, &texture)
         return texture
     }
 

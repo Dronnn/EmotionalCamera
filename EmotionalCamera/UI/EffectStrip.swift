@@ -11,7 +11,7 @@ import SwiftUI
 import TipKit
 
 nonisolated struct LookTip: Tip {
-    static let turnedOn = Event(id: "turnedOnEffect", donationLimit: .init(maximumCount: 2))
+    static let turnedOn = Event(id: "turnedOnEffect")
 
     var title: Text { Text("Hold an effect").foregroundStyle(Color.midnight) }
     var message: Text? { Text("Choose another look: gold, bright paper or hearts.").foregroundStyle(Color.midnight) }

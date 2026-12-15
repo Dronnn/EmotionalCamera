@@ -28,7 +28,7 @@ struct MovieWriterTests {
         return AVURLAsset(url: url)
     }
 
-    private func silence(at time: CMTime, frames: Int) throws -> CMReadySampleBuffer<CMSampleBuffer.DynamicContent> {
+    private func silence(at time: CMTime, frames: Int) throws -> Sound {
         let format = AVAudioFormat(commonFormat: .pcmFormatInt16, sampleRate: 48_000, channels: 1, interleaved: true)!
         let data = try CMBlockBuffer(length: frames * 2)
         try data.fillDataBytes(with: 0)
@@ -36,7 +36,7 @@ struct MovieWriterTests {
             dataBuffer: data, formatDescription: format.formatDescription, numSamples: frames,
             presentationTimeStamp: time, packetDescriptions: []
         )
-        return CMReadySampleBuffer(unsafeBuffer: sample)
+        return Sound(sample)
     }
 
     /// Reordered frames together with a missing one broke long recordings.
@@ -107,12 +107,13 @@ struct MovieWriterTests {
 func gaps(in movie: AVURLAsset) async throws -> (frames: Int, longest: Double) {
     let track = try #require(try await movie.loadTracks(withMediaType: .video).first)
     let reader = try AVAssetReader(asset: movie)
-    let provider = reader.outputProvider(for: AVAssetReaderTrackOutput(track: track, outputSettings: nil))
-    try reader.start()
+    let output = AVAssetReaderTrackOutput(track: track, outputSettings: nil)
+    reader.add(output)
+    try #require(reader.startReading())
     var times: [Double] = []
-    while let sample = try await provider.next() {
+    while let sample = output.copyNextSampleBuffer() {
         // The reader also returns empty markers.
-        if sample.withUnsafeSampleBuffer({ $0.numSamples }) > 0 { times.append(sample.presentationTimeStamp.seconds) }
+        if sample.numSamples > 0 { times.append(sample.presentationTimeStamp.seconds) }
     }
     times.sort()
     return (times.count, zip(times, times.dropFirst()).map { $1 - $0 }.max() ?? 0)

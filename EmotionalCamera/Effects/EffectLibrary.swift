@@ -65,8 +65,8 @@ nonisolated extension Effect {
 
     private static let snow = Effect(id: "snow", title: "Snow Globe", looks: [
         snowfall([
-            "flake_fern", "flake_star", "flake_1", "flake_plate", "flake_twelve", "flake_sector", "flake_2",
-            "flake_stellar_plate", "flake_needles", "flake_lace", "flake_triangle", "flake_3", "flake_capped",
+            "flake_fern", "flake_star", "flake_1", "flake_branches", "flake_twelve", "flake_web", "flake_2",
+            "flake_diamonds", "flake_chevrons", "flake_lace", "flake_crown", "flake_3", "flake_petals",
         ]),
         snowfall(["snow_clump", "snow_grain", "flake_star"]),
         snowfall(["paper_flake_1", "paper_flake_2", "paper_flake_3"]),

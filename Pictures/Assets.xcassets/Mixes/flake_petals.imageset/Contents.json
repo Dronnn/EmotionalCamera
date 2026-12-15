@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "flake_petals.svg",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
