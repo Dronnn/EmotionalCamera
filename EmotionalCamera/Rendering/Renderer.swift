@@ -31,12 +31,15 @@ nonisolated final class Renderer {
     private let overlayPipeline: any MTLRenderPipelineState
     private let windowPipeline: any MTLRenderPipelineState
     private let veilPipeline: any MTLRenderPipelineState
+    private let lightPipeline: any MTLRenderPipelineState
+    private let sparkPipeline: any MTLRenderPipelineState
     private let softMaskPipeline: any MTLRenderPipelineState
     private let softMask: any MTLTexture
     /// The soft mask follows the subject over a few frames, so it never jumps.
     private var isSoftMaskFresh = true
     private let textureCache: CVMetalTextureCache
     private var fields: [ParticleField] = []
+    private var shows: [(show: FireworkShow, depth: Float)] = []
 
     private var overlay: [OverlayLayer] = []
     private var overlayTextures: [OverlayLayer.Key: any MTLTexture] = [:]
@@ -71,7 +74,7 @@ nonisolated final class Renderer {
             color.destinationRGBBlendFactor = .oneMinusSourceAlpha
             color.destinationAlphaBlendFactor = .oneMinusSourceAlpha
             if averages {
-                color.pixelFormat = .r8Unorm
+                color.pixelFormat = .r16Float
                 color.sourceRGBBlendFactor = .blendColor
                 color.destinationRGBBlendFactor = .oneMinusBlendColor
             }
@@ -83,8 +86,10 @@ nonisolated final class Renderer {
         overlayPipeline = try pipeline("spriteVertex", "overlayFragment")
         windowPipeline = try pipeline("spriteVertex", "windowFragment")
         veilPipeline = try pipeline("spriteVertex", "veilFragment")
+        lightPipeline = try pipeline("spriteVertex", "lightFragment")
+        sparkPipeline = try pipeline("sparkVertex", "sparkFragment")
         softMaskPipeline = try pipeline("frameVertex", "softMaskFragment", averages: true)
-        let soft = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .r8Unorm, width: 68, height: 120, mipmapped: false)
+        let soft = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .r16Float, width: 68, height: 120, mipmapped: false)
         soft.usage = [.renderTarget, .shaderRead]
         soft.storageMode = .private
         guard let softMask = device.makeTexture(descriptor: soft) else { throw RendererError.setup }
@@ -100,6 +105,10 @@ nonisolated final class Renderer {
     }
 
     func setEmitters(_ emitters: [Emitter]) throws {
+        shows = emitters.compactMap { emitter in
+            guard case let .show(kinds) = emitter.mechanic else { return nil }
+            return (FireworkShow(kinds: kinds, seed: emitter.seed), emitter.depth.lowerBound)
+        }
         fields = try emitters.map { ParticleField($0, slices: try sprites.slices(for: $0.sprites, blur: $0.blur), height: Self.height) }
     }
 
@@ -144,7 +153,8 @@ nonisolated final class Renderer {
               into target: any MTLTexture, using commands: any MTLCommandBuffer) {
         let particles = fields.flatMap { $0.particles(at: time, tuning: tuning) }
         let veils = particles.filter(\.isVeil).map(\.particle)
-        if veils.isEmpty { isSoftMaskFresh = true } else { updateSoftMask(with: mask, using: commands) }
+        let hasLight = !shows.isEmpty || particles.contains { $0.isLight }
+        if veils.isEmpty && !hasLight { isSoftMaskFresh = true } else { updateSoftMask(with: mask, using: commands) }
 
         let pass = MTLRenderPassDescriptor()
         pass.colorAttachments[0].texture = target
@@ -153,10 +163,12 @@ nonisolated final class Renderer {
         guard let encoder = commands.makeRenderCommandEncoder(descriptor: pass) else { return }
         defer { encoder.endEncoding() }
 
-        var far: [PlacedParticle] = [], near: [PlacedParticle] = [], flat: [Particle] = []
+        var far: [PlacedParticle] = [], near: [PlacedParticle] = [], flat: [Particle] = [], glow: [Particle] = []
         for placed in particles where !placed.isVeil {
             if placed.isFlat { flat.append(placed.particle) }
-            else if placed.depth < Emitter.subjectDepth { far.append(placed) }
+            else if placed.depth < Emitter.subjectDepth {
+                if placed.isLight { glow.append(placed.particle) } else { far.append(placed) }
+            }
             else { near.append(placed) }
         }
         func sorted(_ particles: [PlacedParticle]) -> [Particle] {
@@ -168,9 +180,7 @@ nonisolated final class Renderer {
         encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
 
         if !veils.isEmpty {
-            var size = SIMD2(Float(target.width), Float(target.height))
-            encoder.setFragmentTexture(softMask, index: 1)
-            encoder.setFragmentBytes(&size, length: MemoryLayout.size(ofValue: size), index: 0)
+            setSoftMask(isActive: true, target: target, on: encoder)
             draw(veils, pipeline: veilPipeline, with: encoder)
         }
         draw(sorted(far), with: encoder)
@@ -179,6 +189,13 @@ nonisolated final class Renderer {
             encoder.setFragmentTexture(frame, index: 0)
             encoder.setFragmentTexture(mask, index: 1)
             encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
+        }
+        // Light is added after the subject: it fades out around it and has no cut edge.
+        setSoftMask(isActive: true, target: target, on: encoder)
+        draw(glow, pipeline: lightPipeline, with: encoder)
+        for (show, depth) in shows {
+            setSoftMask(isActive: depth + tuning.depth * 0.55 < Emitter.subjectDepth, target: target, on: encoder)
+            draw(show.shells(at: time, tuning: tuning), at: time, with: encoder)
         }
         if let window {
             var size = SIMD2(window.placement.width, window.placement.width * SelfieWindow.aspect)
@@ -197,6 +214,25 @@ nonisolated final class Renderer {
             encoder.setFragmentTexture(texture, index: 0)
             setInstances([Particle(center: placement.center, size: [placement.width, placement.width * aspect], rotation: placement.rotation)], on: encoder)
             encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4, instanceCount: 1)
+        }
+    }
+
+    /// - Parameter isActive: false for light in front of the subject.
+    private func setSoftMask(isActive: Bool, target: any MTLTexture, on encoder: any MTLRenderCommandEncoder) {
+        var size = SIMD3(Float(target.width), Float(target.height), isActive ? 1 : 0)
+        encoder.setFragmentTexture(softMask, index: 1)
+        encoder.setFragmentBytes(&size, length: MemoryLayout.size(ofValue: size), index: 0)
+    }
+
+    private func draw(_ shells: [FireworkShell], at time: Double, with encoder: any MTLRenderCommandEncoder) {
+        guard !shells.isEmpty else { return }
+        encoder.setRenderPipelineState(sparkPipeline)
+        for shell in shells {
+            for (part, count) in ShellUniforms.parts(of: shell, at: time) {
+                var uniforms = ShellUniforms(shell, part: part, time: time, height: Self.height)
+                encoder.setVertexBytes(&uniforms, length: MemoryLayout.size(ofValue: uniforms), index: 0)
+                encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4, instanceCount: count)
+            }
         }
     }
 
@@ -234,5 +270,39 @@ nonisolated final class Renderer {
         }
         var height = Self.height
         encoder.setVertexBytes(&height, length: MemoryLayout<Float>.size, index: 1)
+    }
+}
+
+/// One shell as the shader reads it. The layout matches `Shell` in Fireworks.metal.
+private nonisolated struct ShellUniforms {
+    enum Part: UInt32 {
+        case stars, rise, flash, trunk
+    }
+
+    var center: SIMD2<Float>
+    var age, rise, scale, height: Float
+    var seed, part, shape, stars, segments, flags: UInt32
+    var speed, spread, drag, gravity, life, trail, width, split: Float
+    var from, to: (Float, Float, Float)
+
+    init(_ shell: FireworkShell, part: Part, time: Double, height: Float) {
+        let kind = shell.kind
+        center = shell.burst
+        (age, rise, scale, self.height) = (Float(time - shell.launch) - shell.rise, shell.rise, shell.scale, height)
+        (seed, self.part, shape, stars, segments) = (shell.seed, part.rawValue, kind.shape.rawValue, kind.stars, kind.segments)
+        flags = (kind.glitters ? 1 : 0) | (kind.blinks ? 2 : 0) | (kind.crackles ? 4 : 0)
+        (speed, spread, drag, gravity) = (kind.speed, kind.spread, kind.drag, kind.gravity)
+        (life, trail, width, split) = (kind.life, kind.trail, kind.width, kind.split)
+        (from, to) = ((kind.from.x, kind.from.y, kind.from.z), (kind.to.x, kind.to.y, kind.to.z))
+    }
+
+    /// What is visible at this moment and how many pieces it has.
+    static func parts(of shell: FireworkShell, at time: Double) -> [(Part, Int)] {
+        let age = Float(time - shell.launch) - shell.rise
+        if age < 0 { return [(.rise, 16)] }
+        var parts = [(Part.stars, Int(shell.kind.stars * shell.kind.segments) * (shell.kind.split > 0 ? 4 : 1))]
+        if age < 0.22 { parts.append((.flash, 1)) }
+        if shell.kind.shape == .palm, age < 1.4 { parts.append((.trunk, 26)) }
+        return parts
     }
 }

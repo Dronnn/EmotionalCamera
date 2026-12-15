@@ -21,8 +21,8 @@ func makeBuffer(width: Int = 270, height: Int = 480, color: (Double, Double) -> 
     }
 }
 
-func makeMask(_ isSubject: (Double, Double) -> Bool) throws -> CVReadOnlyPixelBuffer {
-    try makeBuffer(width: 270, height: 480, format: kCVPixelFormatType_OneComponent8) { pointer, x, y in
+func makeMask(width: Int = 270, height: Int = 480, _ isSubject: (Double, Double) -> Bool) throws -> CVReadOnlyPixelBuffer {
+    try makeBuffer(width: width, height: height, format: kCVPixelFormatType_OneComponent8) { pointer, x, y in
         pointer[0] = isSubject(x, y) ? 255 : 0
     }
 }

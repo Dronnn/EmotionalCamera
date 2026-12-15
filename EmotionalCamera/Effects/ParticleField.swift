@@ -24,6 +24,7 @@ nonisolated struct PlacedParticle: Sendable {
     var depth: Float
     var isFlat: Bool
     var isVeil = false
+    var isLight = false
 }
 
 /// Places the sprites of one emitter. The result depends only on the emitter and the time.
@@ -60,7 +61,7 @@ nonisolated struct ParticleField: Sendable {
             let cell = SIMD2(Float(index % columns), Float(index / columns))
             let jitter = SIMD2(Float.random(in: 0.1...0.9, using: &random), .random(in: 0.1...0.9, using: &random))
             return Seed(
-                slice: slices[Int.random(in: 0..<slices.count, using: &random)],
+                slice: slices.randomElement(using: &random) ?? 0,
                 origin: (cell + jitter) * SIMD2(1 / Float(columns), travel / Float(rows)),
                 depth: .random(in: 0...1, using: &random),
                 phase: .random(in: 0...(2 * .pi), using: &random),
@@ -72,10 +73,11 @@ nonisolated struct ParticleField: Sendable {
     }
 
     func particles(at time: Double, tuning: EffectTuning = EffectTuning(amount: 1)) -> [PlacedParticle] {
-        let placed = switch emitter.mechanic {
+        let placed: [PlacedParticle] = switch emitter.mechanic {
         case .fall: fall(at: time, tuning: tuning)
         case .firework: firework(at: time, tuning: tuning)
         case .garland: garland(at: time, tuning: tuning)
+        case .show: []
         case let .prop(x, y):
             [place(Particle(center: [x, y], size: .init(repeating: emitter.size.upperBound * (emitter.isBackdrop ? 1 : tuning.size)), slice: slices[0]), depth: emitter.depth.lowerBound)]
         }
@@ -92,7 +94,7 @@ nonisolated struct ParticleField: Sendable {
         particle.opacity *= emitter.opacity
         particle.light = emitter.isLight ? 1 : 0
         particle.outset = SpriteStore.outset(blur: emitter.blur)
-        return PlacedParticle(particle: particle, depth: depth, isFlat: emitter.isFlat, isVeil: emitter.isVeil)
+        return PlacedParticle(particle: particle, depth: depth, isFlat: emitter.isFlat, isVeil: emitter.isVeil, isLight: emitter.isLight)
     }
 
     private func fall(at time: Double, tuning: EffectTuning) -> [PlacedParticle] {

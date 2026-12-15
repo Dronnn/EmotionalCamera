@@ -42,12 +42,42 @@ fragment float4 frameFragment(FrameVertex in [[stage_in]], texture2d<float> fram
     return float4(frame.sample(smooth, in.uv).rgb, 1);
 }
 
+// Follows the picture instead of the small mask: neighbours of a similar colour share their mask values,
+// so the edge lands on the real outline and dark strands of hair stay with the head.
+static float matte(float2 uv, float3 color, texture2d<float> frame, texture2d<float> mask) {
+    float plain = mask.sample(smooth, uv).r;
+    constexpr int reach = 4;
+    float2 step = float2(5) / float2(frame.get_width(), frame.get_height()) * (float(frame.get_width()) / 1080);
+    float2 corner = step * reach;
+    // Far from the outline there is nothing to refine.
+    float low = plain, high = plain;
+    for (int i = 0; i < 4; i++) {
+        float value = mask.sample(smooth, uv + corner * float2(i & 1 ? 1 : -1, i & 2 ? 1 : -1)).r;
+        low = min(low, value);
+        high = max(high, value);
+    }
+    if (high - low < 0.02) return plain;
+
+    float sum = 0, total = 0;
+    for (int y = -reach; y <= reach; y++) {
+        for (int x = -reach; x <= reach; x++) {
+            float2 place = uv + float2(x, y) * step;
+            float3 difference = frame.sample(smooth, place).rgb - color;
+            float weight = exp(-float(x * x + y * y) / 14 - dot(difference, difference) / 0.02);
+            sum += weight * mask.sample(smooth, place).r;
+            total += weight;
+        }
+    }
+    return sum / total;
+}
+
 // The camera again, only where the subject is.
 fragment float4 subjectFragment(FrameVertex in [[stage_in]],
                                 texture2d<float> frame [[texture(0)]],
                                 texture2d<float> mask [[texture(1)]]) {
-    float alpha = smoothstep(0.3, 0.7, mask.sample(smooth, in.uv).r);
-    return float4(frame.sample(smooth, in.uv).rgb, 1) * alpha;
+    float3 color = frame.sample(smooth, in.uv).rgb;
+    // Almost linear: half transparent hair stays half transparent.
+    return float4(color, 1) * smoothstep(0.1, 0.9, matte(in.uv, color, frame, mask));
 }
 
 vertex SpriteVertex spriteVertex(uint id [[vertex_id]], uint instance [[instance_id]],
@@ -86,7 +116,7 @@ fragment float4 softMaskFragment(FrameVertex in [[stage_in]], texture2d<float> m
             total += weight;
         }
     }
-    return smoothstep(0.02, 0.45, sum / total);
+    return sum / total;
 }
 
 fragment float4 veilFragment(SpriteVertex in [[stage_in]],
@@ -94,7 +124,16 @@ fragment float4 veilFragment(SpriteVertex in [[stage_in]],
                              texture2d<float> softMask [[texture(1)]],
                              constant float2 &target [[buffer(0)]]) {
     float4 color = sprites.sample(smooth, in.uv, in.slice) * in.opacity;
-    return color * (1 - softMask.sample(smooth, in.position.xy / target).r);
+    return color * (1 - smoothstep(0.02, 0.45, softMask.sample(smooth, in.position.xy / target).r));
+}
+
+// A glowing sprite behind the subject: light fades out towards it instead of being cut.
+fragment float4 lightFragment(SpriteVertex in [[stage_in]],
+                              texture2d_array<float> sprites [[texture(0)]],
+                              texture2d<float> softMask [[texture(1)]],
+                              constant float3 &target [[buffer(0)]]) {
+    float3 color = sprites.sample(smooth, in.uv, in.slice).rgb * in.opacity;
+    return float4(color * (1 - smoothstep(0.08, 0.75, target.z * softMask.sample(smooth, in.position.xy / target.xy).r)), 0);
 }
 
 // The second camera in a rounded window. The picture fills the window and is cropped to its shape.

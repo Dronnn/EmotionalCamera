@@ -28,6 +28,8 @@ nonisolated struct Emitter: Sendable {
         case fall
         /// Shells that open one after another and fade.
         case firework
+        /// Real fireworks: every spark flies on its own. Needs no sprites.
+        case show([FireworkKind])
         /// Lights on a wire hanging from the top edge.
         case garland
         /// One object at a fixed place.
@@ -35,7 +37,7 @@ nonisolated struct Emitter: Sendable {
     }
 
     var mechanic: Mechanic = .fall
-    var sprites: [String]
+    var sprites: [String] = []
     var count = 1
     var seed: UInt64 = 1
     /// 0 is far away, 1 is at the lens. Sprites below `subjectDepth` pass behind the subject.

@@ -8,7 +8,7 @@
 import Foundation
 
 nonisolated extension Effect {
-    static let library: [Effect] = [glassHearts, foilConfetti, snow, fairyLights, fireworks, flatHearts]
+    static let library: [Effect] = [glassHearts, foilConfetti, snow, fairyLights, fireworks, fireworkShow, flatHearts]
 
     private static let glassHearts = Effect(id: "hearts_glass", title: "Glass Hearts", looks: [
         hearts(["heart_glass_front", "heart_glass_side", "heart_iridescent", "heart_pearl", "heart_lilac", "heart_deep"], cover: "heart_glass_front"),
@@ -76,6 +76,19 @@ nonisolated extension Effect {
         Look(cover: cover, emitters: [
             Emitter(mechanic: .prop(x: 0.5, y: 1), sprites: ["night"], depth: 0...0, size: 3...3, opacity: 0.55, isVeil: true),
             Emitter(mechanic: .firework, sprites: sprites, count: 8, seed: 3, depth: 0.1...0.1, size: 0.55...0.8, isLight: true),
+        ])
+    }
+
+    private static let fireworkShow = Effect(id: "firework_show", title: "Fireworks Show", looks: [
+        show(FireworkKind.all, cover: "show_mix"),
+        show(FireworkKind.golden, cover: "show_golden"),
+        show(FireworkKind.love, cover: "show_love"),
+    ])
+
+    private static func show(_ kinds: [FireworkKind], cover: String) -> Look {
+        Look(cover: cover, emitters: [
+            Emitter(mechanic: .prop(x: 0.5, y: 1), sprites: ["night"], depth: 0...0, size: 3...3, opacity: 0.55, isVeil: true),
+            Emitter(mechanic: .show(kinds), seed: 17, depth: 0.1...0.1, size: 1...1, isLight: true),
         ])
     }
 

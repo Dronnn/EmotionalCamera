@@ -105,6 +105,39 @@ struct RendererTests {
         #expect(zip(row, row.dropFirst()).map { abs($0 - $1) }.max()! < 10, "No visible step")
     }
 
+    /// Light behind the subject fades out towards it: the outline must not be visible as a line.
+    @Test func lightFadesOutBeforeTheSubject() throws {
+        var glow = heart(depth: 0.1)
+        glow.isLight = true
+        let pixel = try render([glow])
+        #expect(pixel(right.x + 0.1, 0.5).red > 150)
+        #expect(pixel(0.3, 0.5).red < 20)
+        let row = (90..<190).map { Int(pixel((Double($0) + 0.5) / 270, 0.5).red) }
+        #expect(zip(row, row.dropFirst()).map { abs($0 - $1) }.max()! < 25, "No visible step")
+    }
+
+    /// Dark hair on a light wall, the mask is much coarser than the picture and its edge is off by some pixels.
+    @Test func outlineFollowsThePicture() throws {
+        let renderer = try Renderer()
+        try renderer.setEmitters([Emitter(mechanic: .prop(x: 0.5, y: Renderer.height / 2), sprites: ["flat_heart_red"], depth: 0.1...0.1, size: 3...3)])
+        let frame = try #require(renderer.texture(from: makeBuffer(width: 1080, height: 1920) { x, _ in x < 0.5 ? (0, 0, 60) : (0, 220, 220) }))
+        let mask = try #require(renderer.texture(from: makeMask(width: 135, height: 240) { x, _ in x < 0.5 }))
+        let descriptor = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: 1080, height: 1920, mipmapped: false)
+        descriptor.usage = [.renderTarget, .shaderRead]
+        descriptor.storageMode = .shared
+        let target = try #require(renderer.device.makeTexture(descriptor: descriptor)), commands = try #require(renderer.queue.makeCommandBuffer())
+        renderer.draw(frame: CVMetalTextureGetTexture(frame)!, mask: CVMetalTextureGetTexture(mask)!, time: 0, into: target, using: commands)
+        commands.commit()
+        commands.waitUntilCompleted()
+        func red(_ x: Int) -> UInt8 {
+            var pixel = [UInt8](repeating: 0, count: 4)
+            target.getBytes(&pixel, bytesPerRow: 4320, from: MTLRegionMake2D(x, 960, 1, 1), mipmapLevel: 0)
+            return pixel[2]
+        }
+        #expect(red(538) < 70, "Hair beyond the coarse mask still covers the heart")
+        #expect(red(545) > 150, "The wall right next to it does not")
+    }
+
     @Test func onlyFarSpritesNeedAMask() throws {
         let renderer = try Renderer()
         try renderer.setEmitters([heart(depth: 0.8), heart(depth: 0.1, isFlat: true)])

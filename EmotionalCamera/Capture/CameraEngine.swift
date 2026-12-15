@@ -41,8 +41,12 @@ actor CameraEngine {
     private var preview: PreviewPresenter?
 
     private var firstFrame: CMTime?
-    private var mask: (value: SubjectMask, time: CMTime)?
+    /// The latest masks. A frame takes the one closest in time.
+    private var masks: [(value: SubjectMask, time: CMTime)] = []
     private var isMasking = false
+    /// A mask is ready a moment after its frame. Frames wait for it, otherwise the outline lags behind a moving head.
+    private var waiting: [(frame: CVReadOnlyPixelBuffer, window: CVReadOnlyPixelBuffer?, time: CMTime)] = []
+    private static let framesToWait = 2
     private var generation = 0
 
     private var window: Placement?
@@ -55,6 +59,8 @@ actor CameraEngine {
     private(set) var receivedFrames = 0
     /// Frames missing in the current recording: late at the camera and skipped because the GPU was busy.
     private var lost = (late: 0, busy: 0)
+    /// Time between a frame and its mask: how many frames, the sum and the longest, in seconds.
+    private var maskAge = (count: 0, sum: 0.0, longest: 0.0)
     private static let log = Logger(subsystem: "EmotionalCamera", category: "recording")
     private var drained: CheckedContinuation<Void, Never>?
 
@@ -119,6 +125,7 @@ actor CameraEngine {
 
     func stop() {
         session.stopRunning()
+        waiting = []
         #if targetEnvironment(simulator)
         simulatedCameras = []
         #endif
@@ -154,7 +161,8 @@ actor CameraEngine {
             camera.activeVideoMinFrameDuration = CMTime(value: 1, timescale: 30)
             camera.unlockForConfiguration()
         }
-        mask = nil
+        masks = []
+        waiting = []
         generation += 1
     }
 
@@ -214,15 +222,23 @@ actor CameraEngine {
         receivedFrames += 1
         guard !isFinishing else { return }
         updateMask(with: frame, at: time)
-        // Three frames on the GPU is the limit; later ones are dropped.
-        guard pending.count < 3 else {
-            lost.busy += 1
-            return
-        }
-        do {
-            try render(frame, at: time)
-        } catch {
-            assertionFailure("Frame failed: \(error)")
+        waiting.append((frame, windowFrame, time))
+        renderWaiting(leaving: renderer.needsSubject ? Self.framesToWait : 0)
+    }
+
+    private func renderWaiting(leaving count: Int) {
+        while waiting.count > count {
+            let next = waiting.removeFirst()
+            // Three frames on the GPU is the limit; later ones are dropped.
+            guard pending.count < 3 else {
+                lost.busy += 1
+                continue
+            }
+            do {
+                try render(next.frame, window: next.window, at: next.time)
+            } catch {
+                assertionFailure("Frame failed: \(error)")
+            }
         }
     }
 
@@ -235,7 +251,7 @@ actor CameraEngine {
         try? recording?.append(sound, at: time)
     }
 
-    private func render(_ frame: CVReadOnlyPixelBuffer, at time: CMTime) throws {
+    private func render(_ frame: CVReadOnlyPixelBuffer, window windowFrame: CVReadOnlyPixelBuffer?, at time: CMTime) throws {
         let start = firstFrame ?? time
         firstFrame = start
         guard let input = renderer.texture(from: frame), let inputTexture = CVMetalTextureGetTexture(input),
@@ -244,7 +260,9 @@ actor CameraEngine {
         var textures = [input]
 
         var maskTexture: (any MTLTexture)?
-        if let mask, (time - mask.time).seconds < 0.25, let texture = renderer.texture(from: mask.value.buffer) {
+        func age(_ mask: (value: SubjectMask, time: CMTime)) -> Double { abs((time - mask.time).seconds) }
+        if let mask = masks.min(by: { age($0) < age($1) }), age(mask) < 0.25, let texture = renderer.texture(from: mask.value.buffer) {
+            maskAge = (maskAge.count + 1, maskAge.sum + age(mask), max(maskAge.longest, age(mask)))
             textures.append(texture)
             maskTexture = CVMetalTextureGetTexture(texture)
         }
@@ -303,15 +321,23 @@ actor CameraEngine {
         Task {
             let result = try? await masker.mask(in: frame)
             isMasking = false
-            if let result, current == generation { mask = (result, time) }
+            if let result, current == generation { add(result, at: time) }
         }
+    }
+
+    private func add(_ mask: SubjectMask, at time: CMTime) {
+        masks.append((mask, time))
+        if masks.count > 4 { masks.removeFirst() }
     }
 
     // MARK: - Recording
 
     func startRecording(withSound: Bool) throws {
         guard recording == nil else { return }
+        // Frames from before the touch are not part of the video.
+        renderWaiting(leaving: 0)
         lost = (0, 0)
+        maskAge = (0, 0, 0)
         let url = URL.temporaryDirectory.appending(path: "\(UUID().uuidString).mp4")
         let sound = withSound && session.outputs.contains(audioOutput) ? audioOutput.recommendedAudioSettingsForAssetWriter(writingTo: .mp4) : nil
         recording = try MovieWriter(url: url, width: Renderer.width, height: Renderer.heightInPixels, audioSettings: sound)
@@ -319,13 +345,14 @@ actor CameraEngine {
 
     func finishRecording() async throws -> URL {
         guard let recording, !isFinishing else { throw Failure.notRecording }
+        renderWaiting(leaving: 0)
         isFinishing = true
         defer {
             self.recording = nil
             isFinishing = false
         }
         if !pending.isEmpty { await withCheckedContinuation { drained = $0 } }
-        Self.log.notice("Lost frames: late \(self.lost.late), GPU busy \(self.lost.busy), writer \(recording.droppedFrames); sounds \(recording.droppedSounds); heat \(ProcessInfo.processInfo.thermalState.rawValue)")
+        Self.log.notice("Lost frames: late \(self.lost.late), GPU busy \(self.lost.busy), writer \(recording.droppedFrames); sounds \(recording.droppedSounds); mask off by \(1000 * self.maskAge.sum / Double(max(1, self.maskAge.count)), format: .fixed(precision: 1)) ms, at most \(1000 * self.maskAge.longest, format: .fixed(precision: 1)); heat \(ProcessInfo.processInfo.thermalState.rawValue)")
         try await recording.finish()
         return recording.url
     }
@@ -336,7 +363,7 @@ actor CameraEngine {
     private func startSimulatedCameras(_ position: AVCaptureDevice.Position) {
         simulatedCameras = [SimulatedCamera(position: position, queue: queue) { [weak self] frame, mask, time in
             self?.assumeIsolated {
-                $0.mask = mask.map { ($0, time) }
+                if let mask { $0.add(mask, at: time) }
                 $0.isMasking = true
                 $0.consume(frame, at: time)
             }

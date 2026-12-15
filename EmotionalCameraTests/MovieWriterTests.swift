@@ -49,7 +49,8 @@ struct MovieWriterTests {
     }
 
     /// As on a phone: frames come in real time, the microphone is late and delivers in chunks.
-    @Test(arguments: [0.05, 0.4])
+    /// The virtual machines of GitHub encode slower than 60 frames per second, so this runs on real hardware only.
+    @Test(.enabled(if: ProcessInfo.processInfo.environment["CI"] == nil), arguments: [0.05, 0.4])
     func losesNoFramesWhenSoundIsLate(delay: Double) async throws {
         defer { try? FileManager.default.removeItem(at: url) }
         let sound: [String: Any] = [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: 48_000, AVNumberOfChannelsKey: 1]
