@@ -73,7 +73,10 @@ final class ExportModel {
         guard let copy else { return source }
         isWaiting = true
         defer { isWaiting = false }
-        return try await copy.task.value
+        let url = try await copy.task.value
+        // Cancelled in the last moment: the file is being removed.
+        guard self.copy?.id == copy.id else { throw CancellationError() }
+        return url
     }
 
     func removeCopy() {

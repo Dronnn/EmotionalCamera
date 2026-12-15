@@ -92,6 +92,14 @@ struct ProTests {
         #expect(outside == 0)
         // After the purchase the same video is saved without the mark.
         #expect(try await export.file(marked: false) == source)
+
+        // A cancelled copy is never given to Photos.
+        export.settings.quality = .small
+        let saving = Task { try await export.file(marked: true) }
+        while export.progress == nil { await Task.yield() }
+        export.removeCopy()
+        await #expect(throws: CancellationError.self) { try await saving.value }
+        #expect(export.progress == nil)
     }
 
     @Test func markStaysInsideEveryFrame() throws {

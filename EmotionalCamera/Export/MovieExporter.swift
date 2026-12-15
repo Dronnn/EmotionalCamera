@@ -89,7 +89,8 @@ nonisolated enum MovieExporter {
                         soundPair.to.markAsFinished()
                     }
                 }
-                try await group.waitForAll()
+                // The first error ends the other task too; waitForAll would wait for it.
+                while try await group.next() != nil {}
             }
             writer.endSession(atSourceTime: end)
             await writer.finishWriting()

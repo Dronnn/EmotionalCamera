@@ -25,6 +25,10 @@ struct ResultView: View {
     @State private var isConfirming = false
     @State private var explainsPhotos = false
     @State private var knowsAboutPhotos = false
+    /// The explanation waits until the settings have closed.
+    @State private var saysWhy = false
+    /// Photos is still copying the file.
+    @State private var isSaving = false
     @State private var isAdjusting = false
     @State private var shared: SharedFile?
 
@@ -83,7 +87,7 @@ struct ResultView: View {
         }
         .ignoresSafeArea()
         .animation(.easeOut(duration: 0.2), value: showsSaved)
-        .sheet(isPresented: $isAdjusting) {
+        .sheet(isPresented: $isAdjusting, onDismiss: { if saysWhy { explainsPhotos = true } }) {
             ExportSheet(export: export, save: save, share: share)
         }
         .sheet(item: $shared) { ShareSheet(url: $0.url).presentationDetents([.medium, .large]) }
@@ -100,6 +104,7 @@ struct ResultView: View {
         }
         .task {
             await export.load()
+            guard !Task.isCancelled else { return }
             play()
             if !model.isPro, Recordings.canStart, ProcessInfo.processInfo.thermalState.rawValue < ProcessInfo.ThermalState.serious.rawValue { export.prepare(marked: true) }
             await model.pro.load()
@@ -122,7 +127,7 @@ struct ResultView: View {
             (isSaved, isKept) = (false, false)
             export.removeCopy()
         }
-        .sheet(isPresented: $explainsPhotos, onDismiss: save) { PhotosAccessView() }
+        .sheet(isPresented: $explainsPhotos, onDismiss: { saysWhy = false; save() }) { PhotosAccessView() }
         .onDisappear {
             player.pause()
             export.removeCopy()
@@ -163,6 +168,7 @@ struct ResultView: View {
             Button("Export", systemImage: "slider.horizontal.3") { isAdjusting = true }
                 .buttonStyle(CapsuleGlyphStyle())
         }
+        .disabled(isSaving)
         .padding(.horizontal, 14)
     }
 
@@ -197,23 +203,27 @@ struct ResultView: View {
             Button("Share", systemImage: "square.and.arrow.up", action: share)
                 .buttonStyle(WideButtonStyle(isMain: true))
         }
-        .disabled(export.progress != nil)
+        .disabled(export.progress != nil || isSaving)
         .padding(.horizontal, 20)
     }
 
     private func save() {
         // The system asks only once: say first why.
         if !knowsAboutPhotos, PHPhotoLibrary.authorizationStatus(for: .addOnly) == .notDetermined {
-            (knowsAboutPhotos, isAdjusting) = (true, false)
-            explainsPhotos = true
+            knowsAboutPhotos = true
+            if isAdjusting { (saysWhy, isAdjusting) = (true, false) } else { explainsPhotos = true }
             return
         }
+        isSaving = true
         Task {
+            defer { isSaving = false }
             do {
                 let isWhole = export.settings.trim == nil
                 let url = try await export.file(marked: !model.isPro)
                 isAdjusting = false
-                switch await model.saveToPhotos(url) {
+                let outcome = await model.saveToPhotos(url)
+                isSaving = false
+                switch outcome {
                 case .saved:
                     (isSaved, showsSaved) = (true, true)
                     if isWhole {
