@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="10 10 220 220"><g stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" fill="#FFFFFF">
+<path d="M68 88 C58 28 182 28 172 88" fill="none"  stroke-width="23.5" />
+<path d="M120 62 C94 62 70 70 58 90 C46 112 48 140 64 162 C74 178 88 188 100 200 C108 208 116 214 120 214 C124 214 132 208 140 200 C152 188 166 178 176 162 C192 140 194 112 182 90 C170 70 146 62 120 62 Z" fill="#FFFFFF"/>
+<path d="M86 124 C82 144 88 164 100 180" fill="none"  stroke-width="21" />
+<path d="M120 128 C118 148 119 170 122 190" fill="none"  stroke-width="21" />
+<path d="M154 124 C158 144 152 164 140 180" fill="none"  stroke-width="21" />
+<path d="M120 98 C110 84 88 78 70 84 C58 88 54 98 58 106 C64 94 80 92 94 98 C106 104 114 106 120 100 C126 106 134 104 146 98 C160 92 176 94 182 106 C186 98 182 88 170 84 C152 78 130 84 120 98 Z" fill="#FFFFFF"/>
+<circle cx="120" cy="112" r="7" fill="#FFFFFF"/>
+<polygon points="88,147 90.5,151.5 95,154 90.5,156.5 88,161 85.5,156.5 81,154 85.5,151.5" fill="#FFFFFF"/>
+<polygon points="152,150.5 154.7,155.3 159.5,158 154.7,160.7 152,165.5 149.3,160.7 144.5,158 149.3,155.3" fill="#FFFFFF"/>
+<path d="M64 118 C60 134 64 148 72 158" fill="none"  stroke-width="24" />
+<path d="M78 92 C88 87 98 88 106 93" fill="none"  stroke-width="22.5" />
+</g>
+<defs>
+<linearGradient id="beard_v3_gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF2B8"/><stop offset="0.5" stop-color="#F7CB5C"/><stop offset="1" stop-color="#D99B2E"/></linearGradient>
+<linearGradient id="beard_v3_body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6FCFF"/><stop offset="0.5" stop-color="#CBE8F8"/><stop offset="1" stop-color="#98C9E8"/></linearGradient>
+<linearGradient id="beard_v3_must" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.5" stop-color="#E9F7FF"/><stop offset="1" stop-color="#BDDDF2"/></linearGradient>
+</defs>
+<path d="M68 88 C58 28 182 28 172 88" fill="none" stroke="url(#beard_v3_gold)" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M120 62 C94 62 70 70 58 90 C46 112 48 140 64 162 C74 178 88 188 100 200 C108 208 116 214 120 214 C124 214 132 208 140 200 C152 188 166 178 176 162 C192 140 194 112 182 90 C170 70 146 62 120 62 Z" fill="url(#beard_v3_body)"/>
+<path d="M86 124 C82 144 88 164 100 180" fill="none" stroke="#6C9FC2" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round"/>
+<path d="M120 128 C118 148 119 170 122 190" fill="none" stroke="#6C9FC2" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round"/>
+<path d="M154 124 C158 144 152 164 140 180" fill="none" stroke="#6C9FC2" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round"/>
+<path d="M120 98 C110 84 88 78 70 84 C58 88 54 98 58 106 C64 94 80 92 94 98 C106 104 114 106 120 100 C126 106 134 104 146 98 C160 92 176 94 182 106 C186 98 182 88 170 84 C152 78 130 84 120 98 Z" fill="url(#beard_v3_must)"/>
+<circle cx="120" cy="112" r="7" fill="url(#beard_v3_gold)"/>
+<polygon points="88,147 90.5,151.5 95,154 90.5,156.5 88,161 85.5,156.5 81,154 85.5,151.5" fill="url(#beard_v3_gold)"/>
+<polygon points="152,150.5 154.7,155.3 159.5,158 154.7,160.7 152,165.5 149.3,160.7 144.5,158 149.3,155.3" fill="url(#beard_v3_gold)"/>
+<path d="M64 118 C60 134 64 148 72 158" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="6" stroke-linecap="round"/>
+<path d="M78 92 C88 87 98 88 106 93" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

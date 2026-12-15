@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="10 10 220 220"><g stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" fill="#FFFFFF">
+<path d="M74 62C88 82 152 82 166 62C190 74 200 96 190 120C178 152 156 180 134 198C128 203 124 210 120 210C116 210 112 203 106 198C84 180 62 152 50 120C40 96 50 74 74 62Z" fill="#FFFFFF"/>
+<path d="M179 134C170 155 151 176 130 192C126 196 123 198 120 198C117 198 114 196 110 192C89 176 70 155 61 134" fill="none"  stroke-width="23.5" />
+<path d="M82 70C96 88 144 88 158 70" fill="none"  stroke-width="21.4" />
+<path d="M89 162C79 162 73 153 73 142C73 131 80 122 90 121C94 108 104 98 120 98C135 98 147 108 151 121C160 120 167 130 167 142C167 153 161 162 153 162C144 166 98 166 89 162Z" fill="#FFFFFF"/>
+<path d="M91 146C99 151 108 151 115 146M130 144C138 148 146 147 152 142" fill="none"  stroke-width="20.5" />
+<path d="M76 101L78.5 107.5L85 110L78.5 112.5L76 119L73.5 112.5L67 110L73.5 107.5Z" fill="#FFFFFF"/>
+<path d="M164 101L166.5 107.5L173 110L166.5 112.5L164 119L161.5 112.5L155 110L161.5 107.5Z" fill="#FFFFFF"/>
+<path d="M120 174.5L121.6 178.4L125.5 180L121.6 181.6L120 185.5L118.4 181.6L114.5 180L118.4 178.4Z" fill="#FFFFFF"/>
+<path d="M56 110C62 96 73 86 86 81" fill="none"  stroke-width="23" />
+<path d="M160 86C168 90 175 97 181 105" fill="none"  stroke-width="22.5" />
+</g>
+<defs>
+<linearGradient id="bib-v3-body" gradientUnits="userSpaceOnUse" x1="0" y1="60" x2="0" y2="212">
+<stop offset="0" stop-color="#93B7FF"/>
+<stop offset="0.5" stop-color="#5878EA"/>
+<stop offset="1" stop-color="#3346B0"/>
+</linearGradient>
+<linearGradient id="bib-v3-gold" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="204">
+<stop offset="0" stop-color="#FFF2A8"/>
+<stop offset="0.5" stop-color="#F5C24F"/>
+<stop offset="1" stop-color="#D8941F"/>
+</linearGradient>
+<linearGradient id="bib-v3-cloud" gradientUnits="userSpaceOnUse" x1="0" y1="94" x2="0" y2="170">
+<stop offset="0" stop-color="#FFFFFF"/>
+<stop offset="0.5" stop-color="#FFF7E3"/>
+<stop offset="1" stop-color="#FFE3A8"/>
+</linearGradient>
+</defs>
+<path d="M74 62C88 82 152 82 166 62C190 74 200 96 190 120C178 152 156 180 134 198C128 203 124 210 120 210C116 210 112 203 106 198C84 180 62 152 50 120C40 96 50 74 74 62Z" fill="url(#bib-v3-body)"/>
+<path d="M179 134C170 155 151 176 130 192C126 196 123 198 120 198C117 198 114 196 110 192C89 176 70 155 61 134" fill="none" stroke="url(#bib-v3-gold)" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M82 70C96 88 144 88 158 70" fill="none" stroke="#213283" stroke-opacity="0.4" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M89 162C79 162 73 153 73 142C73 131 80 122 90 121C94 108 104 98 120 98C135 98 147 108 151 121C160 120 167 130 167 142C167 153 161 162 153 162C144 166 98 166 89 162Z" fill="url(#bib-v3-cloud)"/>
+<path d="M91 146C99 151 108 151 115 146M130 144C138 148 146 147 152 142" fill="none" stroke="#E8B65A" stroke-opacity="0.5" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M76 101L78.5 107.5L85 110L78.5 112.5L76 119L73.5 112.5L67 110L73.5 107.5Z" fill="url(#bib-v3-gold)"/>
+<path d="M164 101L166.5 107.5L173 110L166.5 112.5L164 119L161.5 112.5L155 110L161.5 107.5Z" fill="url(#bib-v3-gold)"/>
+<path d="M120 174.5L121.6 178.4L125.5 180L121.6 181.6L120 185.5L118.4 181.6L114.5 180L118.4 178.4Z" fill="url(#bib-v3-gold)"/>
+<path d="M56 110C62 96 73 86 86 81" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="5" stroke-linecap="round"/>
+<path d="M160 86C168 90 175 97 181 105" fill="none" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

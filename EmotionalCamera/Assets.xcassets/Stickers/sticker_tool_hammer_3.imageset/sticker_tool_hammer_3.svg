@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="10 10 220 220"><g stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" fill="#FFFFFF">
+<g transform="translate(18 8) rotate(-28 120 120)">
+<rect x="104" y="60" width="32" height="148" rx="16" fill="#FFFFFF"/>
+<path d="M112 114 L112 142" fill="none"  stroke-width="23.5" />
+<rect x="102" y="86" width="36" height="12" rx="6" fill="#FFFFFF"/>
+<rect x="58" y="34" width="112" height="42" rx="15" fill="#FFFFFF"/>
+<rect x="54" y="30" width="26" height="50" rx="12" fill="#FFFFFF"/>
+<path d="M150 38 C166 36 181 48 191 68 C183 76 171 72 163 62 C158 56 152 52 144 52 Z" fill="#FFFFFF"/>
+<path d="M150 51 C162 54 172 61 181 69" fill="none"  stroke-width="21.5" />
+<path d="M86 44 C94 42 102 41 110 42" fill="none"  stroke-width="23.5" />
+<polygon points="132,47 133.9,53.1 140,55 133.9,56.9 132,63 130.1,56.9 124,55 130.1,53.1" fill="#FFFFFF"/>
+<path d="M113 158 C107 168 99 176 92 182 C96 172 98 164 102 156 Z" fill="#FFFFFF"/>
+<path d="M127 158 C133 168 141 176 148 182 C144 172 142 164 138 156 Z" fill="#FFFFFF"/>
+<path d="M120 150 C106 134 84 136 82 150 C80 164 104 166 120 154 Z" fill="#FFFFFF"/>
+<path d="M120 150 C134 134 156 136 158 150 C160 164 136 166 120 154 Z" fill="#FFFFFF"/>
+<path d="M114 150 C104 142 94 142 88 148" fill="none"  stroke-width="21" />
+<path d="M126 150 C136 142 146 142 152 148" fill="none"  stroke-width="21" />
+<circle cx="120" cy="152" r="10" fill="#FFFFFF"/>
+</g>
+</g>
+<defs>
+<linearGradient id="tool_hammer_v3_head" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC7BD"/><stop offset="0.5" stop-color="#F48680"/><stop offset="1" stop-color="#D55667"/></linearGradient>
+<linearGradient id="tool_hammer_v3_handle" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9F4E4"/><stop offset="0.5" stop-color="#74CDB0"/><stop offset="1" stop-color="#3D9C83"/></linearGradient>
+<linearGradient id="tool_hammer_v3_gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0B0"/><stop offset="0.5" stop-color="#F6C655"/><stop offset="1" stop-color="#D99B2E"/></linearGradient>
+</defs>
+<g transform="translate(18 8) rotate(-28 120 120)">
+<rect x="104" y="60" width="32" height="148" rx="16" fill="url(#tool_hammer_v3_handle)"/>
+<path d="M112 114 L112 142" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="5.5" stroke-linecap="round"/>
+<rect x="102" y="86" width="36" height="12" rx="6" fill="url(#tool_hammer_v3_gold)"/>
+<rect x="58" y="34" width="112" height="42" rx="15" fill="url(#tool_hammer_v3_head)"/>
+<rect x="54" y="30" width="26" height="50" rx="12" fill="url(#tool_hammer_v3_gold)"/>
+<path d="M150 38 C166 36 181 48 191 68 C183 76 171 72 163 62 C158 56 152 52 144 52 Z" fill="url(#tool_hammer_v3_head)"/>
+<path d="M150 51 C162 54 172 61 181 69" fill="none" stroke="#B44158" stroke-opacity="0.55" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M86 44 C94 42 102 41 110 42" fill="none" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="5.5" stroke-linecap="round"/>
+<polygon points="132,47 133.9,53.1 140,55 133.9,56.9 132,63 130.1,56.9 124,55 130.1,53.1" fill="url(#tool_hammer_v3_gold)"/>
+<path d="M113 158 C107 168 99 176 92 182 C96 172 98 164 102 156 Z" fill="url(#tool_hammer_v3_gold)"/>
+<path d="M127 158 C133 168 141 176 148 182 C144 172 142 164 138 156 Z" fill="url(#tool_hammer_v3_gold)"/>
+<path d="M120 150 C106 134 84 136 82 150 C80 164 104 166 120 154 Z" fill="url(#tool_hammer_v3_gold)"/>
+<path d="M120 150 C134 134 156 136 158 150 C160 164 136 166 120 154 Z" fill="url(#tool_hammer_v3_gold)"/>
+<path d="M114 150 C104 142 94 142 88 148" fill="none" stroke="#C68C2B" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/>
+<path d="M126 150 C136 142 146 142 152 148" fill="none" stroke="#C68C2B" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/>
+<circle cx="120" cy="152" r="10" fill="url(#tool_hammer_v3_gold)"/>
+</g>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="10 10 220 220"><g stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" fill="#FFFFFF">
+<path d="M120 178C121 190 124 200 128 210" fill="none"  stroke-width="27" />
+<path d="M120 28C132 36 142 50 146 66C147 76 143 86 139 94C154 88 178 78 204 70C194 86 182 102 164 112C180 112 196 126 206 142C194 152 176 158 156 158C160 168 164 178 164 188C152 188 140 184 120 180C100 184 88 188 76 188C76 178 80 168 84 158C64 158 46 152 34 142C44 126 60 112 76 112C58 102 46 86 36 70C62 78 86 88 101 94C97 86 93 76 94 66C98 50 108 36 120 28Z" fill="#FFFFFF"/>
+<path d="M120 170C120 136 120 96 120 52" fill="none"  stroke-width="21.2" />
+<path d="M118 143C104 124 86 102 66 86M117 152C98 150 76 146 56 141M118 164C108 172 98 178 90 181" fill="none"  stroke-width="21.2" />
+<path d="M122 143C136 124 154 102 174 86M123 152C142 150 164 146 184 141M122 164C132 172 142 178 150 181" fill="none"  stroke-width="21.2" />
+<path d="M105 84C101 70 103 56 111 44" fill="none"  stroke-width="24" />
+<path d="M158 92C170 89 182 85 192 80" fill="none"  stroke-width="22.5" />
+</g>
+<defs>
+<linearGradient id="maple_leaf_v1_leaf" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#FFB25C"/>
+<stop offset="0.5" stop-color="#F2664F"/>
+<stop offset="1" stop-color="#CC3A57"/>
+</linearGradient>
+</defs>
+<path d="M120 178C121 190 124 200 128 210" fill="none" stroke="#B84A3A" stroke-width="9" stroke-linecap="round"/>
+<path d="M120 28C132 36 142 50 146 66C147 76 143 86 139 94C154 88 178 78 204 70C194 86 182 102 164 112C180 112 196 126 206 142C194 152 176 158 156 158C160 168 164 178 164 188C152 188 140 184 120 180C100 184 88 188 76 188C76 178 80 168 84 158C64 158 46 152 34 142C44 126 60 112 76 112C58 102 46 86 36 70C62 78 86 88 101 94C97 86 93 76 94 66C98 50 108 36 120 28Z" fill="url(#maple_leaf_v1_leaf)"/>
+<path d="M120 170C120 136 120 96 120 52" fill="none" stroke="#B53245" stroke-opacity="0.5" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M118 143C104 124 86 102 66 86M117 152C98 150 76 146 56 141M118 164C108 172 98 178 90 181" fill="none" stroke="#B53245" stroke-opacity="0.5" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M122 143C136 124 154 102 174 86M123 152C142 150 164 146 184 141M122 164C132 172 142 178 150 181" fill="none" stroke="#B53245" stroke-opacity="0.5" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M105 84C101 70 103 56 111 44" fill="none" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="6" stroke-linecap="round"/>
+<path d="M158 92C170 89 182 85 192 80" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

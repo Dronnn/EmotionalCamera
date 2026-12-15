@@ -117,7 +117,7 @@ struct CameraView: View {
                         .clipShape(.rect(cornerRadius: area.cornerRadius))
                         .placed(in: area)
                     GestureLayer(begin: model.beginMoving, change: model.move, end: model.endMoving, tap: { point in
-                        if !model.isRecording, let caption = model.tap(at: point) { editing = Editing(caption: caption, isNew: false) }
+                        if let caption = model.tap(at: point) { editing = Editing(caption: caption, isNew: false) }
                     })
                     .placed(in: area)
                     LayerFrames(model: model)

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="10 10 220 220"><g stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" fill="#FFFFFF">
+<g transform="rotate(14 120 120)">
+<path d="M154 110C168 100 186 96 202 100C194 112 182 118 170 120C178 130 180 142 172 152C162 142 156 128 152 118Z" fill="#FFFFFF"/>
+<path d="M82 110C66 102 48 102 34 110C42 120 54 124 64 124C56 134 54 146 62 156C72 148 82 132 90 118Z" fill="#FFFFFF"/>
+<path d="M84 115C70 114 54 112 42 111M74 128C68 136 64 144 64 150M158 113C172 108 186 103 196 102M160 124C166 132 170 140 170 148" fill="none"  stroke-width="20.5" />
+<path d="M119 58C116 46 124 36 138 34" fill="none"  stroke-width="29" />
+<path d="M74 108C62 138 66 174 92 196C104 206 136 206 148 196C174 174 178 138 166 108Z" fill="#FFFFFF"/>
+<path d="M108 190C114 197 126 197 132 190" fill="none"  stroke-width="21" />
+<circle cx="81" cy="125" r="8" fill="#FFFFFF"/>
+<circle cx="93" cy="131" r="7" fill="#FFFFFF"/>
+<circle cx="83" cy="138" r="6.5" fill="#FFFFFF"/>
+<path d="M56 100C54 70 82 52 120 52C158 52 186 70 184 100C170 110 148 114 120 114C92 114 70 110 56 100Z" fill="#FFFFFF"/>
+<path d="M54 94C78 108 98 112 120 112C142 112 162 108 186 94L184 108C160 122 140 126 120 126C100 126 80 122 56 108Z" fill="#FFFFFF"/>
+<path d="M58 110C82 123 100 127 120 127C140 127 158 123 182 110" fill="none"  stroke-width="21.5" />
+<path d="M70 90Q78 98 86 90M80 76Q88 84 96 76M144 76Q152 84 160 76M154 90Q162 98 170 90" fill="none"  stroke-width="20.8" />
+<path d="M120 70L123.2 77.6L131.4 78.3L125.2 83.7L127.1 91.7L120 87.5L112.9 91.7L114.8 83.7L108.6 78.3L116.8 77.6Z" fill="#FFFFFF"/>
+<circle cx="74" cy="82" r="3.2" fill="#FFFFFF"/>
+<circle cx="166" cy="82" r="3.2" fill="#FFFFFF"/>
+<path d="M84 136C82 154 88 170 100 182M66 96C68 80 80 66 96 60" fill="none"  stroke-width="24" />
+</g>
+</g>
+<defs>
+<linearGradient id="acorn_v3_nut" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#FFD28A"/>
+<stop offset="0.5" stop-color="#EDA05C"/>
+<stop offset="1" stop-color="#C46A3D"/>
+</linearGradient>
+<linearGradient id="acorn_v3_cap" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#F77E78"/>
+<stop offset="0.5" stop-color="#DB4A5B"/>
+<stop offset="1" stop-color="#A9274A"/>
+</linearGradient>
+<linearGradient id="acorn_v3_rim" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#E65A63"/>
+<stop offset="0.5" stop-color="#C23551"/>
+<stop offset="1" stop-color="#8E2340"/>
+</linearGradient>
+<linearGradient id="acorn_v3_leaf" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#C2E58C"/>
+<stop offset="0.5" stop-color="#83C36C"/>
+<stop offset="1" stop-color="#4F9C5C"/>
+</linearGradient>
+<linearGradient id="acorn_v3_gold" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#FFF0A8"/>
+<stop offset="0.5" stop-color="#FFD45E"/>
+<stop offset="1" stop-color="#E9A92C"/>
+</linearGradient>
+<linearGradient id="acorn_v3_berry" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#FF8B7C"/>
+<stop offset="0.5" stop-color="#EF4C5C"/>
+<stop offset="1" stop-color="#C62E4E"/>
+</linearGradient>
+</defs>
+<g transform="rotate(14 120 120)">
+<path d="M154 110C168 100 186 96 202 100C194 112 182 118 170 120C178 130 180 142 172 152C162 142 156 128 152 118Z" fill="url(#acorn_v3_leaf)"/>
+<path d="M82 110C66 102 48 102 34 110C42 120 54 124 64 124C56 134 54 146 62 156C72 148 82 132 90 118Z" fill="url(#acorn_v3_leaf)"/>
+<path d="M84 115C70 114 54 112 42 111M74 128C68 136 64 144 64 150M158 113C172 108 186 103 196 102M160 124C166 132 170 140 170 148" fill="none" stroke="#3E8050" stroke-opacity="0.5" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M119 58C116 46 124 36 138 34" fill="none" stroke="#8F4E3C" stroke-width="11" stroke-linecap="round"/>
+<path d="M74 108C62 138 66 174 92 196C104 206 136 206 148 196C174 174 178 138 166 108Z" fill="url(#acorn_v3_nut)"/>
+<path d="M108 190C114 197 126 197 132 190" fill="none" stroke="#B55D3A" stroke-opacity="0.4" stroke-width="3" stroke-linecap="round"/>
+<circle cx="81" cy="125" r="8" fill="url(#acorn_v3_berry)"/>
+<circle cx="93" cy="131" r="7" fill="url(#acorn_v3_berry)"/>
+<circle cx="83" cy="138" r="6.5" fill="url(#acorn_v3_berry)"/>
+<path d="M56 100C54 70 82 52 120 52C158 52 186 70 184 100C170 110 148 114 120 114C92 114 70 110 56 100Z" fill="url(#acorn_v3_cap)"/>
+<path d="M54 94C78 108 98 112 120 112C142 112 162 108 186 94L184 108C160 122 140 126 120 126C100 126 80 122 56 108Z" fill="url(#acorn_v3_rim)"/>
+<path d="M58 110C82 123 100 127 120 127C140 127 158 123 182 110" fill="none" stroke="url(#acorn_v3_gold)" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M70 90Q78 98 86 90M80 76Q88 84 96 76M144 76Q152 84 160 76M154 90Q162 98 170 90" fill="none" stroke="#8E2340" stroke-opacity="0.4" stroke-width="2.8" stroke-linecap="round"/>
+<path d="M120 70L123.2 77.6L131.4 78.3L125.2 83.7L127.1 91.7L120 87.5L112.9 91.7L114.8 83.7L108.6 78.3L116.8 77.6Z" fill="url(#acorn_v3_gold)"/>
+<circle cx="74" cy="82" r="3.2" fill="url(#acorn_v3_gold)"/>
+<circle cx="166" cy="82" r="3.2" fill="url(#acorn_v3_gold)"/>
+<path d="M84 136C82 154 88 170 100 182M66 96C68 80 80 66 96 60" fill="none" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="6" stroke-linecap="round"/>
+</g>
+</svg>

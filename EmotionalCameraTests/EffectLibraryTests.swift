@@ -15,11 +15,36 @@ struct EffectLibraryTests {
     }
 
     @Test(arguments: Effect.library)
-    func hasThreeLooksWithExistingSprites(effect: Effect) {
-        #expect(effect.looks.count == 3)
+    func looksHaveExistingSprites(effect: Effect) {
+        #expect(effect.looks.count == (effect.id == "fairy_lights" ? 4 : 3))
         for look in effect.looks {
             for name in look.emitters.flatMap(\.sprites) + [look.cover] {
                 #expect(UIImage(named: name) != nil, "Missing sprite \(name)")
+            }
+        }
+    }
+
+    @Test func activeSpritesKeepTheirSlices() {
+        func emitter(_ names: [String]) -> Emitter {
+            Emitter(sprites: names, depth: 0...1, size: 0.1...0.2)
+        }
+        let names = (0..<SpriteStore.capacity).map { "sprite_\($0)" }
+        let full = SpriteStore.allocation(for: [emitter(names)], keeping: [:])
+        let next = SpriteStore.allocation(for: [emitter(Array(names.dropFirst())), emitter(["new"])], keeping: full)
+        #expect(next.count == SpriteStore.capacity)
+        #expect(Set(next.values).count == SpriteStore.capacity)
+        #expect(next[.init(name: "new", blur: 0)] == full[.init(name: names[0], blur: 0)])
+        for key in next.keys where key.name != "new" { #expect(next[key] == full[key]) }
+        #expect(SpriteStore.allocation(for: [], keeping: next).isEmpty)
+    }
+
+    @Test func everyEffectKeepsAtLeastOneKind() {
+        let emitters = Effect.library.flatMap { $0.looks[0].emitters }
+        let slices = SpriteStore.allocation(for: emitters, keeping: [:])
+        #expect(slices.count == SpriteStore.capacity)
+        for emitter in emitters {
+            if let first = emitter.sprites.first {
+                #expect(slices[.init(name: first, blur: emitter.blur)] != nil, "Missing \(first)")
             }
         }
     }

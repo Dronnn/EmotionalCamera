@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="10 10 220 220"><g stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" fill="#FFFFFF">
+<path d="M52 78Q88 34 128 72T206 56L206 147Q168 201 128 163Q88 125 52 169Z" fill="#FFFFFF"/>
+<path d="M52 78Q88 34 128 72T206 56L206 63Q168 117 128 79Q88 41 52 85Z" fill="#FFFFFF"/>
+<path d="M52 92Q88 48 128 86T206 70L206 77Q168 131 128 93Q88 55 52 99Z" fill="#FFFFFF"/>
+<path d="M52 106Q88 62 128 100T206 84L206 91Q168 145 128 107Q88 69 52 113Z" fill="#FFFFFF"/>
+<path d="M52 120Q88 76 128 114T206 98L206 105Q168 159 128 121Q88 83 52 127Z" fill="#FFFFFF"/>
+<path d="M52 134Q88 90 128 128T206 112L206 119Q168 173 128 135Q88 97 52 141Z" fill="#FFFFFF"/>
+<path d="M52 148Q88 104 128 142T206 126L206 133Q168 187 128 149Q88 111 52 155Z" fill="#FFFFFF"/>
+<path d="M52 162Q88 118 128 156T206 140L206 147Q168 201 128 163Q88 125 52 169Z" fill="#FFFFFF"/>
+<path d="M52 78Q88 34 128 72L128 121Q88 83 52 127Z" fill="#FFFFFF"/>
+<polygon points="0 -6 1.8 -1.8 6 0 1.8 1.8 0 6 -1.8 1.8 -6 0 -1.8 -1.8" transform="translate(70 83) scale(0.65)" fill="#FFFFFF"/>
+<polygon points="0 -6 1.8 -1.8 6 0 1.8 1.8 0 6 -1.8 1.8 -6 0 -1.8 -1.8" transform="translate(88 66) scale(0.9)" fill="#FFFFFF"/>
+<polygon points="0 -6 1.8 -1.8 6 0 1.8 1.8 0 6 -1.8 1.8 -6 0 -1.8 -1.8" transform="translate(108 80) scale(0.8)" fill="#FFFFFF"/>
+<polygon points="0 -6 1.8 -1.8 6 0 1.8 1.8 0 6 -1.8 1.8 -6 0 -1.8 -1.8" transform="translate(82 98) scale(0.6)" fill="#FFFFFF"/>
+<polygon points="0 -6 1.8 -1.8 6 0 1.8 1.8 0 6 -1.8 1.8 -6 0 -1.8 -1.8" transform="translate(110 99) scale(0.55)" fill="#FFFFFF"/>
+<path d="M52 169Q88 125 128 163T206 147" fill="none"  stroke-width="26" />
+<path d="M52 169Q88 125 128 163T206 147" fill="none"  stroke-width="20.5" />
+<rect x="40" y="48" width="14" height="162" rx="7" fill="#FFFFFF"/>
+<rect x="38" y="50" width="18" height="10" rx="4" fill="#FFFFFF"/>
+<polygon points="47 20 51.1 30.3 62.2 31.1 53.7 38.2 56.4 48.9 47 43 37.6 48.9 40.3 38.2 31.8 31.1 42.9 30.3" fill="#FFFFFF"/>
+<path d="M43 66C42.5 110 42.5 160 43 198" fill="none"  stroke-width="20.5" />
+</g>
+<defs>
+<linearGradient id="american_flagv3-base" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#FFF9EC"/>
+<stop offset="0.5" stop-color="#FFF1D6"/>
+<stop offset="1" stop-color="#FFE6BC"/>
+</linearGradient>
+<linearGradient id="american_flagv3-red" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FF6B6B"/>
+<stop offset="0.5" stop-color="#D93A4A"/>
+<stop offset="1" stop-color="#A61E36"/>
+</linearGradient>
+<linearGradient id="american_flagv3-blue" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#3E55B8"/>
+<stop offset="0.5" stop-color="#263A8F"/>
+<stop offset="1" stop-color="#182566"/>
+</linearGradient>
+<linearGradient id="american_flagv3-gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FFF0B0"/>
+<stop offset="0.5" stop-color="#F6C453"/>
+<stop offset="1" stop-color="#D99428"/>
+</linearGradient>
+<linearGradient id="american_flagv3-pole" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#3B4FAF"/>
+<stop offset="0.5" stop-color="#243379"/>
+<stop offset="1" stop-color="#172155"/>
+</linearGradient>
+</defs>
+<path d="M52 78Q88 34 128 72T206 56L206 147Q168 201 128 163Q88 125 52 169Z" fill="url(#american_flagv3-base)"/>
+<path d="M52 78Q88 34 128 72T206 56L206 63Q168 117 128 79Q88 41 52 85Z" fill="url(#american_flagv3-red)"/>
+<path d="M52 92Q88 48 128 86T206 70L206 77Q168 131 128 93Q88 55 52 99Z" fill="url(#american_flagv3-red)"/>
+<path d="M52 106Q88 62 128 100T206 84L206 91Q168 145 128 107Q88 69 52 113Z" fill="url(#american_flagv3-red)"/>
+<path d="M52 120Q88 76 128 114T206 98L206 105Q168 159 128 121Q88 83 52 127Z" fill="url(#american_flagv3-red)"/>
+<path d="M52 134Q88 90 128 128T206 112L206 119Q168 173 128 135Q88 97 52 141Z" fill="url(#american_flagv3-red)"/>
+<path d="M52 148Q88 104 128 142T206 126L206 133Q168 187 128 149Q88 111 52 155Z" fill="url(#american_flagv3-red)"/>
+<path d="M52 162Q88 118 128 156T206 140L206 147Q168 201 128 163Q88 125 52 169Z" fill="url(#american_flagv3-red)"/>
+<path d="M52 78Q88 34 128 72L128 121Q88 83 52 127Z" fill="url(#american_flagv3-blue)"/>
+<polygon points="0 -6 1.8 -1.8 6 0 1.8 1.8 0 6 -1.8 1.8 -6 0 -1.8 -1.8" transform="translate(70 83) scale(0.65)" fill="url(#american_flagv3-gold)"/>
+<polygon points="0 -6 1.8 -1.8 6 0 1.8 1.8 0 6 -1.8 1.8 -6 0 -1.8 -1.8" transform="translate(88 66) scale(0.9)" fill="url(#american_flagv3-gold)"/>
+<polygon points="0 -6 1.8 -1.8 6 0 1.8 1.8 0 6 -1.8 1.8 -6 0 -1.8 -1.8" transform="translate(108 80) scale(0.8)" fill="url(#american_flagv3-gold)"/>
+<polygon points="0 -6 1.8 -1.8 6 0 1.8 1.8 0 6 -1.8 1.8 -6 0 -1.8 -1.8" transform="translate(82 98) scale(0.6)" fill="url(#american_flagv3-gold)"/>
+<polygon points="0 -6 1.8 -1.8 6 0 1.8 1.8 0 6 -1.8 1.8 -6 0 -1.8 -1.8" transform="translate(110 99) scale(0.55)" fill="url(#american_flagv3-gold)"/>
+<path d="M52 169Q88 125 128 163T206 147" fill="none" stroke="url(#american_flagv3-gold)" stroke-width="8" stroke-linecap="round"/>
+<path d="M52 169Q88 125 128 163T206 147" fill="none" stroke="#FFF0B8" stroke-opacity="0.8" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="40" y="48" width="14" height="162" rx="7" fill="url(#american_flagv3-pole)"/>
+<rect x="38" y="50" width="18" height="10" rx="4" fill="url(#american_flagv3-gold)"/>
+<polygon points="47 20 51.1 30.3 62.2 31.1 53.7 38.2 56.4 48.9 47 43 37.6 48.9 40.3 38.2 31.8 31.1 42.9 30.3" fill="url(#american_flagv3-gold)"/>
+<path d="M43 66C42.5 110 42.5 160 43 198" fill="none" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

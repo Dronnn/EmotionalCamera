@@ -28,7 +28,7 @@ struct EffectStrip: View {
 
     var body: some View {
         ScrollView(.horizontal) {
-            HStack(spacing: 10) {
+            LazyHStack(spacing: 10) {
                 ForEach(Effect.library) { effect in
                     tile(effect)
                 }
@@ -63,13 +63,13 @@ struct EffectStrip: View {
     }
 
     private func looks(of effect: Effect) -> some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 8) {
             ForEach(effect.looks.indices, id: \.self) { index in
                 Button {
                     model.choose(index, of: effect)
                     choosing = nil
                 } label: {
-                    LookTile(sprite: effect.looks[index].cover, isSelected: model.look(of: effect) == index, side: 72)
+                    LookTile(sprite: effect.looks[index].cover, isSelected: model.look(of: effect) == index, side: effect.looks.count == 4 ? 54 : 72)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(Text("Look \(index + 1)"))

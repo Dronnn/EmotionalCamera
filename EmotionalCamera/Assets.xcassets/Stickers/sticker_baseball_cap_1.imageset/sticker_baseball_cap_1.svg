@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="10 10 220 220"><g stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" fill="#FFFFFF">
+<path d="M46 138 C42 98 66 52 112 48 C150 44 178 66 184 102 C186 116 186 130 184 142 C176 148 162 150 148 150 L62 148 C52 148 46 144 46 138 Z" fill="#FFFFFF"/>
+<path d="M114 56 C104 82 100 114 104 146" fill="none"  stroke-width="21" />
+<path d="M118 56 C140 68 158 92 168 124" fill="none"  stroke-width="21" />
+<path d="M144 126 C170 126 198 136 214 152 C218 157 215 166 206 166 C184 166 158 162 136 153 C130 144 134 131 144 126 Z" fill="#FFFFFF"/>
+<ellipse cx="118" cy="48" rx="10" ry="6" fill="#FFFFFF"/>
+<path d="M68 98 C76 76 92 62 110 58" fill="none"  stroke-width="24.5" />
+<path d="M170 138 C184 142 196 148 204 154" fill="none"  stroke-width="22.5" />
+</g>
+<defs>
+<linearGradient id="baseball_cap_v1_crown" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC7BB"/><stop offset="0.5" stop-color="#F48684"/><stop offset="1" stop-color="#D25C6A"/></linearGradient>
+<linearGradient id="baseball_cap_v1_brim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EF7B7F"/><stop offset="0.5" stop-color="#D05666"/><stop offset="1" stop-color="#AC3F56"/></linearGradient>
+</defs>
+<path d="M46 138 C42 98 66 52 112 48 C150 44 178 66 184 102 C186 116 186 130 184 142 C176 148 162 150 148 150 L62 148 C52 148 46 144 46 138 Z" fill="url(#baseball_cap_v1_crown)"/>
+<path d="M114 56 C104 82 100 114 104 146" fill="none" stroke="#9E3A4F" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round"/>
+<path d="M118 56 C140 68 158 92 168 124" fill="none" stroke="#9E3A4F" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round"/>
+<path d="M144 126 C170 126 198 136 214 152 C218 157 215 166 206 166 C184 166 158 162 136 153 C130 144 134 131 144 126 Z" fill="url(#baseball_cap_v1_brim)"/>
+<ellipse cx="118" cy="48" rx="10" ry="6" fill="#FFD3C8"/>
+<path d="M68 98 C76 76 92 62 110 58" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="6.5" stroke-linecap="round"/>
+<path d="M170 138 C184 142 196 148 204 154" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

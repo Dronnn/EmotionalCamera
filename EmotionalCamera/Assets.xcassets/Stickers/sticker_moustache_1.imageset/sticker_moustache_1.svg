@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="10 10 220 220"><g stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" fill="#FFFFFF">
+<path d="M120 108C106 86 80 76 56 84C40 88 28 80 30 68C32 54 52 54 56 68C62 90 82 108 104 122C112 128 116 142 120 168C124 142 128 128 136 122C158 108 178 90 184 68C188 54 208 54 210 68C212 80 200 88 184 84C160 76 134 86 120 108Z" fill="#FFFFFF"/>
+<path d="M76 90C84 91 92 95 99 101" fill="none"  stroke-width="23" />
+<path d="M141 100C148 95 156 91 164 90" fill="none"  stroke-width="22" />
+<path d="M38 69C40 62 47 61 51 65" fill="none"  stroke-width="21.5" />
+<path d="M189 65C193 61 200 62 202 69" fill="none"  stroke-width="21.5" />
+<path d="M82 94C90 99 99 106 107 114" fill="none"  stroke-width="20.5" />
+<path d="M158 94C150 99 141 106 133 114" fill="none"  stroke-width="20.5" />
+</g>
+<defs>
+<linearGradient id="moustachev1-main" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#F2C08A"/>
+<stop offset="0.5" stop-color="#B66A3C"/>
+<stop offset="1" stop-color="#6E3A22"/>
+</linearGradient>
+</defs>
+<path d="M120 108C106 86 80 76 56 84C40 88 28 80 30 68C32 54 52 54 56 68C62 90 82 108 104 122C112 128 116 142 120 168C124 142 128 128 136 122C158 108 178 90 184 68C188 54 208 54 210 68C212 80 200 88 184 84C160 76 134 86 120 108Z" fill="url(#moustachev1-main)"/>
+<path d="M76 90C84 91 92 95 99 101" fill="none" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="5" stroke-linecap="round"/>
+<path d="M141 100C148 95 156 91 164 90" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round"/>
+<path d="M38 69C40 62 47 61 51 65" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M189 65C193 61 200 62 202 69" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M82 94C90 99 99 106 107 114" fill="none" stroke="#7A4224" stroke-opacity="0.5" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M158 94C150 99 141 106 133 114" fill="none" stroke="#7A4224" stroke-opacity="0.5" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

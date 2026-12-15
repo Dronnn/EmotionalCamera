@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="10 10 220 220"><g stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" fill="#FFFFFF">
+<path d="M174 148C190 136 202 118 206 100C188 103 170 116 160 134Z" fill="#FFFFFF"/>
+<path d="M48 162C46 130 74 112 112 112C152 112 186 128 196 154C204 176 186 202 148 204C104 206 52 194 48 162Z" fill="#FFFFFF"/>
+<circle cx="88" cy="90" r="38" fill="#FFFFFF"/>
+<path d="M68 176C82 190 108 197 140 195" fill="none"  stroke-width="21" />
+<path d="M154 173L157.1 179.8L164.5 180.6L158.9 185.6L160.5 192.9L154 189.2L147.5 192.9L149.1 185.6L143.5 180.6L150.9 179.8Z" fill="#FFFFFF"/>
+<path d="M84 170L86.2 174.9L91.6 175.5L87.6 179.2L88.7 184.5L84 181.8L79.3 184.5L80.4 179.2L76.4 175.5L81.8 174.9Z" fill="#FFFFFF"/>
+<path d="M114 154C122 132 146 116 174 110C185 108 193 116 188 128C180 146 158 162 134 170C124 172 114 164 114 154Z" fill="#FFFFFF"/>
+<path d="M132 154C142 144 154 136 168 130M140 160C149 151 159 144 172 138" fill="none"  stroke-width="20.5" />
+<path d="M112 122C102 112 88 112 88 122C88 132 102 132 112 128Z" fill="#FFFFFF"/>
+<path d="M112 122C122 112 136 112 136 122C136 132 122 132 112 128Z" fill="#FFFFFF"/>
+<circle cx="112" cy="125" r="6.5" fill="#FFFFFF"/>
+<path d="M54 93C42 89 30 89 26 95C23 101 32 106 43 109C52 111 60 108 62 102C63 98 59 95 54 93Z" fill="#FFFFFF"/>
+<path d="M57 100C48 101 36 100 28 97" fill="none"  stroke-width="20.5" />
+<circle cx="74" cy="84" r="5.2" fill="#FFFFFF"/>
+<circle cx="72.8" cy="82.5" r="1.7" fill="#FFFFFF"/>
+<path d="M69 62L65 35L79 45L88 27L98 45L112 35L107 62C97 58 80 58 69 62Z" fill="#FFFFFF"/>
+<path d="M72 56C82 52 95 52 104 56" fill="none"  stroke-width="20" />
+<circle cx="78" cy="55" r="2.8" fill="#FFFFFF"/>
+<circle cx="88" cy="53.5" r="3.4" fill="#FFFFFF"/>
+<circle cx="98" cy="55" r="2.8" fill="#FFFFFF"/>
+<path d="M62 158C68 147 76 139 84 136" fill="none"  stroke-width="23" />
+<path d="M154 122C160 118 166 116 172 115" fill="none"  stroke-width="22" />
+</g>
+<defs>
+<linearGradient id="rubber_duck-v3-body" gradientUnits="userSpaceOnUse" x1="0" y1="24" x2="0" y2="206">
+<stop offset="0" stop-color="#FFF5A8"/>
+<stop offset="0.5" stop-color="#FFD23F"/>
+<stop offset="1" stop-color="#E89914"/>
+</linearGradient>
+<linearGradient id="rubber_duck-v3-beak" gradientUnits="userSpaceOnUse" x1="23" y1="90" x2="63" y2="112">
+<stop offset="0" stop-color="#FFB65C"/>
+<stop offset="0.5" stop-color="#FF8F3A"/>
+<stop offset="1" stop-color="#E8651E"/>
+</linearGradient>
+<linearGradient id="rubber_duck-v3-gold" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#FFF4B8"/>
+<stop offset="0.5" stop-color="#F7C95C"/>
+<stop offset="1" stop-color="#D9961E"/>
+</linearGradient>
+<linearGradient id="rubber_duck-v3-bow" gradientUnits="userSpaceOnUse" x1="86" y1="110" x2="138" y2="134">
+<stop offset="0" stop-color="#FFB0C4"/>
+<stop offset="0.5" stop-color="#F06A8D"/>
+<stop offset="1" stop-color="#C43D66"/>
+</linearGradient>
+</defs>
+<path d="M174 148C190 136 202 118 206 100C188 103 170 116 160 134Z" fill="url(#rubber_duck-v3-body)"/>
+<path d="M48 162C46 130 74 112 112 112C152 112 186 128 196 154C204 176 186 202 148 204C104 206 52 194 48 162Z" fill="url(#rubber_duck-v3-body)"/>
+<circle cx="88" cy="90" r="38" fill="url(#rubber_duck-v3-body)"/>
+<path d="M68 176C82 190 108 197 140 195" fill="none" stroke="#D99A1F" stroke-opacity="0.4" stroke-width="3" stroke-linecap="round"/>
+<path d="M154 173L157.1 179.8L164.5 180.6L158.9 185.6L160.5 192.9L154 189.2L147.5 192.9L149.1 185.6L143.5 180.6L150.9 179.8Z" fill="url(#rubber_duck-v3-gold)"/>
+<path d="M84 170L86.2 174.9L91.6 175.5L87.6 179.2L88.7 184.5L84 181.8L79.3 184.5L80.4 179.2L76.4 175.5L81.8 174.9Z" fill="url(#rubber_duck-v3-gold)"/>
+<path d="M114 154C122 132 146 116 174 110C185 108 193 116 188 128C180 146 158 162 134 170C124 172 114 164 114 154Z" fill="#FFE477"/>
+<path d="M132 154C142 144 154 136 168 130M140 160C149 151 159 144 172 138" fill="none" stroke="#E2A126" stroke-opacity="0.4" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M112 122C102 112 88 112 88 122C88 132 102 132 112 128Z" fill="url(#rubber_duck-v3-bow)"/>
+<path d="M112 122C122 112 136 112 136 122C136 132 122 132 112 128Z" fill="url(#rubber_duck-v3-bow)"/>
+<circle cx="112" cy="125" r="6.5" fill="#FF9CB4"/>
+<path d="M54 93C42 89 30 89 26 95C23 101 32 106 43 109C52 111 60 108 62 102C63 98 59 95 54 93Z" fill="url(#rubber_duck-v3-beak)"/>
+<path d="M57 100C48 101 36 100 28 97" fill="none" stroke="#D96216" stroke-opacity="0.4" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="74" cy="84" r="5.2" fill="#3B3127"/>
+<circle cx="72.8" cy="82.5" r="1.7" fill="#FFFFFF"/>
+<path d="M69 62L65 35L79 45L88 27L98 45L112 35L107 62C97 58 80 58 69 62Z" fill="url(#rubber_duck-v3-gold)"/>
+<path d="M72 56C82 52 95 52 104 56" fill="none" stroke="#C9891D" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round"/>
+<circle cx="78" cy="55" r="2.8" fill="#FF7A8A"/>
+<circle cx="88" cy="53.5" r="3.4" fill="#5AC8E8"/>
+<circle cx="98" cy="55" r="2.8" fill="#FF7A8A"/>
+<path d="M62 158C68 147 76 139 84 136" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="5" stroke-linecap="round"/>
+<path d="M154 122C160 118 166 116 172 115" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -7,7 +7,7 @@
 
 import Foundation
 
-/// A visual effect. It has three looks; each look is a list of emitters.
+/// Each look of an effect has its own emitters.
 nonisolated struct Effect: Identifiable, Sendable {
     let id: String
     let title: LocalizedStringResource
@@ -24,14 +24,16 @@ nonisolated struct Effect: Identifiable, Sendable {
 /// Distances are in frame widths, speeds in frame widths per second. `y` grows downwards.
 nonisolated struct Emitter: Sendable {
     enum Mechanic: Sendable {
-        /// Wind-blown fall over the whole frame. A negative speed makes the sprites rise.
+        /// Wind-blown fall or rise over the whole frame.
         case fall
         /// Shells that open one after another and fade.
         case firework
         /// Real fireworks: every spark flies on its own. Needs no sprites.
         case show([FireworkKind])
-        /// Lights on a wire hanging from the top edge.
-        case garland
+        /// Decorations along the top edge.
+        case garland, retro, flags, fir, icicles
+        case tree, candles
+        case bell(Bell.Kind)
         /// One object at a fixed place.
         case prop(x: Float, y: Float)
     }
@@ -49,6 +51,9 @@ nonisolated struct Emitter: Sendable {
     var size: ClosedRange<Float>
     var speed: ClosedRange<Float> = 0...0
     var rises = false
+    /// Sideways travel per frame width of vertical travel.
+    var drift: Float = 0
+    var hasGlow = false
     var sway: Float = 0
     /// Degrees per second.
     var spin: Float = 0
@@ -82,7 +87,7 @@ nonisolated struct EffectTuning: Equatable, Sendable {
     /// -1: everything behind the subject, 0: as designed, 1: everything in front.
     var depth: Float = 0
     /// Loudness of the effects in the video, 0...1. The voice is not changed.
-    var sound: Float = 0.6
+    var sound: Float = 0.08
 
     static let amounts: ClosedRange<Float> = 0.15...1
     static let sizes: ClosedRange<Float> = 0.5...2

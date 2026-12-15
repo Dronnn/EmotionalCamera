@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="10 10 220 220"><g stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" fill="#FFFFFF">
+<path d="M88 92C88 56 100 44 120 44C140 44 152 56 152 92" fill="none"  stroke-width="34" />
+<path d="M94 62C96 53 103 47 113 46" fill="none"  stroke-width="22" />
+<rect x="52" y="102" width="136" height="100" rx="30" fill="#FFFFFF"/>
+<rect x="72" y="192" width="28" height="14" rx="7" fill="#FFFFFF"/>
+<rect x="140" y="192" width="28" height="14" rx="7" fill="#FFFFFF"/>
+<rect x="44" y="80" width="152" height="36" rx="18" fill="#FFFFFF"/>
+<path d="M62 93C86 86 128 86 168 92" fill="none"  stroke-width="23" />
+<path d="M66 128C65 140 66 152 70 164" fill="none"  stroke-width="23" />
+<path d="M120 123C108 113 101 106 101 98C101 92 106 88 112 88C116 88 119 90 120 94C121 90 124 88 128 88C134 88 139 92 139 98C139 106 132 113 120 123Z" fill="#FFFFFF"/>
+<path d="M108 98C109 94 113 93 115 95" fill="none"  stroke-width="20.5" />
+<circle cx="98" cy="146" r="5" fill="#FFFFFF"/>
+<circle cx="142" cy="146" r="5" fill="#FFFFFF"/>
+<path d="M110 154Q120 164 130 154" fill="none"  stroke-width="21.5" />
+<circle cx="80" cy="158" r="8" fill="#FFFFFF"/>
+<circle cx="160" cy="158" r="8" fill="#FFFFFF"/>
+</g>
+<defs>
+<linearGradient id="toolboxv2-handle" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#FFE9B8"/>
+<stop offset="0.5" stop-color="#F8C77E"/>
+<stop offset="1" stop-color="#E9A65B"/>
+</linearGradient>
+<linearGradient id="toolboxv2-body" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#BDF3E4"/>
+<stop offset="0.5" stop-color="#86DDD0"/>
+<stop offset="1" stop-color="#57BCB7"/>
+</linearGradient>
+<linearGradient id="toolboxv2-lid" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#D9FBF2"/>
+<stop offset="0.5" stop-color="#A0E8DC"/>
+<stop offset="1" stop-color="#75D2C7"/>
+</linearGradient>
+<linearGradient id="toolboxv2-latch" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#FFD0DA"/>
+<stop offset="0.5" stop-color="#FF9FB6"/>
+<stop offset="1" stop-color="#F27E9C"/>
+</linearGradient>
+</defs>
+<path d="M88 92C88 56 100 44 120 44C140 44 152 56 152 92" fill="none" stroke="url(#toolboxv2-handle)" stroke-width="16" stroke-linecap="round"/>
+<path d="M94 62C96 53 103 47 113 46" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/>
+<rect x="52" y="102" width="136" height="100" rx="30" fill="url(#toolboxv2-body)"/>
+<rect x="72" y="192" width="28" height="14" rx="7" fill="#4FAEA9"/>
+<rect x="140" y="192" width="28" height="14" rx="7" fill="#4FAEA9"/>
+<rect x="44" y="80" width="152" height="36" rx="18" fill="url(#toolboxv2-lid)"/>
+<path d="M62 93C86 86 128 86 168 92" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="5" stroke-linecap="round"/>
+<path d="M66 128C65 140 66 152 70 164" fill="none" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="5" stroke-linecap="round"/>
+<path d="M120 123C108 113 101 106 101 98C101 92 106 88 112 88C116 88 119 90 120 94C121 90 124 88 128 88C134 88 139 92 139 98C139 106 132 113 120 123Z" fill="url(#toolboxv2-latch)"/>
+<path d="M108 98C109 94 113 93 115 95" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="98" cy="146" r="5" fill="#3F6F73"/>
+<circle cx="142" cy="146" r="5" fill="#3F6F73"/>
+<path d="M110 154Q120 164 130 154" fill="none" stroke="#3F6F73" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="80" cy="158" r="8" fill="#FF9DB0" opacity="0.55"/>
+<circle cx="160" cy="158" r="8" fill="#FF9DB0" opacity="0.55"/>
+</svg>

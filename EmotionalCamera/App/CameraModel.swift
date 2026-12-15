@@ -7,6 +7,8 @@
 
 import AVFoundation
 import CoreGraphics
+import CoreMedia
+import CoreMotion
 import Foundation
 #if LOCKED_CAPTURE
 import LockedCameraCapture
@@ -51,11 +53,20 @@ final class CameraModel {
 
     /// Stickers and captions, the last one is on top.
     private(set) var items: [OverlayItem] = []
-    private(set) var selection: OverlayItem.ID?
+    private var selected: Layer?
+    var selection: OverlayItem.ID? {
+        if case let .item(id) = selected { id } else { nil }
+    }
+
+    private(set) var bell: Bell?
+    var isBellSelected: Bool { selected == .bell }
+    private var motion: CMMotionManager?
+    private var lastShake = 0.0
+    private var loading: Task<Void, Never>?
     private var moving: Layer?
 
     private enum Layer: Equatable {
-        case window
+        case window, bell
         case item(OverlayItem.ID)
     }
 
@@ -134,6 +145,7 @@ final class CameraModel {
             try await engine.start(camera, window: isWindowOn ? window : nil, withMicrophone: hasMicrophone)
             guard phase == previous else { return }
             phase = .ready
+            listenForShakes()
             // A control may have chosen the other camera during startup.
             if previous == .starting, camera != position { await start() }
         } catch {
@@ -142,6 +154,7 @@ final class CameraModel {
     }
 
     func suspend() async {
+        motion?.stopAccelerometerUpdates()
         await stopRecording()
         await engine?.stop()
     }
@@ -180,12 +193,14 @@ final class CameraModel {
 
     private func layer(at point: SIMD2<Float>) -> Layer? {
         if let item = items.last(where: { $0.placement.contains(point, aspect: $0.aspect, slack: 0.04) }) { return .item(item.id) }
+        if let bell, bell.position(at: Self.now).contains(point, aspect: 1, slack: 0.04) { return .bell }
         return isWindowOn && window.contains(point, aspect: SelfieWindow.aspect, slack: 0.04) ? .window : nil
     }
 
     func beginMoving(at point: SIMD2<Float>) {
         // Fingers beside a small selected item still move it.
-        moving = layer(at: point) ?? selection.map(Layer.item)
+        moving = layer(at: point) ?? selected
+        if moving == .bell { selected = .bell }
         if case let .item(id) = moving { select(id) }
     }
 
@@ -195,6 +210,8 @@ final class CameraModel {
                             widths: widths, height: Renderer.height)
         }
         switch moving {
+        case .bell:
+            if let bell { moveBell(to: moved(bell.placement, OverlayItem.widths)) }
         case .window:
             window = moved(window, SelfieWindow.widths)
             Task { [window] in await engine?.setWindow(window) }
@@ -209,11 +226,16 @@ final class CameraModel {
 
     /// The handle of the selection: turns and scales around the centre.
     func turnSelected(scaledBy scale: Float, rotatedBy angle: Float) {
-        guard let index = items.firstIndex(where: { $0.id == selection }) else { return }
-        let placement = items[index].placement
-        items[index].placement = placement.moved(by: .zero, scaledBy: scale, rotatedBy: angle, around: placement.center,
-                                                 widths: OverlayItem.widths, height: Renderer.height)
-        applyItems()
+        func turned(_ placement: Placement) -> Placement {
+            placement.moved(by: .zero, scaledBy: scale, rotatedBy: angle, around: placement.center,
+                            widths: OverlayItem.widths, height: Renderer.height)
+        }
+        if isBellSelected, let bell {
+            moveBell(to: turned(bell.placement))
+        } else if let index = items.firstIndex(where: { $0.id == selection }) {
+            items[index].placement = turned(items[index].placement)
+            applyItems()
+        }
     }
 
     func endMoving() {
@@ -222,13 +244,54 @@ final class CameraModel {
 
     /// Selects the touched item. A second tap on a caption opens it for editing.
     func tap(at point: SIMD2<Float>) -> Caption? {
-        guard case let .item(id) = layer(at: point) else {
-            selection = nil
+        let touched = layer(at: point)
+        if touched == .bell {
+            selected = .bell
+            ringBell()
+            return nil
+        }
+        guard !isRecording else { return nil }
+        guard case let .item(id) = touched else {
+            selected = nil
             return nil
         }
         defer { select(id) }
         if selection == id, case let .text(caption) = selectedItem?.content { return caption }
         return nil
+    }
+
+    // MARK: - Bell
+
+    static var now: Double { CMClockGetTime(CMClockGetHostTimeClock()).seconds }
+
+    private func moveBell(to placement: Placement) {
+        guard var bell else { return }
+        bell.move(to: placement, at: Self.now)
+        self.bell = bell
+        Task { [bell] in await engine?.setBell(bell, strike: false) }
+    }
+
+    func ringBell() {
+        guard var bell else { return }
+        bell.strike(at: Self.now)
+        self.bell = bell
+        Task { [bell] in await engine?.setBell(bell, strike: true) }
+    }
+
+    private func listenForShakes() {
+        guard bell != nil, isCameraVisible, motion?.isAccelerometerActive != true else { return }
+        let manager = motion ?? CMMotionManager()
+        guard manager.isAccelerometerAvailable else { return }
+        motion = manager
+        manager.accelerometerUpdateInterval = 1.0 / 30
+        manager.startAccelerometerUpdates(to: .main) { [weak self] sample, _ in
+            guard let a = sample?.acceleration, a.x * a.x + a.y * a.y + a.z * a.z > 4 else { return }
+            MainActor.assumeIsolated {
+                guard let self, self.motion?.isAccelerometerActive == true, Self.now - self.lastShake > 0.32 else { return }
+                self.lastShake = Self.now
+                self.ringBell()
+            }
+        }
     }
 
     // MARK: - Stickers and captions
@@ -239,7 +302,7 @@ final class CameraModel {
 
     /// Selects an item and brings it to the front.
     private func select(_ id: OverlayItem.ID) {
-        selection = id
+        selected = .item(id)
         guard let index = items.firstIndex(where: { $0.id == id }), index != items.count - 1 else { return }
         items.append(items.remove(at: index))
         applyItems()
@@ -282,8 +345,12 @@ final class CameraModel {
     }
 
     func removeSelected() {
+        if isBellSelected {
+            toggle(Effect.bell)
+            return
+        }
         items.removeAll { $0.id == selection }
-        selection = nil
+        selected = nil
         applyItems()
     }
 
@@ -292,7 +359,7 @@ final class CameraModel {
         let step = Float(items.count % 5) * 0.04
         let item = OverlayItem(content: content, image: image, placement: Placement(center: [0.42 + step, 0.75 + step], width: width))
         items.append(item)
-        selection = item.id
+        selected = .item(item.id)
         applyItems()
     }
 
@@ -318,6 +385,12 @@ final class CameraModel {
     func toggle(_ effect: Effect) {
         if let index = active.firstIndex(where: { $0.effect.id == effect.id }) {
             active.remove(at: index)
+            if effect.id == Effect.bell.id {
+                motion?.stopAccelerometerUpdates()
+                bell = nil
+                if isBellSelected { selected = nil }
+                if moving == .bell { moving = nil }
+            }
             applyEffects()
         } else {
             choose(.random(in: effect.looks.indices), of: effect)
@@ -333,12 +406,20 @@ final class CameraModel {
             LookTip.turnedOn.sendDonation()
             #endif
         }
+        if effect.id == Effect.bell.id {
+            if bell == nil { bell = Bell(at: Self.now) }
+            selected = .bell
+            listenForShakes()
+        }
         applyEffects()
     }
 
     private func applyEffects() {
         let emitters = active.flatMap { $0.effect.looks[$0.look].emitters }
-        Task { try? await engine?.setEffects(emitters) }
+        loading?.cancel()
+        loading = Task { [engine, bell] in
+            try? await engine?.setEffects(emitters, bell: bell)
+        }
     }
 
     // MARK: - Camera controls
@@ -365,6 +446,8 @@ final class CameraModel {
                   effect.looks.indices.contains(look.index), seen.insert(look.id).inserted else { return nil }
             return (effect, look.index)
         }
+        bell = active.contains { $0.effect.id == Effect.bell.id } ? Bell(at: Self.now) : nil
+        listenForShakes()
         applyEffects()
     }
 
@@ -373,6 +456,8 @@ final class CameraModel {
     func startRecording() async {
         guard let engine, phase == .ready else { return }
         phase = .recording(since: .now)
+        await loading?.value
+        guard isRecording else { return }
         do {
             #if LOCKED_CAPTURE
             let folder = session.sessionContentURL
@@ -390,6 +475,7 @@ final class CameraModel {
         phase = .saving
         do {
             let url = try await engine.finishRecording()
+            motion?.stopAccelerometerUpdates()
             await engine.stop()
             #if LOCKED_CAPTURE
             savedToPhotos = await saveToPhotos(url) == .saved

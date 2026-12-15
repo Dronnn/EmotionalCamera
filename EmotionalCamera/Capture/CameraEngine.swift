@@ -6,6 +6,9 @@
 //
 
 import AVFoundation
+import CoreGraphics
+import CoreMedia
+import CoreVideo
 import Metal
 import OSLog
 import QuartzCore
@@ -37,7 +40,6 @@ actor CameraEngine {
     private let windowOutput = AVCaptureVideoDataOutput()
     private let audioOutput = AVCaptureAudioDataOutput()
     private lazy var delegate = CaptureDelegate(engine: self)
-    private var layer: CAMetalLayer?
     private var preview: PreviewPresenter?
 
     private var firstFrame: CMTime?
@@ -53,7 +55,11 @@ actor CameraEngine {
     private var windowFrame: CVReadOnlyPixelBuffer?
 
     private var recording: MovieWriter?
+    private let loader = SpriteLoader()
+    private let soundsReady = Task.detached(priority: .userInitiated) { _ = SoundBank.shared }
+    private var bell: Bell?
     private var soundtrack = Soundtrack()
+    private var samples = SoundSamples(silenceOf: 0)
     private let liveSound = LiveSound()
     private var mixesEffects = true
     private var isRunning = false
@@ -61,8 +67,7 @@ actor CameraEngine {
     private var soundEnd: CMTime?
     private var recordsMicrophone = false
     private var isFinishing = false
-    private var pending: [Int: PendingFrame] = [:]
-    private var frameNumber = 0
+    private let pending = [PendingFrame(), PendingFrame(), PendingFrame()]
     private(set) var receivedFrames = 0
     /// Frames missing in the current recording: late at the camera and skipped because the GPU was busy.
     private var lost = (late: 0, busy: 0)
@@ -73,23 +78,15 @@ actor CameraEngine {
 
     /// Keeps everything the GPU reads or writes alive until it is done.
     private final class PendingFrame {
-        let inputs: [CVReadOnlyPixelBuffer]
-        let textures: [CVMetalTexture]
-        let time: CMTime
+        var frame: CVReadOnlyPixelBuffer?
+        var window: CVReadOnlyPixelBuffer?
+        var textures: [CVMetalTexture] = []
+        var time = CMTime.zero
         var output: CVMutablePixelBuffer?
-
-        init(inputs: [CVReadOnlyPixelBuffer], textures: [CVMetalTexture], time: CMTime, output: consuming CVMutablePixelBuffer?) {
-            self.inputs = inputs
-            self.textures = textures
-            self.time = time
-            self.output = consume output
-        }
     }
 
     init() throws {
         renderer = try Renderer()
-        // The sounds take a moment to compute: not on the camera queue.
-        Task.detached(priority: .utility) { _ = SoundBank.shared }
     }
 
     // MARK: - Setup
@@ -101,12 +98,23 @@ actor CameraEngine {
         layer.framebufferOnly = false
         layer.drawableSize = CGSize(width: Renderer.width, height: Renderer.heightInPixels)
         preview = PreviewPresenter(layer: layer, device: renderer.device)
-        self.layer = layer
     }
 
-    func setEffects(_ emitters: [Emitter]) throws {
-        try renderer.setEmitters(emitters)
-        soundtrack = Soundtrack(emitters)
+    func setEffects(_ emitters: [Emitter], bell: Bell?) async throws {
+        try Task.checkCancellation()
+        self.bell = bell
+        await soundsReady.value
+        let update = try await loader.prepare(emitters, keeping: renderer.sprites.slices, device: renderer.device)
+        try Task.checkCancellation()
+        try renderer.apply(update)
+        soundtrack = Soundtrack(emitters, motion: self.bell, since: firstFrame?.seconds ?? 0, continuing: soundtrack)
+        updateLiveSound()
+    }
+
+    func setBell(_ motion: Bell, strike: Bool) {
+        bell = motion
+        guard let firstFrame, soundtrack.bell != nil else { return }
+        soundtrack.update(motion, since: firstFrame.seconds, strike: strike)
         updateLiveSound()
     }
 
@@ -256,12 +264,12 @@ actor CameraEngine {
         while waiting.count > count {
             let next = waiting.removeFirst()
             // Three frames on the GPU is the limit; later ones are dropped.
-            guard pending.count < 3 else {
+            guard let slot = pending.firstIndex(where: { $0.frame == nil }) else {
                 lost.busy += 1
                 continue
             }
             do {
-                try render(next.frame, window: next.window, at: next.time)
+                try render(next.frame, window: next.window, at: next.time, slot: slot)
             } catch {
                 assertionFailure("Frame failed: \(error)")
             }
@@ -274,7 +282,7 @@ actor CameraEngine {
 
     func consume(sound: CMReadySampleBuffer<CMSampleBuffer.DynamicContent>, at time: CMTime) {
         guard !isFinishing, let recording, recordsMicrophone else { return }
-        guard let firstFrame, mixesEffects, !soundtrack.isEmpty, renderer.tuning.sound > 0, var samples = SoundSamples(sound) else {
+        guard let firstFrame, mixesEffects, !soundtrack.isEmpty, renderer.tuning.sound > 0, samples.read(sound) else {
             try? recording.append(sound, at: time)
             return
         }
@@ -282,58 +290,64 @@ actor CameraEngine {
         if let mixed = try? samples.buffer(at: time) { try? recording.append(mixed, at: time) }
     }
 
-    private func render(_ frame: CVReadOnlyPixelBuffer, window windowFrame: CVReadOnlyPixelBuffer?, at time: CMTime) throws {
+    private func render(_ frame: CVReadOnlyPixelBuffer, window windowFrame: CVReadOnlyPixelBuffer?, at time: CMTime, slot: Int) throws {
         let start = firstFrame ?? time
         if firstFrame == nil {
             firstFrame = start
+            if let bell { soundtrack.update(bell, since: start.seconds) }
             updateLiveSound()
         }
+        let drawable = recording == nil ? preview?.takeDrawable() : nil
+        guard recording != nil || drawable != nil else { return }
         guard let input = renderer.texture(from: frame), let inputTexture = CVMetalTextureGetTexture(input),
               let commands = renderer.queue.makeCommandBuffer()
         else { return }
-        var textures = [input]
+        let pending = pending[slot]
+        pending.textures.removeAll(keepingCapacity: true)
+        pending.textures.append(input)
 
         var maskTexture: (any MTLTexture)?
         func age(_ mask: (value: SubjectMask, time: CMTime)) -> Double { abs((time - mask.time).seconds) }
-        if let mask = masks.min(by: { age($0) < age($1) }), age(mask) < 0.25, let texture = renderer.texture(from: mask.value.buffer) {
+        if renderer.needsSubject, let mask = masks.min(by: { age($0) < age($1) }), age(mask) < 0.25, let texture = renderer.texture(from: mask.value.buffer) {
             maskAge = (maskAge.count + 1, maskAge.sum + age(mask), max(maskAge.longest, age(mask)))
-            textures.append(texture)
+            pending.textures.append(texture)
             maskTexture = CVMetalTextureGetTexture(texture)
         }
 
         var windowLayer: Renderer.Window?
         if let window, let windowFrame, let texture = renderer.texture(from: windowFrame), let picture = CVMetalTextureGetTexture(texture) {
-            textures.append(texture)
+            pending.textures.append(texture)
             windowLayer = Renderer.Window(picture: picture, placement: window)
         }
 
         // While recording, the finished frame goes to the screen from `complete`: waiting for a drawable here would cost frames.
-        let drawable = recording == nil ? layer?.nextDrawable() : nil
         var output: CVMutablePixelBuffer?
         var target = drawable?.texture
         if let recording {
             let buffer = try recording.makeBuffer()
             guard let texture = renderer.texture(from: buffer) else { return }
-            textures.append(texture)
+            pending.textures.append(texture)
             target = CVMetalTextureGetTexture(texture)
             output = consume buffer
         }
         guard let target else { return }
 
-        renderer.draw(frame: inputTexture, mask: maskTexture, time: (time - start).seconds, window: windowLayer, into: target, using: commands)
+        renderer.draw(frame: inputTexture, mask: maskTexture, time: (time - start).seconds, window: windowLayer,
+                      bell: bell?.position(at: time.seconds), slot: slot, into: target, using: commands)
         if let drawable {
             commands.present(drawable)
         }
 
-        frameNumber += 1
-        let number = frameNumber
         if output != nil {
             recording?.startSessionIfNeeded(at: time)
             appendEffectSound(until: time)
         }
-        pending[number] = PendingFrame(inputs: [frame, windowFrame].compactMap(\.self), textures: textures, time: time, output: consume output)
+        pending.frame = frame
+        pending.window = windowFrame
+        pending.time = time
+        pending.output = consume output
         commands.addCompletedHandler { [self] _ in
-            queue.async { self.assumeIsolated { $0.complete(number) } }
+            queue.async { self.assumeIsolated { $0.complete(slot) } }
         }
         commands.commit()
     }
@@ -344,22 +358,25 @@ actor CameraEngine {
         let count = Int(((time - start).seconds * SoundBank.rate).rounded())
         soundEnd = start
         guard count > 0 else { return }
-        var samples = SoundSamples(silenceOf: count)
+        samples.silence(count)
         samples.add(soundtrack, at: (start - firstFrame).seconds, tuning: renderer.tuning)
         if let buffer = try? samples.buffer(at: start) { try? recording.append(buffer, at: start) }
         soundEnd = start + CMTime(value: CMTimeValue(count), timescale: CMTimeScale(SoundBank.rate))
     }
 
     private func complete(_ number: Int) {
-        guard let frame = pending.removeValue(forKey: number) else { return }
+        let frame = pending[number]
+        frame.frame = nil
+        frame.window = nil
+        frame.textures.removeAll(keepingCapacity: true)
         if let output = frame.output.take() {
             let picture = CVReadOnlyPixelBuffer(output)
             try? recording?.append(picture, at: frame.time)
             preview?.show(picture)
         }
-        if pending.isEmpty {
-            drained?.resume()
-            drained = nil
+        if let drained, pending.allSatisfy({ $0.frame == nil }) {
+            drained.resume()
+            self.drained = nil
         }
     }
 
@@ -405,7 +422,7 @@ actor CameraEngine {
             self.recording = nil
             isFinishing = false
         }
-        if !pending.isEmpty { await withCheckedContinuation { drained = $0 } }
+        if pending.contains(where: { $0.frame != nil }) { await withCheckedContinuation { drained = $0 } }
         Self.log.notice("Lost frames: late \(self.lost.late), GPU busy \(self.lost.busy), writer \(recording.droppedFrames); sounds \(recording.droppedSounds); effects mixed \(self.mixesEffects); mask off by \(1000 * self.maskAge.sum / Double(max(1, self.maskAge.count)), format: .fixed(precision: 1)) ms, at most \(1000 * self.maskAge.longest, format: .fixed(precision: 1)); heat \(ProcessInfo.processInfo.thermalState.rawValue)")
         try await recording.finish()
         return recording.url

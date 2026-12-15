@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="10 10 220 220"><g stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" fill="#FFFFFF">
+<path d="M72 136C56 130 42 118 38 104C52 106 68 112 80 124Z" fill="#FFFFFF"/>
+<path d="M60 156C60 128 86 112 122 112C158 112 190 130 194 160C197 186 172 204 134 204C92 204 60 188 60 156Z" fill="#FFFFFF"/>
+<circle cx="150" cy="88" r="36" fill="#FFFFFF"/>
+<path d="M176 92C188 88 202 88 212 92C216 94 215 102 208 104C198 108 184 108 174 104C170 100 171 95 176 92Z" fill="#FFFFFF"/>
+<path d="M178 100C190 100 202 99 211 96" fill="none"  stroke-width="20.5" />
+<circle cx="162" cy="82" r="5.5" fill="#FFFFFF"/>
+<circle cx="163.5" cy="80.3" r="1.8" fill="#FFFFFF"/>
+<path d="M88 158C98 142 124 136 142 146C150 152 152 164 144 172C130 184 102 182 90 170C86 166 85 162 88 158Z" fill="#FFFFFF"/>
+<path d="M96 162C108 169 126 169 138 160" fill="none"  stroke-width="20.5" />
+<path d="M130 66C136 61 144 58 152 58" fill="none"  stroke-width="23.5" />
+<path d="M76 146C82 136 90 130 100 127" fill="none"  stroke-width="23" />
+</g>
+<defs>
+<linearGradient id="rubber_duck-v1-body" gradientUnits="userSpaceOnUse" x1="0" y1="48" x2="0" y2="208">
+<stop offset="0" stop-color="#FFF0A6"/>
+<stop offset="0.5" stop-color="#FFD447"/>
+<stop offset="1" stop-color="#F2A51E"/>
+</linearGradient>
+<linearGradient id="rubber_duck-v1-beak" gradientUnits="userSpaceOnUse" x1="170" y1="88" x2="214" y2="110">
+<stop offset="0" stop-color="#FFC15A"/>
+<stop offset="0.5" stop-color="#FF9130"/>
+<stop offset="1" stop-color="#E96C1E"/>
+</linearGradient>
+</defs>
+<path d="M72 136C56 130 42 118 38 104C52 106 68 112 80 124Z" fill="url(#rubber_duck-v1-body)"/>
+<path d="M60 156C60 128 86 112 122 112C158 112 190 130 194 160C197 186 172 204 134 204C92 204 60 188 60 156Z" fill="url(#rubber_duck-v1-body)"/>
+<circle cx="150" cy="88" r="36" fill="url(#rubber_duck-v1-body)"/>
+<path d="M176 92C188 88 202 88 212 92C216 94 215 102 208 104C198 108 184 108 174 104C170 100 171 95 176 92Z" fill="url(#rubber_duck-v1-beak)"/>
+<path d="M178 100C190 100 202 99 211 96" fill="none" stroke="#D96216" stroke-opacity="0.4" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="162" cy="82" r="5.5" fill="#3D3328"/>
+<circle cx="163.5" cy="80.3" r="1.8" fill="#FFFFFF"/>
+<path d="M88 158C98 142 124 136 142 146C150 152 152 164 144 172C130 184 102 182 90 170C86 166 85 162 88 158Z" fill="#FFE47C"/>
+<path d="M96 162C108 169 126 169 138 160" fill="none" stroke="#E6A51E" stroke-opacity="0.4" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M130 66C136 61 144 58 152 58" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M76 146C82 136 90 130 100 127" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="5" stroke-linecap="round"/>
+</svg>

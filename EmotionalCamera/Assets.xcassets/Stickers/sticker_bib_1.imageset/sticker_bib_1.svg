@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="10 10 220 220"><g stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" fill="#FFFFFF">
+<path d="M74 70C62 58 50 48 38 42C32 39 26 43 27 50C28 57 36 62 44 66L66 82Z" fill="#FFFFFF"/>
+<path d="M166 70C178 58 190 48 202 42C208 39 214 43 213 50C212 57 204 62 196 66L174 82Z" fill="#FFFFFF"/>
+<path d="M72 62C88 86 152 86 168 62C190 72 204 98 204 132C204 176 168 208 120 208C72 208 36 176 36 132C36 98 50 72 72 62Z" fill="#FFFFFF"/>
+<path d="M82 74C95 90 145 90 158 74" fill="none"  stroke-width="21.2" />
+<path d="M82 169C68 169 58 158 58 145C58 132 68 122 81 121C86 105 100 93 118 93C136 93 151 105 156 121C170 119 182 130 182 145C182 158 172 169 158 169C148 173 92 173 82 169Z" fill="#FFFFFF"/>
+<path d="M92 152C101 158 111 158 119 152M132 150C140 155 148 154 155 149" fill="none"  stroke-width="20.5" />
+<path d="M56 108C62 96 72 87 84 81" fill="none"  stroke-width="23" />
+<path d="M165 187C170 182 174 177 177 171" fill="none"  stroke-width="22.5" />
+</g>
+<defs>
+<linearGradient id="bib-v1-body" gradientUnits="userSpaceOnUse" x1="0" y1="56" x2="0" y2="210">
+<stop offset="0" stop-color="#FFD8BE"/>
+<stop offset="0.5" stop-color="#FFA987"/>
+<stop offset="1" stop-color="#EE7B64"/>
+</linearGradient>
+<linearGradient id="bib-v1-cloud" gradientUnits="userSpaceOnUse" x1="0" y1="90" x2="0" y2="174">
+<stop offset="0" stop-color="#FFFFFF"/>
+<stop offset="0.5" stop-color="#F4FAFF"/>
+<stop offset="1" stop-color="#D8ECFF"/>
+</linearGradient>
+</defs>
+<path d="M74 70C62 58 50 48 38 42C32 39 26 43 27 50C28 57 36 62 44 66L66 82Z" fill="#F29A82"/>
+<path d="M166 70C178 58 190 48 202 42C208 39 214 43 213 50C212 57 204 62 196 66L174 82Z" fill="#F29A82"/>
+<path d="M72 62C88 86 152 86 168 62C190 72 204 98 204 132C204 176 168 208 120 208C72 208 36 176 36 132C36 98 50 72 72 62Z" fill="url(#bib-v1-body)"/>
+<path d="M82 74C95 90 145 90 158 74" fill="none" stroke="#E8755F" stroke-opacity="0.4" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M82 169C68 169 58 158 58 145C58 132 68 122 81 121C86 105 100 93 118 93C136 93 151 105 156 121C170 119 182 130 182 145C182 158 172 169 158 169C148 173 92 173 82 169Z" fill="url(#bib-v1-cloud)"/>
+<path d="M92 152C101 158 111 158 119 152M132 150C140 155 148 154 155 149" fill="none" stroke="#B5D8F3" stroke-opacity="0.6" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M56 108C62 96 72 87 84 81" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="5" stroke-linecap="round"/>
+<path d="M165 187C170 182 174 177 177 171" fill="none" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

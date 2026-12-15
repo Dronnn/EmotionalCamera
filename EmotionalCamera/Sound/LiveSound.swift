@@ -6,12 +6,14 @@
 //
 
 import AVFoundation
+import CoreMedia
 
 /// Plays the sound of the effects together with the picture on the screen, before and during a recording.
 actor LiveSound {
     /// The screen shows a frame this much later than the camera took it, in seconds.
     private static let screenDelay = 0.07
-    private static let step = 0.1, ahead = 0.3
+    // Leave the current picture unscheduled until its touches have arrived.
+    private static let step = 0.02, ahead = 0.045
     private static var now: Double { CMClockGetTime(CMClockGetHostTimeClock()).seconds }
 
     private let engine = AVAudioEngine()
@@ -36,11 +38,15 @@ actor LiveSound {
         task = Task {
             while !Task.isCancelled {
                 // Also after a call or a change of headphones, when the system stops the output.
-                if !engine.isRunning { try? startOutput() }
-                while engine.isRunning, end < Self.now + Self.ahead {
-                    if let buffer = Self.buffer(self.soundtrack, at: end - start - Self.screenDelay, tuning: self.tuning, format: format) {
-                        player.scheduleBuffer(buffer, completionHandler: nil)
+                if !engine.isRunning || end < Self.now {
+                    do {
+                        try startOutput()
+                    } catch {
+                        engine.stop()
                     }
+                }
+                while engine.isRunning, end < Self.now + Self.ahead {
+                    schedule(at: end - start - Self.screenDelay)
                     end += Self.step
                 }
                 try? await Task.sleep(for: .seconds(Self.step))
@@ -48,13 +54,21 @@ actor LiveSound {
         }
     }
 
+    private func schedule(at time: Double) {
+        if let buffer = Self.buffer(soundtrack, at: time, tuning: tuning, format: format) {
+            player.scheduleBuffer(buffer, completionHandler: nil)
+        }
+    }
+
     private func startOutput() throws {
         if player.engine == nil { engine.attach(player) }
         player.stop()
-        engine.connect(player, to: engine.mainMixerNode, format: format)
-        try engine.start()
+        if !engine.isRunning {
+            try engine.connectNode(player, to: engine.mainMixerNode, format: format)
+            try engine.start()
+        }
         end = Self.now + Self.step
-        player.play(at: AVAudioTime(hostTime: AVAudioTime.hostTime(forSeconds: end)))
+        try player.playAudio(at: AVAudioTime(hostTime: AVAudioTime.hostTime(forSeconds: end)))
     }
 
     func stop() {
@@ -66,12 +80,13 @@ actor LiveSound {
     }
 
     static func buffer(_ soundtrack: Soundtrack, at time: Double, tuning: EffectTuning, format: AVAudioFormat) -> AVAudioPCMBuffer? {
-        var samples = [Float](repeating: 0, count: Int(step * format.sampleRate))
-        soundtrack.add(to: &samples, at: time, rate: format.sampleRate, tuning: tuning)
-        Soundtrack.limit(&samples)
-        guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(samples.count)), let channel = buffer.floatChannelData?[0] else { return nil }
-        buffer.frameLength = buffer.frameCapacity
-        channel.update(from: samples, count: samples.count)
+        let count = AVAudioFrameCount(step * format.sampleRate)
+        guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: count), let channel = buffer.floatChannelData?[0] else { return nil }
+        buffer.frameLength = count
+        let samples = UnsafeMutableBufferPointer(start: channel, count: Int(count))
+        samples.update(repeating: 0)
+        soundtrack.add(to: samples, at: time, rate: format.sampleRate, tuning: tuning)
+        Soundtrack.limit(samples)
         return buffer
     }
 }

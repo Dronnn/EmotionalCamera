@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="10 10 220 220"><g stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" fill="#FFFFFF">
+<path d="M48 122L48 102C48 70 78 52 120 52C162 52 192 70 192 102L192 122Z" fill="#FFFFFF"/>
+<rect x="46" y="108" width="148" height="92" rx="18" fill="#FFFFFF"/>
+<path d="M64 94C66 74 84 62 106 58" fill="none"  stroke-width="24" />
+<path d="M60 132C59 146 60 160 62 172" fill="none"  stroke-width="23" />
+<rect x="48" y="110" width="144" height="10" rx="5" fill="#FFFFFF"/>
+<path d="M94 64C94 38 106 34 120 34C134 34 146 38 146 64" fill="none"  stroke-width="30" />
+<path d="M99 46C101 38 107 34 114 33" fill="none"  stroke-width="21" />
+<circle cx="120" cy="86" r="21" fill="#FFFFFF"/>
+<polygon points="120 69 124.4 79.9 136.2 80.8 127.1 88.3 130 99.8 120 93.5 110 99.8 112.9 88.3 103.8 80.8 115.6 79.9" fill="#FFFFFF"/>
+<rect x="48" y="178" width="26" height="20" rx="9" fill="#FFFFFF"/>
+<rect x="166" y="178" width="26" height="20" rx="9" fill="#FFFFFF"/>
+<circle cx="68" cy="148" r="4.5" fill="#FFFFFF"/>
+<circle cx="172" cy="148" r="4.5" fill="#FFFFFF"/>
+</g>
+<defs>
+<linearGradient id="toolboxv3-lid" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#7C96FF"/>
+<stop offset="0.5" stop-color="#4B65D8"/>
+<stop offset="1" stop-color="#2F44A6"/>
+</linearGradient>
+<linearGradient id="toolboxv3-body" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#5876E8"/>
+<stop offset="0.5" stop-color="#3A52BE"/>
+<stop offset="1" stop-color="#24337F"/>
+</linearGradient>
+<linearGradient id="toolboxv3-gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FFF0B0"/>
+<stop offset="0.5" stop-color="#F5C250"/>
+<stop offset="1" stop-color="#D39228"/>
+</linearGradient>
+</defs>
+<path d="M48 122L48 102C48 70 78 52 120 52C162 52 192 70 192 102L192 122Z" fill="url(#toolboxv3-lid)"/>
+<rect x="46" y="108" width="148" height="92" rx="18" fill="url(#toolboxv3-body)"/>
+<path d="M64 94C66 74 84 62 106 58" fill="none" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="6" stroke-linecap="round"/>
+<path d="M60 132C59 146 60 160 62 172" fill="none" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="5" stroke-linecap="round"/>
+<rect x="48" y="110" width="144" height="10" rx="5" fill="url(#toolboxv3-gold)"/>
+<path d="M94 64C94 38 106 34 120 34C134 34 146 38 146 64" fill="none" stroke="url(#toolboxv3-gold)" stroke-width="12" stroke-linecap="round"/>
+<path d="M99 46C101 38 107 34 114 33" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/>
+<circle cx="120" cy="86" r="21" fill="#1B2868" opacity="0.4"/>
+<polygon points="120 69 124.4 79.9 136.2 80.8 127.1 88.3 130 99.8 120 93.5 110 99.8 112.9 88.3 103.8 80.8 115.6 79.9" fill="url(#toolboxv3-gold)"/>
+<rect x="48" y="178" width="26" height="20" rx="9" fill="url(#toolboxv3-gold)"/>
+<rect x="166" y="178" width="26" height="20" rx="9" fill="url(#toolboxv3-gold)"/>
+<circle cx="68" cy="148" r="4.5" fill="url(#toolboxv3-gold)"/>
+<circle cx="172" cy="148" r="4.5" fill="url(#toolboxv3-gold)"/>
+</svg>

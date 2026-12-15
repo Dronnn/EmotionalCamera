@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="10 10 220 220"><g stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" fill="#FFFFFF">
+<g transform="translate(120 120) rotate(12) scale(0.9) translate(-120 -120)">
+<path d="M120 178C121 190 124 200 128 208" fill="none"  stroke-width="27" />
+<path d="M120 28C132 36 142 50 146 66C147 76 143 86 139 94C154 88 178 78 204 70C194 86 182 102 164 112C180 112 196 126 206 142C194 152 176 158 156 158C160 168 164 178 164 188C152 188 140 184 120 180C100 184 88 188 76 188C76 178 80 168 84 158C64 158 46 152 34 142C44 126 60 112 76 112C58 102 46 86 36 70C62 78 86 88 101 94C97 86 93 76 94 66C98 50 108 36 120 28Z" fill="#FFFFFF"/>
+<path d="M120 168C120 134 120 96 120 56M118 140C104 122 86 102 66 88M122 140C136 122 154 102 174 88M117 151C98 149 76 146 56 142M123 151C142 149 164 146 184 142" fill="none"  stroke-width="21.2" />
+<path d="M112 56C107 64 106 74 109 86" fill="none"  stroke-width="23.5" />
+<path d="M128 58C133 66 134 76 131 86" fill="none"  stroke-width="22.5" />
+<path d="M119 203C114 209 106 214 96 216L107 216L108 222C116 214 122 207 125 201ZM129 203C134 209 142 214 152 216L141 216L140 222C132 214 126 207 123 201Z" fill="#FFFFFF"/>
+<path d="M119 196C108 182 90 180 86 189C82 199 95 208 110 205C116 204 119 200 121 197Z" fill="#FFFFFF"/>
+<path d="M129 196C140 182 158 180 162 189C166 199 153 208 138 205C132 204 129 200 127 197Z" fill="#FFFFFF"/>
+<ellipse cx="124" cy="197" rx="10" ry="10.5" fill="#FFFFFF"/>
+<path d="M94 201C99 204 106 204 111 201M137 201C143 204 150 204 155 201" fill="none"  stroke-width="20.8" />
+<path d="M124 190L125.9 194.4L130.7 194.8L127 198L128.1 202.7L124 200.2L119.9 202.7L121 198L117.3 194.8L122.1 194.4Z" fill="#FFFFFF"/>
+<path d="M166 88L168 92.5L172.5 94L168 95.5L166 100L164 95.5L159.5 94L164 92.5Z" fill="#FFFFFF"/>
+<path d="M64 132L66 136.5L70.5 138L66 139.5L64 144L62 139.5L57.5 138L62 136.5Z" fill="#FFFFFF"/>
+</g>
+</g>
+<defs>
+<linearGradient id="maple_leaf_v3_leaf" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#FFC45C"/>
+<stop offset="0.5" stop-color="#F0565E"/>
+<stop offset="1" stop-color="#B62E62"/>
+</linearGradient>
+<linearGradient id="maple_leaf_v3_gold" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#FFF0A8"/>
+<stop offset="0.5" stop-color="#FFD35E"/>
+<stop offset="1" stop-color="#E9A62E"/>
+</linearGradient>
+<linearGradient id="maple_leaf_v3_bow" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#FF8A72"/>
+<stop offset="0.5" stop-color="#E4485B"/>
+<stop offset="1" stop-color="#B02B55"/>
+</linearGradient>
+</defs>
+<g transform="translate(120 120) rotate(12) scale(0.9) translate(-120 -120)">
+<path d="M120 178C121 190 124 200 128 208" fill="none" stroke="#B55A3F" stroke-width="9" stroke-linecap="round"/>
+<path d="M120 28C132 36 142 50 146 66C147 76 143 86 139 94C154 88 178 78 204 70C194 86 182 102 164 112C180 112 196 126 206 142C194 152 176 158 156 158C160 168 164 178 164 188C152 188 140 184 120 180C100 184 88 188 76 188C76 178 80 168 84 158C64 158 46 152 34 142C44 126 60 112 76 112C58 102 46 86 36 70C62 78 86 88 101 94C97 86 93 76 94 66C98 50 108 36 120 28Z" fill="url(#maple_leaf_v3_leaf)"/>
+<path d="M120 168C120 134 120 96 120 56M118 140C104 122 86 102 66 88M122 140C136 122 154 102 174 88M117 151C98 149 76 146 56 142M123 151C142 149 164 146 184 142" fill="none" stroke="#9C2248" stroke-opacity="0.4" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M112 56C107 64 106 74 109 86" fill="none" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M128 58C133 66 134 76 131 86" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M119 203C114 209 106 214 96 216L107 216L108 222C116 214 122 207 125 201ZM129 203C134 209 142 214 152 216L141 216L140 222C132 214 126 207 123 201Z" fill="#B8324F"/>
+<path d="M119 196C108 182 90 180 86 189C82 199 95 208 110 205C116 204 119 200 121 197Z" fill="url(#maple_leaf_v3_bow)"/>
+<path d="M129 196C140 182 158 180 162 189C166 199 153 208 138 205C132 204 129 200 127 197Z" fill="url(#maple_leaf_v3_bow)"/>
+<ellipse cx="124" cy="197" rx="10" ry="10.5" fill="#C23A52"/>
+<path d="M94 201C99 204 106 204 111 201M137 201C143 204 150 204 155 201" fill="none" stroke="url(#maple_leaf_v3_gold)" stroke-width="2.8" stroke-linecap="round"/>
+<path d="M124 190L125.9 194.4L130.7 194.8L127 198L128.1 202.7L124 200.2L119.9 202.7L121 198L117.3 194.8L122.1 194.4Z" fill="url(#maple_leaf_v3_gold)"/>
+<path d="M166 88L168 92.5L172.5 94L168 95.5L166 100L164 95.5L159.5 94L164 92.5Z" fill="url(#maple_leaf_v3_gold)"/>
+<path d="M64 132L66 136.5L70.5 138L66 139.5L64 144L62 139.5L57.5 138L62 136.5Z" fill="url(#maple_leaf_v3_gold)"/>
+</g>
+</svg>

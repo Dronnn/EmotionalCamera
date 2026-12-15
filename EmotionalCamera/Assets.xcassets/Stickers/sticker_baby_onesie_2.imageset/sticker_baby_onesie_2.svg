@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="10 10 220 220"><g stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" fill="#FFFFFF">
+<ellipse cx="66" cy="84" rx="24" ry="28" fill="#FFFFFF"/>
+<ellipse cx="174" cy="84" rx="24" ry="28" fill="#FFFFFF"/>
+<path d="M48 102C54 109 64 112 74 111M192 102C186 109 176 112 166 111" fill="none"  stroke-width="20.5" />
+<path d="M82 58C96 48 144 48 158 58C170 66 172 86 168 108L164 144C164 154 174 164 184 182C190 192 184 207 172 206L137 202C128 200 124 192 125 182L128 168C127 163 113 163 112 168L115 182C116 192 112 200 103 202L68 206C56 207 50 192 56 182C66 164 76 154 76 144L72 108C68 86 70 66 82 58Z" fill="#FFFFFF"/>
+<path d="M62 194C72 190 84 191 94 197M178 194C168 190 156 191 146 197" fill="none"  stroke-width="20.5" />
+<path d="M92 55C100 47 140 47 148 55C155 61 151 71 142 72C138 79 128 80 120 74C112 80 102 79 98 72C89 71 85 61 92 55Z" fill="#FFFFFF"/>
+<ellipse cx="120" cy="57" rx="14" ry="5.5" fill="#FFFFFF"/>
+<circle cx="105" cy="90" r="3.6" fill="#FFFFFF"/>
+<circle cx="135" cy="90" r="3.6" fill="#FFFFFF"/>
+<circle cx="97" cy="100" r="5.5" fill="#FFFFFF"/>
+<circle cx="143" cy="100" r="5.5" fill="#FFFFFF"/>
+<path d="M111 98Q120 106 129 98" fill="none"  stroke-width="21.5" />
+<path d="M120 138C112 132 109 126 113 122C116 119 120 122 120 124C120 122 124 119 127 122C131 126 128 132 120 138Z" fill="#FFFFFF"/>
+<circle cx="120" cy="150" r="4" fill="#FFFFFF"/>
+<circle cx="112" cy="158" r="3.8" fill="#FFFFFF"/>
+<circle cx="128" cy="158" r="3.8" fill="#FFFFFF"/>
+<path d="M84 68C81 75 80 82 82 90" fill="none"  stroke-width="23" />
+<path d="M50 72C46 79 45 86 47 94" fill="none"  stroke-width="22.5" />
+</g>
+<defs>
+<linearGradient id="baby_onesie-v2-body" gradientUnits="userSpaceOnUse" x1="0" y1="44" x2="0" y2="210">
+<stop offset="0" stop-color="#FFE6F0"/>
+<stop offset="0.5" stop-color="#FFBCD8"/>
+<stop offset="1" stop-color="#EF8FB8"/>
+</linearGradient>
+</defs>
+<ellipse cx="66" cy="84" rx="24" ry="28" fill="url(#baby_onesie-v2-body)"/>
+<ellipse cx="174" cy="84" rx="24" ry="28" fill="url(#baby_onesie-v2-body)"/>
+<path d="M48 102C54 109 64 112 74 111M192 102C186 109 176 112 166 111" fill="none" stroke="#D96D9B" stroke-opacity="0.4" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M82 58C96 48 144 48 158 58C170 66 172 86 168 108L164 144C164 154 174 164 184 182C190 192 184 207 172 206L137 202C128 200 124 192 125 182L128 168C127 163 113 163 112 168L115 182C116 192 112 200 103 202L68 206C56 207 50 192 56 182C66 164 76 154 76 144L72 108C68 86 70 66 82 58Z" fill="url(#baby_onesie-v2-body)"/>
+<path d="M62 194C72 190 84 191 94 197M178 194C168 190 156 191 146 197" fill="none" stroke="#D96D9B" stroke-opacity="0.4" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M92 55C100 47 140 47 148 55C155 61 151 71 142 72C138 79 128 80 120 74C112 80 102 79 98 72C89 71 85 61 92 55Z" fill="#FFF2F8"/>
+<ellipse cx="120" cy="57" rx="14" ry="5.5" fill="#DE7BA6"/>
+<circle cx="105" cy="90" r="3.6" fill="#6E3F5B"/>
+<circle cx="135" cy="90" r="3.6" fill="#6E3F5B"/>
+<circle cx="97" cy="100" r="5.5" fill="#FF8FB3" fill-opacity="0.5"/>
+<circle cx="143" cy="100" r="5.5" fill="#FF8FB3" fill-opacity="0.5"/>
+<path d="M111 98Q120 106 129 98" fill="none" stroke="#9C4E73" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M120 138C112 132 109 126 113 122C116 119 120 122 120 124C120 122 124 119 127 122C131 126 128 132 120 138Z" fill="#FFF7FB"/>
+<circle cx="120" cy="150" r="4" fill="#FFF7FB"/>
+<circle cx="112" cy="158" r="3.8" fill="#FFF7FB"/>
+<circle cx="128" cy="158" r="3.8" fill="#FFF7FB"/>
+<path d="M84 68C81 75 80 82 82 90" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="5" stroke-linecap="round"/>
+<path d="M50 72C46 79 45 86 47 94" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

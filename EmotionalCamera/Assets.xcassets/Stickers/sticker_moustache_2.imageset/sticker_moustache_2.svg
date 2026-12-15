@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="10 10 220 220"><g stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" fill="#FFFFFF">
+<path d="M120 126C108 100 82 88 60 98C38 108 34 136 50 154C66 170 98 168 120 148C142 168 174 170 190 154C206 136 202 108 180 98C158 88 132 100 120 126Z" fill="#FFFFFF"/>
+<ellipse cx="88" cy="122" rx="5.5" ry="7" fill="#FFFFFF"/>
+<ellipse cx="152" cy="122" rx="5.5" ry="7" fill="#FFFFFF"/>
+<circle cx="86.5" cy="119.5" r="1.8" fill="#FFFFFF"/>
+<circle cx="150.5" cy="119.5" r="1.8" fill="#FFFFFF"/>
+<path d="M108 136Q120 146 132 136" fill="none"  stroke-width="21.5" />
+<circle cx="74" cy="140" r="8" fill="#FFFFFF"/>
+<circle cx="166" cy="140" r="8" fill="#FFFFFF"/>
+<path d="M64 118C72 108 84 104 96 106" fill="none"  stroke-width="23.5" />
+<path d="M144 106C156 104 168 108 176 118" fill="none"  stroke-width="23" />
+<path d="M62 146C70 154 80 157 90 155" fill="none"  stroke-width="21" />
+<path d="M178 146C170 154 160 157 150 155" fill="none"  stroke-width="21" />
+</g>
+<defs>
+<linearGradient id="moustachev2-main" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FFE0D2"/>
+<stop offset="0.5" stop-color="#F8A9AA"/>
+<stop offset="1" stop-color="#E78396"/>
+</linearGradient>
+</defs>
+<path d="M120 126C108 100 82 88 60 98C38 108 34 136 50 154C66 170 98 168 120 148C142 168 174 170 190 154C206 136 202 108 180 98C158 88 132 100 120 126Z" fill="url(#moustachev2-main)"/>
+<ellipse cx="88" cy="122" rx="5.5" ry="7" fill="#5C3347"/>
+<ellipse cx="152" cy="122" rx="5.5" ry="7" fill="#5C3347"/>
+<circle cx="86.5" cy="119.5" r="1.8" fill="#FFFFFF" opacity="0.9"/>
+<circle cx="150.5" cy="119.5" r="1.8" fill="#FFFFFF" opacity="0.9"/>
+<path d="M108 136Q120 146 132 136" fill="none" stroke="#5C3347" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="74" cy="140" r="8" fill="#F47C9B" opacity="0.45"/>
+<circle cx="166" cy="140" r="8" fill="#F47C9B" opacity="0.45"/>
+<path d="M64 118C72 108 84 104 96 106" fill="none" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M144 106C156 104 168 108 176 118" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="5" stroke-linecap="round"/>
+<path d="M62 146C70 154 80 157 90 155" fill="none" stroke="#D66C8C" stroke-opacity="0.4" stroke-width="3" stroke-linecap="round"/>
+<path d="M178 146C170 154 160 157 150 155" fill="none" stroke="#D66C8C" stroke-opacity="0.4" stroke-width="3" stroke-linecap="round"/>
+</svg>

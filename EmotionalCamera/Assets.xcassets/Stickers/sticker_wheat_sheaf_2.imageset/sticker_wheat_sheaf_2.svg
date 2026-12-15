@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="10 10 220 220"><g stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" fill="#FFFFFF">
+<g transform="rotate(-28 120 150)">
+<path d="M120 42C136 42 147 60 147 82C147 104 136 132 120 150C104 132 94 104 94 82C94 60 104 42 120 42Z" fill="#FFFFFF"/>
+<path d="M120 64L120 112M108 102Q120 112 132 102" fill="none"  stroke-width="21" />
+</g>
+<g transform="rotate(28 120 150)">
+<path d="M120 42C136 42 147 60 147 82C147 104 136 132 120 150C104 132 94 104 94 82C94 60 104 42 120 42Z" fill="#FFFFFF"/>
+<path d="M120 64L120 112M108 102Q120 112 132 102" fill="none"  stroke-width="21" />
+</g>
+<path d="M120 42C136 42 147 60 147 82C147 104 136 132 120 150C104 132 94 104 94 82C94 60 104 42 120 42Z" fill="#FFFFFF"/>
+<path d="M120 64L120 112M108 102Q120 112 132 102" fill="none"  stroke-width="21" />
+<path d="M110 62C106 72 105 82 106 92" fill="none"  stroke-width="23.5" />
+<path d="M96 146C78 154 62 172 60 190C58 206 80 215 120 215C160 215 182 206 180 190C178 172 162 154 144 146Z" fill="#FFFFFF"/>
+<path d="M76 199Q82 206 90 209M164 199Q158 206 150 209" fill="none"  stroke-width="21" />
+<path d="M86 143Q120 153 154 143L156 162Q120 172 84 162Z" fill="#FFFFFF"/>
+<path d="M113 154C101 135 76 134 71 147C66 161 80 176 100 172C108 170 112 164 114 158Z" fill="#FFFFFF"/>
+<path d="M127 154C139 135 164 134 169 147C174 161 160 176 140 172C132 170 128 164 126 158Z" fill="#FFFFFF"/>
+<ellipse cx="120" cy="157" rx="13" ry="14" fill="#FFFFFF"/>
+<path d="M82 146Q88 143 95 144" fill="none"  stroke-width="21.5" />
+<ellipse cx="102" cy="183" rx="5" ry="6.2" fill="#FFFFFF"/>
+<ellipse cx="138" cy="183" rx="5" ry="6.2" fill="#FFFFFF"/>
+<circle cx="103.5" cy="181" r="1.8" fill="#FFFFFF"/>
+<circle cx="139.5" cy="181" r="1.8" fill="#FFFFFF"/>
+<path d="M111 191Q120 199 129 191" fill="none"  stroke-width="21.2" />
+<ellipse cx="85" cy="191" rx="9" ry="5.5" fill="#FFFFFF"/>
+<ellipse cx="155" cy="191" rx="9" ry="5.5" fill="#FFFFFF"/>
+</g>
+<defs>
+<linearGradient id="wheat_sheaf_v2_ear" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#FFF4CC"/>
+<stop offset="0.5" stop-color="#FFDE8F"/>
+<stop offset="1" stop-color="#F6BE77"/>
+</linearGradient>
+<linearGradient id="wheat_sheaf_v2_body" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#FFEFB8"/>
+<stop offset="0.5" stop-color="#FFD78C"/>
+<stop offset="1" stop-color="#F0B57C"/>
+</linearGradient>
+<linearGradient id="wheat_sheaf_v2_bow" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#FFE0EA"/>
+<stop offset="0.5" stop-color="#FFB3CC"/>
+<stop offset="1" stop-color="#F48DAA"/>
+</linearGradient>
+</defs>
+<g transform="rotate(-28 120 150)">
+<path d="M120 42C136 42 147 60 147 82C147 104 136 132 120 150C104 132 94 104 94 82C94 60 104 42 120 42Z" fill="url(#wheat_sheaf_v2_ear)"/>
+<path d="M120 64L120 112M108 102Q120 112 132 102" fill="none" stroke="#E4A25A" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g transform="rotate(28 120 150)">
+<path d="M120 42C136 42 147 60 147 82C147 104 136 132 120 150C104 132 94 104 94 82C94 60 104 42 120 42Z" fill="url(#wheat_sheaf_v2_ear)"/>
+<path d="M120 64L120 112M108 102Q120 112 132 102" fill="none" stroke="#E4A25A" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round"/>
+</g>
+<path d="M120 42C136 42 147 60 147 82C147 104 136 132 120 150C104 132 94 104 94 82C94 60 104 42 120 42Z" fill="url(#wheat_sheaf_v2_ear)"/>
+<path d="M120 64L120 112M108 102Q120 112 132 102" fill="none" stroke="#E4A25A" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round"/>
+<path d="M110 62C106 72 105 82 106 92" fill="none" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M96 146C78 154 62 172 60 190C58 206 80 215 120 215C160 215 182 206 180 190C178 172 162 154 144 146Z" fill="url(#wheat_sheaf_v2_body)"/>
+<path d="M76 199Q82 206 90 209M164 199Q158 206 150 209" fill="none" stroke="#E2A160" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round"/>
+<path d="M86 143Q120 153 154 143L156 162Q120 172 84 162Z" fill="url(#wheat_sheaf_v2_bow)"/>
+<path d="M113 154C101 135 76 134 71 147C66 161 80 176 100 172C108 170 112 164 114 158Z" fill="url(#wheat_sheaf_v2_bow)"/>
+<path d="M127 154C139 135 164 134 169 147C174 161 160 176 140 172C132 170 128 164 126 158Z" fill="url(#wheat_sheaf_v2_bow)"/>
+<ellipse cx="120" cy="157" rx="13" ry="14" fill="#FFD1DF"/>
+<path d="M82 146Q88 143 95 144" fill="none" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="3.5" stroke-linecap="round"/>
+<ellipse cx="102" cy="183" rx="5" ry="6.2" fill="#7B4B3F"/>
+<ellipse cx="138" cy="183" rx="5" ry="6.2" fill="#7B4B3F"/>
+<circle cx="103.5" cy="181" r="1.8" fill="#FFFFFF"/>
+<circle cx="139.5" cy="181" r="1.8" fill="#FFFFFF"/>
+<path d="M111 191Q120 199 129 191" fill="none" stroke="#7B4B3F" stroke-width="3.2" stroke-linecap="round"/>
+<ellipse cx="85" cy="191" rx="9" ry="5.5" fill="#FFA6BC" fill-opacity="0.6"/>
+<ellipse cx="155" cy="191" rx="9" ry="5.5" fill="#FFA6BC" fill-opacity="0.6"/>
+</svg>
