@@ -1,0 +1,80 @@
+//
+//  MovieWriter.swift
+//  EmotionalCamera
+//
+//  Created by Andrew Maier on 15.12.2026.
+//
+
+import AVFoundation
+
+/// Writes composited frames and microphone samples to an MP4 file with their capture timestamps.
+/// Not thread-safe: it belongs to the camera engine.
+nonisolated final class MovieWriter {
+    let url: URL
+    private let writer: AVAssetWriter
+    private let video: AVAssetWriterInput.PixelBufferReceiver
+    private let audio: AVAssetWriterInput.SampleBufferReceiver?
+    private var start: CMTime?
+    private(set) var droppedFrames = 0
+
+    init(url: URL, width: Int, height: Int, audioSettings: [String: Any]?) throws {
+        self.url = url
+        let writer = try AVAssetWriter(outputURL: url, fileType: .mp4)
+        self.writer = writer
+        // Fragments keep a long recording readable if the app is interrupted.
+        writer.movieFragmentInterval = CMTime(seconds: 10, preferredTimescale: 600)
+
+        let videoInput = AVAssetWriterInput(mediaType: .video, outputSettings: [
+            AVVideoCodecKey: AVVideoCodecType.h264,
+            AVVideoWidthKey: width,
+            AVVideoHeightKey: height,
+            AVVideoColorPropertiesKey: [
+                AVVideoColorPrimariesKey: AVVideoColorPrimaries_ITU_R_709_2,
+                AVVideoTransferFunctionKey: AVVideoTransferFunction_ITU_R_709_2,
+                AVVideoYCbCrMatrixKey: AVVideoYCbCrMatrix_ITU_R_709_2,
+            ],
+            AVVideoCompressionPropertiesKey: [
+                AVVideoAverageBitRateKey: 20_000_000,
+                AVVideoExpectedSourceFrameRateKey: 60,
+            ],
+        ])
+        let attributes = CVPixelBufferCreationAttributes(
+            pixelFormatType: CVPixelFormatType(rawValue: kCVPixelFormatType_32BGRA),
+            size: CVImageSize(width: width, height: height),
+            compatibility: .metalTexture
+        )
+        video = writer.inputPixelBufferReceiver(for: videoInput, pixelBufferAttributes: attributes)
+        audio = audioSettings.map { settings in
+            writer.inputReceiver(for: AVAssetWriterInput(mediaType: .audio, outputSettings: settings))
+        }
+        try writer.start()
+    }
+
+    func makeBuffer() throws -> CVMutablePixelBuffer {
+        guard let pool = video.pixelBufferPool else { throw RendererError.setup }
+        return try pool.makeMutablePixelBuffer()
+    }
+
+    /// Call when a frame is sent to the GPU, so that sound recorded meanwhile is kept.
+    func startSessionIfNeeded(at time: CMTime) {
+        guard start == nil else { return }
+        start = time
+        writer.startSession(atSourceTime: time)
+    }
+
+    func append(_ frame: CVReadOnlyPixelBuffer, at time: CMTime) throws {
+        if try !video.appendImmediately(frame, with: time) { droppedFrames += 1 }
+    }
+
+    func append(_ sound: CMReadySampleBuffer<CMSampleBuffer.DynamicContent>, at time: CMTime) throws {
+        guard let audio, let start, time >= start else { return }
+        _ = try audio.appendImmediately(sound)
+    }
+
+    func finish() async throws {
+        video.finish()
+        audio?.finish()
+        await writer.finishWriting()
+        if let error = writer.error { throw error }
+    }
+}

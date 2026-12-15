@@ -1,0 +1,82 @@
+//
+//  EffectStrip.swift
+//  EmotionalCamera
+//
+//  Created by Andrew Maier on 15.12.2026.
+//
+
+import SwiftUI
+
+/// Effects in one row. Tap: a random look, tap again: off, long press: choose a look.
+struct EffectStrip: View {
+    let model: CameraModel
+    @State private var choosing: Effect?
+
+    var body: some View {
+        ScrollView(.horizontal) {
+            HStack(spacing: 10) {
+                ForEach(Effect.library) { effect in
+                    tile(effect)
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.vertical, 6)
+        }
+        .scrollIndicators(.hidden)
+    }
+
+    private func tile(_ effect: Effect) -> some View {
+        let look = model.look(of: effect)
+        return LookTile(sprite: effect.looks[look ?? 0].cover, isSelected: look != nil, side: 48)
+            .onTapGesture { model.toggle(effect) }
+            .onLongPressGesture { choosing = effect }
+            .popover(isPresented: Binding { choosing?.id == effect.id } set: { if !$0 { choosing = nil } }) {
+                looks(of: effect)
+            }
+            .sensoryFeedback(.selection, trigger: look)
+            .accessibilityElement()
+            .accessibilityLabel(Text(effect.title))
+            .accessibilityAddTraits(look == nil ? .isButton : [.isButton, .isSelected])
+            .accessibilityAction { model.toggle(effect) }
+            .accessibilityAction(named: Text("Choose a look")) { choosing = effect }
+    }
+
+    private func looks(of effect: Effect) -> some View {
+        HStack(spacing: 12) {
+            ForEach(effect.looks.indices, id: \.self) { index in
+                Button {
+                    model.choose(index, of: effect)
+                    choosing = nil
+                } label: {
+                    LookTile(sprite: effect.looks[index].cover, isSelected: model.look(of: effect) == index, side: 72)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text("Look \(index + 1)"))
+            }
+        }
+        .padding(16)
+        .presentationCompactAdaptation(.popover)
+    }
+}
+
+struct LookTile: View {
+    let sprite: String
+    let isSelected: Bool
+    let side: CGFloat
+
+    var body: some View {
+        Image(sprite)
+            .resizable()
+            .scaledToFit()
+            .padding(side * 0.14)
+            .frame(width: side, height: side)
+            .background(LinearGradient(colors: [Color.midnight, .black], startPoint: .top, endPoint: .bottom))
+            .clipShape(.rect(cornerRadius: side * 0.23))
+            .padding(3)
+            .overlay {
+                RoundedRectangle(cornerRadius: side * 0.23 + 3)
+                    .strokeBorder(isSelected ? Color.blush : .clear, lineWidth: 2)
+            }
+            .contentShape(.rect)
+    }
+}

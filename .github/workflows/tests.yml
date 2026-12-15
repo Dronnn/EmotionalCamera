@@ -1,0 +1,42 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    # Standard runner: free for public repositories.
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_27*.app | sort -V | tail -1)" && xcodebuild -version
+      - name: Test
+        run: |
+          set -o pipefail
+          VERSION=$(xcrun --sdk iphonesimulator --show-sdk-version)
+          xcodebuild test \
+            -project EmotionalCamera.xcodeproj \
+            -scheme EmotionalCamera \
+            -destination "platform=iOS Simulator,name=iPhone 18 Pro,OS=$VERSION" \
+            -resultBundlePath tests.xcresult \
+            -retry-tests-on-failure -test-iterations 2 \
+            IPHONEOS_DEPLOYMENT_TARGET="$VERSION" \
+            CODE_SIGNING_ALLOWED=NO
+      - name: Keep the report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tests
+          path: tests.xcresult
+          retention-days: 5

@@ -1,0 +1,148 @@
+//
+//  Renderer.swift
+//  EmotionalCamera
+//
+//  Created by Andrew Maier on 15.12.2026.
+//
+
+import CoreVideo
+import Foundation
+import Metal
+
+nonisolated enum RendererError: Error {
+    case setup
+    case sprite(String)
+}
+
+/// Composites one frame: camera, far sprites, subject, near sprites, flat sprites, overlay items.
+/// Not thread-safe: it belongs to the camera engine.
+nonisolated final class Renderer {
+    static let width = 1080
+    static let heightInPixels = 1920
+    /// Frame height in frame widths.
+    static let height = Float(heightInPixels) / Float(width)
+
+    let device: any MTLDevice
+    let queue: any MTLCommandQueue
+    private let sprites: SpriteStore
+    private let framePipeline: any MTLRenderPipelineState
+    private let subjectPipeline: any MTLRenderPipelineState
+    private let spritePipeline: any MTLRenderPipelineState
+    private let overlayPipeline: any MTLRenderPipelineState
+    private let textureCache: CVMetalTextureCache
+    private var fields: [ParticleField] = []
+
+    /// Far sprites need a subject mask.
+    private(set) var needsSubject = false
+
+    struct OverlayItem {
+        var texture: any MTLTexture
+        var placement: Particle
+    }
+
+    init() throws {
+        guard let device = MTLCreateSystemDefaultDevice(), let queue = device.makeCommandQueue(),
+              let shaders = Bundle.main.url(forResource: "Shaders", withExtension: "txt")
+        else { throw RendererError.setup }
+        let library = try device.makeLibrary(source: String(contentsOf: shaders, encoding: .utf8), options: nil)
+        func pipeline(_ vertex: String, _ fragment: String) throws -> any MTLRenderPipelineState {
+            let descriptor = MTLRenderPipelineDescriptor()
+            descriptor.vertexFunction = library.makeFunction(name: vertex)
+            descriptor.fragmentFunction = library.makeFunction(name: fragment)
+            let color = descriptor.colorAttachments[0]!
+            color.pixelFormat = .bgra8Unorm
+            color.isBlendingEnabled = true
+            color.sourceRGBBlendFactor = .one
+            color.sourceAlphaBlendFactor = .one
+            color.destinationRGBBlendFactor = .oneMinusSourceAlpha
+            color.destinationAlphaBlendFactor = .oneMinusSourceAlpha
+            return try device.makeRenderPipelineState(descriptor: descriptor)
+        }
+        framePipeline = try pipeline("frameVertex", "frameFragment")
+        subjectPipeline = try pipeline("frameVertex", "subjectFragment")
+        spritePipeline = try pipeline("spriteVertex", "spriteFragment")
+        overlayPipeline = try pipeline("spriteVertex", "overlayFragment")
+
+        var cache: CVMetalTextureCache?
+        CVMetalTextureCacheCreate(nil, nil, device, nil, &cache)
+        guard let cache else { throw RendererError.setup }
+        textureCache = cache
+        sprites = try SpriteStore(device: device, queue: queue)
+        self.device = device
+        self.queue = queue
+    }
+
+    func setEmitters(_ emitters: [Emitter]) throws {
+        fields = try emitters.map { ParticleField($0, slices: try sprites.slices(for: $0.sprites), height: Self.height) }
+        needsSubject = emitters.contains { !$0.isFlat && $0.depth.lowerBound < Emitter.subjectDepth }
+    }
+
+    /// The texture shares memory with the pixel buffer. Keep the returned object until the GPU is done.
+    func texture(from buffer: borrowing some CVPixelBufferRepresentable & ~Copyable) -> CVMetalTexture? {
+        var texture: CVMetalTexture?
+        buffer.withUnsafeBuffer { buffer in
+            let format: MTLPixelFormat = CVPixelBufferGetPixelFormatType(buffer) == kCVPixelFormatType_OneComponent8 ? .r8Unorm : .bgra8Unorm
+            CVMetalTextureCacheCreateTextureFromImage(nil, textureCache, buffer, nil, format, CVPixelBufferGetWidth(buffer), CVPixelBufferGetHeight(buffer), 0, &texture)
+        }
+        return texture
+    }
+
+    func draw(frame: any MTLTexture, mask: (any MTLTexture)?, time: Double, amount: Float, overlay: [OverlayItem] = [],
+              into target: any MTLTexture, using commands: any MTLCommandBuffer) {
+        let pass = MTLRenderPassDescriptor()
+        pass.colorAttachments[0].texture = target
+        pass.colorAttachments[0].loadAction = .dontCare
+        pass.colorAttachments[0].storeAction = .store
+        guard let encoder = commands.makeRenderCommandEncoder(descriptor: pass) else { return }
+        defer { encoder.endEncoding() }
+
+        var far: [PlacedParticle] = [], near: [PlacedParticle] = [], flat: [Particle] = []
+        for placed in fields.flatMap({ $0.particles(at: time, amount: amount) }) {
+            if placed.isFlat { flat.append(placed.particle) }
+            else if placed.depth < Emitter.subjectDepth { far.append(placed) }
+            else { near.append(placed) }
+        }
+        func sorted(_ particles: [PlacedParticle]) -> [Particle] {
+            particles.enumerated().sorted { ($0.element.depth, $0.offset) < ($1.element.depth, $1.offset) }.map(\.element.particle)
+        }
+
+        encoder.setRenderPipelineState(framePipeline)
+        encoder.setFragmentTexture(frame, index: 0)
+        encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
+
+        draw(sorted(far), with: encoder)
+        if let mask, !far.isEmpty {
+            encoder.setRenderPipelineState(subjectPipeline)
+            encoder.setFragmentTexture(frame, index: 0)
+            encoder.setFragmentTexture(mask, index: 1)
+            encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
+        }
+        draw(sorted(near) + flat, with: encoder)
+
+        for item in overlay {
+            encoder.setRenderPipelineState(overlayPipeline)
+            encoder.setFragmentTexture(item.texture, index: 0)
+            setInstances([item.placement], on: encoder)
+            encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4, instanceCount: 1)
+        }
+    }
+
+    private func draw(_ particles: [Particle], with encoder: any MTLRenderCommandEncoder) {
+        guard !particles.isEmpty else { return }
+        encoder.setRenderPipelineState(spritePipeline)
+        encoder.setFragmentTexture(sprites.texture, index: 0)
+        setInstances(particles, on: encoder)
+        encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4, instanceCount: particles.count)
+    }
+
+    private func setInstances(_ particles: [Particle], on encoder: any MTLRenderCommandEncoder) {
+        let length = particles.count * MemoryLayout<Particle>.stride
+        if length <= 4096 {
+            encoder.setVertexBytes(particles, length: length, index: 0)
+        } else {
+            encoder.setVertexBuffer(device.makeBuffer(bytes: particles, length: length), offset: 0, index: 0)
+        }
+        var height = Self.height
+        encoder.setVertexBytes(&height, length: MemoryLayout<Float>.size, index: 1)
+    }
+}

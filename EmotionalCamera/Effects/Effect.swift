@@ -1,0 +1,64 @@
+//
+//  Effect.swift
+//  EmotionalCamera
+//
+//  Created by Andrew Maier on 15.12.2026.
+//
+
+import Foundation
+
+/// A visual effect. It has three looks; each look is a list of emitters.
+nonisolated struct Effect: Identifiable, Sendable {
+    let id: String
+    let title: LocalizedStringResource
+    let looks: [Look]
+
+    struct Look: Sendable {
+        /// Sprite shown in the picker.
+        let cover: String
+        let emitters: [Emitter]
+    }
+}
+
+/// A group of sprites that moves by one mechanic.
+/// Distances are in frame widths, speeds in frame widths per second. `y` grows downwards.
+nonisolated struct Emitter: Sendable {
+    enum Mechanic: Sendable {
+        /// Wind-blown fall over the whole frame. A negative speed makes the sprites rise.
+        case fall
+        /// Shells that open one after another and fade.
+        case firework
+        /// Lights on a wire hanging from the top edge.
+        case garland
+        /// One object at a fixed place.
+        case prop(x: Float, y: Float)
+    }
+
+    var mechanic: Mechanic = .fall
+    var sprites: [String]
+    var count = 1
+    var seed: UInt64 = 1
+    /// 0 is far away, 1 is at the lens. Sprites below `subjectDepth` pass behind the subject.
+    var depth: ClosedRange<Float>
+    /// How far a sprite travels towards the viewer and back.
+    var depthSway: Float = 0
+    /// Size and speed at both ends of `depth`.
+    var size: ClosedRange<Float>
+    var speed: ClosedRange<Float> = 0...0
+    var rises = false
+    var sway: Float = 0
+    /// Degrees per second.
+    var spin: Float = 0
+    /// Turns per second around the vertical axis.
+    var flip: Float = 0
+    /// Narrowest width while flipping.
+    var flipFloor: Float = 0.2
+    var tilt: Float = 180
+    var blur: Float = 0
+    var opacity: Float = 1
+    var isLight = false
+    /// Flat sprites are drawn over everything and ignore the subject.
+    var isFlat = false
+
+    static let subjectDepth: Float = 0.5
+}

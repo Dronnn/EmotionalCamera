@@ -1,0 +1,90 @@
+//
+//  RendererTests.swift
+//  EmotionalCamera
+//
+//  Created by Andrew Maier on 15.12.2026.
+//
+
+import CoreVideo
+import Metal
+import Testing
+@testable import EmotionalCamera
+
+/// The frame is blue, the sprite is one large red heart in the middle, the subject is the left half.
+struct RendererTests {
+    private let left = (x: 0.42, y: 0.5), right = (x: 0.58, y: 0.5), corner = (x: 0.05, y: 0.05)
+
+    private func render(_ emitters: [Emitter], withMask: Bool = true) throws -> (Double, Double) -> Pixel {
+        let renderer = try Renderer()
+        try renderer.setEmitters(emitters)
+        let frame = try #require(renderer.texture(from: makeBuffer { _, _ in (0, 0, 200) }))
+        let mask = try #require(renderer.texture(from: makeMask { x, _ in x < 0.5 }))
+
+        let descriptor = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: 270, height: 480, mipmapped: false)
+        descriptor.usage = [.renderTarget, .shaderRead]
+        descriptor.storageMode = .shared
+        let target = try #require(renderer.device.makeTexture(descriptor: descriptor))
+        let commands = try #require(renderer.queue.makeCommandBuffer())
+        renderer.draw(frame: CVMetalTextureGetTexture(frame)!, mask: withMask ? CVMetalTextureGetTexture(mask) : nil,
+                      time: 0, amount: 1, into: target, using: commands)
+        commands.commit()
+        commands.waitUntilCompleted()
+
+        return { x, y in
+            var pixel = [UInt8](repeating: 0, count: 4)
+            target.getBytes(&pixel, bytesPerRow: 1080, from: MTLRegionMake2D(Int(x * 270), Int(y * 480), 1, 1), mipmapLevel: 0)
+            return (pixel[2], pixel[1], pixel[0])
+        }
+    }
+
+    private func heart(depth: Float, isFlat: Bool = false) -> Emitter {
+        Emitter(mechanic: .prop(x: 0.5, y: Renderer.height / 2), sprites: ["flat_heart_red"], depth: depth...depth, size: 0.8...0.8, isFlat: isFlat)
+    }
+
+    private func isHeart(_ pixel: Pixel) -> Bool { pixel.red > 180 }
+    private func isFrame(_ pixel: Pixel) -> Bool { pixel.blue > 180 && pixel.red < 40 }
+
+    @Test func frameAloneIsUnchanged() throws {
+        let pixel = try render([])
+        #expect(isFrame(pixel(left.x, left.y)))
+        #expect(isFrame(pixel(corner.x, corner.y)))
+    }
+
+    @Test func farSpritesPassBehindTheSubject() throws {
+        let pixel = try render([heart(depth: 0.1)])
+        #expect(isFrame(pixel(left.x, left.y)))
+        #expect(isHeart(pixel(right.x, right.y)))
+    }
+
+    @Test func nearSpritesPassInFront() throws {
+        let pixel = try render([heart(depth: 0.8)])
+        #expect(isHeart(pixel(left.x, left.y)))
+        #expect(isHeart(pixel(right.x, right.y)))
+        #expect(isFrame(pixel(corner.x, corner.y)))
+    }
+
+    @Test func flatSpritesIgnoreTheSubject() throws {
+        let pixel = try render([heart(depth: 0.1, isFlat: true)])
+        #expect(isHeart(pixel(left.x, left.y)))
+    }
+
+    @Test func withoutMaskFarSpritesStayVisible() throws {
+        let pixel = try render([heart(depth: 0.1)], withMask: false)
+        #expect(isHeart(pixel(left.x, left.y)))
+    }
+
+    @Test func onlyFarSpritesNeedAMask() throws {
+        let renderer = try Renderer()
+        try renderer.setEmitters([heart(depth: 0.8), heart(depth: 0.1, isFlat: true)])
+        #expect(!renderer.needsSubject)
+        try renderer.setEmitters([heart(depth: 0.1)])
+        #expect(renderer.needsSubject)
+    }
+
+    @Test func unknownSpriteIsAnError() throws {
+        let renderer = try Renderer()
+        #expect(throws: RendererError.self) {
+            try renderer.setEmitters([Emitter(sprites: ["no_such_sprite"], depth: 0...0, size: 1...1)])
+        }
+    }
+}

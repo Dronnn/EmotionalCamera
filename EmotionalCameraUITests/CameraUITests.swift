@@ -1,0 +1,83 @@
+//
+//  CameraUITests.swift
+//  EmotionalCamera
+//
+//  Created by Andrew Maier on 15.12.2026.
+//
+
+import XCTest
+
+/// Runs in the simulator, where a still frame replaces the camera.
+final class CameraUITests: XCTestCase {
+    private var app: XCUIApplication!
+
+    @MainActor
+    override func setUp() async throws {
+        continueAfterFailure = false
+        app = XCUIApplication()
+        app.launch()
+        XCTAssertTrue(app.buttons["Record"].waitForExistence(timeout: 20))
+    }
+
+    @MainActor
+    func testTapTurnsEffectOnAndOff() {
+        let hearts = app.buttons["Glass Hearts"], snow = app.buttons["Snow Globe"]
+        hearts.tap()
+        snow.tap()
+        expect(hearts, selected: true)
+        expect(snow, selected: true)
+        hearts.tap()
+        expect(hearts, selected: false)
+        expect(snow, selected: true)
+    }
+
+    @MainActor
+    private func expect(_ element: XCUIElement, selected: Bool, line: UInt = #line) {
+        XCTAssertTrue(element.wait(for: \.isSelected, toEqual: selected, timeout: 5), line: line)
+    }
+
+    @MainActor
+    func testLongPressOffersThreeLooks() {
+        let hearts = app.buttons["Glass Hearts"]
+        hearts.press(forDuration: 1)
+        XCTAssertTrue(app.buttons["Look 1"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Look 3"].exists)
+        app.buttons["Look 2"].tap()
+        XCTAssertTrue(app.buttons["Look 2"].waitForNonExistence(timeout: 5))
+        XCTAssertTrue(hearts.isSelected)
+    }
+
+    @MainActor
+    func testTapRecordsUntilNextTap() {
+        app.buttons["Record"].tap()
+        let stop = app.buttons["Stop recording"]
+        XCTAssertTrue(stop.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Switch camera"].exists)
+        stop.tap()
+        XCTAssertTrue(app.buttons["Share"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons["Save"].exists)
+    }
+
+    @MainActor
+    func testHoldRecordsUntilRelease() {
+        app.buttons["Record"].press(forDuration: 2)
+        XCTAssertTrue(app.buttons["Share"].waitForExistence(timeout: 15))
+    }
+
+    @MainActor
+    func testRetakeReturnsToTheCamera() {
+        app.buttons["Record"].press(forDuration: 1)
+        XCTAssertTrue(app.buttons["Retake"].waitForExistence(timeout: 15))
+        app.buttons["Retake"].tap()
+        XCTAssertTrue(app.buttons["Discard"].waitForExistence(timeout: 5))
+        app.buttons["Discard"].tap()
+        XCTAssertTrue(app.buttons["Record"].waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testStrengthSliderReplacesTheEffects() {
+        app.buttons["Effect strength"].tap()
+        XCTAssertTrue(app.sliders.firstMatch.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Glass Hearts"].exists)
+    }
+}
