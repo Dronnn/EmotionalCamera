@@ -109,7 +109,7 @@ struct CameraView: View {
                     EffectStrip(model: model)
                 }
             }
-            .frame(height: isAdjusting ? 138 : 84)
+            .frame(height: isAdjusting ? 160 : 84)
             .opacity(model.isRecording ? 0 : 1)
             .disabled(model.isRecording)
         }
@@ -160,10 +160,11 @@ private struct TuningPanel: View {
     @Binding var tuning: EffectTuning
 
     var body: some View {
-        VStack(spacing: 2) {
+        VStack(spacing: 0) {
             row("Amount", value: $tuning.amount, in: EffectTuning.amounts, low: "circle", high: "circle.grid.3x3")
             row("Size", value: $tuning.size, in: EffectTuning.sizes, low: "minus", high: "plus")
             row("Depth", value: $tuning.depth, in: EffectTuning.depths, low: "person.fill", high: "person")
+            row("Sound", value: $tuning.sound, in: EffectTuning.sounds, low: "speaker.slash", high: "speaker.wave.2")
         }
         .padding(.horizontal, 24)
     }
@@ -185,7 +186,7 @@ private struct TuningPanel: View {
             .tint(.blush)
         }
         .foregroundStyle(Color.ivory)
-        .frame(height: 44)
+        .frame(height: 38)
     }
 }
 

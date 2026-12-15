@@ -151,6 +151,14 @@ nonisolated struct ParticleField: Sendable {
         }
     }
 
+    /// Moments when fireworks open, for the sound.
+    func bursts(in range: Range<Double>, tuning: EffectTuning) -> [(time: Double, seed: UInt64)] {
+        let interval = 0.75
+        let first = max(0, Int((range.lowerBound / interval).rounded(.up))), end = Int((range.upperBound / interval).rounded(.up))
+        guard first < end else { return [] }
+        return (first..<end).filter { seeds[$0 % emitter.count].rank < tuning.amount }.map { (Double($0) * interval, UInt64($0)) }
+    }
+
     /// The last sprite of the emitter is the wire, the others are lights.
     private func garland(at time: Double, tuning: EffectTuning) -> [PlacedParticle] {
         let strands: [[SIMD2<Float>]] = [

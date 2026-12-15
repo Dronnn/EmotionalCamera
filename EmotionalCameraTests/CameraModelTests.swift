@@ -5,6 +5,7 @@
 //  Created by Andrew Maier on 15.12.2026.
 //
 
+import AVFoundation
 import Testing
 @testable import EmotionalCamera
 
@@ -67,5 +68,27 @@ struct CameraModelTests {
         try await Task.sleep(for: .seconds(0.7))
         #expect(model.phase == .ready)
         #expect(await engine.receivedFrames > before)
+    }
+
+    /// Without a microphone the video still has the sound of the effects.
+    @Test func recordsTheSoundOfEffects() async throws {
+        model.choose(0, of: try #require(Effect.library.first { $0.id == "firework_show" }))
+        await model.start()
+        try await Task.sleep(for: .seconds(0.5))
+        await model.startRecording()
+        try await Task.sleep(for: .seconds(2.5))
+        await model.stopRecording()
+        guard case let .result(url) = model.phase else {
+            Issue.record("No result: \(model.phase)")
+            return
+        }
+        let movie = AVURLAsset(url: url)
+        let track = try #require(try await movie.loadTracks(withMediaType: .audio).first)
+        #expect(abs(try await track.load(.timeRange).duration.seconds - movie.load(.duration).seconds) < 0.15)
+        let file = try AVAudioFile(forReading: url), buffer = try #require(AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: AVAudioFrameCount(file.length)))
+        try file.read(into: buffer)
+        let samples = UnsafeBufferPointer(start: buffer.floatChannelData![0], count: Int(buffer.frameLength))
+        #expect(samples.contains { abs($0) > 0.05 })
+        await model.discardResult()
     }
 }

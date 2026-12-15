@@ -65,6 +65,8 @@ nonisolated struct Emitter: Sendable {
     var isVeil = false
     /// Flat sprites are drawn over everything and ignore the subject.
     var isFlat = false
+    /// Fireworks make their own sound.
+    var sound: Soundtrack.Ambience?
 
     static let subjectDepth: Float = 0.5
 
@@ -79,8 +81,11 @@ nonisolated struct EffectTuning: Equatable, Sendable {
     var size: Float = 1
     /// -1: everything behind the subject, 0: as designed, 1: everything in front.
     var depth: Float = 0
+    /// Loudness of the effects in the video, 0...1. The voice is not changed.
+    var sound: Float = 0.6
 
     static let amounts: ClosedRange<Float> = 0.15...1
     static let sizes: ClosedRange<Float> = 0.5...2
     static let depths: ClosedRange<Float> = -1...1
+    static let sounds: ClosedRange<Float> = 0...1
 }

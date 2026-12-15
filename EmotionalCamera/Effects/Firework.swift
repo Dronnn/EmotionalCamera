@@ -72,6 +72,17 @@ nonisolated struct FireworkShell: Sendable {
     var scale: Float
     var launch: Double
 
+    /// The same random number as in the shader: a spark and its crack happen together.
+    func phase(ofStar star: UInt32) -> Float {
+        var x = seed &* 0x9E37_79B1 ^ (star * 8 + 14) &* 0x85EB_CA77
+        x ^= x >> 15
+        x = x &* 0x2C1B_3C6D
+        x ^= x >> 12
+        x = x &* 0x297A_2D39
+        x ^= x >> 15
+        return Float(x) / 4_294_967_296
+    }
+
     var end: Double { launch + Double(rise + kind.life + (kind.split > 0 ? 0.3 : 0)) }
 }
 

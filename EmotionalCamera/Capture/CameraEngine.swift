@@ -53,6 +53,10 @@ actor CameraEngine {
     private var windowFrame: CVReadOnlyPixelBuffer?
 
     private var recording: MovieWriter?
+    private var soundtrack = Soundtrack()
+    /// Without the microphone the effects are recorded alone: the end of the sound written so far.
+    private var soundEnd: CMTime?
+    private var recordsMicrophone = false
     private var isFinishing = false
     private var pending: [Int: PendingFrame] = [:]
     private var frameNumber = 0
@@ -81,6 +85,8 @@ actor CameraEngine {
 
     init() throws {
         renderer = try Renderer()
+        // The sounds take a moment to compute: not on the camera queue.
+        Task.detached(priority: .utility) { _ = SoundBank.shared }
     }
 
     // MARK: - Setup
@@ -97,6 +103,7 @@ actor CameraEngine {
 
     func setEffects(_ emitters: [Emitter]) throws {
         try renderer.setEmitters(emitters)
+        soundtrack = Soundtrack(emitters)
     }
 
     func setTuning(_ tuning: EffectTuning) {
@@ -247,8 +254,13 @@ actor CameraEngine {
     }
 
     func consume(sound: CMReadySampleBuffer<CMSampleBuffer.DynamicContent>, at time: CMTime) {
-        guard !isFinishing else { return }
-        try? recording?.append(sound, at: time)
+        guard !isFinishing, let recording, recordsMicrophone else { return }
+        guard let firstFrame, !soundtrack.isEmpty, renderer.tuning.sound > 0, var samples = SoundSamples(sound) else {
+            try? recording.append(sound, at: time)
+            return
+        }
+        samples.add(soundtrack, at: (time - firstFrame).seconds, tuning: renderer.tuning)
+        if let mixed = try? samples.buffer(at: time) { try? recording.append(mixed, at: time) }
     }
 
     private func render(_ frame: CVReadOnlyPixelBuffer, window windowFrame: CVReadOnlyPixelBuffer?, at time: CMTime) throws {
@@ -293,12 +305,27 @@ actor CameraEngine {
 
         frameNumber += 1
         let number = frameNumber
-        if output != nil { recording?.startSessionIfNeeded(at: time) }
+        if output != nil {
+            recording?.startSessionIfNeeded(at: time)
+            appendEffectSound(until: time)
+        }
         pending[number] = PendingFrame(inputs: [frame, windowFrame].compactMap(\.self), textures: textures, time: time, output: consume output)
         commands.addCompletedHandler { [self] _ in
             queue.async { self.assumeIsolated { $0.complete(number) } }
         }
         commands.commit()
+    }
+
+    private func appendEffectSound(until time: CMTime) {
+        guard let recording, !recordsMicrophone, recording.hasSound, let firstFrame else { return }
+        let start = soundEnd ?? time
+        let count = Int(((time - start).seconds * SoundBank.rate).rounded())
+        soundEnd = start
+        guard count > 0 else { return }
+        var samples = SoundSamples(silenceOf: count)
+        samples.add(soundtrack, at: (start - firstFrame).seconds, tuning: renderer.tuning)
+        if let buffer = try? samples.buffer(at: start) { try? recording.append(buffer, at: start) }
+        soundEnd = start + CMTime(value: CMTimeValue(count), timescale: CMTimeScale(SoundBank.rate))
     }
 
     private func complete(_ number: Int) {
@@ -339,7 +366,11 @@ actor CameraEngine {
         lost = (0, 0)
         maskAge = (0, 0, 0)
         let url = URL.temporaryDirectory.appending(path: "\(UUID().uuidString).mp4")
-        let sound = withSound && session.outputs.contains(audioOutput) ? audioOutput.recommendedAudioSettingsForAssetWriter(writingTo: .mp4) : nil
+        recordsMicrophone = withSound && session.outputs.contains(audioOutput)
+        soundEnd = nil
+        let effects: [String: Any] = [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: SoundBank.rate, AVNumberOfChannelsKey: 1]
+        let sound = recordsMicrophone ? audioOutput.recommendedAudioSettingsForAssetWriter(writingTo: .mp4)
+            : !soundtrack.isEmpty && renderer.tuning.sound > 0 ? effects : nil
         recording = try MovieWriter(url: url, width: Renderer.width, height: Renderer.heightInPixels, audioSettings: sound)
     }
 

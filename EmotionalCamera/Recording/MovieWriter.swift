@@ -15,6 +15,7 @@ nonisolated final class MovieWriter {
     private let video: AVAssetWriterInput.PixelBufferReceiver
     private let audio: AVAssetWriterInput.SampleBufferReceiver?
     private var start: CMTime?
+    var hasSound: Bool { audio != nil }
     private(set) var droppedFrames = 0
     private(set) var droppedSounds = 0
 
