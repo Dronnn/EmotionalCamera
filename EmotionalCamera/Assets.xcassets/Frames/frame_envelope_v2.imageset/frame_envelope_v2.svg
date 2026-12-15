@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="353.607" height="640" viewBox="56 82 968 1752" preserveAspectRatio="none">
+<defs>
+<radialGradient id="frame_envelope_v2_card" cx="0.3" cy="0.2" r="0.9" fx="0.2" fy="0.1">
+<stop offset="0" stop-color="#fdfaff"/>
+<stop offset="0.4" stop-color="#e7dfff"/>
+<stop offset="0.7" stop-color="#c4b4f1"/>
+<stop offset="1" stop-color="#9180ce"/>
+</radialGradient>
+<linearGradient id="frame_envelope_v2_ring" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.4" stop-color="#fff0f5"/>
+<stop offset="0.7" stop-color="#ffdbe8"/>
+<stop offset="1" stop-color="#dcaac4"/>
+</linearGradient>
+<linearGradient id="frame_envelope_v2_flap" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff0f6"/>
+<stop offset="0.4" stop-color="#ffc9de"/>
+<stop offset="0.7" stop-color="#f49fc1"/>
+<stop offset="1" stop-color="#cb6f99"/>
+</linearGradient>
+<linearGradient id="frame_envelope_v2_lining" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fffbe8"/>
+<stop offset="0.5" stop-color="#ffe7ae"/>
+<stop offset="1" stop-color="#f4c474"/>
+</linearGradient>
+<linearGradient id="frame_envelope_v2_pocket" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#ffeaf3"/>
+<stop offset="0.4" stop-color="#fbc3da"/>
+<stop offset="0.7" stop-color="#ef9dc0"/>
+<stop offset="1" stop-color="#c66d98"/>
+</linearGradient>
+<radialGradient id="frame_envelope_v2_seal" cx="0.3" cy="0.25" r="0.85" fx="0.2" fy="0.2">
+<stop offset="0" stop-color="#ffc3d6"/>
+<stop offset="0.4" stop-color="#f26a98"/>
+<stop offset="0.8" stop-color="#cf3d74"/>
+<stop offset="1" stop-color="#8e1f4c"/>
+</radialGradient>
+<linearGradient id="frame_envelope_v2_sealHeart" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff7fb"/>
+<stop offset="0.5" stop-color="#ffd2e2"/>
+<stop offset="1" stop-color="#ff9fc2"/>
+</linearGradient>
+</defs>
+<path d="M 60 214 C 102 162 310 100 502 86 Q 540 80 578 86 C 770 100 978 162 1020 214 Z" fill="url(#frame_envelope_v2_flap)"/>
+<path d="M 130 202 C 190 168 358 120 514 104 Q 540 100 566 104 C 722 120 890 168 950 202 Z" fill="url(#frame_envelope_v2_lining)"/>
+<path d="M 82 200 C 136 162 316 108 504 91" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round"/>
+<path d="M 142 190 H 938 Q 1008 190 1008 260 V 1748 Q 1008 1818 938 1818 H 142 Q 72 1818 72 1748 V 260 Q 72 190 142 190 Z M 215 225 H 865 Q 945 225 945 305 V 1585 Q 945 1665 865 1665 H 215 Q 135 1665 135 1585 V 305 Q 135 225 215 225 Z" fill="url(#frame_envelope_v2_card)" fill-rule="evenodd"/>
+<path d="M 205 195 H 875 Q 975 195 975 295 V 1595 Q 975 1695 875 1695 H 205 Q 105 1695 105 1595 V 295 Q 105 195 205 195 Z M 215 225 H 865 Q 945 225 945 305 V 1585 Q 945 1665 865 1665 H 215 Q 135 1665 135 1585 V 305 Q 135 225 215 225 Z" fill="url(#frame_envelope_v2_ring)" fill-rule="evenodd"/>
+<path d="M 222 201 H 858 M 111 330 V 1560" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="5" stroke-linecap="round"/>
+<path d="M 96 280 V 262 Q 96 222 132 214" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round"/>
+<path d="M 56 1660 Q 290 1702 520 1709 Q 530 1711 540 1709 Q 550 1711 560 1709 Q 790 1702 1024 1660 L 1024 1794 Q 1024 1834 984 1834 L 96 1834 Q 56 1834 56 1794 Z" fill="url(#frame_envelope_v2_pocket)"/>
+<path d="M 78 1670 Q 292 1710 520 1717 Q 530 1719 540 1717" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="5" stroke-linecap="round"/>
+<path d="M 92 1830 Q 184 1762 298 1712" fill="none" stroke="#fff2f8" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round"/>
+<path d="M 988 1830 Q 896 1762 782 1712" fill="none" stroke="#fff2f8" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round"/>
+<ellipse cx="548" cy="1768" rx="74" ry="60" fill="#a34570" opacity="0.3"/>
+<path d="M 486 1710 C 510 1690 558 1688 584 1704 C 608 1708 626 1732 618 1756 C 630 1782 612 1808 584 1812 C 562 1828 518 1828 496 1812 C 468 1808 450 1782 462 1756 C 452 1732 466 1714 486 1710 Z" fill="url(#frame_envelope_v2_seal)"/>
+<path d="M 540 1790 C 504 1766 496 1740 514 1730 C 527 1724 538 1734 540 1745 C 542 1734 553 1724 566 1730 C 584 1740 576 1766 540 1790 Z" fill="url(#frame_envelope_v2_sealHeart)"/>
+<ellipse cx="508" cy="1728" rx="15" ry="8" transform="rotate(-26 508 1728)" fill="#ffffff" opacity="0.6"/>
+<ellipse cx="522" cy="1740" rx="6" ry="4" transform="rotate(-25 522 1740)" fill="#ffffff" opacity="0.6"/>
+</svg>

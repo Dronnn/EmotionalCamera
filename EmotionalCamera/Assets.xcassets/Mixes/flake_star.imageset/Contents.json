@@ -1,0 +1,4 @@
+{
+  "images" : [ { "filename" : "flake_star.svg", "idiom" : "universal" } ],
+  "info" : { "author" : "xcode", "version" : 1 }
+}

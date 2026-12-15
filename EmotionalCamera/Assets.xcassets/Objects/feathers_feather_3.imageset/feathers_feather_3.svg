@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="feathers_v3_feather_vane" x1="0.1" y1="0" x2="0.9" y2="1">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.2" stop-color="#fff7fb"/>
+<stop offset="0.4" stop-color="#f6e8f5"/>
+<stop offset="0.6" stop-color="#e7e9fb"/>
+<stop offset="0.8" stop-color="#cfd8f0"/>
+<stop offset="1" stop-color="#b6c3e2"/>
+</linearGradient>
+<linearGradient id="feathers_v3_feather_shade" x1="0.3" y1="0.1" x2="1" y2="0.8">
+<stop offset="0" stop-color="#cfc7ec" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#b9b4e2" stop-opacity="0.4"/>
+<stop offset="1" stop-color="#9295c9" stop-opacity="0.7"/>
+</linearGradient>
+<linearGradient id="feathers_v3_feather_glow" x1="0.1" y1="0" x2="0.9" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+<stop offset="0.5" stop-color="#ffe9f3" stop-opacity="0.4"/>
+<stop offset="1" stop-color="#ffe9f3" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="feathers_v3_feather_gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff7cf"/>
+<stop offset="0.2" stop-color="#f7d77a"/>
+<stop offset="0.5" stop-color="#e4b04a"/>
+<stop offset="0.8" stop-color="#b57c28"/>
+<stop offset="1" stop-color="#f3cf78"/>
+</linearGradient>
+<linearGradient id="feathers_v3_feather_quill" x1="0" y1="0" x2="1" y2="0.5">
+<stop offset="0" stop-color="#fffdf6"/>
+<stop offset="0.4" stop-color="#f4e6f0"/>
+<stop offset="0.8" stop-color="#d7d9ef"/>
+<stop offset="1" stop-color="#bfc7e4"/>
+</linearGradient>
+<radialGradient id="feathers_v3_feather_pearl" cx="0.3" cy="0.3" r="0.8" fx="0.3" fy="0.2">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.3" stop-color="#fff4f7"/>
+<stop offset="0.7" stop-color="#e4d9ee"/>
+<stop offset="1" stop-color="#b9bfe0"/>
+</radialGradient>
+<clipPath id="feathers_v3_feather_clip">
+<path d="M 118 221 C 104 213 94 200 91 185 C 88 173 89 163 93 154 L 101 148 L 87 142 C 85 131 85 120 87 109 L 97 103 L 85 94 C 87 80 93 66 101 54 C 107 45 113 35 116 24 C 118 15 119 0 120 -32 C 121 0 123 15 126 24 C 133 42 142 58 149 74 L 140 81 L 155 88 C 160 102 162 116 161 130 L 151 136 L 163 143 C 162 159 158 174 152 186 C 146 199 134 212 122 221 C 121 222 119 222 118 221 Z"/>
+</clipPath>
+</defs>
+<g transform="rotate(45 120 120)">
+<path d="M 115 212 C 116.5 230 117.5 248 117.5 262 C 117 268 117.5 273 120 274 C 122.5 273 123 268 122.5 262 C 122.5 248 123.5 230 125 212 Z" fill="url(#feathers_v3_feather_quill)" stroke="#c5a76a" stroke-width="0.8" stroke-opacity="0.6"/>
+<path d="M 118 224 C 119 238 119.5 250 119.5 262" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.9"/>
+<path d="M 117.5 234 C 120 237 121 241 119.5 245 C 118 248 119 251 122.5 253" fill="none" stroke="url(#feathers_v3_feather_gold)" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>
+<path d="M 118 221 C 104 213 94 200 91 185 C 88 173 89 163 93 154 L 101 148 L 87 142 C 85 131 85 120 87 109 L 97 103 L 85 94 C 87 80 93 66 101 54 C 107 45 113 35 116 24 C 118 15 119 0 120 -32 C 121 0 123 15 126 24 C 133 42 142 58 149 74 L 140 81 L 155 88 C 160 102 162 116 161 130 L 151 136 L 163 143 C 162 159 158 174 152 186 C 146 199 134 212 122 221 C 121 222 119 222 118 221 Z" fill="url(#feathers_v3_feather_vane)" stroke="url(#feathers_v3_feather_gold)" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M 126 8 C 139 44 150 82 157 122 C 163 162 155 198 130 218 C 150 206 169 175 173 136 C 173 92 154 45 126 8 Z" fill="url(#feathers_v3_feather_shade)" clip-path="url(#feathers_v3_feather_clip)"/>
+<ellipse cx="105" cy="112" rx="22" ry="62" fill="url(#feathers_v3_feather_glow)" clip-path="url(#feathers_v3_feather_clip)"/>
+<path d="M 101 190 C 88 166 88 126 97 94 C 98 126 100 160 110 190 Z" fill="#ffe1ef" opacity="0.3" clip-path="url(#feathers_v3_feather_clip)"/>
+<path d="M 100 102 C 98 82 103 62 110 46 C 108 64 107 83 109 101 C 106 105 102 105 100 102 Z" fill="#ffffff" opacity="0.9" clip-path="url(#feathers_v3_feather_clip)"/>
+<path d="M 117 190 C 106 181 96 169 89 156" fill="none" stroke="url(#feathers_v3_feather_gold)" stroke-width="1.2" stroke-linecap="round" opacity="0.7" clip-path="url(#feathers_v3_feather_clip)"/>
+<path d="M 117 156 C 106 146 95 133 87 118" fill="none" stroke="url(#feathers_v3_feather_gold)" stroke-width="1.2" stroke-linecap="round" opacity="0.7" clip-path="url(#feathers_v3_feather_clip)"/>
+<path d="M 117 120 C 107 109 97 96 89 82" fill="none" stroke="url(#feathers_v3_feather_gold)" stroke-width="1.2" stroke-linecap="round" opacity="0.7" clip-path="url(#feathers_v3_feather_clip)"/>
+<path d="M 118 82 C 110 72 104 61 99 49" fill="none" stroke="url(#feathers_v3_feather_gold)" stroke-width="1.2" stroke-linecap="round" opacity="0.7" clip-path="url(#feathers_v3_feather_clip)"/>
+<path d="M 123 198 C 134 189 145 177 153 163" fill="none" stroke="url(#feathers_v3_feather_gold)" stroke-width="1.2" stroke-linecap="round" opacity="0.7" clip-path="url(#feathers_v3_feather_clip)"/>
+<path d="M 123 162 C 134 152 145 139 156 124" fill="none" stroke="url(#feathers_v3_feather_gold)" stroke-width="1.2" stroke-linecap="round" opacity="0.7" clip-path="url(#feathers_v3_feather_clip)"/>
+<path d="M 123 126 C 133 116 144 103 154 88" fill="none" stroke="url(#feathers_v3_feather_gold)" stroke-width="1.2" stroke-linecap="round" opacity="0.7" clip-path="url(#feathers_v3_feather_clip)"/>
+<path d="M 123 88 C 131 80 138 70 144 59" fill="none" stroke="url(#feathers_v3_feather_gold)" stroke-width="1.2" stroke-linecap="round" opacity="0.7" clip-path="url(#feathers_v3_feather_clip)"/>
+<path d="M 120 -31 C 119 26 119 84 119 140 C 119 175 119 202 120 223 L 124 223 C 123 202 123 175 123 140 C 123 84 123 26 121 -31 Z" fill="url(#feathers_v3_feather_gold)" stroke="#a9792b" stroke-width="0.6" stroke-opacity="0.6"/>
+<path d="M 119.5 54 C 119 98 119.5 150 120.5 196" fill="none" stroke="#fff9df" stroke-width="1.4" stroke-linecap="round" opacity="0.9"/>
+<rect x="112.5" y="220" width="15" height="9" rx="4.5" fill="url(#feathers_v3_feather_gold)" stroke="#9c6f28" stroke-width="0.8" stroke-opacity="0.7"/>
+<path d="M 115.5 223.5 C 118 222.5 122 222.5 124.5 223.5" fill="none" stroke="#fff9df" stroke-width="1.4" stroke-linecap="round" opacity="0.9"/>
+<circle cx="108" cy="160" r="4.2" fill="url(#feathers_v3_feather_pearl)" stroke="#c1a15a" stroke-width="0.6" stroke-opacity="0.6"/>
+<circle cx="103" cy="126" r="3.2" fill="url(#feathers_v3_feather_pearl)" stroke="#c1a15a" stroke-width="0.6" stroke-opacity="0.6"/>
+<circle cx="139" cy="102" r="3.8" fill="url(#feathers_v3_feather_pearl)" stroke="#c1a15a" stroke-width="0.6" stroke-opacity="0.6"/>
+<circle cx="145" cy="146" r="2.8" fill="url(#feathers_v3_feather_pearl)" stroke="#c1a15a" stroke-width="0.6" stroke-opacity="0.6"/>
+<circle cx="120" cy="269.5" r="3.4" fill="url(#feathers_v3_feather_pearl)" stroke="#c1a15a" stroke-width="0.6" stroke-opacity="0.6"/>
+<path d="M 94 71 L 95.8 74.2 L 99 76 L 95.8 77.8 L 94 81 L 92.2 77.8 L 89 76 L 92.2 74.2 Z" fill="#fff6cf" opacity="0.9" clip-path="url(#feathers_v3_feather_clip)"/>
+<path d="M 150 161 L 151.6 163.8 L 154.4 165.4 L 151.6 167 L 150 169.8 L 148.4 167 L 145.6 165.4 L 148.4 163.8 Z" fill="#fff6cf" opacity="0.9" clip-path="url(#feathers_v3_feather_clip)"/>
+</g>
+</svg>

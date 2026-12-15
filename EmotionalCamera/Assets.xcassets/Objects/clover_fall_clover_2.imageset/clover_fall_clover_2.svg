@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<radialGradient id="clover_fall_v2_clover_leafMint" cx="0.3" cy="0.2" r="0.9">
+<stop offset="0" stop-color="#e8fff3"/>
+<stop offset="0.4" stop-color="#b6f6d9"/>
+<stop offset="0.8" stop-color="#7cdeb3"/>
+<stop offset="1" stop-color="#55c493"/>
+</radialGradient>
+<radialGradient id="clover_fall_v2_clover_leafMintDeep" cx="0.3" cy="0.2" r="0.9">
+<stop offset="0" stop-color="#d3fbe6"/>
+<stop offset="0.4" stop-color="#9febc8"/>
+<stop offset="0.8" stop-color="#6cd3a6"/>
+<stop offset="1" stop-color="#49b989"/>
+</radialGradient>
+<radialGradient id="clover_fall_v2_clover_faceGrad" cx="0.4" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.6" stop-color="#f1fff8"/>
+<stop offset="1" stop-color="#bbf0d6"/>
+</radialGradient>
+</defs>
+<path d="M 125 152 C 128 180 140 204 168 222" fill="none" stroke="#7fd9ae" stroke-width="11" stroke-linecap="round"/>
+<path d="M 123 162 C 126 184 137 204 160 219" fill="none" stroke="#d2fbe6" stroke-width="3.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M 120 112 C 104 102 62 92 58 60 C 54 30 84 10 108 20 C 114 22 118 28 120 34 C 122 28 126 22 132 20 C 156 10 186 30 182 60 C 178 92 136 102 120 112 Z" fill="url(#clover_fall_v2_clover_leafMint)"/>
+<path d="M 116 108 C 126 92 136 50 168 46 C 198 42 218 72 208 96 C 206 102 200 106 194 108 C 200 110 206 114 208 120 C 218 144 198 174 168 170 C 136 166 126 124 116 108 Z" fill="url(#clover_fall_v2_clover_leafMint)"/>
+<path d="M 120 104 C 136 114 178 124 182 156 C 186 186 156 206 132 196 C 126 194 122 188 120 182 C 118 188 114 194 108 196 C 84 206 54 186 58 156 C 62 124 104 114 120 104 Z" fill="url(#clover_fall_v2_clover_leafMintDeep)"/>
+<path d="M 124 108 C 114 124 104 166 72 170 C 42 174 22 144 32 120 C 34 114 40 110 46 108 C 40 106 34 102 32 96 C 22 72 42 42 72 46 C 104 50 114 92 124 108 Z" fill="url(#clover_fall_v2_clover_leafMint)"/>
+<ellipse cx="92" cy="46" rx="13" ry="6" transform="rotate(-28 92 46)" fill="#ffffff" opacity="0.6"/>
+<ellipse cx="188" cy="70" rx="9" ry="4.5" transform="rotate(30 188 70)" fill="#ffffff" opacity="0.5"/>
+<ellipse cx="76" cy="162" rx="8" ry="4" transform="rotate(-35 76 162)" fill="#ffffff" opacity="0.4"/>
+<ellipse cx="54" cy="66" rx="8" ry="4" transform="rotate(35 54 66)" fill="#ffffff" opacity="0.5"/>
+<circle cx="78" cy="64" r="2.2" fill="#ffffff" opacity="0.8"/>
+<circle cx="182" cy="148" r="2" fill="#ffffff" opacity="0.7"/>
+<circle cx="120" cy="108" r="25" fill="url(#clover_fall_v2_clover_faceGrad)" stroke="#ffffff" stroke-width="2"/>
+<ellipse cx="110" cy="92" rx="7" ry="3.5" fill="#ffffff" opacity="0.7"/>
+<ellipse cx="109" cy="109" rx="3.6" ry="5.2" fill="#236055"/>
+<ellipse cx="131" cy="109" rx="3.6" ry="5.2" fill="#236055"/>
+<circle cx="107.8" cy="107" r="1.5" fill="#ffffff"/>
+<circle cx="129.8" cy="107" r="1.5" fill="#ffffff"/>
+<ellipse cx="102" cy="116" rx="5" ry="3.2" fill="#ff9fba" opacity="0.6"/>
+<ellipse cx="138" cy="116" rx="5" ry="3.2" fill="#ff9fba" opacity="0.6"/>
+<path d="M 114 118 C 117 123 123 123 126 118" fill="none" stroke="#236055" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

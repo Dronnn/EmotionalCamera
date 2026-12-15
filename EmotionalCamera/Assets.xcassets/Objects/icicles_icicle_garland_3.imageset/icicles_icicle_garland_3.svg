@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="51.9084" viewBox="0 0 786 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="icicles_v3_icicle_garland_gold" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#fff5c9"/>
+<stop offset="25%" stop-color="#f8d777"/>
+<stop offset="50%" stop-color="#d19a35"/>
+<stop offset="75%" stop-color="#f6cf68"/>
+<stop offset="100%" stop-color="#b47a22"/>
+</linearGradient>
+<linearGradient id="icicles_v3_icicle_garland_sapphire" x1="0" y1="0" x2="1" y2="0.3">
+<stop offset="0" stop-color="#e9fcff"/>
+<stop offset="20%" stop-color="#a7efff"/>
+<stop offset="45%" stop-color="#3fb5f0"/>
+<stop offset="70%" stop-color="#1a68cf"/>
+<stop offset="100%" stop-color="#0d287a"/>
+</linearGradient>
+<linearGradient id="icicles_v3_icicle_garland_amethyst" x1="0" y1="0" x2="1" y2="0.3">
+<stop offset="0" stop-color="#fff2ff"/>
+<stop offset="25%" stop-color="#e8c6ff"/>
+<stop offset="50%" stop-color="#b77af0"/>
+<stop offset="75%" stop-color="#7a3fc8"/>
+<stop offset="100%" stop-color="#3a1a78"/>
+</linearGradient>
+<linearGradient id="icicles_v3_icicle_garland_aqua" x1="0" y1="0" x2="1" y2="0.3">
+<stop offset="0" stop-color="#f0fffb"/>
+<stop offset="25%" stop-color="#a6f4e8"/>
+<stop offset="50%" stop-color="#3ac9c5"/>
+<stop offset="75%" stop-color="#168a9e"/>
+<stop offset="100%" stop-color="#0a3f63"/>
+</linearGradient>
+<linearGradient id="icicles_v3_icicle_garland_pearl_band" x1="0" y1="0" x2="0.3" y2="1">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="35%" stop-color="#f7f3ff"/>
+<stop offset="70%" stop-color="#e0dbf5"/>
+<stop offset="100%" stop-color="#bbb5e2"/>
+</linearGradient>
+<radialGradient id="icicles_v3_icicle_garland_pearl" cx="0.4" cy="0.3" r="0.7" fx="0.3" fy="0.2">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="30%" stop-color="#fff8ea"/>
+<stop offset="65%" stop-color="#e8dff4"/>
+<stop offset="100%" stop-color="#b6aad8"/>
+</radialGradient>
+</defs>
+<g id="icicles_v3_icicle_garland">
+<path d="M92 28 Q150 70 236 28" fill="none" stroke="url(#icicles_v3_icicle_garland_gold)" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M398 28 Q476 72 554 28" fill="none" stroke="url(#icicles_v3_icicle_garland_gold)" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M554 28 Q630 70 704 28" fill="none" stroke="url(#icicles_v3_icicle_garland_gold)" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M27 20 L31 48 L38 112 L44 150 L51 100 L60 46 L65 20 Z" fill="url(#icicles_v3_icicle_garland_sapphire)"/>
+<path d="M126 20 L131 52 L141 128 L146 200 L152 138 L164 66 L174 20 Z" fill="url(#icicles_v3_icicle_garland_amethyst)"/>
+<path d="M240 20 L244 56 L255 114 L262 168 L269 116 L273 60 L276 20 Z" fill="url(#icicles_v3_icicle_garland_aqua)"/>
+<path d="M362 20 L368 56 L375 136 L382 218 L390 142 L403 68 L414 20 Z" fill="url(#icicles_v3_icicle_garland_sapphire)"/>
+<path d="M498 20 L503 58 L515 122 L522 176 L528 126 L533 64 L538 20 Z" fill="url(#icicles_v3_icicle_garland_aqua)"/>
+<path d="M602 20 L607 54 L615 132 L622 204 L630 138 L642 68 L650 20 Z" fill="url(#icicles_v3_icicle_garland_amethyst)"/>
+<path d="M710 20 L714 52 L725 104 L734 144 L739 102 L745 52 L750 20 Z" fill="url(#icicles_v3_icicle_garland_sapphire)"/>
+<polygon points="147,22 158,64 151,136 146,194 143,126" fill="#2b0b5e" opacity="0.3"/>
+<polygon points="386,22 398,58 389,142 382,212 378,130" fill="#0e2274" opacity="0.3"/>
+<polygon points="623,22 634,64 627,138 622,198 619,130" fill="#2b0b5e" opacity="0.3"/>
+<path d="M34 46 C36 66 40 92 43 122" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+<path d="M134 46 C138 76 142 122 145 168" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+<path d="M246 46 C250 70 256 98 260 134" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+<path d="M370 48 C374 86 378 130 381 176" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M504 46 C508 72 514 100 518 136" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M610 46 C614 78 618 118 621 162" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+<path d="M716 44 C720 64 726 84 731 112" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+<path d="M24 26 C27 35 36 41 46 41 C56 41 65 35 68 26 Z" fill="url(#icicles_v3_icicle_garland_gold)"/>
+<path d="M123 26 C127 37 137 43 150 43 C163 43 173 37 177 26 Z" fill="url(#icicles_v3_icicle_garland_gold)"/>
+<path d="M237 26 C240 35 248 40 258 40 C268 40 276 35 279 26 Z" fill="url(#icicles_v3_icicle_garland_gold)"/>
+<path d="M359 26 C363 38 375 44 388 44 C401 44 413 38 417 26 Z" fill="url(#icicles_v3_icicle_garland_gold)"/>
+<path d="M495 26 C499 36 507 42 518 42 C529 42 537 36 541 26 Z" fill="url(#icicles_v3_icicle_garland_gold)"/>
+<path d="M599 26 C603 37 614 43 626 43 C638 43 649 37 653 26 Z" fill="url(#icicles_v3_icicle_garland_gold)"/>
+<path d="M707 26 C711 36 719 42 730 42 C741 42 749 36 753 26 Z" fill="url(#icicles_v3_icicle_garland_gold)"/>
+<circle cx="44" cy="151" r="6" fill="url(#icicles_v3_icicle_garland_pearl)"/>
+<circle cx="146" cy="202" r="7" fill="url(#icicles_v3_icicle_garland_pearl)"/>
+<circle cx="262" cy="169" r="6" fill="url(#icicles_v3_icicle_garland_pearl)"/>
+<circle cx="382" cy="221" r="7" fill="url(#icicles_v3_icicle_garland_pearl)"/>
+<circle cx="522" cy="177" r="6" fill="url(#icicles_v3_icicle_garland_pearl)"/>
+<circle cx="622" cy="207" r="7" fill="url(#icicles_v3_icicle_garland_pearl)"/>
+<circle cx="734" cy="145" r="6" fill="url(#icicles_v3_icicle_garland_pearl)"/>
+<path d="M0 0 H786 V26 C750 32 728 22 700 28 C660 36 630 22 590 28 C550 34 520 20 480 26 C440 34 410 20 370 26 C330 34 300 20 260 26 C220 34 190 22 150 28 C110 34 82 22 44 28 C24 30 10 26 0 28 Z" fill="url(#icicles_v3_icicle_garland_pearl_band)"/>
+<path d="M0 28 C10 26 24 30 44 28 C82 22 110 34 150 28 C190 22 220 34 260 26 C300 20 330 34 370 26 C410 20 440 34 480 26 C520 20 550 34 590 28 C630 22 660 36 700 28 C728 22 750 32 786 26" fill="none" stroke="url(#icicles_v3_icicle_garland_gold)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="92" cy="27" r="8" fill="url(#icicles_v3_icicle_garland_pearl)"/>
+<circle cx="236" cy="27" r="8" fill="url(#icicles_v3_icicle_garland_pearl)"/>
+<circle cx="398" cy="26" r="8" fill="url(#icicles_v3_icicle_garland_pearl)"/>
+<circle cx="554" cy="28" r="8" fill="url(#icicles_v3_icicle_garland_pearl)"/>
+<circle cx="704" cy="27" r="8" fill="url(#icicles_v3_icicle_garland_pearl)"/>
+<path d="M316 84 C318 91 321 94 328 96 C321 98 318 101 316 108 C314 101 311 98 304 96 C311 94 314 91 316 84 Z" fill="#ffffff" opacity="0.8"/>
+<path d="M462 76 C463.5 82 466.5 85 472 86 C466.5 87 463.5 90 462 96 C460.5 90 457.5 87 452 86 C457.5 85 460.5 82 462 76 Z" fill="url(#icicles_v3_icicle_garland_gold)" opacity="0.9"/>
+<path d="M686 82 C688 88 690 90 696 92 C690 94 688 96 686 102 C684 96 682 94 676 92 C682 90 684 88 686 82 Z" fill="#fff7dd" opacity="0.8"/>
+</g>
+</svg>

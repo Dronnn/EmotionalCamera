@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<radialGradient id="harvest_fall_v1_acorn_nut" cx="0.3" cy="0.2" r="0.8" fx="0.2" fy="0.2">
+<stop offset="0" stop-color="#f6c986"/>
+<stop offset="0.3" stop-color="#d6954c"/>
+<stop offset="0.6" stop-color="#a35f25"/>
+<stop offset="0.8" stop-color="#6f3b12"/>
+<stop offset="1" stop-color="#402008"/>
+</radialGradient>
+<linearGradient id="harvest_fall_v1_acorn_cap" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#d9a870"/>
+<stop offset="0.4" stop-color="#a56c3a"/>
+<stop offset="0.8" stop-color="#6d411d"/>
+<stop offset="1" stop-color="#45260d"/>
+</linearGradient>
+<linearGradient id="harvest_fall_v1_acorn_rim" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#b57b44"/>
+<stop offset="0.5" stop-color="#7f4a20"/>
+<stop offset="1" stop-color="#4f2a0e"/>
+</linearGradient>
+<linearGradient id="harvest_fall_v1_acorn_stem" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#c79b63"/>
+<stop offset="0.5" stop-color="#8d5d2f"/>
+<stop offset="1" stop-color="#5b3514"/>
+</linearGradient>
+<clipPath id="harvest_fall_v1_acorn_nutclip">
+<path d="M40 116 C20 152 50 200 120 228 C190 200 220 152 200 116 C178 104 62 104 40 116 Z"/>
+</clipPath>
+<clipPath id="harvest_fall_v1_acorn_capclip">
+<path d="M20 96 C20 58 64 38 120 38 C176 38 220 58 220 96 C220 112 206 122 184 126 C150 132 90 132 56 126 C34 122 20 112 20 96 Z"/>
+</clipPath>
+</defs>
+<path d="M40 116 C20 152 50 200 120 228 C190 200 220 152 200 116 C178 104 62 104 40 116 Z" fill="url(#harvest_fall_v1_acorn_nut)"/>
+<g clip-path="url(#harvest_fall_v1_acorn_nutclip)">
+<path d="M146 108 C184 126 204 158 186 194 C170 214 144 224 120 228 C158 206 176 174 164 138 C160 124 154 114 146 108 Z" fill="#3d1b08" opacity="0.5"/>
+<path d="M62 140 C52 156 56 176 72 192 C66 174 68 154 78 142 Z" fill="#fff6e0" opacity="0.6"/>
+<path d="M96 178 C102 194 110 208 120 218" fill="none" stroke="#ffdca8" stroke-width="4" stroke-linecap="round" opacity="0.3"/>
+<circle cx="68" cy="134" r="5" fill="#fffbe8" opacity="0.8"/>
+</g>
+<path d="M20 96 C20 58 64 38 120 38 C176 38 220 58 220 96 C220 112 206 122 184 126 C150 132 90 132 56 126 C34 122 20 112 20 96 Z" fill="url(#harvest_fall_v1_acorn_cap)"/>
+<g clip-path="url(#harvest_fall_v1_acorn_capclip)">
+<path d="M54 80 C62 68 76 66 84 76 M88 70 C98 58 114 56 122 66 M126 70 C134 58 150 58 158 68 M162 78 C170 70 182 70 188 80 M42 100 C50 90 64 88 72 98 M76 96 C86 84 102 82 112 92 M116 96 C126 84 142 84 152 94 M156 98 C166 86 182 88 190 98 M64 116 C74 106 90 106 98 114 M102 114 C112 104 130 104 140 114 M144 116 C154 106 170 108 178 116" fill="none" stroke="#f2c996" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+<path d="M52 82 C60 70 74 68 82 78 M86 72 C96 60 112 58 120 68 M132 68 C142 58 158 62 166 72 M174 84 C184 78 194 84 198 94 M70 102 C80 90 96 90 104 98 M118 92 C128 82 146 84 154 94 M60 118 C72 108 90 108 98 116 M140 116 C152 108 170 110 180 118" fill="none" stroke="#3d200c" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+<path d="M148 46 C188 60 210 88 202 116 C188 130 162 134 142 122 C166 116 186 90 148 46 Z" fill="#2e1808" opacity="0.4"/>
+<path d="M42 86 C52 62 78 50 108 46" fill="none" stroke="#ffe8bd" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+</g>
+<path d="M24 106 C44 130 84 136 120 136 C156 136 196 130 216 106 C212 128 172 144 120 144 C68 144 28 128 24 106 Z" fill="url(#harvest_fall_v1_acorn_rim)"/>
+<path d="M44 122 C70 134 96 138 120 138" fill="none" stroke="#f0c48a" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+<path d="M116 46 C110 36 114 24 128 16" fill="none" stroke="url(#harvest_fall_v1_acorn_stem)" stroke-width="9" stroke-linecap="round"/>
+<circle cx="128" cy="16" r="5" fill="#b88a55"/>
+<circle cx="126" cy="14" r="2" fill="#fff0d0" opacity="0.6"/>
+</svg>

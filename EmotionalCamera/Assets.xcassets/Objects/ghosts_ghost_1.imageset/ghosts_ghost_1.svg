@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<radialGradient id="ghosts_v1_ghost_body" cx="0.4" cy="0.2" r="0.9">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.3" stop-color="#f6faff"/>
+<stop offset="0.6" stop-color="#dbe8f8"/>
+<stop offset="0.8" stop-color="#b4c8e4"/>
+<stop offset="1" stop-color="#8299bd"/>
+</radialGradient>
+<linearGradient id="ghosts_v1_ghost_arm" x1="0.1" y1="0" x2="0.9" y2="1">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.4" stop-color="#e6f0fc"/>
+<stop offset="0.7" stop-color="#bfd2eb"/>
+<stop offset="1" stop-color="#8ea4c6"/>
+</linearGradient>
+<radialGradient id="ghosts_v1_ghost_eye" cx="0.4" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#53679c"/>
+<stop offset="0.4" stop-color="#2a3766"/>
+<stop offset="1" stop-color="#10162e"/>
+</radialGradient>
+<radialGradient id="ghosts_v1_ghost_mouth" cx="0.4" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#43558a"/>
+<stop offset="0.5" stop-color="#1e294f"/>
+<stop offset="1" stop-color="#0d132a"/>
+</radialGradient>
+<linearGradient id="ghosts_v1_ghost_tongue" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffc2d8"/>
+<stop offset="1" stop-color="#f08db6"/>
+</linearGradient>
+<linearGradient id="ghosts_v1_ghost_shade" x1="0.3" y1="0" x2="1" y2="0.8">
+<stop offset="0" stop-color="#6b82aa" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#5f779f" stop-opacity="0.1"/>
+<stop offset="1" stop-color="#4d6693" stop-opacity="0.6"/>
+</linearGradient>
+<radialGradient id="ghosts_v1_ghost_glow" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#ffffff" stop-opacity="0.8"/>
+<stop offset="0.5" stop-color="#ffffff" stop-opacity="0.3"/>
+<stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+</radialGradient>
+<clipPath id="ghosts_v1_ghost_clip">
+<path d="M 120 18 C 156 18 181 45 181 84 C 181 107 190 128 193 152 C 196 178 187 199 168 214 C 161 205 151 202 143 211 C 137 218 130 223 122 223 C 115 215 106 210 97 212 C 90 214 84 219 78 221 C 71 213 62 211 53 218 C 45 204 41 187 42 164 C 43 136 59 112 59 84 C 59 45 84 18 120 18 Z"/>
+</clipPath>
+</defs>
+<path d="M 70 108 C 54 102 38 100 26 104 C 12 110 8 126 18 137 C 31 148 52 143 70 150 Z" fill="url(#ghosts_v1_ghost_arm)"/>
+<path d="M 173 100 C 184 82 198 62 212 58 C 226 56 230 70 221 84 C 210 99 195 110 180 124 Z" fill="url(#ghosts_v1_ghost_arm)"/>
+<path d="M 24 112 C 34 106 48 106 62 112" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.6"/>
+<path d="M 186 90 C 194 78 204 68 214 66" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.6"/>
+<path d="M 24 124 C 32 130 42 132 52 130" fill="none" stroke="#9fb4d2" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+<path d="M 210 82 C 213 86 217 88 221 86" fill="none" stroke="#9fb4d2" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+<path d="M 120 18 C 156 18 181 45 181 84 C 181 107 190 128 193 152 C 196 178 187 199 168 214 C 161 205 151 202 143 211 C 137 218 130 223 122 223 C 115 215 106 210 97 212 C 90 214 84 219 78 221 C 71 213 62 211 53 218 C 45 204 41 187 42 164 C 43 136 59 112 59 84 C 59 45 84 18 120 18 Z" fill="url(#ghosts_v1_ghost_body)"/>
+<g clip-path="url(#ghosts_v1_ghost_clip)">
+<rect x="38" y="10" width="170" height="220" fill="url(#ghosts_v1_ghost_shade)"/>
+<ellipse cx="98" cy="64" rx="44" ry="30" fill="url(#ghosts_v1_ghost_glow)"/>
+<path d="M 78 72 C 86 48 104 34 130 32" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+<path d="M 62 132 C 60 150 58 170 60 186" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+</g>
+<ellipse cx="103" cy="94" rx="7" ry="10" fill="url(#ghosts_v1_ghost_eye)"/>
+<ellipse cx="137" cy="94" rx="7" ry="10" fill="url(#ghosts_v1_ghost_eye)"/>
+<circle cx="100.5" cy="90" r="3.2" fill="#ffffff"/>
+<circle cx="105.5" cy="97" r="1.4" fill="#ffffff" opacity="0.8"/>
+<circle cx="134.5" cy="90" r="3.2" fill="#ffffff"/>
+<circle cx="139.5" cy="97" r="1.4" fill="#ffffff" opacity="0.8"/>
+<ellipse cx="84" cy="112" rx="8" ry="4.5" fill="#9bb3e0" opacity="0.3"/>
+<ellipse cx="156" cy="112" rx="8" ry="4.5" fill="#9bb3e0" opacity="0.3"/>
+<path d="M 110 112 Q 120 117 130 112 Q 129 128 120 131 Q 111 128 110 112 Z" fill="url(#ghosts_v1_ghost_mouth)"/>
+<ellipse cx="120" cy="126.5" rx="5.5" ry="3" fill="url(#ghosts_v1_ghost_tongue)"/>
+</svg>

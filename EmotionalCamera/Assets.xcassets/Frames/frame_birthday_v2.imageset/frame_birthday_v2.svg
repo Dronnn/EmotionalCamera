@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 1080 1920" preserveAspectRatio="none">
+<defs>
+<linearGradient id="frame_birthday_v2_body" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff7f2"/>
+<stop offset=".3" stop-color="#ffd9e5"/>
+<stop offset=".6" stop-color="#f6adc9"/>
+<stop offset=".8" stop-color="#d586b1"/>
+<stop offset="1" stop-color="#a05f98"/>
+</linearGradient>
+<linearGradient id="frame_birthday_v2_rim" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".9"/>
+<stop offset=".4" stop-color="#fff0f5" stop-opacity=".4"/>
+<stop offset=".8" stop-color="#a85a94" stop-opacity=".1"/>
+<stop offset="1" stop-color="#5f2a63" stop-opacity=".3"/>
+</linearGradient>
+<linearGradient id="frame_birthday_v2_lip" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff8d6"/>
+<stop offset=".3" stop-color="#ffe2a6"/>
+<stop offset=".6" stop-color="#f8b78e"/>
+<stop offset=".9" stop-color="#e18b9e"/>
+<stop offset="1" stop-color="#b45b8e"/>
+</linearGradient>
+<linearGradient id="frame_birthday_v2_cord" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#f6b4c8"/>
+<stop offset=".5" stop-color="#c07f9e"/>
+<stop offset="1" stop-color="#f6b4c8"/>
+</linearGradient>
+<linearGradient id="frame_birthday_v2_flagPink" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff0f5"/>
+<stop offset=".5" stop-color="#ffb1c9"/>
+<stop offset="1" stop-color="#f27aa3"/>
+</linearGradient>
+<linearGradient id="frame_birthday_v2_flagMint" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#f0fff4"/>
+<stop offset=".5" stop-color="#a9ebd1"/>
+<stop offset="1" stop-color="#6fd0b4"/>
+</linearGradient>
+<linearGradient id="frame_birthday_v2_flagButter" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fffbe0"/>
+<stop offset=".5" stop-color="#ffe38c"/>
+<stop offset="1" stop-color="#f7bd66"/>
+</linearGradient>
+<linearGradient id="frame_birthday_v2_flagLav" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#f6f0ff"/>
+<stop offset=".5" stop-color="#d8c3ff"/>
+<stop offset="1" stop-color="#b396ef"/>
+</linearGradient>
+<linearGradient id="frame_birthday_v2_flagPeach" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff2e6"/>
+<stop offset=".5" stop-color="#ffc9a3"/>
+<stop offset="1" stop-color="#f79b78"/>
+</linearGradient>
+<radialGradient id="frame_birthday_v2_balloonPink" cx=".4" cy=".3" r=".8">
+<stop offset="0" stop-color="#fff5f9"/>
+<stop offset=".2" stop-color="#ffd1e2"/>
+<stop offset=".6" stop-color="#ff9fc4"/>
+<stop offset=".8" stop-color="#ec7aaa"/>
+<stop offset="1" stop-color="#b9558e"/>
+</radialGradient>
+<radialGradient id="frame_birthday_v2_balloonMint" cx=".4" cy=".3" r=".8">
+<stop offset="0" stop-color="#f4fff9"/>
+<stop offset=".2" stop-color="#c9f6e3"/>
+<stop offset=".6" stop-color="#93e3c8"/>
+<stop offset=".8" stop-color="#64c7b1"/>
+<stop offset="1" stop-color="#3d9b98"/>
+</radialGradient>
+<radialGradient id="frame_birthday_v2_balloonButter" cx=".4" cy=".3" r=".8">
+<stop offset="0" stop-color="#fffdf0"/>
+<stop offset=".2" stop-color="#fff3b8"/>
+<stop offset=".6" stop-color="#ffe07c"/>
+<stop offset=".8" stop-color="#f4be5d"/>
+<stop offset="1" stop-color="#c98a4e"/>
+</radialGradient>
+<radialGradient id="frame_birthday_v2_balloonLav" cx=".4" cy=".3" r=".8">
+<stop offset="0" stop-color="#fbf7ff"/>
+<stop offset=".2" stop-color="#e8d9ff"/>
+<stop offset=".6" stop-color="#c8b1f7"/>
+<stop offset=".8" stop-color="#a283e0"/>
+<stop offset="1" stop-color="#7657b4"/>
+</radialGradient>
+<radialGradient id="frame_birthday_v2_balloonPeach" cx=".4" cy=".3" r=".8">
+<stop offset="0" stop-color="#fff8f1"/>
+<stop offset=".2" stop-color="#ffe0c6"/>
+<stop offset=".6" stop-color="#ffbf9d"/>
+<stop offset=".8" stop-color="#f29582"/>
+<stop offset="1" stop-color="#c36676"/>
+</radialGradient>
+</defs>
+<path fill-rule="evenodd" fill="url(#frame_birthday_v2_body)" d="M 130 0 H 950 A 130 130 0 0 1 1080 130 V 1790 A 130 130 0 0 1 950 1920 H 130 A 130 130 0 0 1 0 1790 V 130 A 130 130 0 0 1 130 0 Z M 200 192 H 880 A 92 92 0 0 1 972 284 V 1636 A 92 92 0 0 1 880 1728 H 200 A 92 92 0 0 1 108 1636 V 284 A 92 92 0 0 1 200 192 Z"/>
+<rect x="10" y="10" width="1060" height="1900" rx="120" fill="none" stroke="url(#frame_birthday_v2_rim)" stroke-width="10"/>
+<rect x="40" y="40" width="1000" height="1840" rx="100" fill="none" stroke="#8f4f8a" stroke-width="14" opacity=".2"/>
+<path fill-rule="evenodd" fill="url(#frame_birthday_v2_lip)" d="M 200 172 H 880 A 112 112 0 0 1 992 284 V 1636 A 112 112 0 0 1 880 1748 H 200 A 112 112 0 0 1 88 1636 V 284 A 112 112 0 0 1 200 172 Z M 200 192 H 880 A 92 92 0 0 1 972 284 V 1636 A 92 92 0 0 1 880 1728 H 200 A 92 92 0 0 1 108 1636 V 284 A 92 92 0 0 1 200 192 Z"/>
+<rect x="105.5" y="189.5" width="869" height="1541" rx="86.5" fill="none" stroke="#fff9ea" stroke-width="8" opacity=".8"/>
+<rect x="99" y="183" width="882" height="1554" rx="93" fill="none" stroke="#97567f" stroke-width="7" opacity=".4"/>
+<path d="M 150 26 C 280 14 440 16 570 26 C 430 44 260 48 148 74 C 116 80 98 58 108 40 C 116 28 132 26 150 26 Z" fill="#ffffff" opacity=".4"/>
+<polygon points="113.8,69 255.8,101.8 184.8,149" fill="url(#frame_birthday_v2_flagPink)" stroke="url(#frame_birthday_v2_flagPink)" stroke-width="10" stroke-linejoin="round"/>
+<polygon points="291.4,107.9 433.4,124.3 362.4,179.8" fill="url(#frame_birthday_v2_flagMint)" stroke="url(#frame_birthday_v2_flagMint)" stroke-width="10" stroke-linejoin="round"/>
+<polygon points="469,126.4 611,126.4 540,190" fill="url(#frame_birthday_v2_flagButter)" stroke="url(#frame_birthday_v2_flagButter)" stroke-width="10" stroke-linejoin="round"/>
+<polygon points="646.6,124.3 788.6,107.9 717.6,179.8" fill="url(#frame_birthday_v2_flagLav)" stroke="url(#frame_birthday_v2_flagLav)" stroke-width="10" stroke-linejoin="round"/>
+<polygon points="824.2,101.8 966.2,69 895.2,149" fill="url(#frame_birthday_v2_flagPeach)" stroke="url(#frame_birthday_v2_flagPeach)" stroke-width="10" stroke-linejoin="round"/>
+<path d="M 96 64 Q 540 192 984 64" fill="none" stroke="url(#frame_birthday_v2_cord)" stroke-width="5" stroke-linecap="round"/>
+<path d="M 175.8 1896 C 190 1906 204 1908 216 1908 M 252.2 1901 C 240 1908 228 1908 216 1908 M 60.5 817 C 44 860 70 922 48 982 M 904.2 1898 C 890 1906 876 1908 862 1908 M 827.8 1901 C 840 1908 852 1908 862 1908 M 1018.8 1196 C 1044 1250 1014 1300 1034 1360" fill="none" stroke="#c082a0" stroke-width="4.5" stroke-linecap="round" opacity=".8"/>
+<g transform="translate(166 1802) rotate(-6)">
+<path fill="url(#frame_birthday_v2_balloonPink)" d="M 0 -70 C 44 -70 68 -38 68 2 C 68 36 46 62 12 72 C 6 74 6 76 10 80 L 14 90 C 6 94 -6 94 -14 90 L -10 80 C -6 76 -6 74 -12 72 C -46 62 -68 36 -68 2 C -68 -38 -44 -70 0 -70 Z"/>
+<path d="M -35 -26 a 11 24 0 1 0 22 0 a 11 24 0 1 0 -22 0 Z M -35.5 -42 a 4.5 9 0 1 0 9 0 a 4.5 9 0 1 0 -9 0 Z" fill="#fffaf4" opacity=".7"/>
+</g>
+<g transform="translate(262 1846) rotate(10) scale(.6)">
+<path fill="url(#frame_birthday_v2_balloonButter)" d="M 0 -70 C 44 -70 68 -38 68 2 C 68 36 46 62 12 72 C 6 74 6 76 10 80 L 14 90 C 6 94 -6 94 -14 90 L -10 80 C -6 76 -6 74 -12 72 C -46 62 -68 36 -68 2 C -68 -38 -44 -70 0 -70 Z"/>
+<path d="M -35 -26 a 11 24 0 1 0 22 0 a 11 24 0 1 0 -22 0 Z M -35.5 -42 a 4.5 9 0 1 0 9 0 a 4.5 9 0 1 0 -9 0 Z" fill="#fffaf4" opacity=".7"/>
+</g>
+<g transform="translate(914 1804) rotate(6)">
+<path fill="url(#frame_birthday_v2_balloonMint)" d="M 0 -70 C 44 -70 68 -38 68 2 C 68 36 46 62 12 72 C 6 74 6 76 10 80 L 14 90 C 6 94 -6 94 -14 90 L -10 80 C -6 76 -6 74 -12 72 C -46 62 -68 36 -68 2 C -68 -38 -44 -70 0 -70 Z"/>
+<path d="M -35 -26 a 11 24 0 1 0 22 0 a 11 24 0 1 0 -22 0 Z M -35.5 -42 a 4.5 9 0 1 0 9 0 a 4.5 9 0 1 0 -9 0 Z" fill="#fffaf4" opacity=".7"/>
+</g>
+<g transform="translate(818 1846) rotate(-10) scale(.6)">
+<path fill="url(#frame_birthday_v2_balloonLav)" d="M 0 -70 C 44 -70 68 -38 68 2 C 68 36 46 62 12 72 C 6 74 6 76 10 80 L 14 90 C 6 94 -6 94 -14 90 L -10 80 C -6 76 -6 74 -12 72 C -46 62 -68 36 -68 2 C -68 -38 -44 -70 0 -70 Z"/>
+<path d="M -35 -26 a 11 24 0 1 0 22 0 a 11 24 0 1 0 -22 0 Z M -35.5 -42 a 4.5 9 0 1 0 9 0 a 4.5 9 0 1 0 -9 0 Z" fill="#fffaf4" opacity=".7"/>
+</g>
+<g transform="translate(54 770) rotate(-8) scale(.5)">
+<path fill="url(#frame_birthday_v2_balloonLav)" d="M 0 -70 C 44 -70 68 -38 68 2 C 68 36 46 62 12 72 C 6 74 6 76 10 80 L 14 90 C 6 94 -6 94 -14 90 L -10 80 C -6 76 -6 74 -12 72 C -46 62 -68 36 -68 2 C -68 -38 -44 -70 0 -70 Z"/>
+<path d="M -35 -26 a 11 24 0 1 0 22 0 a 11 24 0 1 0 -22 0 Z M -35.5 -42 a 4.5 9 0 1 0 9 0 a 4.5 9 0 1 0 -9 0 Z" fill="#fffaf4" opacity=".7"/>
+</g>
+<g transform="translate(1027 1150) rotate(10) scale(.5)">
+<path fill="url(#frame_birthday_v2_balloonPeach)" d="M 0 -70 C 44 -70 68 -38 68 2 C 68 36 46 62 12 72 C 6 74 6 76 10 80 L 14 90 C 6 94 -6 94 -14 90 L -10 80 C -6 76 -6 74 -12 72 C -46 62 -68 36 -68 2 C -68 -38 -44 -70 0 -70 Z"/>
+<path d="M -35 -26 a 11 24 0 1 0 22 0 a 11 24 0 1 0 -22 0 Z M -35.5 -42 a 4.5 9 0 1 0 9 0 a 4.5 9 0 1 0 -9 0 Z" fill="#fffaf4" opacity=".7"/>
+</g>
+<path d="M 48 470 a 7 7 0 1 0 14 0 a 7 7 0 1 0 -14 0 Z M 62 968 a 8 8 0 1 0 16 0 a 8 8 0 1 0 -16 0 Z M 42 1420 a 7 7 0 1 0 14 0 a 7 7 0 1 0 -14 0 Z M 1018 560 a 7 7 0 1 0 14 0 a 7 7 0 1 0 -14 0 Z M 1040 840 a 8 8 0 1 0 16 0 a 8 8 0 1 0 -16 0 Z M 1012 1400 a 7 7 0 1 0 14 0 a 7 7 0 1 0 -14 0 Z M 420 1820 a 9 9 0 1 0 18 0 a 9 9 0 1 0 -18 0 Z M 640 1860 a 8 8 0 1 0 16 0 a 8 8 0 1 0 -16 0 Z M 700 1790 a 6 6 0 1 0 12 0 a 6 6 0 1 0 -12 0 Z" fill="#ffb3d1" opacity=".9"/>
+<path d="M 66 600 a 6 6 0 1 0 12 0 a 6 6 0 1 0 -12 0 Z M 44 1090 a 7 7 0 1 0 14 0 a 7 7 0 1 0 -14 0 Z M 1044 650 a 6 6 0 1 0 12 0 a 6 6 0 1 0 -12 0 Z M 1010 940 a 7 7 0 1 0 14 0 a 7 7 0 1 0 -14 0 Z M 1040 1500 a 7 7 0 1 0 14 0 a 7 7 0 1 0 -14 0 Z M 500 1872 a 9 9 0 1 0 18 0 a 9 9 0 1 0 -18 0 Z M 688 1822 a 7 7 0 1 0 14 0 a 7 7 0 1 0 -14 0 Z M 380 1862 a 6 6 0 1 0 12 0 a 6 6 0 1 0 -12 0 Z" fill="#9fe8d0" opacity=".9"/>
+<path d="M 38 520 a 5 5 0 1 0 10 0 a 5 5 0 1 0 -10 0 Z M 66 1000 a 7 7 0 1 0 14 0 a 7 7 0 1 0 -14 0 Z M 1036 780 a 6 6 0 1 0 12 0 a 6 6 0 1 0 -12 0 Z M 1044 1310 a 7 7 0 1 0 14 0 a 7 7 0 1 0 -14 0 Z M 470 1790 a 8 8 0 1 0 16 0 a 8 8 0 1 0 -16 0 Z M 610 1806 a 7 7 0 1 0 14 0 a 7 7 0 1 0 -14 0 Z M 744 1872 a 7 7 0 1 0 14 0 a 7 7 0 1 0 -14 0 Z" fill="#ffe58f" opacity=".9"/>
+<path d="M 70 700 a 6 6 0 1 0 12 0 a 6 6 0 1 0 -12 0 Z M 40 1170 a 7 7 0 1 0 14 0 a 7 7 0 1 0 -14 0 Z M 1040 720 a 5 5 0 1 0 10 0 a 5 5 0 1 0 -10 0 Z M 1024 980 a 6 6 0 1 0 12 0 a 6 6 0 1 0 -12 0 Z M 1044 1440 a 6 6 0 1 0 12 0 a 6 6 0 1 0 -12 0 Z M 540 1830 a 10 10 0 1 0 20 0 a 10 10 0 1 0 -20 0 Z M 668 1782 a 6 6 0 1 0 12 0 a 6 6 0 1 0 -12 0 Z M 400 1790 a 6 6 0 1 0 12 0 a 6 6 0 1 0 -12 0 Z" fill="#d2b8ff" opacity=".9"/>
+<path d="M 460 1806 C 492 1776 522 1836 556 1810 C 576 1794 598 1818 618 1804" fill="none" stroke="#ff9ec5" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+<path d="M 560 1872 C 600 1846 640 1884 680 1858 C 700 1844 724 1860 744 1848 M 380 1852 C 410 1830 440 1858 470 1844" fill="none" stroke="#8fe2ca" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+</svg>

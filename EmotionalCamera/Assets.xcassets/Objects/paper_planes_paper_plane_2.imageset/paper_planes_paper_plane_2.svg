@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="paper_planes_v2_paper_plane_keel" gradientUnits="userSpaceOnUse" x1="114" y1="134" x2="104" y2="224">
+<stop offset="0%" stop-color="#8f76cf"/>
+<stop offset="50%" stop-color="#7159b3"/>
+<stop offset="100%" stop-color="#4f3b8c"/>
+</linearGradient>
+<linearGradient id="paper_planes_v2_paper_plane_far" gradientUnits="userSpaceOnUse" x1="30" y1="50" x2="200" y2="140">
+<stop offset="0%" stop-color="#fff7fd"/>
+<stop offset="40%" stop-color="#f7e4ff"/>
+<stop offset="75%" stop-color="#e3c4fb"/>
+<stop offset="100%" stop-color="#c9a6f0"/>
+</linearGradient>
+<linearGradient id="paper_planes_v2_paper_plane_farFacet" gradientUnits="userSpaceOnUse" x1="112" y1="136" x2="200" y2="52">
+<stop offset="0%" stop-color="#8f74c9" stop-opacity="0.5"/>
+<stop offset="100%" stop-color="#e8d5ff" stop-opacity="0.1"/>
+</linearGradient>
+<linearGradient id="paper_planes_v2_paper_plane_near" gradientUnits="userSpaceOnUse" x1="190" y1="40" x2="140" y2="226">
+<stop offset="0%" stop-color="#f4e6ff"/>
+<stop offset="35%" stop-color="#dcc1ff"/>
+<stop offset="70%" stop-color="#b498ee"/>
+<stop offset="100%" stop-color="#8b6dd1"/>
+</linearGradient>
+<linearGradient id="paper_planes_v2_paper_plane_nearFacet" gradientUnits="userSpaceOnUse" x1="112" y1="140" x2="190" y2="84">
+<stop offset="0%" stop-color="#7d63bd" stop-opacity="0.5"/>
+<stop offset="100%" stop-color="#c7aef2" stop-opacity="0.1"/>
+</linearGradient>
+</defs>
+<path d="M114 132 C96 142 74 164 72 186 C70 206 86 222 108 224 C122 225 136 224 146 220 C130 198 118 166 114 132 Z" fill="url(#paper_planes_v2_paper_plane_keel)"/>
+<path d="M100 160 C88 176 86 194 94 208 C92 192 96 176 108 162 Z" fill="#ffffff" opacity="0.3"/>
+<path d="M216 30 C160 30 82 48 28 74 C12 81 14 99 32 104 C64 112 94 122 112 138 C148 112 188 72 216 30 Z" fill="url(#paper_planes_v2_paper_plane_far)"/>
+<path d="M216 30 C188 72 148 112 112 138 C152 96 190 64 216 30 Z" fill="url(#paper_planes_v2_paper_plane_farFacet)"/>
+<path d="M216 30 C184 60 144 100 114 136 C124 158 132 190 146 218 C150 226 162 226 170 218 C184 204 194 180 202 150 C210 112 214 68 216 30 Z" fill="url(#paper_planes_v2_paper_plane_near)"/>
+<path d="M216 30 L114 136 C140 150 166 146 184 116 C198 92 208 60 216 30 Z" fill="url(#paper_planes_v2_paper_plane_nearFacet)"/>
+<path d="M196 70 C174 96 152 126 140 162 C154 132 178 102 202 80 Z" fill="#ffffff" opacity="0.4"/>
+<path d="M92 62 C118 55 144 50 170 44 C148 54 122 63 98 72 C94 70 92 66 92 62 Z" fill="#ffffff" opacity="0.6"/>
+<ellipse cx="204" cy="52" rx="4.5" ry="2" transform="rotate(-20 204 52)" fill="#ffffff" opacity="0.8"/>
+<path d="M214 32 C188 58 150 94 118 128" stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
+<path d="M56 76 Q58 84 66 86 Q58 88 56 96 Q54 88 46 86 Q54 84 56 76 Z" fill="#ffffff" opacity="0.5"/>
+<circle cx="74" cy="94" r="2.5" fill="#ffffff" opacity="0.5"/>
+<g transform="rotate(45 176 125)">
+<ellipse cx="166" cy="115" rx="4.5" ry="6.5" fill="#44357a"/>
+<ellipse cx="186" cy="115" rx="4.5" ry="6.5" fill="#44357a"/>
+<circle cx="164.5" cy="112.5" r="1.5" fill="#ffffff" opacity="0.9"/>
+<circle cx="184.5" cy="112.5" r="1.5" fill="#ffffff" opacity="0.9"/>
+<ellipse cx="155" cy="126" rx="5.5" ry="3" fill="#ff8fb8" opacity="0.6"/>
+<ellipse cx="197" cy="126" rx="5.5" ry="3" fill="#ff8fb8" opacity="0.6"/>
+<path d="M170 126 Q176 133 182 126" stroke="#44357a" stroke-width="3" stroke-linecap="round" fill="none"/>
+</g>
+</svg>

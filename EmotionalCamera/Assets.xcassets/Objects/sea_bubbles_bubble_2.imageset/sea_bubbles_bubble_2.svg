@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<radialGradient id="sea_bubbles_v2_bubble_base" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#fff7fd" stop-opacity="0.08"/>
+<stop offset="0.55" stop-color="#ffd9f0" stop-opacity="0.16"/>
+<stop offset="0.85" stop-color="#bfe8ff" stop-opacity="0.5"/>
+<stop offset="1" stop-color="#a6c8ff" stop-opacity="0.85"/>
+</radialGradient>
+<linearGradient id="sea_bubbles_v2_bubble_rim" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#ffd1ec"/>
+<stop offset="0.3" stop-color="#d6c8ff"/>
+<stop offset="0.6" stop-color="#b8f0ff"/>
+<stop offset="1" stop-color="#a8f5df"/>
+</linearGradient>
+<radialGradient id="sea_bubbles_v2_bubble_glow" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#fff1fb" stop-opacity="0.5"/>
+<stop offset="0.6" stop-color="#e6dcff" stop-opacity="0.25"/>
+<stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<circle cx="120" cy="120" r="109" fill="url(#sea_bubbles_v2_bubble_base)"/>
+<circle cx="120" cy="120" r="104" fill="none" stroke="url(#sea_bubbles_v2_bubble_rim)" stroke-width="8"/>
+<path d="M28.4 136.1 A93 93 0 0 1 60.2 48.8" fill="none" stroke="#ffb3dd" stroke-width="7" stroke-linecap="round" opacity="0.7"/>
+<path d="M104.2 30.4 A91 91 0 0 1 184.3 55.7" fill="none" stroke="#c9b8ff" stroke-width="6" stroke-linecap="round" opacity="0.65"/>
+<path d="M62.1 188.9 A90 90 0 0 1 35.4 150.8" fill="none" stroke="#a8f0d8" stroke-width="6" stroke-linecap="round" opacity="0.65"/>
+<path d="M208.6 135.6 A90 90 0 0 1 171.6 193.7" fill="none" stroke="#ffd0b3" stroke-width="6" stroke-linecap="round" opacity="0.65"/>
+<ellipse cx="150" cy="152" rx="42" ry="28" fill="url(#sea_bubbles_v2_bubble_glow)"/>
+<ellipse cx="62" cy="60" rx="20" ry="10" transform="rotate(-45 62 60)" fill="#ffffff" opacity="0.8"/>
+<ellipse cx="88" cy="43" rx="9" ry="4" transform="rotate(-25 88 43)" fill="#ffffff" opacity="0.7"/>
+<ellipse cx="99" cy="118" rx="8" ry="11" fill="#6b5b95"/>
+<ellipse cx="141" cy="118" rx="8" ry="11" fill="#6b5b95"/>
+<circle cx="101.5" cy="114" r="3" fill="#ffffff" opacity="0.95"/>
+<circle cx="143.5" cy="114" r="3" fill="#ffffff" opacity="0.95"/>
+<ellipse cx="84" cy="137" rx="11" ry="6" fill="#ff9ec4" opacity="0.6"/>
+<ellipse cx="156" cy="137" rx="11" ry="6" fill="#ff9ec4" opacity="0.6"/>
+<path d="M110 137 Q120 147 130 137" fill="none" stroke="#6b5b95" stroke-width="4" stroke-linecap="round"/>
+<circle cx="168" cy="180" r="4" fill="#ffffff" opacity="0.55"/>
+<circle cx="184" cy="154" r="2.2" fill="#ffffff" opacity="0.5"/>
+<circle cx="50" cy="158" r="2.5" fill="#ffffff" opacity="0.45"/>
+</svg>

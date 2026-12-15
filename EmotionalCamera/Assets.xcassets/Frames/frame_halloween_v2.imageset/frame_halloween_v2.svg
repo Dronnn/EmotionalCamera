@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="359.095" height="640" viewBox="44 76 992 1768" preserveAspectRatio="none">
+<defs>
+<linearGradient id="frame_halloween_v2_body" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fffdf8"/><stop offset="28%" stop-color="#ffedf3"/><stop offset="58%" stop-color="#f6d5ec"/><stop offset="82%" stop-color="#d4bcf2"/><stop offset="100%" stop-color="#9d8bd8"/></linearGradient>
+<linearGradient id="frame_halloween_v2_bevel" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="30%" stop-color="#fff8fb"/><stop offset="62%" stop-color="#ffe0ef"/><stop offset="85%" stop-color="#e2c8f4"/><stop offset="100%" stop-color="#b6a1e4"/></linearGradient>
+<linearGradient id="frame_halloween_v2_lip" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#9481c9"/><stop offset="32%" stop-color="#c4afe8"/><stop offset="68%" stop-color="#f9def0"/><stop offset="100%" stop-color="#fffaf2"/></linearGradient>
+<linearGradient id="frame_halloween_v2_branch" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d3b3e6"/><stop offset="50%" stop-color="#a88ad4"/><stop offset="100%" stop-color="#7965b3"/></linearGradient>
+<linearGradient id="frame_halloween_v2_leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d8fbe3"/><stop offset="55%" stop-color="#9ee0bd"/><stop offset="100%" stop-color="#6fbfa4"/></linearGradient>
+<linearGradient id="frame_halloween_v2_webCute" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="50%" stop-color="#ffeaf7"/><stop offset="100%" stop-color="#c7b4ee"/></linearGradient>
+<radialGradient id="frame_halloween_v2_spiderCute" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#d9c2ee"/><stop offset="50%" stop-color="#9c7fc9"/><stop offset="100%" stop-color="#5e4a94"/></radialGradient>
+<radialGradient id="frame_halloween_v2_pumpPeach" cx="34%" cy="26%" r="85%"><stop offset="0%" stop-color="#fffdf5"/><stop offset="25%" stop-color="#ffe9cf"/><stop offset="55%" stop-color="#ffc9a8"/><stop offset="82%" stop-color="#ee9c8c"/><stop offset="100%" stop-color="#c9777e"/></radialGradient>
+<radialGradient id="frame_halloween_v2_pumpLilac" cx="34%" cy="26%" r="85%"><stop offset="0%" stop-color="#fffaff"/><stop offset="25%" stop-color="#ffe0f4"/><stop offset="55%" stop-color="#e5b5e6"/><stop offset="82%" stop-color="#b98dd6"/><stop offset="100%" stop-color="#8d6cba"/></radialGradient>
+<radialGradient id="frame_halloween_v2_pumpMint" cx="34%" cy="26%" r="85%"><stop offset="0%" stop-color="#ffffff"/><stop offset="28%" stop-color="#e8fbe9"/><stop offset="58%" stop-color="#b4e6cc"/><stop offset="83%" stop-color="#80c7ae"/><stop offset="100%" stop-color="#5a9b93"/></radialGradient>
+<linearGradient id="frame_halloween_v2_stem" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e3f2a8"/><stop offset="50%" stop-color="#b1d48c"/><stop offset="100%" stop-color="#6e9d70"/></linearGradient>
+</defs>
+<path fill-rule="evenodd" fill="url(#frame_halloween_v2_body)" d="M154 77 H926 Q1036 77 1036 187 V1733 Q1036 1843 926 1843 H154 Q44 1843 44 1733 V187 Q44 77 154 77 Z M224 208 H856 Q952 208 952 304 V1576 Q952 1672 856 1672 H224 Q128 1672 128 1576 V304 Q128 208 224 208 Z"/>
+<path fill-rule="evenodd" fill="url(#frame_halloween_v2_bevel)" d="M154 91 H926 Q1022 91 1022 187 V1733 Q1022 1829 926 1829 H154 Q58 1829 58 1733 V187 Q58 91 154 91 Z M154 103 H926 Q1010 103 1010 187 V1733 Q1010 1817 926 1817 H154 Q70 1817 70 1733 V187 Q70 103 154 103 Z"/>
+<path fill-rule="evenodd" fill="url(#frame_halloween_v2_lip)" d="M224 186 H856 Q974 186 974 304 V1576 Q974 1694 856 1694 H224 Q106 1694 106 1576 V304 Q106 186 224 186 Z M224 208 H856 Q952 208 952 304 V1576 Q952 1672 856 1672 H224 Q128 1672 128 1576 V304 Q128 208 224 208 Z"/>
+<path fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.9" d="M70 176 V124 Q70 100 94 100 H956 Q976 100 980 112"/>
+<path fill="none" stroke="#7c67b5" stroke-width="8" stroke-linecap="round" opacity="0.4" d="M1010 1700 V1750 Q1010 1815 944 1815 H80"/>
+<path fill="none" stroke="url(#frame_halloween_v2_branch)" stroke-width="18" stroke-linecap="round" d="M84 192 C150 122 310 118 470 146 C600 170 720 118 846 140"/>
+<path fill="none" stroke="url(#frame_halloween_v2_branch)" stroke-width="12" stroke-linecap="round" d="M176 140 C154 100 194 84 216 104 C232 118 214 138 196 124"/>
+<path fill="none" stroke="url(#frame_halloween_v2_branch)" stroke-width="13" stroke-linecap="round" d="M560 160 C600 126 650 128 676 110"/>
+<path fill="none" stroke="url(#frame_halloween_v2_branch)" stroke-width="12" stroke-linecap="round" d="M846 140 C874 122 902 136 892 156 C884 170 864 162 872 148"/>
+<path fill="url(#frame_halloween_v2_leaf)" d="M286 142 C258 134 252 110 274 98 C296 108 302 128 286 142 Z"/>
+<path fill="url(#frame_halloween_v2_leaf)" d="M430 142 C404 130 404 106 426 96 C448 108 450 128 430 142 Z"/>
+<path fill="url(#frame_halloween_v2_leaf)" d="M724 132 C698 122 698 98 720 88 C742 100 744 120 724 132 Z"/>
+<path fill="none" stroke="url(#frame_halloween_v2_webCute)" stroke-width="5" stroke-linecap="round" opacity="0.9" d="M988 116 L826 148 M988 116 L846 192 M988 116 L906 202 M988 116 L976 430 M988 116 L991 540"/>
+<path fill="none" stroke="url(#frame_halloween_v2_webCute)" stroke-width="4" stroke-linecap="round" opacity="0.9" d="M898.9 133.6 Q922.8 139.2 909.9 157.8 M909.9 157.8 Q940 150.8 942.9 163.3 M942.9 163.3 Q967.8 201.5 981.4 288.7 M981.4 288.7 Q986.1 274.3 989.7 349.2 M855.2 142.2 Q890.8 150.5 871.6 178.3 M871.6 178.3 Q916.4 169.4 920.8 186.5 M920.8 186.5 Q958 243.9 978.2 373.5 M978.2 373.5 Q985.2 352 990.5 463.7"/>
+<path fill="#fff3b0" opacity="0.9" d="M855.2 140 q3 4 0 8 q-3 -4 0 -8 Z M898.9 131 q3 4 0 8 q-3 -4 0 -8 Z M981.4 286 q3 4 0 8 q-3 -4 0 -8 Z M942.9 161 q3 4 0 8 q-3 -4 0 -8 Z M920.8 184 q3 4 0 8 q-3 -4 0 -8 Z"/>
+<ellipse cx="884" cy="172" rx="16" ry="18" fill="url(#frame_halloween_v2_spiderCute)"/>
+<path fill="#ffffff" d="M873 168 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 Z M886 168 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 Z"/>
+<path fill="#4a376f" d="M876.5 169 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 Z M889.5 169 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 Z"/>
+<path fill="none" stroke="#6c579e" stroke-width="4" stroke-linecap="round" d="M872 180 C860 180 854 188 850 196 M876 186 C868 192 864 198 862 203 M892 186 C900 192 906 198 908 202 M897 180 C908 180 916 186 922 192"/>
+<path fill="none" stroke="#a88ad4" stroke-width="6" stroke-linecap="round" d="M392 1792 C430 1766 450 1738 438 1722 C428 1710 412 1720 418 1734 C422 1744 436 1742 446 1732"/>
+<path fill="none" stroke="#a88ad4" stroke-width="5" stroke-linecap="round" d="M650 1786 C684 1766 698 1746 688 1732 C680 1722 664 1730 670 1742 C674 1750 686 1748 694 1740"/>
+<g transform="translate(310 1762) scale(0.8)">
+<path fill="url(#frame_halloween_v2_pumpPeach)" d="M-95 12 C-95 -30 -68 -64 -34 -72 C-18 -86 18 -86 34 -72 C68 -64 95 -30 95 12 C95 50 68 74 34 78 C18 88 -18 88 -34 78 C-68 74 -95 50 -95 12 Z"/>
+<path fill="none" stroke="#d58b84" stroke-width="4" stroke-linecap="round" opacity="0.5" d="M0 -76 C-10 -34 -10 36 0 80 M-38 -68 C-58 -32 -56 34 -34 76 M38 -68 C58 -32 56 34 34 76"/>
+<path fill="url(#frame_halloween_v2_stem)" d="M-10 -72 C-10 -92 -6 -104 10 -108 C14 -100 16 -88 14 -70 C6 -76 -4 -76 -10 -72 Z"/>
+<ellipse cx="-44" cy="-38" rx="20" ry="30" transform="rotate(-25 -44 -38)" fill="#ffffff" opacity="0.6"/>
+</g>
+<g transform="translate(535 1758) scale(0.9)">
+<path fill="url(#frame_halloween_v2_pumpLilac)" d="M-95 12 C-95 -30 -68 -64 -34 -72 C-18 -86 18 -86 34 -72 C68 -64 95 -30 95 12 C95 50 68 74 34 78 C18 88 -18 88 -34 78 C-68 74 -95 50 -95 12 Z"/>
+<path fill="none" stroke="#9671c1" stroke-width="4" stroke-linecap="round" opacity="0.5" d="M0 -76 C-10 -34 -10 36 0 80 M-38 -68 C-58 -32 -56 34 -34 76 M38 -68 C58 -32 56 34 34 76"/>
+<path fill="url(#frame_halloween_v2_stem)" d="M-10 -72 C-10 -92 -6 -104 10 -108 C14 -100 16 -88 14 -70 C6 -76 -4 -76 -10 -72 Z"/>
+<ellipse cx="-44" cy="-38" rx="20" ry="30" transform="rotate(-25 -44 -38)" fill="#ffffff" opacity="0.6"/>
+</g>
+<g transform="translate(760 1760) scale(0.8)">
+<path fill="url(#frame_halloween_v2_pumpMint)" d="M-95 12 C-95 -30 -68 -64 -34 -72 C-18 -86 18 -86 34 -72 C68 -64 95 -30 95 12 C95 50 68 74 34 78 C18 88 -18 88 -34 78 C-68 74 -95 50 -95 12 Z"/>
+<path fill="none" stroke="#5b9b8a" stroke-width="4" stroke-linecap="round" opacity="0.5" d="M0 -76 C-10 -34 -10 36 0 80 M-38 -68 C-58 -32 -56 34 -34 76 M38 -68 C58 -32 56 34 34 76"/>
+<path fill="url(#frame_halloween_v2_stem)" d="M-10 -72 C-10 -92 -6 -104 10 -108 C14 -100 16 -88 14 -70 C6 -76 -4 -76 -10 -72 Z"/>
+<ellipse cx="-44" cy="-38" rx="20" ry="30" transform="rotate(-25 -44 -38)" fill="#ffffff" opacity="0.6"/>
+</g>
+</svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="harvest_fall_v1_wheat_ear_stem" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#f0c86a"/>
+<stop offset="0.5" stop-color="#b7832a"/>
+<stop offset="1" stop-color="#7a5218"/>
+</linearGradient>
+<radialGradient id="harvest_fall_v1_wheat_ear_grain" cx="0.3" cy="0.2" r="0.8" fx="0.2" fy="0.2">
+<stop offset="0" stop-color="#fff6c8"/>
+<stop offset="0.3" stop-color="#ffdd7a"/>
+<stop offset="0.6" stop-color="#f0b53c"/>
+<stop offset="0.8" stop-color="#c07c1c"/>
+<stop offset="1" stop-color="#7c4c10"/>
+</radialGradient>
+<linearGradient id="harvest_fall_v1_wheat_ear_leaf" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#f2d77a"/>
+<stop offset="0.4" stop-color="#c2a546"/>
+<stop offset="1" stop-color="#6f7a2a"/>
+</linearGradient>
+<linearGradient id="harvest_fall_v1_wheat_ear_awn" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0" stop-color="#c4923a"/>
+<stop offset="1" stop-color="#f7d985"/>
+</linearGradient>
+</defs>
+<g transform="translate(30 226) rotate(40)">
+<path d="M0 0 C-5 -40 5 -90 2 -150 C0 -190 -2 -220 0 -240" fill="none" stroke="url(#harvest_fall_v1_wheat_ear_stem)" stroke-width="7" stroke-linecap="round"/>
+<path d="M-2 -52 C-20 -70 -42 -68 -62 -58 C-44 -50 -24 -42 -4 -34 Z" fill="url(#harvest_fall_v1_wheat_ear_leaf)"/>
+<path d="M2 -40 C24 -38 46 -44 62 -60 C44 -60 22 -57 3 -50 Z" fill="url(#harvest_fall_v1_wheat_ear_leaf)"/>
+<path d="M-2 -248 C-8 -251 -12 -253 -16 -255" fill="none" stroke="url(#harvest_fall_v1_wheat_ear_awn)" stroke-width="2" stroke-linecap="round"/>
+<path d="M0 -250 L0 -264" fill="none" stroke="url(#harvest_fall_v1_wheat_ear_awn)" stroke-width="2" stroke-linecap="round"/>
+<path d="M2 -248 C12 -252 20 -256 28 -260" fill="none" stroke="url(#harvest_fall_v1_wheat_ear_awn)" stroke-width="2" stroke-linecap="round"/>
+<g transform="translate(-5 -112) rotate(-40)">
+<path d="M0 8 C-13 2 -15 -16 0 -30 C15 -16 13 2 0 8 Z" fill="url(#harvest_fall_v1_wheat_ear_grain)"/>
+<ellipse cx="-4" cy="-16" rx="3.5" ry="8" fill="#fffbe8" opacity="0.7"/>
+</g>
+<g transform="translate(5 -112) rotate(40)">
+<path d="M0 8 C-13 2 -15 -16 0 -30 C15 -16 13 2 0 8 Z" fill="url(#harvest_fall_v1_wheat_ear_grain)"/>
+<ellipse cx="-4" cy="-16" rx="3.5" ry="8" fill="#fffbe8" opacity="0.7"/>
+</g>
+<g transform="translate(-5 -138) rotate(-40)">
+<path d="M0 8 C-13 2 -15 -16 0 -30 C15 -16 13 2 0 8 Z" fill="url(#harvest_fall_v1_wheat_ear_grain)"/>
+<ellipse cx="-4" cy="-16" rx="3.5" ry="8" fill="#fffbe8" opacity="0.7"/>
+</g>
+<g transform="translate(5 -138) rotate(40)">
+<path d="M0 8 C-13 2 -15 -16 0 -30 C15 -16 13 2 0 8 Z" fill="url(#harvest_fall_v1_wheat_ear_grain)"/>
+<ellipse cx="-4" cy="-16" rx="3.5" ry="8" fill="#fffbe8" opacity="0.7"/>
+</g>
+<g transform="translate(-5 -164) rotate(-40)">
+<path d="M0 8 C-13 2 -15 -16 0 -30 C15 -16 13 2 0 8 Z" fill="url(#harvest_fall_v1_wheat_ear_grain)"/>
+<ellipse cx="-4" cy="-16" rx="3.5" ry="8" fill="#fffbe8" opacity="0.7"/>
+</g>
+<g transform="translate(5 -164) rotate(40)">
+<path d="M0 8 C-13 2 -15 -16 0 -30 C15 -16 13 2 0 8 Z" fill="url(#harvest_fall_v1_wheat_ear_grain)"/>
+<ellipse cx="-4" cy="-16" rx="3.5" ry="8" fill="#fffbe8" opacity="0.7"/>
+</g>
+<g transform="translate(-5 -188) rotate(-40)">
+<path d="M0 8 C-13 2 -15 -16 0 -30 C15 -16 13 2 0 8 Z" fill="url(#harvest_fall_v1_wheat_ear_grain)"/>
+<ellipse cx="-4" cy="-16" rx="3.5" ry="8" fill="#fffbe8" opacity="0.7"/>
+</g>
+<g transform="translate(5 -188) rotate(40)">
+<path d="M0 8 C-13 2 -15 -16 0 -30 C15 -16 13 2 0 8 Z" fill="url(#harvest_fall_v1_wheat_ear_grain)"/>
+<ellipse cx="-4" cy="-16" rx="3.5" ry="8" fill="#fffbe8" opacity="0.7"/>
+</g>
+<g transform="translate(-5 -212) rotate(-40)">
+<path d="M0 8 C-13 2 -15 -16 0 -30 C15 -16 13 2 0 8 Z" fill="url(#harvest_fall_v1_wheat_ear_grain)"/>
+<ellipse cx="-4" cy="-16" rx="3.5" ry="8" fill="#fffbe8" opacity="0.7"/>
+</g>
+<g transform="translate(5 -212) rotate(40)">
+<path d="M0 8 C-13 2 -15 -16 0 -30 C15 -16 13 2 0 8 Z" fill="url(#harvest_fall_v1_wheat_ear_grain)"/>
+<ellipse cx="-4" cy="-16" rx="3.5" ry="8" fill="#fffbe8" opacity="0.7"/>
+</g>
+<g transform="translate(0 -236)">
+<path d="M0 8 C-13 2 -15 -16 0 -30 C15 -16 13 2 0 8 Z" fill="url(#harvest_fall_v1_wheat_ear_grain)"/>
+<ellipse cx="-4" cy="-16" rx="3.5" ry="8" fill="#fffbe8" opacity="0.7"/>
+</g>
+</g>
+</svg>

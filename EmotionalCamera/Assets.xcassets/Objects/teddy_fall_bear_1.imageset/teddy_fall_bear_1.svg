@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="v1_bear_fur" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#eebf83"/>
+<stop offset="50%" stop-color="#cf8c50"/>
+<stop offset="100%" stop-color="#8d4f2c"/>
+</linearGradient>
+<radialGradient id="v1_bear_head" cx="35%" cy="24%" r="80%">
+<stop offset="0%" stop-color="#f7d4a0"/>
+<stop offset="45%" stop-color="#d99758"/>
+<stop offset="100%" stop-color="#9a592f"/>
+</radialGradient>
+<linearGradient id="v1_bear_dark" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#c58149"/>
+<stop offset="55%" stop-color="#9b5c33"/>
+<stop offset="100%" stop-color="#6c3d22"/>
+</linearGradient>
+<radialGradient id="v1_bear_ear" cx="38%" cy="32%" r="75%">
+<stop offset="0%" stop-color="#f6dcb9"/>
+<stop offset="55%" stop-color="#dba77b"/>
+<stop offset="100%" stop-color="#ab6d49"/>
+</radialGradient>
+<radialGradient id="v1_bear_belly" cx="38%" cy="28%" r="78%">
+<stop offset="0%" stop-color="#fff0d5"/>
+<stop offset="55%" stop-color="#f1d1a7"/>
+<stop offset="100%" stop-color="#c89468"/>
+</radialGradient>
+<radialGradient id="v1_bear_pad" cx="40%" cy="32%" r="75%">
+<stop offset="0%" stop-color="#ffe6c8"/>
+<stop offset="50%" stop-color="#e6bd95"/>
+<stop offset="100%" stop-color="#b07b58"/>
+</radialGradient>
+<linearGradient id="v1_bear_toe" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#a9673e"/>
+<stop offset="100%" stop-color="#6f4328"/>
+</linearGradient>
+<radialGradient id="v1_bear_muzzle" cx="38%" cy="30%" r="78%">
+<stop offset="0%" stop-color="#fff6e6"/>
+<stop offset="55%" stop-color="#f5ddba"/>
+<stop offset="100%" stop-color="#dcb088"/>
+</radialGradient>
+<linearGradient id="v1_bear_nose" x1="0" y1="0" x2="0.8" y2="1">
+<stop offset="0%" stop-color="#6d412c"/>
+<stop offset="55%" stop-color="#44271a"/>
+<stop offset="100%" stop-color="#2a1610"/>
+</linearGradient>
+<radialGradient id="v1_bear_eye" cx="35%" cy="30%" r="75%">
+<stop offset="0%" stop-color="#4f2e1e"/>
+<stop offset="60%" stop-color="#2e1a12"/>
+<stop offset="100%" stop-color="#1b0f0b"/>
+</radialGradient>
+<linearGradient id="v1_bear_bow" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#ff9184"/>
+<stop offset="35%" stop-color="#e54f56"/>
+<stop offset="70%" stop-color="#b12a3a"/>
+<stop offset="100%" stop-color="#7a1628"/>
+</linearGradient>
+<radialGradient id="v1_bear_knot" cx="35%" cy="30%" r="80%">
+<stop offset="0%" stop-color="#ffb0a4"/>
+<stop offset="55%" stop-color="#d43b47"/>
+<stop offset="100%" stop-color="#8d1d30"/>
+</radialGradient>
+</defs>
+<circle cx="66" cy="42" r="28" fill="url(#v1_bear_head)"/>
+<circle cx="174" cy="42" r="28" fill="url(#v1_bear_dark)"/>
+<circle cx="68" cy="42" r="15" fill="url(#v1_bear_ear)"/>
+<circle cx="176" cy="42" r="15" fill="url(#v1_bear_ear)"/>
+<ellipse cx="120" cy="165" rx="62" ry="55" fill="url(#v1_bear_fur)"/>
+<ellipse cx="120" cy="169" rx="37" ry="37" fill="url(#v1_bear_belly)"/>
+<ellipse cx="68" cy="200" rx="32" ry="28" fill="url(#v1_bear_fur)"/>
+<ellipse cx="172" cy="200" rx="32" ry="28" fill="url(#v1_bear_dark)"/>
+<ellipse cx="68" cy="207" rx="17" ry="14" fill="url(#v1_bear_pad)"/>
+<ellipse cx="172" cy="207" rx="17" ry="14" fill="url(#v1_bear_pad)"/>
+<circle cx="55" cy="187" r="4.6" fill="url(#v1_bear_toe)"/>
+<circle cx="68" cy="182" r="5.2" fill="url(#v1_bear_toe)"/>
+<circle cx="81" cy="187" r="4.6" fill="url(#v1_bear_toe)"/>
+<circle cx="159" cy="187" r="4.6" fill="url(#v1_bear_toe)"/>
+<circle cx="172" cy="182" r="5.2" fill="url(#v1_bear_toe)"/>
+<circle cx="185" cy="187" r="4.6" fill="url(#v1_bear_toe)"/>
+<ellipse cx="49" cy="159" rx="27" ry="40" transform="rotate(24 49 159)" fill="url(#v1_bear_fur)"/>
+<ellipse cx="191" cy="159" rx="27" ry="40" transform="rotate(-24 191 159)" fill="url(#v1_bear_dark)"/>
+<ellipse cx="37" cy="186" rx="11" ry="14" transform="rotate(24 37 186)" fill="url(#v1_bear_pad)"/>
+<ellipse cx="203" cy="186" rx="11" ry="14" transform="rotate(-24 203 186)" fill="url(#v1_bear_pad)"/>
+<ellipse cx="120" cy="95" rx="58" ry="52" fill="url(#v1_bear_head)"/>
+<ellipse cx="120" cy="111" rx="27" ry="21" fill="url(#v1_bear_muzzle)"/>
+<ellipse cx="82" cy="112" rx="10" ry="6" fill="#ff9a8f" opacity="0.3"/>
+<ellipse cx="158" cy="112" rx="10" ry="6" fill="#ff9a8f" opacity="0.3"/>
+<ellipse cx="99" cy="88" rx="6.5" ry="8" fill="url(#v1_bear_eye)"/>
+<ellipse cx="141" cy="88" rx="6.5" ry="8" fill="url(#v1_bear_eye)"/>
+<circle cx="96.8" cy="85" r="2.3" fill="#ffffff"/>
+<circle cx="138.8" cy="85" r="2.3" fill="#ffffff"/>
+<circle cx="101.5" cy="91" r="1.1" fill="#ffffff" opacity="0.7"/>
+<circle cx="143.5" cy="91" r="1.1" fill="#ffffff" opacity="0.7"/>
+<path d="M106 101 Q120 94 134 101 Q134 109 120 116 Q106 109 106 101 Z" fill="url(#v1_bear_nose)"/>
+<ellipse cx="114" cy="101" rx="5" ry="2" transform="rotate(-12 114 101)" fill="#ffffff" opacity="0.6"/>
+<path d="M120 115 Q120 125 108 125" fill="none" stroke="#6e4129" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M120 115 Q120 125 132 125" fill="none" stroke="#6e4129" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M117 144 C103 131 86 131 82 141 C79 151 94 158 117 151 Z" fill="url(#v1_bear_bow)"/>
+<path d="M123 144 C137 131 154 131 158 141 C161 151 146 158 123 151 Z" fill="url(#v1_bear_bow)"/>
+<ellipse cx="120" cy="147" rx="8.5" ry="9.5" fill="url(#v1_bear_knot)"/>
+<path d="M90 139 C98 137 106 139 112 143" fill="none" stroke="#ffd6cf" stroke-width="2.2" stroke-linecap="round" opacity="0.6"/>
+<ellipse cx="117" cy="143.5" rx="3.2" ry="2" transform="rotate(-25 117 143.5)" fill="#ffffff" opacity="0.5"/>
+</svg>

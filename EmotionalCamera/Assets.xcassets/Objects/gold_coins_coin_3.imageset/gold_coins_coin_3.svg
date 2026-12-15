@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="gold_coins_v3_coin_edgeGrad" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#f8d67e"/>
+<stop offset="0.3" stop-color="#e1a63f"/>
+<stop offset="0.7" stop-color="#a16920"/>
+<stop offset="1" stop-color="#6c4212"/>
+</linearGradient>
+<linearGradient id="gold_coins_v3_coin_gold" x1="0.1" y1="0" x2="0.9" y2="1">
+<stop offset="0" stop-color="#fffbe6"/>
+<stop offset="0.3" stop-color="#ffe58a"/>
+<stop offset="0.6" stop-color="#e2a53a"/>
+<stop offset="0.8" stop-color="#b0721f"/>
+<stop offset="1" stop-color="#8a5514"/>
+</linearGradient>
+<linearGradient id="gold_coins_v3_coin_goldBright" x1="0" y1="0" x2="0.8" y2="1">
+<stop offset="0" stop-color="#fffdf0"/>
+<stop offset="0.4" stop-color="#ffe995"/>
+<stop offset="0.8" stop-color="#ecb543"/>
+<stop offset="1" stop-color="#b67820"/>
+</linearGradient>
+<radialGradient id="gold_coins_v3_coin_enamel" cx="0.4" cy="0.3" r="0.9">
+<stop offset="0" stop-color="#305fa4"/>
+<stop offset="0.4" stop-color="#1a3768"/>
+<stop offset="0.8" stop-color="#0d1f3e"/>
+<stop offset="1" stop-color="#071228"/>
+</radialGradient>
+<radialGradient id="gold_coins_v3_coin_pearl" cx="0.4" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.5" stop-color="#fbf4eb"/>
+<stop offset="0.8" stop-color="#dfd7e6"/>
+<stop offset="1" stop-color="#b4afd0"/>
+</radialGradient>
+</defs>
+<ellipse cx="120" cy="124" rx="102" ry="98" fill="url(#gold_coins_v3_coin_edgeGrad)"/>
+<circle cx="187.2" cy="195.7" r="2.8" fill="#ffe9b0" opacity="0.9"/>
+<circle cx="160.9" cy="212.2" r="2.8" fill="#ffe9b0" opacity="0.9"/>
+<circle cx="130.6" cy="220" r="2.8" fill="#ffe9b0" opacity="0.9"/>
+<circle cx="109.4" cy="220" r="2.8" fill="#ffe9b0" opacity="0.9"/>
+<circle cx="79.1" cy="212.2" r="2.8" fill="#ffe9b0" opacity="0.9"/>
+<circle cx="52.8" cy="195.7" r="2.8" fill="#ffe9b0" opacity="0.9"/>
+<ellipse cx="120" cy="110" rx="102" ry="98" fill="url(#gold_coins_v3_coin_gold)"/>
+<ellipse cx="120" cy="110" rx="95" ry="91" fill="none" stroke="#8f5b1b" stroke-width="1.8" opacity="0.7"/>
+<ellipse cx="120" cy="110" rx="82" ry="78" fill="url(#gold_coins_v3_coin_enamel)" stroke="url(#gold_coins_v3_coin_goldBright)" stroke-width="4"/>
+<circle cx="184" cy="110" r="5.5" fill="url(#gold_coins_v3_coin_pearl)"/>
+<circle cx="165.3" cy="152.4" r="5.5" fill="url(#gold_coins_v3_coin_pearl)"/>
+<circle cx="120" cy="170" r="5.5" fill="url(#gold_coins_v3_coin_pearl)"/>
+<circle cx="74.7" cy="152.4" r="5.5" fill="url(#gold_coins_v3_coin_pearl)"/>
+<circle cx="56" cy="110" r="5.5" fill="url(#gold_coins_v3_coin_pearl)"/>
+<circle cx="74.7" cy="67.6" r="5.5" fill="url(#gold_coins_v3_coin_pearl)"/>
+<circle cx="120" cy="50" r="5.5" fill="url(#gold_coins_v3_coin_pearl)"/>
+<circle cx="165.3" cy="67.6" r="5.5" fill="url(#gold_coins_v3_coin_pearl)"/>
+<ellipse cx="84" cy="74" rx="22" ry="10" transform="rotate(-35 84 74)" fill="#ffffff" opacity="0.1"/>
+<polygon points="121.5,70 127.8,96.8 151.2,82.3 136.7,105.7 163.5,112 136.7,118.3 151.2,141.7 127.8,127.2 121.5,154 115.2,127.2 91.8,141.7 106.3,118.3 79.5,112 106.3,105.7 91.8,82.3 115.2,96.8" fill="#6c4210" opacity="0.5"/>
+<polygon points="120,68 126.3,94.8 149.7,80.3 135.2,103.7 162,110 135.2,116.3 149.7,139.7 126.3,125.2 120,152 113.7,125.2 90.3,139.7 104.8,116.3 78,110 104.8,103.7 90.3,80.3 113.7,94.8" fill="url(#gold_coins_v3_coin_goldBright)"/>
+<circle cx="120" cy="110" r="19" fill="url(#gold_coins_v3_coin_gold)" stroke="#8f5b1b" stroke-width="1.5"/>
+<circle cx="120" cy="110" r="13" fill="url(#gold_coins_v3_coin_pearl)"/>
+<ellipse cx="115.5" cy="105" rx="5" ry="3.2" transform="rotate(-25 115.5 105)" fill="#ffffff" opacity="0.8"/>
+<circle cx="124.5" cy="116.5" r="2" fill="#ffffff" opacity="0.5"/>
+<path d="M 28 92 C 36 52 68 24 110 15" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.6"/>
+<path d="M 40 62 C 52 42 74 27 98 20" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.5"/>
+<polygon points="38,29 40.5,37.5 49,40 40.5,42.5 38,51 35.5,42.5 27,40 35.5,37.5" fill="#fffbe6" opacity="0.9"/>
+<polygon points="202,189 203.6,194.4 209,196 203.6,197.6 202,203 200.4,197.6 195,196 200.4,194.4" fill="#fffbe6" opacity="0.9"/>
+</svg>

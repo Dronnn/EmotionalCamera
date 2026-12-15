@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="359.095" height="640" viewBox="44 76 992 1768" preserveAspectRatio="none">
+<defs>
+<linearGradient id="frame_halloween_v3_body" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6a3a86"/><stop offset="25%" stop-color="#4a2266"/><stop offset="55%" stop-color="#311447"/><stop offset="80%" stop-color="#210c33"/><stop offset="100%" stop-color="#140720"/></linearGradient>
+<linearGradient id="frame_halloween_v3_bevel" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fffbe0"/><stop offset="18%" stop-color="#ffe58f"/><stop offset="40%" stop-color="#dc9d3a"/><stop offset="64%" stop-color="#a9681e"/><stop offset="84%" stop-color="#f6c85e"/><stop offset="100%" stop-color="#8a5214"/></linearGradient>
+<linearGradient id="frame_halloween_v3_lip" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7d4a12"/><stop offset="32%" stop-color="#b77c27"/><stop offset="68%" stop-color="#f6cf72"/><stop offset="100%" stop-color="#fff9d8"/></linearGradient>
+<linearGradient id="frame_halloween_v3_goldStroke" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff3b0"/><stop offset="35%" stop-color="#d5962f"/><stop offset="70%" stop-color="#ffe48a"/><stop offset="100%" stop-color="#a56a1c"/></linearGradient>
+<radialGradient id="frame_halloween_v3_pearl" cx="35%" cy="28%" r="80%"><stop offset="0%" stop-color="#ffffff"/><stop offset="30%" stop-color="#fff6e6"/><stop offset="60%" stop-color="#f0d9c4"/><stop offset="85%" stop-color="#c7a691"/><stop offset="100%" stop-color="#8f7466"/></radialGradient>
+<linearGradient id="frame_halloween_v3_pearlLine" gradientUnits="userSpaceOnUse" x1="82" y1="328" x2="1008" y2="1546"><stop offset="0%" stop-color="#ffffff"/><stop offset="50%" stop-color="#f2dfcf"/><stop offset="100%" stop-color="#b89a86"/></linearGradient>
+<linearGradient id="frame_halloween_v3_leafGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff4b8"/><stop offset="50%" stop-color="#f0b94c"/><stop offset="100%" stop-color="#a9681c"/></linearGradient>
+<linearGradient id="frame_halloween_v3_webGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fffbe6"/><stop offset="45%" stop-color="#ffe08a"/><stop offset="100%" stop-color="#c28a34"/></linearGradient>
+<radialGradient id="frame_halloween_v3_spiderJewel" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#f6d9ff"/><stop offset="35%" stop-color="#b77add"/><stop offset="70%" stop-color="#5e2a8f"/><stop offset="100%" stop-color="#2a1048"/></radialGradient>
+<linearGradient id="frame_halloween_v3_goldRib" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff2aa"/><stop offset="35%" stop-color="#d69932"/><stop offset="70%" stop-color="#8c5615"/><stop offset="100%" stop-color="#ffdf8a"/></linearGradient>
+<linearGradient id="frame_halloween_v3_stemGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff0a8"/><stop offset="50%" stop-color="#d89b35"/><stop offset="100%" stop-color="#8d5717"/></linearGradient>
+<radialGradient id="frame_halloween_v3_pumpRuby" cx="30%" cy="25%" r="85%"><stop offset="0%" stop-color="#fff7df"/><stop offset="16%" stop-color="#ffd58a"/><stop offset="40%" stop-color="#ef7f3d"/><stop offset="68%" stop-color="#b73627"/><stop offset="88%" stop-color="#70162b"/><stop offset="100%" stop-color="#3d0b1f"/></radialGradient>
+<radialGradient id="frame_halloween_v3_pumpPlum" cx="30%" cy="25%" r="85%"><stop offset="0%" stop-color="#fff5ff"/><stop offset="18%" stop-color="#e3b5f7"/><stop offset="45%" stop-color="#9a55c9"/><stop offset="72%" stop-color="#5f248c"/><stop offset="90%" stop-color="#35124f"/><stop offset="100%" stop-color="#1e0930"/></radialGradient>
+<radialGradient id="frame_halloween_v3_pumpJade" cx="30%" cy="25%" r="85%"><stop offset="0%" stop-color="#f6fff4"/><stop offset="18%" stop-color="#b8f3d2"/><stop offset="45%" stop-color="#3bb58e"/><stop offset="72%" stop-color="#11735f"/><stop offset="90%" stop-color="#0a4a45"/><stop offset="100%" stop-color="#052b2f"/></radialGradient>
+</defs>
+<path fill-rule="evenodd" fill="url(#frame_halloween_v3_body)" d="M92 77 H988 Q1036 77 1036 125 V1795 Q1036 1843 988 1843 H92 Q44 1843 44 1795 V125 Q44 77 92 77 Z M170 232 H910 Q940 232 940 262 V1624 Q940 1654 910 1654 H170 Q140 1654 140 1624 V262 Q140 232 170 232 Z"/>
+<path fill-rule="evenodd" fill="url(#frame_halloween_v3_bevel)" d="M98 91 H982 Q1022 91 1022 131 V1789 Q1022 1829 982 1829 H98 Q58 1829 58 1789 V131 Q58 91 98 91 Z M106 105 H974 Q1008 105 1008 139 V1781 Q1008 1815 974 1815 H106 Q72 1815 72 1781 V139 Q72 105 106 105 Z"/>
+<path fill-rule="evenodd" fill="url(#frame_halloween_v3_lip)" d="M170 212 H910 Q960 212 960 262 V1624 Q960 1674 910 1674 H170 Q120 1674 120 1624 V262 Q120 212 170 212 Z M170 232 H910 Q940 232 940 262 V1624 Q940 1654 910 1654 H170 Q140 1654 140 1624 V262 Q140 232 170 232 Z"/>
+<path fill="none" stroke="#fff7d4" stroke-width="5" stroke-linecap="round" opacity="0.9" d="M63 150 V114 Q63 97 81 97 H999 Q1015 97 1017 112"/>
+<path fill="none" stroke="#12061d" stroke-width="6" stroke-linecap="round" opacity="0.6" d="M1019 1770 V1782 Q1019 1823 978 1823 H100"/>
+<path fill="none" stroke="url(#frame_halloween_v3_goldStroke)" stroke-width="10" stroke-linecap="round" d="M62 210 C126 144 196 122 282 132 C374 143 448 168 530 142 C604 118 676 114 758 132"/>
+<path fill="none" stroke="url(#frame_halloween_v3_goldStroke)" stroke-width="6" stroke-linecap="round" d="M148 152 C120 126 94 112 70 108"/>
+<path fill="none" stroke="url(#frame_halloween_v3_goldStroke)" stroke-width="6" stroke-linecap="round" d="M382 142 C396 110 424 102 450 108"/>
+<path fill="none" stroke="url(#frame_halloween_v3_goldStroke)" stroke-width="6" stroke-linecap="round" d="M650 120 C664 96 692 90 718 98"/>
+<path fill="url(#frame_halloween_v3_leafGold)" d="M248 142 C228 126 232 106 254 100 C264 116 262 134 248 142 Z"/>
+<path fill="url(#frame_halloween_v3_leafGold)" d="M480 154 C460 138 464 118 486 112 C496 128 494 146 480 154 Z"/>
+<path fill="url(#frame_halloween_v3_leafGold)" d="M712 128 C692 112 696 92 718 86 C728 102 726 120 712 128 Z"/>
+<circle cx="70" cy="108" r="6" fill="url(#frame_halloween_v3_pearl)"/>
+<circle cx="450" cy="108" r="6" fill="url(#frame_halloween_v3_pearl)"/>
+<circle cx="758" cy="132" r="7" fill="url(#frame_halloween_v3_pearl)"/>
+<path fill="none" stroke="url(#frame_halloween_v3_webGold)" stroke-width="2" stroke-linecap="round" opacity="0.9" d="M988 112 L812 150 M988 112 L824 196 M988 112 L902 212 M988 112 L974 470 M988 112 L990 560"/>
+<path fill="none" stroke="url(#frame_halloween_v3_webGold)" stroke-width="2" stroke-linecap="round" opacity="0.9" d="M908.8 129.1 Q926.8 134 914.2 149.8 M914.2 149.8 Q943 145.1 949.3 157 M949.3 157 Q970 194.4 981.7 273.1 M981.7 273.1 Q985.8 257.1 988.9 313.6 M861.3 139.4 Q890.1 147.2 869.9 172.5 M869.9 172.5 Q916 165 926.1 184 M926.1 184 Q959.2 243.9 977.9 369.8 M977.9 369.8 Q985.3 344.2 989.4 434.6 M826.1 147 Q862.9 156.9 837.1 189.3 M837.1 189.3 Q896 179.7 908.9 204 M908.9 204 Q970 258 975.1 441.4 M975.1 441.4 Q985.6 336.3 989.8 524.2"/>
+<path fill="#fffbe8" opacity="0.9" d="M861 137 q3 4 0 8 q-3 -4 0 -8 Z M909 127 q3 4 0 8 q-3 -4 0 -8 Z M982 271 q3 4 0 8 q-3 -4 0 -8 Z M949 155 q3 4 0 8 q-3 -4 0 -8 Z M978 368 q3 4 0 8 q-3 -4 0 -8 Z M909 202 q3 4 0 8 q-3 -4 0 -8 Z M975 439 q3 4 0 8 q-3 -4 0 -8 Z M990 523 q3 4 0 8 q-3 -4 0 -8 Z"/>
+<ellipse cx="880" cy="166" rx="11" ry="14" transform="rotate(20 880 166)" fill="url(#frame_halloween_v3_spiderJewel)"/>
+<circle cx="869" cy="178" r="6" fill="#3c1a5e"/>
+<path fill="none" stroke="url(#frame_halloween_v3_goldStroke)" stroke-width="2" stroke-linecap="round" d="M873 171 C862 167 854 169 848 175 M875 167 C865 159 857 157 849 155 M879 161 C875 151 869 145 861 141 M885 159 C888 149 894 143 902 140 M890 160 C899 154 908 152 916 154 M892 166 C902 166 912 170 920 176 M890 173 C900 179 906 186 910 194 M883 174 C886 183 884 190 878 196"/>
+<ellipse cx="876" cy="160" rx="3" ry="6" transform="rotate(20 876 160)" fill="#ffffff" opacity="0.6"/>
+<path fill="none" stroke="url(#frame_halloween_v3_goldStroke)" stroke-width="5" stroke-linecap="round" d="M448 1770 C486 1748 502 1716 488 1700 C476 1688 458 1700 466 1714 C472 1726 488 1722 498 1710"/>
+<path fill="none" stroke="url(#frame_halloween_v3_goldStroke)" stroke-width="6" stroke-linecap="round" d="M114 1800 C166 1772 190 1728 174 1704 C160 1686 136 1694 142 1712 C148 1728 170 1728 184 1714"/>
+<g transform="translate(350 1752) scale(0.9)">
+<path fill="url(#frame_halloween_v3_pumpRuby)" d="M-92 8 C-92 -36 -62 -64 -30 -68 C-15 -80 15 -80 30 -68 C62 -64 92 -36 92 8 C92 46 62 68 30 72 C15 80 -15 80 -30 72 C-62 68 -92 46 -92 8 Z"/>
+<path fill="none" stroke="url(#frame_halloween_v3_goldRib)" stroke-width="3.5" stroke-linecap="round" d="M0 -70 C-12 -30 -12 38 0 72 M-34 -64 C-54 -26 -54 34 -30 70 M34 -64 C54 -26 54 34 30 70 M-64 -40 C-82 -10 -80 32 -58 58 M64 -40 C82 -10 80 32 58 58"/>
+<path fill="url(#frame_halloween_v3_stemGold)" d="M-10 -64 C-10 -88 -20 -98 -4 -108 C6 -104 14 -90 12 -64 C4 -68 -4 -68 -10 -64 Z"/>
+<path fill="#fff7cf" opacity="0.9" d="M0 -24 q5 6 0 12 q-5 -6 0 -12 Z M-22 -2 q4 5 0 10 q-4 -5 0 -10 Z M22 -2 q4 5 0 10 q-4 -5 0 -10 Z"/>
+<ellipse cx="-40" cy="-36" rx="16" ry="28" transform="rotate(-28 -40 -36)" fill="#ffffff" opacity="0.6"/>
+</g>
+<g transform="translate(620 1760) scale(0.8)">
+<path fill="url(#frame_halloween_v3_pumpPlum)" d="M-92 8 C-92 -36 -62 -64 -30 -68 C-15 -80 15 -80 30 -68 C62 -64 92 -36 92 8 C92 46 62 68 30 72 C15 80 -15 80 -30 72 C-62 68 -92 46 -92 8 Z"/>
+<path fill="none" stroke="url(#frame_halloween_v3_goldRib)" stroke-width="3.5" stroke-linecap="round" d="M0 -70 C-12 -30 -12 38 0 72 M-34 -64 C-54 -26 -54 34 -30 70 M34 -64 C54 -26 54 34 30 70 M-64 -40 C-82 -10 -80 32 -58 58 M64 -40 C82 -10 80 32 58 58"/>
+<path fill="url(#frame_halloween_v3_stemGold)" d="M-10 -64 C-10 -88 -20 -98 -4 -108 C6 -104 14 -90 12 -64 C4 -68 -4 -68 -10 -64 Z"/>
+<path fill="#fff7cf" opacity="0.9" d="M0 -24 q5 6 0 12 q-5 -6 0 -12 Z M-22 -2 q4 5 0 10 q-4 -5 0 -10 Z M22 -2 q4 5 0 10 q-4 -5 0 -10 Z"/>
+<ellipse cx="-40" cy="-36" rx="16" ry="28" transform="rotate(-28 -40 -36)" fill="#ffffff" opacity="0.6"/>
+</g>
+<g transform="translate(850 1768) scale(0.7)">
+<path fill="url(#frame_halloween_v3_pumpJade)" d="M-92 8 C-92 -36 -62 -64 -30 -68 C-15 -80 15 -80 30 -68 C62 -64 92 -36 92 8 C92 46 62 68 30 72 C15 80 -15 80 -30 72 C-62 68 -92 46 -92 8 Z"/>
+<path fill="none" stroke="url(#frame_halloween_v3_goldRib)" stroke-width="3.5" stroke-linecap="round" d="M0 -70 C-12 -30 -12 38 0 72 M-34 -64 C-54 -26 -54 34 -30 70 M34 -64 C54 -26 54 34 30 70 M-64 -40 C-82 -10 -80 32 -58 58 M64 -40 C82 -10 80 32 58 58"/>
+<path fill="url(#frame_halloween_v3_stemGold)" d="M-10 -64 C-10 -88 -20 -98 -4 -108 C6 -104 14 -90 12 -64 C4 -68 -4 -68 -10 -64 Z"/>
+<path fill="#fff7cf" opacity="0.9" d="M0 -24 q5 6 0 12 q-5 -6 0 -12 Z M-22 -2 q4 5 0 10 q-4 -5 0 -10 Z M22 -2 q4 5 0 10 q-4 -5 0 -10 Z"/>
+<ellipse cx="-40" cy="-36" rx="16" ry="28" transform="rotate(-28 -40 -36)" fill="#ffffff" opacity="0.6"/>
+</g>
+<path fill="none" stroke="url(#frame_halloween_v3_goldStroke)" stroke-width="7" stroke-linecap="round" d="M92 300 C68 312 64 346 86 356 C106 365 118 344 102 334 C92 328 84 340 94 346"/>
+<path fill="none" stroke="url(#frame_halloween_v3_goldStroke)" stroke-width="7" stroke-linecap="round" d="M988 300 C1012 312 1016 346 994 356 C974 365 962 344 978 334 C988 328 996 340 986 346"/>
+<path fill="none" stroke="url(#frame_halloween_v3_goldStroke)" stroke-width="7" stroke-linecap="round" d="M92 1584 C68 1572 64 1538 86 1528 C106 1519 118 1540 102 1550 C92 1556 84 1544 94 1538"/>
+<path fill="none" stroke="url(#frame_halloween_v3_goldStroke)" stroke-width="7" stroke-linecap="round" d="M988 1584 C1012 1572 1016 1538 994 1528 C974 1519 962 1540 978 1550 C988 1556 996 1544 986 1538"/>
+<path fill="url(#frame_halloween_v3_pearlLine)" d="M83 500 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z M83 660 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z M83 820 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z M83 980 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z M83 1140 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z M83 1300 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z M979 500 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z M979 660 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z M979 820 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z M979 980 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z M979 1140 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z M979 1300 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z M82 328 a10 10 0 1 0 20 0 a10 10 0 1 0 -20 0 Z M978 328 a10 10 0 1 0 20 0 a10 10 0 1 0 -20 0 Z M82 1546 a10 10 0 1 0 20 0 a10 10 0 1 0 -20 0 Z M978 1546 a10 10 0 1 0 20 0 a10 10 0 1 0 -20 0 Z"/>
+</svg>

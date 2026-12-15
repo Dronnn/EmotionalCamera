@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360.543" height="640" viewBox="42 76 996 1768" preserveAspectRatio="none">
+<defs>
+<linearGradient id="frame_postcard_v2_card" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#fff7fc"/>
+<stop offset="30%" stop-color="#ffe3f0"/>
+<stop offset="65%" stop-color="#f7c8e8"/>
+<stop offset="100%" stop-color="#c7abea"/>
+</linearGradient>
+<linearGradient id="frame_postcard_v2_panel" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#fffafc"/>
+<stop offset="55%" stop-color="#ffeef5"/>
+<stop offset="100%" stop-color="#f3d6f0"/>
+</linearGradient>
+<linearGradient id="frame_postcard_v2_rim" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#d8fbf0"/>
+<stop offset="40%" stop-color="#9fe8d8"/>
+<stop offset="75%" stop-color="#7fd0cf"/>
+<stop offset="100%" stop-color="#5eb8c4"/>
+</linearGradient>
+<linearGradient id="frame_postcard_v2_sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#bfe8ff"/>
+<stop offset="55%" stop-color="#ffe1f0"/>
+<stop offset="100%" stop-color="#ffd0d8"/>
+</linearGradient>
+<linearGradient id="frame_postcard_v2_heart" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#ff9fb5"/>
+<stop offset="45%" stop-color="#ff6f91"/>
+<stop offset="100%" stop-color="#e24974"/>
+</linearGradient>
+<linearGradient id="frame_postcard_v2_eye" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#6a577c"/>
+<stop offset="100%" stop-color="#2f233d"/>
+</linearGradient>
+<linearGradient id="frame_postcard_v2_stamp" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="100%" stop-color="#ffeef6"/>
+</linearGradient>
+<linearGradient id="frame_postcard_v2_mint" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#a8f0dc"/>
+<stop offset="100%" stop-color="#58c7b4"/>
+</linearGradient>
+<linearGradient id="frame_postcard_v2_butter" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#fff0a8"/>
+<stop offset="100%" stop-color="#f6cd5e"/>
+</linearGradient>
+<linearGradient id="frame_postcard_v2_lilac" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#e0c2ff"/>
+<stop offset="100%" stop-color="#a986ea"/>
+</linearGradient>
+</defs>
+<path fill="url(#frame_postcard_v2_card)" fill-rule="evenodd" d="M126 90
+q34.5 -26.4 69 0 q34.5 -26.4 69 0 q34.5 -26.4 69 0 q34.5 -26.4 69 0
+q34.5 -26.4 69 0 q34.5 -26.4 69 0 q34.5 -26.4 69 0 q34.5 -26.4 69 0
+q34.5 -26.4 69 0 q34.5 -26.4 69 0 q34.5 -26.4 69 0 q34.5 -26.4 69 0
+A70 70 0 0 1 1024 160
+q25.6 40 0 80 q25.6 40 0 80 q25.6 40 0 80 q25.6 40 0 80 q25.6 40 0 80
+q25.6 40 0 80 q25.6 40 0 80 q25.6 40 0 80 q25.6 40 0 80 q25.6 40 0 80
+q25.6 40 0 80 q25.6 40 0 80 q25.6 40 0 80 q25.6 40 0 80 q25.6 40 0 80
+q25.6 40 0 80 q25.6 40 0 80 q25.6 40 0 80 q25.6 40 0 80 q25.6 40 0 80
+A70 70 0 0 1 954 1830
+q-34.5 26.4 -69 0 q-34.5 26.4 -69 0 q-34.5 26.4 -69 0 q-34.5 26.4 -69 0
+q-34.5 26.4 -69 0 q-34.5 26.4 -69 0 q-34.5 26.4 -69 0 q-34.5 26.4 -69 0
+q-34.5 26.4 -69 0 q-34.5 26.4 -69 0 q-34.5 26.4 -69 0 q-34.5 26.4 -69 0
+A70 70 0 0 1 56 1760
+q-25.6 -40 0 -80 q-25.6 -40 0 -80 q-25.6 -40 0 -80 q-25.6 -40 0 -80 q-25.6 -40 0 -80
+q-25.6 -40 0 -80 q-25.6 -40 0 -80 q-25.6 -40 0 -80 q-25.6 -40 0 -80 q-25.6 -40 0 -80
+q-25.6 -40 0 -80 q-25.6 -40 0 -80 q-25.6 -40 0 -80 q-25.6 -40 0 -80 q-25.6 -40 0 -80
+q-25.6 -40 0 -80 q-25.6 -40 0 -80 q-25.6 -40 0 -80 q-25.6 -40 0 -80 q-25.6 -40 0 -80
+A70 70 0 0 1 126 90 Z
+M176 262 H904 A44 44 0 0 1 948 306 V1666 A44 44 0 0 1 904 1710 H176 A44 44 0 0 1 132 1666 V306 A44 44 0 0 1 176 262 Z"/>
+<rect x="82" y="116" width="916" height="1688" rx="52" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="5"/>
+<path fill="#ffffff" fill-opacity="0.8" d="M194 132 Q212 100 254 92 L432 90 Q322 98 272 134 Q236 162 204 160 Q184 152 194 132 Z"/>
+<path fill="url(#frame_postcard_v2_heart)" d="M132 166 C100 144 100 116 118 110 C128 107 132 116 132 121 C132 116 136 107 146 110 C164 116 164 144 132 166 Z"/>
+<ellipse cx="118" cy="122" rx="7" ry="4.5" fill="#ffffff" opacity="0.8"/>
+<rect x="120" y="250" width="840" height="1472" rx="58" fill="none" stroke="url(#frame_postcard_v2_rim)" stroke-width="16"/>
+<rect x="129" y="259" width="822" height="1454" rx="50" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="3"/>
+<rect x="176" y="1736" width="728" height="86" rx="43" fill="url(#frame_postcard_v2_panel)"/>
+<rect x="184" y="1743" width="712" height="72" rx="36" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2.5"/>
+<ellipse cx="504" cy="1772" rx="10" ry="13" fill="url(#frame_postcard_v2_eye)"/>
+<circle cx="501" cy="1767" r="3" fill="#ffffff"/>
+<ellipse cx="576" cy="1772" rx="10" ry="13" fill="url(#frame_postcard_v2_eye)"/>
+<circle cx="573" cy="1767" r="3" fill="#ffffff"/>
+<path fill="none" stroke="#4a3a5c" stroke-width="6" stroke-linecap="round" d="M518 1786 Q540 1802 562 1786"/>
+<ellipse cx="470" cy="1789" rx="20" ry="10" fill="#ff8fa8" opacity="0.6"/>
+<ellipse cx="610" cy="1789" rx="20" ry="10" fill="#ff8fa8" opacity="0.6"/>
+<path fill="url(#frame_postcard_v2_heart)" d="M822 1801 C800 1786 800 1767 812 1763 C818 1761 822 1767 822 1770 C822 1767 826 1761 832 1763 C844 1767 844 1786 822 1801 Z"/>
+<ellipse cx="812" cy="1771" rx="5" ry="3.5" fill="#ffffff" opacity="0.8"/>
+<rect x="212" y="1757" width="10" height="44" rx="5" fill="url(#frame_postcard_v2_mint)"/>
+<rect x="230" y="1757" width="10" height="44" rx="5" fill="url(#frame_postcard_v2_butter)"/>
+<rect x="248" y="1757" width="10" height="44" rx="5" fill="url(#frame_postcard_v2_lilac)"/>
+<polygon points="480,112 485,121 494,126 485,131 480,140 475,131 466,126 475,121" fill="#ffffff" opacity="0.9"/>
+<polygon points="982,1785 987,1795 997,1800 987,1805 982,1815 977,1805 967,1800 977,1795" fill="#ffffff" opacity="0.9"/>
+<circle cx="540" cy="128" r="6" fill="#ffffff" opacity="0.6"/>
+<circle cx="572" cy="140" r="4" fill="#ffffff" opacity="0.6"/>
+<circle cx="602" cy="126" r="5" fill="#ffffff" opacity="0.6"/>
+<g transform="rotate(6 908 165)">
+<rect x="846" y="100" width="124" height="130" rx="14" fill="url(#frame_postcard_v2_stamp)" stroke="#ffd1e8" stroke-width="8" stroke-linecap="round" stroke-dasharray="0.1 9"/>
+<rect x="857" y="111" width="102" height="106" rx="12" fill="url(#frame_postcard_v2_sky)"/>
+<path fill="url(#frame_postcard_v2_heart)" d="M908 170 C892 158 890 143 900 141 C905 140 908 145 908 147 C908 145 911 140 916 141 C926 143 924 158 908 170 Z"/>
+<path fill="#ffffff" opacity="0.9" d="M870 208 Q870 197 882 197 Q887 187 900 192 Q910 184 921 194 Q934 192 940 202 Q948 205 946 214 H870 Z"/>
+<polygon points="944,122 947,127 952,130 947,133 944,138 941,133 936,130 941,127" fill="#fff3bf"/>
+</g>
+<g opacity="0.9">
+<circle cx="812" cy="165" r="36" fill="none" stroke="#7b97c9" stroke-width="4"/>
+<circle cx="801" cy="158" r="3.5" fill="#7b97c9"/>
+<circle cx="823" cy="158" r="3.5" fill="#7b97c9"/>
+<path fill="none" stroke="#7b97c9" stroke-width="4" stroke-linecap="round" d="M800 172 Q812 185 824 172"/>
+<path fill="none" stroke="#7b97c9" stroke-width="3.5" stroke-linecap="round" d="M776 157 C762 149 748 165 734 157 S706 149 692 157 S664 165 652 157"/>
+<path fill="none" stroke="#7b97c9" stroke-width="3.5" stroke-linecap="round" d="M776 177 C762 169 748 185 734 177 S706 169 692 177 S664 185 652 177"/>
+</g>
+</svg>

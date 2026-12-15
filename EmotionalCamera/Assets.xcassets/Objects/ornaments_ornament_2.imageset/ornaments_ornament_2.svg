@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<radialGradient id="ornaments_v2_ornament_mint" cx="0.3" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#F8FFFB"/>
+<stop offset="0.3" stop-color="#C4F5E4"/>
+<stop offset="0.5" stop-color="#86DEC9"/>
+<stop offset="0.8" stop-color="#4DAEAA"/>
+<stop offset="1" stop-color="#2A6F7D"/>
+</radialGradient>
+<linearGradient id="ornaments_v2_ornament_shade" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#1F5D6B" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#1F5D6B" stop-opacity="0.2"/>
+<stop offset="1" stop-color="#143B4A" stop-opacity="0.6"/>
+</linearGradient>
+<linearGradient id="ornaments_v2_ornament_cap" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FFF3D6"/>
+<stop offset="0.4" stop-color="#FFD9A8"/>
+<stop offset="0.8" stop-color="#E8A97A"/>
+<stop offset="1" stop-color="#C98258"/>
+</linearGradient>
+<linearGradient id="ornaments_v2_ornament_caprim" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#FFF3DA"/>
+<stop offset="0.3" stop-color="#F9C99A"/>
+<stop offset="0.7" stop-color="#DF9A6A"/>
+<stop offset="1" stop-color="#BF7A50"/>
+</linearGradient>
+<linearGradient id="ornaments_v2_ornament_star" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FFFBE8"/>
+<stop offset="0.4" stop-color="#FFE39E"/>
+<stop offset="0.8" stop-color="#F5B971"/>
+<stop offset="1" stop-color="#E59C5A"/>
+</linearGradient>
+<linearGradient id="ornaments_v2_ornament_bow" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FFE3EF"/>
+<stop offset="0.4" stop-color="#FFB1CE"/>
+<stop offset="0.8" stop-color="#F47BA8"/>
+<stop offset="1" stop-color="#D95D8C"/>
+</linearGradient>
+<clipPath id="ornaments_v2_ornament_ballclip">
+<ellipse cx="120" cy="151" rx="82" ry="77"/>
+</clipPath>
+</defs>
+<path d="M 120 10 C 115 20 126 33 120 43" fill="none" stroke="#D7A9B8" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M 119 12 C 117 21 124 31 120 39" fill="none" stroke="#FFE6EE" stroke-width="1.4" stroke-linecap="round" opacity="0.9"/>
+<ellipse cx="120" cy="151" rx="82" ry="77" fill="url(#ornaments_v2_ornament_mint)"/>
+<g clip-path="url(#ornaments_v2_ornament_ballclip)">
+<ellipse cx="163" cy="168" rx="62" ry="76" transform="rotate(-18 163 168)" fill="url(#ornaments_v2_ornament_shade)"/>
+<path d="M 57 186 C 73 216 108 230 146 222" fill="none" stroke="#FFF1B8" stroke-width="6" stroke-linecap="round" opacity="0.4"/>
+<ellipse cx="88" cy="112" rx="24" ry="15" transform="rotate(-28 88 112)" fill="#FFFFFF" opacity="0.8"/>
+<ellipse cx="72" cy="136" rx="5" ry="9" transform="rotate(18 72 136)" fill="#FFFFFF" opacity="0.6"/>
+<circle cx="90" cy="93" r="3" fill="#FFFFFF" opacity="0.9"/>
+<path d="M 120 128 L 128.5 145.3 L 147.6 148 L 133.8 161.5 L 137 180.5 L 120 171.5 L 103 180.5 L 106.2 161.5 L 92.4 148 L 111.5 145.3 Z" fill="url(#ornaments_v2_ornament_star)" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+<ellipse cx="112" cy="143" rx="7" ry="4" transform="rotate(-30 112 143)" fill="#FFFFFF" opacity="0.6"/>
+<circle cx="163" cy="125" r="3" fill="#FFF4C4" opacity="0.8"/>
+<circle cx="71" cy="169" r="2.5" fill="#FFE1EC" opacity="0.8"/>
+<circle cx="154" cy="188" r="2" fill="#FFFFFF" opacity="0.7"/>
+</g>
+<ellipse cx="120" cy="78" rx="26" ry="8" fill="url(#ornaments_v2_ornament_caprim)"/>
+<path d="M 95 76 Q 100 54 120 48 Q 140 54 145 76 Q 120 88 95 76 Z" fill="url(#ornaments_v2_ornament_cap)"/>
+<path d="M 102 72 Q 106 60 116 54" fill="none" stroke="#FFF8E7" stroke-width="2.4" stroke-linecap="round" opacity="0.9"/>
+<path d="M 99 75 Q 119 83 141 75" fill="none" stroke="#FFF6E0" stroke-width="1.8" stroke-linecap="round" opacity="0.9"/>
+<path d="M 120 48 C 101 34 86 43 91 56 C 94 65 109 62 120 53 Z" fill="url(#ornaments_v2_ornament_bow)"/>
+<path d="M 120 48 C 139 34 154 43 149 56 C 146 65 131 62 120 53 Z" fill="url(#ornaments_v2_ornament_bow)"/>
+<circle cx="120" cy="50" r="7.5" fill="#F58DB0"/>
+<circle cx="118" cy="48" r="2" fill="#FFE3EE" opacity="0.8"/>
+<path d="M 100 44 Q 108 42 116 48" fill="none" stroke="#FFE6EE" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+<path d="M 126 47 Q 134 41 142 45" fill="none" stroke="#FFE6EE" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+</svg>

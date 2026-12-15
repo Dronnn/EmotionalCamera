@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360.543" height="640" viewBox="42 76 996 1768" preserveAspectRatio="none">
+<defs>
+<linearGradient id="frame_window_snow-v3-sapphire" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#5d8fe0"/>
+<stop offset="0.3" stop-color="#2b58b0"/>
+<stop offset="0.6" stop-color="#12306e"/>
+<stop offset="1" stop-color="#061430"/>
+</linearGradient>
+<linearGradient id="frame_window_snow-v3-gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff5c4"/>
+<stop offset="0.3" stop-color="#f0c85e"/>
+<stop offset="0.6" stop-color="#c18a2c"/>
+<stop offset="1" stop-color="#6e470f"/>
+</linearGradient>
+<linearGradient id="frame_window_snow-v3-bronze" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#a57629"/>
+<stop offset="1" stop-color="#5f3e0e"/>
+</linearGradient>
+<radialGradient id="frame_window_snow-v3-pearl" cx="0.3" cy="0.3" r="0.9">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.4" stop-color="#fff6ee"/>
+<stop offset="0.7" stop-color="#e4d2c4"/>
+<stop offset="1" stop-color="#a79186"/>
+</radialGradient>
+<linearGradient id="frame_window_snow-v3-crystal" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.4" stop-color="#c4ecff"/>
+<stop offset="0.8" stop-color="#7cc4e8"/>
+<stop offset="1" stop-color="#3f8fbf"/>
+</linearGradient>
+<radialGradient id="frame_window_snow-v3-ruby" cx="0.3" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#ffd9e2"/>
+<stop offset="0.3" stop-color="#ff6d86"/>
+<stop offset="0.6" stop-color="#d21f43"/>
+<stop offset="1" stop-color="#6f0c22"/>
+</radialGradient>
+</defs>
+<path id="frame_window_snow-v3-body" d="M 150 76.8 H 930 L 1036.8 183.6 V 1736.4 L 930 1843.2 H 150 L 43.2 1736.4 V 183.6 Z M 159 240 H 921 A 24 24 0 0 1 945 264 V 1656 A 24 24 0 0 1 921 1680 H 159 A 24 24 0 0 1 135 1656 V 264 A 24 24 0 0 1 159 240 Z" fill="url(#frame_window_snow-v3-sapphire)" fill-rule="evenodd"/>
+<polygon id="frame_window_snow-v3-bevel-top" points="135,240 945,240 921,216 159,216" fill="url(#frame_window_snow-v3-gold)"/>
+<polygon id="frame_window_snow-v3-bevel-left" points="135,240 111,264 111,1656 135,1680" fill="url(#frame_window_snow-v3-gold)"/>
+<polygon id="frame_window_snow-v3-bevel-right" points="945,240 969,264 969,1656 945,1680" fill="url(#frame_window_snow-v3-bronze)"/>
+<polygon id="frame_window_snow-v3-bevel-bottom" points="135,1680 945,1680 921,1704 159,1704" fill="url(#frame_window_snow-v3-bronze)"/>
+<path id="frame_window_snow-v3-rim" d="M 164 92 H 916 L 1018 194 V 1726 L 916 1828 H 164 L 62 1726 V 194 Z" fill="none" stroke="url(#frame_window_snow-v3-gold)" stroke-width="6" stroke-linejoin="round"/>
+<path id="frame_window_snow-v3-drift" d="M 76 1802 C 94 1762 150 1742 214 1752 C 264 1714 346 1712 398 1746 C 456 1716 536 1718 586 1748 C 650 1718 726 1726 770 1758 C 842 1728 934 1746 1002 1792 C 1010 1816 996 1836 966 1838 L 110 1838 C 82 1836 68 1822 76 1802 Z" fill="url(#frame_window_snow-v3-pearl)"/>
+<path id="frame_window_snow-v3-drift-shade" d="M 764 1806 C 820 1778 890 1788 948 1814 C 978 1826 996 1834 1002 1836 L 780 1836 C 770 1824 762 1814 764 1806 Z" fill="#7d6c7a" opacity="0.4"/>
+<path id="frame_window_snow-v3-drift-glint" d="M 104 1792 C 156 1758 208 1760 250 1778 C 302 1748 360 1750 396 1772" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
+<circle id="frame_window_snow-v3-pearl-left" cx="238" cy="1758" r="36" fill="url(#frame_window_snow-v3-pearl)"/>
+<circle id="frame_window_snow-v3-pearl-left-glint" cx="228" cy="1746" r="7" fill="#ffffff" opacity="0.8"/>
+<circle id="frame_window_snow-v3-pearl-right" cx="812" cy="1752" r="40" fill="url(#frame_window_snow-v3-pearl)"/>
+<circle id="frame_window_snow-v3-pearl-right-glint" cx="800" cy="1738" r="8" fill="#ffffff" opacity="0.8"/>
+<path id="frame_window_snow-v3-ice-one" d="M 204 240 L 236 240 L 230 268 Q 224 282 218 268 Z" fill="url(#frame_window_snow-v3-crystal)"/>
+<path id="frame_window_snow-v3-ice-two" d="M 372 240 L 406 240 L 398 280 Q 390 298 382 280 Z" fill="url(#frame_window_snow-v3-crystal)"/>
+<path id="frame_window_snow-v3-ice-three" d="M 548 240 L 576 240 L 571 264 Q 563 278 556 264 Z" fill="url(#frame_window_snow-v3-crystal)"/>
+<path id="frame_window_snow-v3-ice-four" d="M 716 240 L 750 240 L 742 282 Q 733 302 725 282 Z" fill="url(#frame_window_snow-v3-crystal)"/>
+<path id="frame_window_snow-v3-ice-five" d="M 852 240 L 878 240 L 872 264 Q 863 278 855 264 Z" fill="url(#frame_window_snow-v3-crystal)"/>
+<ellipse id="frame_window_snow-v3-ice-glint" cx="389" cy="266" rx="3" ry="8" fill="#ffffff" opacity="0.8"/>
+<path id="frame_window_snow-v3-snowflake" d="M 540 108 V 192 M 504 129 L 576 171 M 504 171 L 576 129 M 540 122 L 530 112 M 540 122 L 550 112 M 540 178 L 530 188 M 540 178 L 550 188 M 512 142 L 500 138 M 512 142 L 508 130 M 568 158 L 580 162 M 568 158 L 572 170 M 512 158 L 500 162 M 512 158 L 508 170 M 568 142 L 580 138 M 568 142 L 572 130" fill="none" stroke="url(#frame_window_snow-v3-gold)" stroke-width="6" stroke-linecap="round"/>
+<circle id="frame_window_snow-v3-snowflake-jewel" cx="540" cy="150" r="11" fill="url(#frame_window_snow-v3-ruby)"/>
+<circle id="frame_window_snow-v3-snowflake-glint" cx="536" cy="146" r="4" fill="#ffffff" opacity="0.8"/>
+<path id="frame_window_snow-v3-filigree-left" d="M 78 210 C 92 184 116 178 132 194 C 142 204 136 218 124 214 C 114 210 118 196 130 198 C 156 200 170 176 190 156" fill="none" stroke="url(#frame_window_snow-v3-gold)" stroke-width="4" stroke-linecap="round"/>
+<path id="frame_window_snow-v3-filigree-right" d="M 1002 210 C 988 184 964 178 948 194 C 938 204 944 218 956 214 C 966 210 962 196 950 198 C 924 200 910 176 890 156" fill="none" stroke="url(#frame_window_snow-v3-gold)" stroke-width="4" stroke-linecap="round"/>
+<circle id="frame_window_snow-v3-pearl-accent-left" cx="112" cy="150" r="14" fill="url(#frame_window_snow-v3-pearl)"/>
+<circle id="frame_window_snow-v3-pearl-accent-left-glint" cx="107" cy="145" r="4" fill="#ffffff" opacity="0.8"/>
+<circle id="frame_window_snow-v3-pearl-accent-right" cx="968" cy="150" r="14" fill="url(#frame_window_snow-v3-pearl)"/>
+<circle id="frame_window_snow-v3-pearl-accent-right-glint" cx="963" cy="145" r="4" fill="#ffffff" opacity="0.8"/>
+<ellipse id="frame_window_snow-v3-clasp" cx="982" cy="960" rx="22" ry="40" fill="url(#frame_window_snow-v3-gold)"/>
+<circle id="frame_window_snow-v3-clasp-gem" cx="982" cy="960" r="10" fill="url(#frame_window_snow-v3-ruby)"/>
+<circle id="frame_window_snow-v3-clasp-glint" cx="978" cy="955" r="4" fill="#ffffff" opacity="0.8"/>
+<path id="frame_window_snow-v3-frost-right" d="M 945 286 C 924 278 910 260 902 242 M 930 270 C 914 270 900 266 890 256" fill="none" stroke="#dff4ff" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+<path id="frame_window_snow-v3-frost-left" d="M 135 278 C 154 270 168 254 176 236 M 152 264 C 168 264 180 260 190 250" fill="none" stroke="#dff4ff" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+</svg>

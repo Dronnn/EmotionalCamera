@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="petals_sakura_v3_flower_ruby" gradientUnits="userSpaceOnUse" x1="30" y1="10" x2="210" y2="230">
+<stop offset="0" stop-color="#ffe1eb"/>
+<stop offset="0.3" stop-color="#f47aa9"/>
+<stop offset="0.7" stop-color="#b31e5d"/>
+<stop offset="1" stop-color="#6d0d3b"/>
+</linearGradient>
+<linearGradient id="petals_sakura_v3_flower_gold" gradientUnits="userSpaceOnUse" x1="20" y1="10" x2="220" y2="230">
+<stop offset="0" stop-color="#fff4c8"/>
+<stop offset="0.3" stop-color="#f5cf6e"/>
+<stop offset="0.6" stop-color="#c8932f"/>
+<stop offset="1" stop-color="#8f5a12"/>
+</linearGradient>
+<radialGradient id="petals_sakura_v3_flower_pearl" cx="0.4" cy="0.35" r="0.7">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.3" stop-color="#fff7fb"/>
+<stop offset="0.7" stop-color="#f7d9e6"/>
+<stop offset="1" stop-color="#e2a8c4"/>
+</radialGradient>
+</defs>
+<g>
+<path d="M 120 120 C 96 104 72 74 74 46 C 76 24 98 12 110 24 C 116 30 118 38 120 46 C 122 38 124 30 130 24 C 142 12 164 24 166 46 C 168 74 144 104 120 120 Z" fill="url(#petals_sakura_v3_flower_ruby)"/>
+<path d="M 120 120 C 96 104 72 74 74 46 C 76 24 98 12 110 24 C 116 30 118 38 120 46 C 122 38 124 30 130 24 C 142 12 164 24 166 46 C 168 74 144 104 120 120 Z" fill="none" stroke="url(#petals_sakura_v3_flower_gold)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M 120 110 C 119 88 119 66 120 50" fill="none" stroke="url(#petals_sakura_v3_flower_gold)" stroke-width="1.8" stroke-linecap="round" opacity="0.9"/>
+<path d="M 120 86 C 112 76 104 68 96 62" fill="none" stroke="url(#petals_sakura_v3_flower_gold)" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M 120 86 C 128 76 136 68 144 62" fill="none" stroke="url(#petals_sakura_v3_flower_gold)" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M 92 76 C 90 56 100 36 114 26" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+</g>
+<g transform="rotate(72 120 120)">
+<path d="M 120 120 C 96 104 72 74 74 46 C 76 24 98 12 110 24 C 116 30 118 38 120 46 C 122 38 124 30 130 24 C 142 12 164 24 166 46 C 168 74 144 104 120 120 Z" fill="url(#petals_sakura_v3_flower_ruby)"/>
+<path d="M 120 120 C 96 104 72 74 74 46 C 76 24 98 12 110 24 C 116 30 118 38 120 46 C 122 38 124 30 130 24 C 142 12 164 24 166 46 C 168 74 144 104 120 120 Z" fill="none" stroke="url(#petals_sakura_v3_flower_gold)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M 120 110 C 119 88 119 66 120 50" fill="none" stroke="url(#petals_sakura_v3_flower_gold)" stroke-width="1.8" stroke-linecap="round" opacity="0.9"/>
+<path d="M 120 86 C 112 76 104 68 96 62" fill="none" stroke="url(#petals_sakura_v3_flower_gold)" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M 120 86 C 128 76 136 68 144 62" fill="none" stroke="url(#petals_sakura_v3_flower_gold)" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M 92 76 C 90 56 100 36 114 26" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+</g>
+<g transform="rotate(144 120 120)">
+<path d="M 120 120 C 96 104 72 74 74 46 C 76 24 98 12 110 24 C 116 30 118 38 120 46 C 122 38 124 30 130 24 C 142 12 164 24 166 46 C 168 74 144 104 120 120 Z" fill="url(#petals_sakura_v3_flower_ruby)"/>
+<path d="M 120 120 C 96 104 72 74 74 46 C 76 24 98 12 110 24 C 116 30 118 38 120 46 C 122 38 124 30 130 24 C 142 12 164 24 166 46 C 168 74 144 104 120 120 Z" fill="none" stroke="url(#petals_sakura_v3_flower_gold)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M 120 110 C 119 88 119 66 120 50" fill="none" stroke="url(#petals_sakura_v3_flower_gold)" stroke-width="1.8" stroke-linecap="round" opacity="0.9"/>
+<path d="M 120 86 C 112 76 104 68 96 62" fill="none" stroke="url(#petals_sakura_v3_flower_gold)" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M 120 86 C 128 76 136 68 144 62" fill="none" stroke="url(#petals_sakura_v3_flower_gold)" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M 92 76 C 90 56 100 36 114 26" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+</g>
+<g transform="rotate(216 120 120)">
+<path d="M 120 120 C 96 104 72 74 74 46 C 76 24 98 12 110 24 C 116 30 118 38 120 46 C 122 38 124 30 130 24 C 142 12 164 24 166 46 C 168 74 144 104 120 120 Z" fill="url(#petals_sakura_v3_flower_ruby)"/>
+<path d="M 120 120 C 96 104 72 74 74 46 C 76 24 98 12 110 24 C 116 30 118 38 120 46 C 122 38 124 30 130 24 C 142 12 164 24 166 46 C 168 74 144 104 120 120 Z" fill="none" stroke="url(#petals_sakura_v3_flower_gold)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M 120 110 C 119 88 119 66 120 50" fill="none" stroke="url(#petals_sakura_v3_flower_gold)" stroke-width="1.8" stroke-linecap="round" opacity="0.9"/>
+<path d="M 120 86 C 112 76 104 68 96 62" fill="none" stroke="url(#petals_sakura_v3_flower_gold)" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M 120 86 C 128 76 136 68 144 62" fill="none" stroke="url(#petals_sakura_v3_flower_gold)" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M 92 76 C 90 56 100 36 114 26" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+</g>
+<g transform="rotate(288 120 120)">
+<path d="M 120 120 C 96 104 72 74 74 46 C 76 24 98 12 110 24 C 116 30 118 38 120 46 C 122 38 124 30 130 24 C 142 12 164 24 166 46 C 168 74 144 104 120 120 Z" fill="url(#petals_sakura_v3_flower_ruby)"/>
+<path d="M 120 120 C 96 104 72 74 74 46 C 76 24 98 12 110 24 C 116 30 118 38 120 46 C 122 38 124 30 130 24 C 142 12 164 24 166 46 C 168 74 144 104 120 120 Z" fill="none" stroke="url(#petals_sakura_v3_flower_gold)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M 120 110 C 119 88 119 66 120 50" fill="none" stroke="url(#petals_sakura_v3_flower_gold)" stroke-width="1.8" stroke-linecap="round" opacity="0.9"/>
+<path d="M 120 86 C 112 76 104 68 96 62" fill="none" stroke="url(#petals_sakura_v3_flower_gold)" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M 120 86 C 128 76 136 68 144 62" fill="none" stroke="url(#petals_sakura_v3_flower_gold)" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M 92 76 C 90 56 100 36 114 26" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+</g>
+<circle cx="120" cy="120" r="20" fill="url(#petals_sakura_v3_flower_pearl)"/>
+<circle cx="120" cy="120" r="24" fill="none" stroke="url(#petals_sakura_v3_flower_gold)" stroke-width="3"/>
+<circle cx="120" cy="120" r="15" fill="none" stroke="url(#petals_sakura_v3_flower_gold)" stroke-width="1.5" opacity="0.6"/>
+<ellipse cx="113" cy="111" rx="8" ry="5" transform="rotate(-35 113 111)" fill="#ffffff" opacity="0.8"/>
+<circle cx="158" cy="120" r="2.5" fill="#ffe29a"/>
+<circle cx="139" cy="153" r="2.2" fill="#ffe29a"/>
+<circle cx="101" cy="153" r="2.2" fill="#ffe29a"/>
+<circle cx="82" cy="120" r="2.5" fill="#ffe29a"/>
+<circle cx="101" cy="87" r="2" fill="#ffe29a"/>
+<circle cx="139" cy="87" r="2" fill="#ffe29a"/>
+</svg>

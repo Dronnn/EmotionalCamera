@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360.543" height="640" viewBox="42 76 996 1768" preserveAspectRatio="none">
+<defs>
+<linearGradient id="frame_valentines_v3_frame" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#b03561"/>
+<stop offset="0.3" stop-color="#7c1239"/>
+<stop offset="0.7" stop-color="#470b28"/>
+<stop offset="1" stop-color="#240515"/>
+</linearGradient>
+<linearGradient id="frame_valentines_v3_gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff7d6"/>
+<stop offset="0.3" stop-color="#f5d27a"/>
+<stop offset="0.6" stop-color="#c9922f"/>
+<stop offset="0.8" stop-color="#8a5a14"/>
+<stop offset="1" stop-color="#4d3008"/>
+</linearGradient>
+<linearGradient id="frame_valentines_v3_goldleaf" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff6cc"/>
+<stop offset="0.4" stop-color="#f2c552"/>
+<stop offset="1" stop-color="#a66a14"/>
+</linearGradient>
+<radialGradient id="frame_valentines_v3_rose" cx="0.3" cy="0.3" r="0.9">
+<stop offset="0" stop-color="#ffe0e6"/>
+<stop offset="0.3" stop-color="#ff7a96"/>
+<stop offset="0.6" stop-color="#d61c46"/>
+<stop offset="1" stop-color="#6e0a22"/>
+</radialGradient>
+<radialGradient id="frame_valentines_v3_rose2" cx="0.3" cy="0.3" r="0.9">
+<stop offset="0" stop-color="#fff2f5"/>
+<stop offset="0.4" stop-color="#ffb3c4"/>
+<stop offset="0.8" stop-color="#f25476"/>
+<stop offset="1" stop-color="#b01538"/>
+</radialGradient>
+<radialGradient id="frame_valentines_v3_heart" cx="0.3" cy="0.3" r="0.9">
+<stop offset="0" stop-color="#fff0f4"/>
+<stop offset="0.3" stop-color="#ff8fa8"/>
+<stop offset="0.6" stop-color="#e0244a"/>
+<stop offset="1" stop-color="#7a0a22"/>
+</radialGradient>
+<radialGradient id="frame_valentines_v3_pearl" cx="0.4" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.4" stop-color="#fff0f6"/>
+<stop offset="0.8" stop-color="#e3c7ef"/>
+<stop offset="1" stop-color="#9a82c4"/>
+</radialGradient>
+</defs>
+<path d="M 153.2 76.8 H 926.8 A 110 110 0 0 1 1036.8 186.8 V 1733.2 A 110 110 0 0 1 926.8 1843.2 H 153.2 A 110 110 0 0 1 43.2 1733.2 V 186.8 A 110 110 0 0 1 153.2 76.8 Z M 206 224 H 874 A 80 80 0 0 1 954 304 V 1616 A 80 80 0 0 1 874 1696 H 206 A 80 80 0 0 1 126 1616 V 304 A 80 80 0 0 1 206 224 Z" fill="url(#frame_valentines_v3_frame)" fill-rule="evenodd"/>
+<path d="M 206 200 H 874 A 104 104 0 0 1 978 304 V 1616 A 104 104 0 0 1 874 1720 H 206 A 104 104 0 0 1 102 1616 V 304 A 104 104 0 0 1 206 200 Z M 206 224 H 874 A 80 80 0 0 1 954 304 V 1616 A 80 80 0 0 1 874 1696 H 206 A 80 80 0 0 1 126 1616 V 304 A 80 80 0 0 1 206 224 Z" fill="url(#frame_valentines_v3_gold)" fill-rule="evenodd"/>
+<path d="M 206 207 H 600 M 108 304 V 700" fill="none" stroke="#fff6cf" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+<path d="M 120 140 H 960 A 50 50 0 0 1 1010 190 V 1730 A 50 50 0 0 1 960 1780 H 120 A 50 50 0 0 1 70 1730 V 190 A 50 50 0 0 1 120 140 Z" fill="none" stroke="url(#frame_valentines_v3_gold)" stroke-width="10" stroke-linecap="round" stroke-dasharray="0.1 28"/>
+<path d="M 51.2 880 V 186.8 A 102 102 0 0 1 153.2 84.8 H 620" fill="none" stroke="#ffc7d8" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+<g transform="translate(160 150) scale(0.8)">
+<path d="M 0 -44 C 16 -50 36 -42 43 -27 C 57 -18 58 2 46 13 C 46 30 30 43 13 40 C 4 51 -14 49 -22 38 C -39 40 -54 25 -50 8 C -59 -8 -51 -29 -36 -34 C -32 -48 -14 -52 0 -44 Z" fill="url(#frame_valentines_v3_rose)" stroke="url(#frame_valentines_v3_gold)" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 0 -30 C 16 -33 30 -19 29 -3 C 35 11 23 27 7 25 C -4 34 -21 28 -24 14 C -36 4 -31 -14 -17 -19 C -16 -29 -8 -32 0 -30 Z" fill="url(#frame_valentines_v3_rose2)" stroke="#ffe7a8" stroke-width="2"/>
+<circle cx="0" cy="-2" r="10" fill="url(#frame_valentines_v3_pearl)"/>
+</g>
+<g transform="translate(920 150) scale(0.8)">
+<path d="M 0 -44 C 16 -50 36 -42 43 -27 C 57 -18 58 2 46 13 C 46 30 30 43 13 40 C 4 51 -14 49 -22 38 C -39 40 -54 25 -50 8 C -59 -8 -51 -29 -36 -34 C -32 -48 -14 -52 0 -44 Z" fill="url(#frame_valentines_v3_rose)" stroke="url(#frame_valentines_v3_gold)" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 0 -30 C 16 -33 30 -19 29 -3 C 35 11 23 27 7 25 C -4 34 -21 28 -24 14 C -36 4 -31 -14 -17 -19 C -16 -29 -8 -32 0 -30 Z" fill="url(#frame_valentines_v3_rose2)" stroke="#ffe7a8" stroke-width="2"/>
+<circle cx="0" cy="-2" r="10" fill="url(#frame_valentines_v3_pearl)"/>
+</g>
+<g transform="translate(160 1770) scale(0.8)">
+<path d="M 0 -44 C 16 -50 36 -42 43 -27 C 57 -18 58 2 46 13 C 46 30 30 43 13 40 C 4 51 -14 49 -22 38 C -39 40 -54 25 -50 8 C -59 -8 -51 -29 -36 -34 C -32 -48 -14 -52 0 -44 Z" fill="url(#frame_valentines_v3_rose)" stroke="url(#frame_valentines_v3_gold)" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 0 -30 C 16 -33 30 -19 29 -3 C 35 11 23 27 7 25 C -4 34 -21 28 -24 14 C -36 4 -31 -14 -17 -19 C -16 -29 -8 -32 0 -30 Z" fill="url(#frame_valentines_v3_rose2)" stroke="#ffe7a8" stroke-width="2"/>
+<circle cx="0" cy="-2" r="10" fill="url(#frame_valentines_v3_pearl)"/>
+</g>
+<g transform="translate(920 1770) scale(0.8)">
+<path d="M 0 -44 C 16 -50 36 -42 43 -27 C 57 -18 58 2 46 13 C 46 30 30 43 13 40 C 4 51 -14 49 -22 38 C -39 40 -54 25 -50 8 C -59 -8 -51 -29 -36 -34 C -32 -48 -14 -52 0 -44 Z" fill="url(#frame_valentines_v3_rose)" stroke="url(#frame_valentines_v3_gold)" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 0 -30 C 16 -33 30 -19 29 -3 C 35 11 23 27 7 25 C -4 34 -21 28 -24 14 C -36 4 -31 -14 -17 -19 C -16 -29 -8 -32 0 -30 Z" fill="url(#frame_valentines_v3_rose2)" stroke="#ffe7a8" stroke-width="2"/>
+<circle cx="0" cy="-2" r="10" fill="url(#frame_valentines_v3_pearl)"/>
+</g>
+<path d="M 0 0 C 12 -15 38 -17 50 -2 C 38 12 14 14 0 0 Z" transform="translate(205 160) rotate(12) scale(0.9)" fill="url(#frame_valentines_v3_goldleaf)"/>
+<path d="M 0 0 C 12 -15 38 -17 50 -2 C 38 12 14 14 0 0 Z" transform="translate(875 160) rotate(168) scale(0.9)" fill="url(#frame_valentines_v3_goldleaf)"/>
+<path d="M 0 0 C 12 -15 38 -17 50 -2 C 38 12 14 14 0 0 Z" transform="translate(205 1780) rotate(-12) scale(0.9)" fill="url(#frame_valentines_v3_goldleaf)"/>
+<path d="M 0 0 C 12 -15 38 -17 50 -2 C 38 12 14 14 0 0 Z" transform="translate(875 1780) rotate(192) scale(0.9)" fill="url(#frame_valentines_v3_goldleaf)"/>
+<g transform="translate(540 140)">
+<path d="M 0 36 C -10 26 -42 6 -42 -16 C -42 -34 -22 -44 -8 -36 C -3 -33 0 -28 0 -24 C 0 -28 3 -33 8 -36 C 22 -44 42 -34 42 -16 C 42 6 10 26 0 36 Z" transform="scale(1.2)" fill="url(#frame_valentines_v3_gold)"/>
+<path d="M 0 36 C -10 26 -42 6 -42 -16 C -42 -34 -22 -44 -8 -36 C -3 -33 0 -28 0 -24 C 0 -28 3 -33 8 -36 C 22 -44 42 -34 42 -16 C 42 6 10 26 0 36 Z" fill="url(#frame_valentines_v3_heart)"/>
+<ellipse cx="-16" cy="-20" rx="9" ry="5" transform="rotate(-30 -16 -20)" fill="#ffffff" opacity="0.7"/>
+</g>
+<g transform="translate(540 1776)">
+<path d="M 0 36 C -10 26 -42 6 -42 -16 C -42 -34 -22 -44 -8 -36 C -3 -33 0 -28 0 -24 C 0 -28 3 -33 8 -36 C 22 -44 42 -34 42 -16 C 42 6 10 26 0 36 Z" transform="scale(1.2)" fill="url(#frame_valentines_v3_gold)"/>
+<path d="M 0 36 C -10 26 -42 6 -42 -16 C -42 -34 -22 -44 -8 -36 C -3 -33 0 -28 0 -24 C 0 -28 3 -33 8 -36 C 22 -44 42 -34 42 -16 C 42 6 10 26 0 36 Z" fill="url(#frame_valentines_v3_heart)"/>
+<ellipse cx="-16" cy="-20" rx="9" ry="5" transform="rotate(-30 -16 -20)" fill="#ffffff" opacity="0.7"/>
+</g>
+<circle cx="272" cy="140" r="14" fill="url(#frame_valentines_v3_pearl)"/>
+<circle cx="808" cy="140" r="14" fill="url(#frame_valentines_v3_pearl)"/>
+<circle cx="272" cy="1780" r="14" fill="url(#frame_valentines_v3_pearl)"/>
+<circle cx="808" cy="1780" r="14" fill="url(#frame_valentines_v3_pearl)"/>
+<path d="M 380 150 C 410 122 440 128 446 148 C 450 164 432 172 422 160 C 414 150 424 138 436 142 M 700 150 C 670 122 640 128 634 148 C 630 164 648 172 658 160 C 666 150 656 138 644 142 M 380 1768 C 410 1796 440 1790 446 1770 C 450 1754 432 1746 422 1758 C 414 1768 424 1780 436 1776 M 700 1768 C 670 1796 640 1790 634 1770 C 630 1754 648 1746 658 1758 C 666 1768 656 1780 644 1776" fill="none" stroke="url(#frame_valentines_v3_goldleaf)" stroke-width="3.5" stroke-linecap="round"/>
+<polygon points="0 -9 9 0 0 9 -9 0" transform="translate(330 156)" fill="url(#frame_valentines_v3_gold)"/>
+<polygon points="0 -9 9 0 0 9 -9 0" transform="translate(750 156)" fill="url(#frame_valentines_v3_gold)"/>
+<polygon points="0 -9 9 0 0 9 -9 0" transform="translate(330 1764)" fill="url(#frame_valentines_v3_gold)"/>
+<polygon points="0 -9 9 0 0 9 -9 0" transform="translate(750 1764)" fill="url(#frame_valentines_v3_gold)"/>
+<polygon points="0 -9 9 0 0 9 -9 0" transform="translate(86 480)" fill="url(#frame_valentines_v3_gold)"/>
+<polygon points="0 -9 9 0 0 9 -9 0" transform="translate(86 960)" fill="url(#frame_valentines_v3_gold)"/>
+<polygon points="0 -9 9 0 0 9 -9 0" transform="translate(86 1440)" fill="url(#frame_valentines_v3_gold)"/>
+<polygon points="0 -9 9 0 0 9 -9 0" transform="translate(994 480)" fill="url(#frame_valentines_v3_gold)"/>
+<polygon points="0 -9 9 0 0 9 -9 0" transform="translate(994 960)" fill="url(#frame_valentines_v3_gold)"/>
+<polygon points="0 -9 9 0 0 9 -9 0" transform="translate(994 1440)" fill="url(#frame_valentines_v3_gold)"/>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<radialGradient id="firefly_v3_halo" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#fff6c0" stop-opacity="0.9"/>
+<stop offset="0.3" stop-color="#ffdc7a" stop-opacity="0.5"/>
+<stop offset="0.6" stop-color="#ffb84d" stop-opacity="0.3"/>
+<stop offset="1" stop-color="#ff9a2e" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="firefly_v3_wingL" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+<stop offset="0.5" stop-color="#fff4dc" stop-opacity="0.7"/>
+<stop offset="1" stop-color="#f0d49c" stop-opacity="0.6"/>
+</linearGradient>
+<linearGradient id="firefly_v3_wingR" x1="1" y1="1" x2="0" y2="0">
+<stop offset="0" stop-color="#fffaf0" stop-opacity="0.85"/>
+<stop offset="0.5" stop-color="#f7e6c4" stop-opacity="0.65"/>
+<stop offset="1" stop-color="#e3c184" stop-opacity="0.55"/>
+</linearGradient>
+<linearGradient id="firefly_v3_gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff8d0"/>
+<stop offset="0.3" stop-color="#ffe27a"/>
+<stop offset="0.6" stop-color="#e8a834"/>
+<stop offset="1" stop-color="#a56514"/>
+</linearGradient>
+<radialGradient id="firefly_v3_pearl" cx="0.4" cy="0.3" r="0.7">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.6" stop-color="#fff6e2"/>
+<stop offset="1" stop-color="#d3b276"/>
+</radialGradient>
+<radialGradient id="firefly_v3_lantern" cx="0.5" cy="0.4" r="0.65">
+<stop offset="0" stop-color="#fffbe0"/>
+<stop offset="0.3" stop-color="#ffe680"/>
+<stop offset="0.6" stop-color="#ffbf3d"/>
+<stop offset="0.9" stop-color="#f08a1c"/>
+<stop offset="1" stop-color="#c55a12"/>
+</radialGradient>
+<linearGradient id="firefly_v3_armor" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff3c4"/>
+<stop offset="0.5" stop-color="#e9b85a"/>
+<stop offset="1" stop-color="#9a621e"/>
+</linearGradient>
+<radialGradient id="firefly_v3_gem" cx="0.4" cy="0.3" r="0.7">
+<stop offset="0" stop-color="#e0fbff"/>
+<stop offset="0.5" stop-color="#4ba7ff"/>
+<stop offset="1" stop-color="#102e9a"/>
+</radialGradient>
+</defs>
+<ellipse cx="120" cy="148" rx="104" ry="80" fill="url(#firefly_v3_halo)"/>
+<path d="M110 100 C92 72 62 44 24 24 C16 48 36 86 64 110 C82 123 100 123 112 114 Z" fill="url(#firefly_v3_wingL)" stroke="url(#firefly_v3_gold)" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M130 100 C148 72 178 44 216 24 C224 48 204 86 176 110 C158 123 140 123 128 114 Z" fill="url(#firefly_v3_wingR)" stroke="url(#firefly_v3_gold)" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M108 102 C88 82 60 58 34 38 M104 110 C84 96 60 80 42 64 M100 116 C86 108 72 100 62 90 M132 102 C152 82 180 58 206 38 M136 110 C156 96 180 80 198 64 M140 116 C154 108 168 100 178 90" fill="none" stroke="url(#firefly_v3_gold)" stroke-width="1.4" opacity="0.9" stroke-linecap="round"/>
+<path d="M44 46 C60 48 84 66 100 88 C84 74 60 60 40 54 Z" fill="#ffffff" opacity="0.5"/>
+<path d="M196 46 C184 48 170 56 158 68 C172 58 186 52 200 52 Z" fill="#ffffff" opacity="0.2"/>
+<circle cx="28" cy="28" r="3" fill="url(#firefly_v3_pearl)"/>
+<circle cx="212" cy="28" r="3" fill="url(#firefly_v3_pearl)"/>
+<path d="M110 108 C102 114 98 122 96 132 M112 118 C106 126 104 135 103 143 M130 108 C138 114 142 122 144 132 M128 118 C134 126 136 135 137 143" fill="none" stroke="url(#firefly_v3_gold)" stroke-width="1.8" opacity="0.9" stroke-linecap="round"/>
+<path d="M103 132 C96 145 95 162 102 177 L120 194 L138 177 C145 162 144 145 137 132 C128 127 112 127 103 132 Z" fill="url(#firefly_v3_lantern)"/>
+<path d="M103 145 L120 152 L137 145 M99 160 L120 168 L141 160 M102 177 L120 184 L138 177 M120 132 L120 194" fill="none" stroke="#fff3ba" stroke-width="1.3" opacity="0.5" stroke-linejoin="round"/>
+<polygon points="106,140 118,136 114,151 102,153" fill="#ffffff" opacity="0.3"/>
+<polygon points="104,143 111,141 109,150 103,151" fill="#ffffff" opacity="0.7"/>
+<ellipse cx="120" cy="128" rx="17" ry="5" fill="url(#firefly_v3_gold)"/>
+<ellipse cx="120" cy="110" rx="18" ry="20" fill="url(#firefly_v3_armor)"/>
+<circle cx="120" cy="110" r="6" fill="url(#firefly_v3_gem)" stroke="url(#firefly_v3_gold)" stroke-width="1.5"/>
+<circle cx="118" cy="108" r="1.5" fill="#ffffff" opacity="0.8"/>
+<circle cx="120" cy="82" r="10.5" fill="url(#firefly_v3_armor)"/>
+<circle cx="117" cy="79" r="2" fill="#ffffff" opacity="0.5"/>
+<path d="M114 74 C108 60 102 46 88 34 C82 30 80 36 85 40 M126 74 C132 60 138 46 152 34 C158 30 160 36 155 40" fill="none" stroke="url(#firefly_v3_gold)" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="85" cy="40" r="3" fill="url(#firefly_v3_pearl)"/>
+<circle cx="155" cy="40" r="3" fill="url(#firefly_v3_pearl)"/>
+<path d="M64 140 L67 148 L75 151 L67 154 L64 162 L61 154 L53 151 L61 148 Z" fill="#fff8cf" opacity="0.8"/>
+<path d="M174 124 L176 130 L182 132 L176 134 L174 140 L172 134 L166 132 L172 130 Z" fill="#fff8cf" opacity="0.7"/>
+</svg>

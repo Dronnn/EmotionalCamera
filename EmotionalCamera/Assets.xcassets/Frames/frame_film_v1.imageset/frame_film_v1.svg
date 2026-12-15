@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360.543" height="640" viewBox="42 76 996 1768" preserveAspectRatio="none">
+<defs>
+<linearGradient id="frame_film_v1_body" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#4a5059"/>
+<stop offset="0.2" stop-color="#2b3038"/>
+<stop offset="0.5" stop-color="#171a1f"/>
+<stop offset="0.8" stop-color="#0b0d11"/>
+<stop offset="1" stop-color="#1b1f26"/>
+</linearGradient>
+<linearGradient id="frame_film_v1_gasket" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#7b8796"/>
+<stop offset="0.3" stop-color="#333b46"/>
+<stop offset="0.7" stop-color="#12161c"/>
+<stop offset="1" stop-color="#06080b"/>
+</linearGradient>
+<linearGradient id="frame_film_v1_lip" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#f8e3ba"/>
+<stop offset="0.2" stop-color="#d2b281"/>
+<stop offset="0.5" stop-color="#7c6648"/>
+<stop offset="0.8" stop-color="#3a2e21"/>
+<stop offset="1" stop-color="#17120d"/>
+</linearGradient>
+<linearGradient id="frame_film_v1_hole" x1="0" y1="0" x2="0.8" y2="1">
+<stop offset="0" stop-color="#010203"/>
+<stop offset="0.5" stop-color="#05070a"/>
+<stop offset="0.8" stop-color="#171c24"/>
+<stop offset="1" stop-color="#3d4755"/>
+</linearGradient>
+<linearGradient id="frame_film_v1_top" gradientUnits="userSpaceOnUse" x1="52" y1="86" x2="390" y2="180">
+<stop offset="0" stop-color="#ffffff" stop-opacity="0.7"/>
+<stop offset="0.5" stop-color="#ffffff" stop-opacity="0.3"/>
+<stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="frame_film_v1_rim" gradientUnits="userSpaceOnUse" x1="1028" y1="1450" x2="850" y2="1834">
+<stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#ffffff" stop-opacity="0.3"/>
+<stop offset="1" stop-color="#ffffff" stop-opacity="0.1"/>
+</linearGradient>
+<linearGradient id="frame_film_v1_amber" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#8a4f15"/>
+<stop offset="0.2" stop-color="#ffc65c"/>
+<stop offset="0.6" stop-color="#e69a2e"/>
+<stop offset="1" stop-color="#7d4511"/>
+</linearGradient>
+</defs>
+<path d="M 97 77 L 983 77 A 54 54 0 0 1 1037 131 L 1037 1789 A 54 54 0 0 1 983 1843 L 97 1843 A 54 54 0 0 1 43 1789 L 43 131 A 54 54 0 0 1 97 77 Z M 162 252 L 918 252 A 22 22 0 0 1 940 274 L 940 1652 A 22 22 0 0 1 918 1674 L 162 1674 A 22 22 0 0 1 140 1652 L 140 274 A 22 22 0 0 1 162 252 Z" fill="url(#frame_film_v1_body)" fill-rule="evenodd"/>
+<path d="M 156 234 L 924 234 A 34 34 0 0 1 958 268 L 958 1658 A 34 34 0 0 1 924 1692 L 156 1692 A 34 34 0 0 1 122 1658 L 122 268 A 34 34 0 0 1 156 234 Z M 162 252 L 918 252 A 22 22 0 0 1 940 274 L 940 1652 A 22 22 0 0 1 918 1674 L 162 1674 A 22 22 0 0 1 140 1652 L 140 274 A 22 22 0 0 1 162 252 Z" fill="url(#frame_film_v1_gasket)" fill-rule="evenodd"/>
+<path d="M 160 243 L 920 243 A 29 29 0 0 1 949 272 L 949 1654 A 29 29 0 0 1 920 1683 L 160 1683 A 29 29 0 0 1 131 1654 L 131 272 A 29 29 0 0 1 160 243 Z M 162 252 L 918 252 A 22 22 0 0 1 940 274 L 940 1652 A 22 22 0 0 1 918 1674 L 162 1674 A 22 22 0 0 1 140 1652 L 140 274 A 22 22 0 0 1 162 252 Z" fill="url(#frame_film_v1_lip)" fill-rule="evenodd"/>
+<rect x="69" y="124" width="46" height="66" rx="12" fill="url(#frame_film_v1_hole)" stroke="#4a5563" stroke-width="1.5" stroke-opacity="0.7"/>
+<rect x="965" y="124" width="46" height="66" rx="12" fill="url(#frame_film_v1_hole)" stroke="#4a5563" stroke-width="1.5" stroke-opacity="0.7"/>
+<rect x="69" y="270" width="46" height="66" rx="12" fill="url(#frame_film_v1_hole)" stroke="#4a5563" stroke-width="1.5" stroke-opacity="0.7"/>
+<rect x="965" y="270" width="46" height="66" rx="12" fill="url(#frame_film_v1_hole)" stroke="#4a5563" stroke-width="1.5" stroke-opacity="0.7"/>
+<rect x="69" y="416" width="46" height="66" rx="12" fill="url(#frame_film_v1_hole)" stroke="#4a5563" stroke-width="1.5" stroke-opacity="0.7"/>
+<rect x="965" y="416" width="46" height="66" rx="12" fill="url(#frame_film_v1_hole)" stroke="#4a5563" stroke-width="1.5" stroke-opacity="0.7"/>
+<rect x="69" y="562" width="46" height="66" rx="12" fill="url(#frame_film_v1_hole)" stroke="#4a5563" stroke-width="1.5" stroke-opacity="0.7"/>
+<rect x="965" y="562" width="46" height="66" rx="12" fill="url(#frame_film_v1_hole)" stroke="#4a5563" stroke-width="1.5" stroke-opacity="0.7"/>
+<rect x="69" y="708" width="46" height="66" rx="12" fill="url(#frame_film_v1_hole)" stroke="#4a5563" stroke-width="1.5" stroke-opacity="0.7"/>
+<rect x="965" y="708" width="46" height="66" rx="12" fill="url(#frame_film_v1_hole)" stroke="#4a5563" stroke-width="1.5" stroke-opacity="0.7"/>
+<rect x="69" y="854" width="46" height="66" rx="12" fill="url(#frame_film_v1_hole)" stroke="#4a5563" stroke-width="1.5" stroke-opacity="0.7"/>
+<rect x="965" y="854" width="46" height="66" rx="12" fill="url(#frame_film_v1_hole)" stroke="#4a5563" stroke-width="1.5" stroke-opacity="0.7"/>
+<rect x="69" y="1000" width="46" height="66" rx="12" fill="url(#frame_film_v1_hole)" stroke="#4a5563" stroke-width="1.5" stroke-opacity="0.7"/>
+<rect x="965" y="1000" width="46" height="66" rx="12" fill="url(#frame_film_v1_hole)" stroke="#4a5563" stroke-width="1.5" stroke-opacity="0.7"/>
+<rect x="69" y="1146" width="46" height="66" rx="12" fill="url(#frame_film_v1_hole)" stroke="#4a5563" stroke-width="1.5" stroke-opacity="0.7"/>
+<rect x="965" y="1146" width="46" height="66" rx="12" fill="url(#frame_film_v1_hole)" stroke="#4a5563" stroke-width="1.5" stroke-opacity="0.7"/>
+<rect x="69" y="1292" width="46" height="66" rx="12" fill="url(#frame_film_v1_hole)" stroke="#4a5563" stroke-width="1.5" stroke-opacity="0.7"/>
+<rect x="965" y="1292" width="46" height="66" rx="12" fill="url(#frame_film_v1_hole)" stroke="#4a5563" stroke-width="1.5" stroke-opacity="0.7"/>
+<rect x="69" y="1438" width="46" height="66" rx="12" fill="url(#frame_film_v1_hole)" stroke="#4a5563" stroke-width="1.5" stroke-opacity="0.7"/>
+<rect x="965" y="1438" width="46" height="66" rx="12" fill="url(#frame_film_v1_hole)" stroke="#4a5563" stroke-width="1.5" stroke-opacity="0.7"/>
+<rect x="69" y="1584" width="46" height="66" rx="12" fill="url(#frame_film_v1_hole)" stroke="#4a5563" stroke-width="1.5" stroke-opacity="0.7"/>
+<rect x="965" y="1584" width="46" height="66" rx="12" fill="url(#frame_film_v1_hole)" stroke="#4a5563" stroke-width="1.5" stroke-opacity="0.7"/>
+<rect x="69" y="1730" width="46" height="66" rx="12" fill="url(#frame_film_v1_hole)" stroke="#4a5563" stroke-width="1.5" stroke-opacity="0.7"/>
+<rect x="965" y="1730" width="46" height="66" rx="12" fill="url(#frame_film_v1_hole)" stroke="#4a5563" stroke-width="1.5" stroke-opacity="0.7"/>
+<path d="M 52 300 L 52 131 A 45 45 0 0 1 97 86 L 390 86" fill="none" stroke="url(#frame_film_v1_top)" stroke-width="7" stroke-linecap="round"/>
+<path d="M 1028 1500 L 1028 1789 A 45 45 0 0 1 983 1834 L 850 1834" fill="none" stroke="url(#frame_film_v1_rim)" stroke-width="5" stroke-linecap="round"/>
+<rect x="470" y="150" width="140" height="10" rx="5" fill="url(#frame_film_v1_amber)"/>
+<rect x="470" y="1775" width="140" height="10" rx="5" fill="url(#frame_film_v1_amber)"/>
+</svg>

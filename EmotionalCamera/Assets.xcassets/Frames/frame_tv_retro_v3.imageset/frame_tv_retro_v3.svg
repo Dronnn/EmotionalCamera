@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 1080 1920" preserveAspectRatio="none">
+<defs>
+<linearGradient id="frame_tv_retro_v3_lacquer" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#2a6287"/>
+<stop offset="0.4" stop-color="#0d2a48"/>
+<stop offset="0.8" stop-color="#061426"/>
+<stop offset="1" stop-color="#03070f"/>
+</linearGradient>
+<linearGradient id="frame_tv_retro_v3_gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff8d0"/>
+<stop offset="0.3" stop-color="#e6bb56"/>
+<stop offset="0.5" stop-color="#9a641f"/>
+<stop offset="0.8" stop-color="#f4d47f"/>
+<stop offset="1" stop-color="#6f4313"/>
+</linearGradient>
+<radialGradient id="frame_tv_retro_v3_pearl" cx="0.4" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.4" stop-color="#fff0ea"/>
+<stop offset="0.8" stop-color="#e9c6c8"/>
+<stop offset="1" stop-color="#b98d9c"/>
+</radialGradient>
+<radialGradient id="frame_tv_retro_v3_ruby" cx="0.4" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#ffe0e6"/>
+<stop offset="0.5" stop-color="#e03255"/>
+<stop offset="1" stop-color="#7a0c25"/>
+</radialGradient>
+<radialGradient id="frame_tv_retro_v3_emerald" cx="0.4" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#d4fff0"/>
+<stop offset="0.5" stop-color="#1fa87e"/>
+<stop offset="1" stop-color="#064534"/>
+</radialGradient>
+<linearGradient id="frame_tv_retro_v3_panel" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#213f5f"/>
+<stop offset="0.5" stop-color="#0a1b30"/>
+<stop offset="1" stop-color="#050c17"/>
+</linearGradient>
+<radialGradient id="frame_tv_retro_v3_dark" cx="0.4" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#1d3a5a"/>
+<stop offset="0.5" stop-color="#081625"/>
+<stop offset="1" stop-color="#02060c"/>
+</radialGradient>
+</defs>
+<path d="M 96 0 H 984 Q 1080 0 1080 96 V 1824 Q 1080 1920 984 1920 H 96 Q 0 1920 0 1824 V 96 Q 0 0 96 0 Z M 212 215 H 868 Q 950 215 950 297 V 1593 Q 950 1675 868 1675 H 212 Q 130 1675 130 1593 V 297 Q 130 215 212 215 Z" fill="url(#frame_tv_retro_v3_lacquer)" fill-rule="evenodd"/>
+<rect x="10" y="10" width="1060" height="1900" rx="86" fill="none" stroke="url(#frame_tv_retro_v3_gold)" stroke-width="7" opacity="0.9"/>
+<path d="M 68 300 V 150 Q 68 68 150 68 H 520" fill="none" stroke="#fff4c9" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+<rect x="104" y="189" width="872" height="1512" rx="102" fill="none" stroke="#020b14" stroke-width="24" opacity="0.8"/>
+<rect x="116" y="201" width="848" height="1488" rx="92" fill="none" stroke="url(#frame_tv_retro_v3_gold)" stroke-width="22"/>
+<rect x="126" y="211" width="828" height="1468" rx="86" fill="none" stroke="url(#frame_tv_retro_v3_pearl)" stroke-width="5" opacity="0.9"/>
+<path d="M 112 500 V 326 Q 112 207 231 207 H 390" fill="none" stroke="#fff7d6" stroke-width="6" stroke-linecap="round" opacity="0.9"/>
+<path d="M 960 1480 V 1586 Q 960 1684 862 1684 H 800" fill="none" stroke="#ffeab0" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+<ellipse cx="540" cy="104" rx="96" ry="44" fill="url(#frame_tv_retro_v3_gold)"/>
+<ellipse cx="540" cy="104" rx="76" ry="29" fill="#081727"/>
+<circle cx="540" cy="104" r="20" fill="url(#frame_tv_retro_v3_pearl)"/>
+<circle cx="534" cy="97" r="5" fill="#ffffff" opacity="0.8"/>
+<circle cx="412" cy="104" r="11" fill="url(#frame_tv_retro_v3_pearl)"/>
+<circle cx="668" cy="104" r="11" fill="url(#frame_tv_retro_v3_pearl)"/>
+<g transform="translate(112 124) rotate(-34) scale(1.2)">
+<path d="M 0 -22 C -12 -36 -36 -28 -40 -4 C -44 18 -24 38 0 44 C 24 38 44 18 40 -4 C 36 -28 12 -36 0 -22 Z" fill="url(#frame_tv_retro_v3_gold)"/>
+<ellipse cx="-46" cy="-38" rx="15" ry="20" transform="rotate(-25 -46 -38)" fill="url(#frame_tv_retro_v3_gold)"/>
+<ellipse cx="-16" cy="-56" rx="15" ry="20" transform="rotate(-8 -16 -56)" fill="url(#frame_tv_retro_v3_gold)"/>
+<ellipse cx="16" cy="-56" rx="15" ry="20" transform="rotate(8 16 -56)" fill="url(#frame_tv_retro_v3_gold)"/>
+<ellipse cx="46" cy="-38" rx="15" ry="20" transform="rotate(25 46 -38)" fill="url(#frame_tv_retro_v3_gold)"/>
+<circle cx="0" cy="2" r="9" fill="url(#frame_tv_retro_v3_ruby)"/>
+</g>
+<g transform="translate(968 124) rotate(34) scale(1.2)">
+<path d="M 0 -22 C -12 -36 -36 -28 -40 -4 C -44 18 -24 38 0 44 C 24 38 44 18 40 -4 C 36 -28 12 -36 0 -22 Z" fill="url(#frame_tv_retro_v3_gold)"/>
+<ellipse cx="-46" cy="-38" rx="15" ry="20" transform="rotate(-25 -46 -38)" fill="url(#frame_tv_retro_v3_gold)"/>
+<ellipse cx="-16" cy="-56" rx="15" ry="20" transform="rotate(-8 -16 -56)" fill="url(#frame_tv_retro_v3_gold)"/>
+<ellipse cx="16" cy="-56" rx="15" ry="20" transform="rotate(8 16 -56)" fill="url(#frame_tv_retro_v3_gold)"/>
+<ellipse cx="46" cy="-38" rx="15" ry="20" transform="rotate(25 46 -38)" fill="url(#frame_tv_retro_v3_gold)"/>
+<circle cx="0" cy="2" r="9" fill="url(#frame_tv_retro_v3_ruby)"/>
+</g>
+<g transform="translate(112 1796) rotate(-146) scale(1.2)">
+<path d="M 0 -22 C -12 -36 -36 -28 -40 -4 C -44 18 -24 38 0 44 C 24 38 44 18 40 -4 C 36 -28 12 -36 0 -22 Z" fill="url(#frame_tv_retro_v3_gold)"/>
+<ellipse cx="-46" cy="-38" rx="15" ry="20" transform="rotate(-25 -46 -38)" fill="url(#frame_tv_retro_v3_gold)"/>
+<ellipse cx="-16" cy="-56" rx="15" ry="20" transform="rotate(-8 -16 -56)" fill="url(#frame_tv_retro_v3_gold)"/>
+<ellipse cx="16" cy="-56" rx="15" ry="20" transform="rotate(8 16 -56)" fill="url(#frame_tv_retro_v3_gold)"/>
+<ellipse cx="46" cy="-38" rx="15" ry="20" transform="rotate(25 46 -38)" fill="url(#frame_tv_retro_v3_gold)"/>
+<circle cx="0" cy="2" r="9" fill="url(#frame_tv_retro_v3_ruby)"/>
+</g>
+<g transform="translate(968 1796) rotate(146) scale(1.2)">
+<path d="M 0 -22 C -12 -36 -36 -28 -40 -4 C -44 18 -24 38 0 44 C 24 38 44 18 40 -4 C 36 -28 12 -36 0 -22 Z" fill="url(#frame_tv_retro_v3_gold)"/>
+<ellipse cx="-46" cy="-38" rx="15" ry="20" transform="rotate(-25 -46 -38)" fill="url(#frame_tv_retro_v3_gold)"/>
+<ellipse cx="-16" cy="-56" rx="15" ry="20" transform="rotate(-8 -16 -56)" fill="url(#frame_tv_retro_v3_gold)"/>
+<ellipse cx="16" cy="-56" rx="15" ry="20" transform="rotate(8 16 -56)" fill="url(#frame_tv_retro_v3_gold)"/>
+<ellipse cx="46" cy="-38" rx="15" ry="20" transform="rotate(25 46 -38)" fill="url(#frame_tv_retro_v3_gold)"/>
+<circle cx="0" cy="2" r="9" fill="url(#frame_tv_retro_v3_ruby)"/>
+</g>
+<rect x="104" y="1706" width="872" height="156" rx="64" fill="url(#frame_tv_retro_v3_panel)" stroke="url(#frame_tv_retro_v3_gold)" stroke-width="3"/>
+<circle cx="540" cy="1784" r="52" fill="url(#frame_tv_retro_v3_gold)"/>
+<circle cx="540" cy="1784" r="38" fill="url(#frame_tv_retro_v3_dark)"/>
+<circle cx="540" cy="1784" r="16" fill="url(#frame_tv_retro_v3_pearl)"/>
+<circle cx="535" cy="1778" r="4" fill="#ffffff" opacity="0.8"/>
+<circle cx="270" cy="1784" r="46" fill="url(#frame_tv_retro_v3_gold)"/>
+<circle cx="270" cy="1784" r="36" fill="url(#frame_tv_retro_v3_pearl)"/>
+<circle cx="270" cy="1784" r="15" fill="url(#frame_tv_retro_v3_ruby)"/>
+<path d="M 248 1770 C 250 1758 262 1750 274 1749" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+<circle cx="810" cy="1784" r="46" fill="url(#frame_tv_retro_v3_gold)"/>
+<circle cx="810" cy="1784" r="36" fill="url(#frame_tv_retro_v3_pearl)"/>
+<circle cx="810" cy="1784" r="15" fill="url(#frame_tv_retro_v3_emerald)"/>
+<path d="M 788 1770 C 790 1758 802 1750 814 1749" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+<path d="M 410 1768 L 422 1784 L 410 1800 L 398 1784 Z" fill="url(#frame_tv_retro_v3_ruby)" stroke="url(#frame_tv_retro_v3_gold)" stroke-width="3"/>
+<path d="M 670 1768 L 682 1784 L 670 1800 L 658 1784 Z" fill="url(#frame_tv_retro_v3_emerald)" stroke="url(#frame_tv_retro_v3_gold)" stroke-width="3"/>
+<path d="M 164 248 L 172 260 L 164 272 L 156 260 Z" fill="url(#frame_tv_retro_v3_ruby)" stroke="url(#frame_tv_retro_v3_gold)" stroke-width="2"/>
+<path d="M 916 248 L 924 260 L 916 272 L 908 260 Z" fill="url(#frame_tv_retro_v3_emerald)" stroke="url(#frame_tv_retro_v3_gold)" stroke-width="2"/>
+<path d="M 164 1616 L 172 1628 L 164 1640 L 156 1628 Z" fill="url(#frame_tv_retro_v3_emerald)" stroke="url(#frame_tv_retro_v3_gold)" stroke-width="2"/>
+<path d="M 916 1616 L 924 1628 L 916 1640 L 908 1628 Z" fill="url(#frame_tv_retro_v3_ruby)" stroke="url(#frame_tv_retro_v3_gold)" stroke-width="2"/>
+<circle cx="64" cy="960" r="12" fill="url(#frame_tv_retro_v3_pearl)"/>
+<circle cx="1016" cy="960" r="12" fill="url(#frame_tv_retro_v3_pearl)"/>
+</svg>

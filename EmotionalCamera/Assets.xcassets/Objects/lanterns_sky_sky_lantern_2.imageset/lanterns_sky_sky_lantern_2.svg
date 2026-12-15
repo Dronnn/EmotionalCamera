@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<clipPath id="lanterns_sky_v2-clip"><path d="M120 12 C184 12 228 54 228 108 C228 144 211 176 184 199 A64 22 0 0 1 56 199 C29 176 12 144 12 108 C12 54 56 12 120 12 Z"/></clipPath>
+<radialGradient id="lanterns_sky_v2-body" gradientUnits="userSpaceOnUse" cx="120" cy="116" r="114" fx="76" fy="72">
+<stop offset="0" stop-color="#fffdf2"/>
+<stop offset=".2" stop-color="#fff0cf"/>
+<stop offset=".5" stop-color="#ffd6b8"/>
+<stop offset=".7" stop-color="#ffb7c8"/>
+<stop offset=".9" stop-color="#e7a3dc"/>
+<stop offset="1" stop-color="#c68fdf"/>
+</radialGradient>
+<radialGradient id="lanterns_sky_v2-glow" gradientUnits="userSpaceOnUse" cx="114" cy="150" r="66">
+<stop offset="0" stop-color="#fffbd8" stop-opacity=".6"/>
+<stop offset=".5" stop-color="#ffd5a6" stop-opacity=".3"/>
+<stop offset="1" stop-color="#ffc3d1" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="lanterns_sky_v2-sheen" gradientUnits="userSpaceOnUse" x1="48" y1="36" x2="108" y2="104">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".9"/>
+<stop offset=".5" stop-color="#fff9e8" stop-opacity="6"/>
+<stop offset="1" stop-color="#fff9e8" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="lanterns_sky_v2-shade" gradientUnits="userSpaceOnUse" x1="150" y1="50" x2="224" y2="192">
+<stop offset="0" stop-color="#b58ad9" stop-opacity="0"/>
+<stop offset=".5" stop-color="#b58ad9" stop-opacity=".2"/>
+<stop offset="1" stop-color="#8f6ccc" stop-opacity=".3"/>
+</linearGradient>
+<radialGradient id="lanterns_sky_v2-opening" cx=".5" cy=".5" r=".6">
+<stop offset="0" stop-color="#fffce4"/>
+<stop offset=".4" stop-color="#ffe6a2"/>
+<stop offset=".8" stop-color="#ffc48c"/>
+<stop offset="1" stop-color="#e8a6c4"/>
+</radialGradient>
+<linearGradient id="lanterns_sky_v2-flame" gradientUnits="userSpaceOnUse" x1="120" y1="185" x2="120" y2="217">
+<stop offset="0" stop-color="#fffde0"/>
+<stop offset=".4" stop-color="#ffd977"/>
+<stop offset=".8" stop-color="#ffab86"/>
+<stop offset="1" stop-color="#ff8f98"/>
+</linearGradient>
+<linearGradient id="lanterns_sky_v2-rim" gradientUnits="userSpaceOnUse" x1="60" y1="178" x2="186" y2="222">
+<stop offset="0" stop-color="#fff8e8"/>
+<stop offset=".3" stop-color="#ffd8cc"/>
+<stop offset=".7" stop-color="#e9b3dc"/>
+<stop offset="1" stop-color="#b995dd"/>
+</linearGradient>
+<linearGradient id="lanterns_sky_v2-eye" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#735394"/>
+<stop offset="1" stop-color="#483266"/>
+</linearGradient>
+</defs>
+<path d="M120 12 C184 12 228 54 228 108 C228 144 211 176 184 199 A64 22 0 0 1 56 199 C29 176 12 144 12 108 C12 54 56 12 120 12 Z" fill="url(#lanterns_sky_v2-body)"/>
+<g clip-path="url(#lanterns_sky_v2-clip)">
+<ellipse cx="112" cy="150" rx="64" ry="54" fill="url(#lanterns_sky_v2-glow)"/>
+<path d="M119 14 C72 44 48 110 78 194" fill="none" stroke="#d68fbc" stroke-width="1.8" stroke-linecap="round" opacity=".4"/>
+<path d="M121 14 C168 44 192 110 162 194" fill="none" stroke="#d68fbc" stroke-width="1.8" stroke-linecap="round" opacity=".4"/>
+<path d="M194 44 C214 64 228 86 226 118 C224 150 210 176 184 198 C202 172 212 146 212 116 C212 86 204 64 188 44 Z" fill="url(#lanterns_sky_v2-shade)"/>
+<ellipse cx="80" cy="62" rx="40" ry="18" transform="rotate(-36 80 62)" fill="url(#lanterns_sky_v2-sheen)"/>
+<circle cx="54" cy="96" r="7" fill="#ffffff" opacity=".7"/>
+<path d="M190 64 C191 69 193 71 198 72 C193 73 191 75 190 80 C189 75 187 73 182 72 C187 71 189 69 190 64 Z" fill="#ffffff" opacity=".8"/>
+<circle cx="196" cy="94" r="3" fill="#ffffff" opacity=".6"/>
+<ellipse cx="93" cy="116" rx="8" ry="10" fill="url(#lanterns_sky_v2-eye)"/>
+<ellipse cx="147" cy="116" rx="8" ry="10" fill="url(#lanterns_sky_v2-eye)"/>
+<circle cx="90" cy="112" r="3" fill="#ffffff"/>
+<circle cx="144" cy="112" r="3" fill="#ffffff"/>
+<circle cx="96" cy="120" r="1.4" fill="#ffffff" opacity=".8"/>
+<circle cx="150" cy="120" r="1.4" fill="#ffffff" opacity=".8"/>
+<ellipse cx="67" cy="134" rx="13" ry="7.5" fill="#ff8fb5" opacity=".5"/>
+<ellipse cx="173" cy="134" rx="13" ry="7.5" fill="#ff8fb5" opacity=".5"/>
+<path d="M108 132 C113 142 127 142 132 132" fill="none" stroke="#7a4a8f" stroke-width="3.8" stroke-linecap="round"/>
+</g>
+<ellipse cx="120" cy="199" rx="64" ry="22" fill="url(#lanterns_sky_v2-opening)"/>
+<path d="M120 185 C128 194 134 201 131 209 C128 217 112 217 109 209 C106 201 112 194 120 185 Z" fill="url(#lanterns_sky_v2-flame)"/>
+<path d="M120 197 C125 202 127 207 125 211 C123 215 117 215 115 211 C113 207 115 202 120 197 Z" fill="#fffdf2" opacity=".9"/>
+<ellipse cx="120" cy="199" rx="64" ry="22" fill="none" stroke="url(#lanterns_sky_v2-rim)" stroke-width="5"/>
+</svg>

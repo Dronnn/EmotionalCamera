@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="sea_bubbles_v3_fish_body" x1="0.1" y1="0" x2="0.9" y2="1">
+<stop offset="0" stop-color="#e6fff8"/>
+<stop offset="0.22" stop-color="#7fe8d6"/>
+<stop offset="0.5" stop-color="#1fb3a6"/>
+<stop offset="0.8" stop-color="#0e7a86"/>
+<stop offset="1" stop-color="#0a4c66"/>
+</linearGradient>
+<linearGradient id="sea_bubbles_v3_fish_gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fffbe0"/>
+<stop offset="0.35" stop-color="#ffe28a"/>
+<stop offset="0.7" stop-color="#e0a63a"/>
+<stop offset="1" stop-color="#a3681a"/>
+</linearGradient>
+<linearGradient id="sea_bubbles_v3_fish_gold_s" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff2b0"/>
+<stop offset="0.5" stop-color="#e0aa3a"/>
+<stop offset="1" stop-color="#9c6414"/>
+</linearGradient>
+<linearGradient id="sea_bubbles_v3_fish_tail" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fffdf2"/>
+<stop offset="0.35" stop-color="#ffe6b8"/>
+<stop offset="0.7" stop-color="#f2c27a"/>
+<stop offset="1" stop-color="#d4944a"/>
+</linearGradient>
+<radialGradient id="sea_bubbles_v3_fish_pearl" cx="0.35" cy="0.3" r="0.75">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.45" stop-color="#fff7e6"/>
+<stop offset="0.8" stop-color="#efd8ad"/>
+<stop offset="1" stop-color="#c39a55"/>
+</radialGradient>
+<radialGradient id="sea_bubbles_v3_fish_iris" cx="0.4" cy="0.35" r="0.8">
+<stop offset="0" stop-color="#fff7c2"/>
+<stop offset="0.4" stop-color="#ffc247"/>
+<stop offset="0.75" stop-color="#e07b12"/>
+<stop offset="1" stop-color="#8a3a08"/>
+</radialGradient>
+</defs>
+<path d="M68 120 C54 98 36 72 14 56 C18 82 26 104 38 120 C26 136 18 158 14 184 C36 168 54 142 68 120 Z" fill="url(#sea_bubbles_v3_fish_tail)"/>
+<path d="M60 120 C48 102 38 88 28 78 C36 94 42 108 48 120 C42 132 36 146 28 162 C38 152 48 138 60 120 Z" fill="url(#sea_bubbles_v3_fish_pearl)" opacity="0.55"/>
+<path d="M61 120 C48 106 34 86 22 70" fill="none" stroke="url(#sea_bubbles_v3_fish_gold_s)" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+<path d="M61 120 C48 114 34 100 22 92" fill="none" stroke="url(#sea_bubbles_v3_fish_gold_s)" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+<path d="M61 120 C48 126 34 140 22 148" fill="none" stroke="url(#sea_bubbles_v3_fish_gold_s)" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+<path d="M61 120 C48 134 34 150 22 170" fill="none" stroke="url(#sea_bubbles_v3_fish_gold_s)" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+<path d="M112 170 C122 188 138 204 158 210 C166 196 170 184 172 170 C152 173 132 173 112 170 Z" fill="url(#sea_bubbles_v3_fish_gold)"/>
+<path d="M104 72 C114 48 134 26 160 22 C158 38 154 56 150 74 C134 70 118 70 104 72 Z" fill="url(#sea_bubbles_v3_fish_gold)"/>
+<path d="M228 116 C210 84 164 64 112 70 C88 73 74 94 66 120 C74 146 88 167 112 170 C164 176 210 156 228 116 Z" fill="url(#sea_bubbles_v3_fish_body)"/>
+<path d="M150 128 C136 136 124 148 120 162 C138 158 154 148 164 136 Z" fill="url(#sea_bubbles_v3_fish_gold)"/>
+<path d="M112 84 C140 76 168 80 190 94 C168 88 140 86 112 92 Z" fill="#ffffff" opacity="0.45"/>
+<path d="M84 120 C98 110 118 108 136 112" fill="none" stroke="url(#sea_bubbles_v3_fish_gold_s)" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
+<path d="M184 98 C176 110 176 130 184 144" fill="none" stroke="url(#sea_bubbles_v3_fish_gold_s)" stroke-width="3" stroke-linecap="round"/>
+<path d="M104 100 Q94 112 104 124" fill="none" stroke="#ffe9a8" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M118 104 Q108 116 118 128" fill="none" stroke="#ffe9a8" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M134 108 Q124 120 134 132" fill="none" stroke="#ffe9a8" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M96 120 Q88 128 96 138" fill="none" stroke="#ffe9a8" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M146 114 Q138 124 146 136" fill="none" stroke="#ffe9a8" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+<circle cx="198" cy="108" r="13" fill="url(#sea_bubbles_v3_fish_pearl)"/>
+<circle cx="200" cy="108" r="8" fill="url(#sea_bubbles_v3_fish_iris)"/>
+<circle cx="201" cy="108" r="4" fill="#2a2140"/>
+<circle cx="198.5" cy="105" r="2.5" fill="#ffffff" opacity="0.95"/>
+<circle cx="203.5" cy="111" r="1.5" fill="#ffffff" opacity="0.75"/>
+<path d="M225 127 C221 131 217 132 213 131" fill="none" stroke="#0e4b57" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
+<circle cx="176" cy="106" r="2.5" fill="url(#sea_bubbles_v3_fish_pearl)"/>
+<circle cx="174.5" cy="116" r="2.5" fill="url(#sea_bubbles_v3_fish_pearl)"/>
+<circle cx="176" cy="126" r="2.5" fill="url(#sea_bubbles_v3_fish_pearl)"/>
+<path d="M64 23 L67 31 L75 34 L67 37 L64 45 L61 37 L53 34 L61 31 Z" fill="#fff6d0" opacity="0.9"/>
+<path d="M186 179 L189 187 L197 190 L189 193 L186 201 L183 193 L175 190 L183 187 Z" fill="#fff6d0" opacity="0.9"/>
+<circle cx="94" cy="48" r="3" fill="#ffe9a8" opacity="0.8"/>
+<circle cx="198" cy="170" r="2.5" fill="#ffe9a8" opacity="0.8"/>
+</svg>

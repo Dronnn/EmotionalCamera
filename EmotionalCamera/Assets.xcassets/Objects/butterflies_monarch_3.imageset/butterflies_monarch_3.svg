@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="monarch_v3_rimL" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#7c1730"/>
+<stop offset="0.5" stop-color="#4a0d21"/>
+<stop offset="1" stop-color="#2a0714"/>
+</linearGradient>
+<linearGradient id="monarch_v3_rimR" x1="1" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#5a1026"/>
+<stop offset="0.6" stop-color="#350817"/>
+<stop offset="1" stop-color="#1e050d"/>
+</linearGradient>
+<linearGradient id="monarch_v3_panelL" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff6c9"/>
+<stop offset="0.4" stop-color="#ffd45f"/>
+<stop offset="0.7" stop-color="#f58a1c"/>
+<stop offset="1" stop-color="#c43d17"/>
+</linearGradient>
+<linearGradient id="monarch_v3_panelR" x1="1" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffe08a"/>
+<stop offset="0.4" stop-color="#f29a2a"/>
+<stop offset="0.8" stop-color="#cf5a17"/>
+<stop offset="1" stop-color="#8e2511"/>
+</linearGradient>
+<linearGradient id="monarch_v3_hindL" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff1b8"/>
+<stop offset="0.4" stop-color="#ffc64d"/>
+<stop offset="0.8" stop-color="#ee7e1a"/>
+<stop offset="1" stop-color="#b33412"/>
+</linearGradient>
+<linearGradient id="monarch_v3_hindR" x1="1" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffe293"/>
+<stop offset="0.4" stop-color="#ef9a2d"/>
+<stop offset="0.8" stop-color="#c85616"/>
+<stop offset="1" stop-color="#87240f"/>
+</linearGradient>
+<linearGradient id="monarch_v3_gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff8d8"/>
+<stop offset="0.3" stop-color="#ffdc72"/>
+<stop offset="0.6" stop-color="#e9a530"/>
+<stop offset="1" stop-color="#a56414"/>
+</linearGradient>
+<radialGradient id="monarch_v3_pearl" cx="0.4" cy="0.3" r="0.7">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.6" stop-color="#fff3d6"/>
+<stop offset="1" stop-color="#d6b176"/>
+</radialGradient>
+<radialGradient id="monarch_v3_ruby" cx="0.4" cy="0.3" r="0.7">
+<stop offset="0" stop-color="#ffc2ad"/>
+<stop offset="0.5" stop-color="#e83b54"/>
+<stop offset="1" stop-color="#8e1230"/>
+</radialGradient>
+<linearGradient id="monarch_v3_body" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff3c8"/>
+<stop offset="0.4" stop-color="#ecc06a"/>
+<stop offset="0.8" stop-color="#b97b2e"/>
+<stop offset="1" stop-color="#7c4a17"/>
+</linearGradient>
+<linearGradient id="monarch_v3_thorax" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff3c8"/>
+<stop offset="0.5" stop-color="#e6b357"/>
+<stop offset="1" stop-color="#8a551d"/>
+</linearGradient>
+</defs>
+<path d="M113 105 C101 82 78 55 48 35 C36 27 23 34 20 49 C16 72 28 102 52 122 C72 137 98 132 112 119 Z" fill="url(#monarch_v3_rimL)"/>
+<path d="M127 105 C139 82 162 55 192 35 C204 27 217 34 220 49 C224 72 212 102 188 122 C168 137 142 132 128 119 Z" fill="url(#monarch_v3_rimR)"/>
+<path d="M113 121 C95 125 72 139 61 156 C52 170 54 185 64 195 C72 202 78 208 82 220 C86 211 91 204 94 196 C100 191 108 184 114 170 C120 154 119 135 113 121 Z" fill="url(#monarch_v3_rimL)"/>
+<path d="M127 121 C145 125 168 139 179 156 C188 170 186 185 176 195 C168 202 162 208 158 220 C154 211 149 204 146 196 C140 191 132 184 126 170 C120 154 121 135 127 121 Z" fill="url(#monarch_v3_rimR)"/>
+<path d="M110 105 C99 85 79 62 52 44 C43 38 34 43 32 52 C29 70 41 96 61 112 C77 125 98 124 110 105 Z" fill="url(#monarch_v3_panelL)" stroke="url(#monarch_v3_gold)" stroke-width="2"/>
+<path d="M130 105 C141 85 161 62 188 44 C197 38 206 43 208 52 C211 70 199 96 179 112 C163 125 142 124 130 105 Z" fill="url(#monarch_v3_panelR)" stroke="url(#monarch_v3_gold)" stroke-width="2"/>
+<path d="M111 129 C97 134 80 146 71 160 C65 170 66 181 74 188 C81 194 86 198 90 193 C96 186 103 174 107 162 C112 148 113 136 111 129 Z" fill="url(#monarch_v3_hindL)" stroke="url(#monarch_v3_gold)" stroke-width="2"/>
+<path d="M129 129 C143 134 160 146 169 160 C175 170 174 181 166 188 C159 194 154 198 150 193 C144 186 137 174 133 162 C128 148 127 136 129 129 Z" fill="url(#monarch_v3_hindR)" stroke="url(#monarch_v3_gold)" stroke-width="2"/>
+<path d="M107 107 C88 91 66 73 42 55 M101 111 C82 101 60 91 38 82 M95 116 C80 112 64 107 51 100 M133 107 C152 91 174 73 198 55 M139 111 C158 101 180 91 202 82 M145 116 C160 112 176 107 189 100 M109 133 C99 143 86 158 76 174 M108 144 C100 157 91 175 83 192 M131 133 C141 143 154 158 164 174 M132 144 C140 157 149 175 157 192" fill="none" stroke="url(#monarch_v3_gold)" stroke-width="1.5" opacity="0.9" stroke-linecap="round"/>
+<ellipse cx="67" cy="82" rx="6" ry="9" transform="rotate(-32 67 82)" fill="url(#monarch_v3_ruby)" stroke="url(#monarch_v3_gold)" stroke-width="1.6"/>
+<ellipse cx="173" cy="82" rx="6" ry="9" transform="rotate(32 173 82)" fill="url(#monarch_v3_ruby)" stroke="url(#monarch_v3_gold)" stroke-width="1.6"/>
+<circle cx="65" cy="79" r="1.6" fill="#ffffff" opacity="0.8"/>
+<circle cx="175" cy="79" r="1.6" fill="#ffffff" opacity="0.8"/>
+<path d="M48 51 C60 54 76 67 90 86 C76 74 60 65 45 60 Z" fill="#ffffff" opacity="0.4"/>
+<path d="M70 158 C77 147 88 138 100 133 C91 141 82 152 77 164 Z" fill="#ffffff" opacity="0.4"/>
+<g fill="url(#monarch_v3_pearl)">
+<circle cx="25" cy="65" r="2.8"/>
+<circle cx="32" cy="93" r="3"/>
+<circle cx="66" cy="127" r="2.8"/>
+<circle cx="215" cy="65" r="2.8"/>
+<circle cx="208" cy="93" r="3"/>
+<circle cx="174" cy="127" r="2.8"/>
+<circle cx="60" cy="168" r="2.8"/>
+<circle cx="73" cy="200" r="2.7"/>
+<circle cx="82" cy="214" r="2.5"/>
+<circle cx="180" cy="168" r="2.8"/>
+<circle cx="167" cy="200" r="2.7"/>
+<circle cx="158" cy="214" r="2.5"/>
+</g>
+<path d="M115 118 C113 138 116 160 120 182 C124 160 127 138 125 118 Z" fill="url(#monarch_v3_body)"/>
+<path d="M116 138 C118 140 122 140 124 138 M116 151 C118 153 122 153 124 151 M117 164 C119 166 121 166 123 164" fill="none" stroke="#8f4a16" stroke-width="1.3" opacity="0.6" stroke-linecap="round"/>
+<ellipse cx="120" cy="108" rx="8.5" ry="15" fill="url(#monarch_v3_thorax)"/>
+<ellipse cx="120" cy="98" rx="10" ry="3.5" fill="url(#monarch_v3_gold)"/>
+<circle cx="120" cy="89" r="8" fill="url(#monarch_v3_thorax)"/>
+<circle cx="117" cy="86" r="2" fill="#ffffff" opacity="0.5"/>
+<path d="M116 87 C111 68 104 48 93 30 M124 87 C129 68 136 48 147 30" fill="none" stroke="url(#monarch_v3_gold)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="93" cy="30" r="2.8" fill="url(#monarch_v3_pearl)"/>
+<circle cx="147" cy="30" r="2.8" fill="url(#monarch_v3_pearl)"/>
+</svg>

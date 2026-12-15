@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="356.123" height="640" viewBox="52 82 976 1754" preserveAspectRatio="none">
+<defs>
+<linearGradient id="frame_envelope_v3_flap" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#3a4e91"/>
+<stop offset="0.5" stop-color="#1b2b5c"/>
+<stop offset="1" stop-color="#0a122e"/>
+</linearGradient>
+<linearGradient id="frame_envelope_v3_gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff7d9"/>
+<stop offset="0.3" stop-color="#ebc56f"/>
+<stop offset="0.7" stop-color="#b17a2c"/>
+<stop offset="1" stop-color="#654010"/>
+</linearGradient>
+<linearGradient id="frame_envelope_v3_lining" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff0bf"/>
+<stop offset="0.4" stop-color="#e2b45d"/>
+<stop offset="0.7" stop-color="#b17c2d"/>
+<stop offset="1" stop-color="#7a511d"/>
+</linearGradient>
+<radialGradient id="frame_envelope_v3_card" cx="0.3" cy="0.2" r="0.9" fx="0.2" fy="0.1">
+<stop offset="0" stop-color="#fffdf9"/>
+<stop offset="0.4" stop-color="#f2ece2"/>
+<stop offset="0.7" stop-color="#d2ccd4"/>
+<stop offset="1" stop-color="#9793ac"/>
+</radialGradient>
+<linearGradient id="frame_envelope_v3_lip" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#2d427f"/>
+<stop offset="0.5" stop-color="#13204a"/>
+<stop offset="1" stop-color="#070d24"/>
+</linearGradient>
+<linearGradient id="frame_envelope_v3_fillet" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff3c4"/>
+<stop offset="0.5" stop-color="#e6b75b"/>
+<stop offset="1" stop-color="#99641f"/>
+</linearGradient>
+<linearGradient id="frame_envelope_v3_pocket" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#33477f"/>
+<stop offset="0.4" stop-color="#172654"/>
+<stop offset="0.7" stop-color="#0b1432"/>
+<stop offset="1" stop-color="#040818"/>
+</linearGradient>
+<linearGradient id="frame_envelope_v3_fold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#3d5290"/>
+<stop offset="0.5" stop-color="#1d2e61"/>
+<stop offset="1" stop-color="#0d1737"/>
+</linearGradient>
+<radialGradient id="frame_envelope_v3_seal" cx="0.3" cy="0.25" r="0.85" fx="0.2" fy="0.2">
+<stop offset="0" stop-color="#fff1be"/>
+<stop offset="0.4" stop-color="#e3b357"/>
+<stop offset="0.8" stop-color="#ad7928"/>
+<stop offset="1" stop-color="#6a4412"/>
+</radialGradient>
+<radialGradient id="frame_envelope_v3_sealInner" cx="0.3" cy="0.25" r="0.85" fx="0.2" fy="0.2">
+<stop offset="0" stop-color="#fff6d6"/>
+<stop offset="0.4" stop-color="#ecc878"/>
+<stop offset="0.8" stop-color="#b98636"/>
+<stop offset="1" stop-color="#7f571f"/>
+</radialGradient>
+<radialGradient id="frame_envelope_v3_jewel" cx="0.3" cy="0.3" r="0.8" fx="0.2" fy="0.2">
+<stop offset="0" stop-color="#b6fff0"/>
+<stop offset="0.3" stop-color="#2fc2a3"/>
+<stop offset="0.7" stop-color="#0c6a59"/>
+<stop offset="1" stop-color="#042b25"/>
+</radialGradient>
+</defs>
+<path d="M 62 218 C 206 196 420 130 530 84 Q 540 80 550 84 C 660 130 874 196 1018 218 Z" fill="url(#frame_envelope_v3_flap)"/>
+<path d="M 136 200 C 262 176 434 126 532 98 Q 540 96 548 98 C 646 126 818 176 944 200 Z" fill="url(#frame_envelope_v3_lining)"/>
+<path d="M 70 211 C 212 190 422 126 532 86 Q 540 83 548 86 C 658 126 868 190 1010 211" fill="none" stroke="url(#frame_envelope_v3_gold)" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M 104 188 H 976 L 1016 228 V 1778 L 976 1818 H 104 L 64 1778 V 228 Z M 175 225 H 905 Q 945 225 945 265 V 1625 Q 945 1665 905 1665 H 175 Q 135 1665 135 1625 V 265 Q 135 225 175 225 Z" fill="url(#frame_envelope_v3_card)" fill-rule="evenodd"/>
+<path d="M 172 196 H 908 Q 980 196 980 268 V 1622 Q 980 1694 908 1694 H 172 Q 100 1694 100 1622 V 268 Q 100 196 172 196 Z M 175 225 H 905 Q 945 225 945 265 V 1625 Q 945 1665 905 1665 H 175 Q 135 1665 135 1625 V 265 Q 135 225 175 225 Z" fill="url(#frame_envelope_v3_gold)" fill-rule="evenodd"/>
+<path d="M 172 211 H 908 Q 965 211 965 268 V 1622 Q 965 1679 908 1679 H 172 Q 115 1679 115 1622 V 268 Q 115 211 172 211 Z M 175 225 H 905 Q 945 225 945 265 V 1625 Q 945 1665 905 1665 H 175 Q 135 1665 135 1625 V 265 Q 135 225 175 225 Z" fill="url(#frame_envelope_v3_lip)" fill-rule="evenodd"/>
+<path d="M 172 218 H 908 Q 958 218 958 268 V 1622 Q 958 1672 908 1672 H 172 Q 122 1672 122 1622 V 268 Q 122 218 172 218 Z M 175 225 H 905 Q 945 225 945 265 V 1625 Q 945 1665 905 1665 H 175 Q 135 1665 135 1625 V 265 Q 135 225 175 225 Z" fill="url(#frame_envelope_v3_fillet)" fill-rule="evenodd"/>
+<path d="M 180 201 H 900 M 105 300 V 1590" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="4" stroke-linecap="round"/>
+<path d="M 975 300 V 1580" fill="none" stroke="#4f300b" stroke-opacity="0.4" stroke-width="5" stroke-linecap="round"/>
+<path d="M 180 221 H 900" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M 75.5 300 a 6.5 6.5 0 1 0 13 0 a 6.5 6.5 0 1 0 -13 0 Z M 75.5 440 a 6.5 6.5 0 1 0 13 0 a 6.5 6.5 0 1 0 -13 0 Z M 75.5 580 a 6.5 6.5 0 1 0 13 0 a 6.5 6.5 0 1 0 -13 0 Z M 75.5 720 a 6.5 6.5 0 1 0 13 0 a 6.5 6.5 0 1 0 -13 0 Z M 75.5 860 a 6.5 6.5 0 1 0 13 0 a 6.5 6.5 0 1 0 -13 0 Z M 75.5 1030 a 6.5 6.5 0 1 0 13 0 a 6.5 6.5 0 1 0 -13 0 Z M 75.5 1170 a 6.5 6.5 0 1 0 13 0 a 6.5 6.5 0 1 0 -13 0 Z M 75.5 1310 a 6.5 6.5 0 1 0 13 0 a 6.5 6.5 0 1 0 -13 0 Z M 75.5 1450 a 6.5 6.5 0 1 0 13 0 a 6.5 6.5 0 1 0 -13 0 Z M 75.5 1590 a 6.5 6.5 0 1 0 13 0 a 6.5 6.5 0 1 0 -13 0 Z M 991.5 300 a 6.5 6.5 0 1 0 13 0 a 6.5 6.5 0 1 0 -13 0 Z M 991.5 440 a 6.5 6.5 0 1 0 13 0 a 6.5 6.5 0 1 0 -13 0 Z M 991.5 580 a 6.5 6.5 0 1 0 13 0 a 6.5 6.5 0 1 0 -13 0 Z M 991.5 720 a 6.5 6.5 0 1 0 13 0 a 6.5 6.5 0 1 0 -13 0 Z M 991.5 860 a 6.5 6.5 0 1 0 13 0 a 6.5 6.5 0 1 0 -13 0 Z M 991.5 1030 a 6.5 6.5 0 1 0 13 0 a 6.5 6.5 0 1 0 -13 0 Z M 991.5 1170 a 6.5 6.5 0 1 0 13 0 a 6.5 6.5 0 1 0 -13 0 Z M 991.5 1310 a 6.5 6.5 0 1 0 13 0 a 6.5 6.5 0 1 0 -13 0 Z M 991.5 1450 a 6.5 6.5 0 1 0 13 0 a 6.5 6.5 0 1 0 -13 0 Z M 991.5 1590 a 6.5 6.5 0 1 0 13 0 a 6.5 6.5 0 1 0 -13 0 Z" fill="#fdf7ea"/>
+<path d="M 78 296 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 Z M 78 436 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 Z M 78 576 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 Z M 78 716 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 Z M 78 856 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 Z M 78 1026 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 Z M 78 1166 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 Z M 78 1306 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 Z M 78 1446 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 Z M 78 1586 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 Z M 994 296 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 Z M 994 436 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 Z M 994 576 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 Z M 994 716 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 Z M 994 856 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 Z M 994 1026 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 Z M 994 1166 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 Z M 994 1306 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 Z M 994 1446 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 Z M 994 1586 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 Z" fill="#ffffff" opacity="0.9"/>
+<path d="M 52 1658 Q 286 1706 520 1712 Q 530 1714 540 1712 Q 550 1714 560 1712 Q 794 1706 1028 1658 L 1028 1800 Q 1028 1836 992 1836 L 88 1836 Q 52 1836 52 1800 Z" fill="url(#frame_envelope_v3_pocket)"/>
+<path d="M 60 1667 Q 288 1712 520 1718 Q 530 1720 540 1718 Q 550 1720 560 1718 Q 792 1712 1020 1667" fill="none" stroke="url(#frame_envelope_v3_gold)" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M 52 1674 Q 170 1684 292 1712 L 88 1836 Q 52 1836 52 1800 Z" fill="url(#frame_envelope_v3_fold)"/>
+<path d="M 1028 1674 Q 910 1684 788 1712 L 992 1836 Q 1028 1836 1028 1800 Z" fill="url(#frame_envelope_v3_fold)"/>
+<path d="M 286 1718 L 98 1832 M 794 1718 L 982 1832" fill="none" stroke="url(#frame_envelope_v3_gold)" stroke-opacity="0.9" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="548" cy="1778" rx="76" ry="56" fill="#020617" opacity="0.4"/>
+<path d="M 484 1718 C 500 1698 530 1694 556 1704 C 580 1696 608 1712 606 1738 C 622 1754 620 1782 602 1794 C 596 1816 568 1828 544 1818 C 522 1830 494 1820 486 1800 C 466 1792 458 1766 470 1748 C 458 1730 466 1718 484 1718 Z" fill="url(#frame_envelope_v3_seal)"/>
+<ellipse cx="508" cy="1728" rx="16" ry="8" transform="rotate(-28 508 1728)" fill="#ffffff" opacity="0.5"/>
+<ellipse cx="540" cy="1764" rx="45" ry="43" fill="url(#frame_envelope_v3_sealInner)"/>
+<path d="M 570.8 1764 a 4.2 4.2 0 1 0 8.4 0 a 4.2 4.2 0 1 0 -8.4 0 Z M 560.8 1789 a 4.2 4.2 0 1 0 8.4 0 a 4.2 4.2 0 1 0 -8.4 0 Z M 535.8 1799 a 4.2 4.2 0 1 0 8.4 0 a 4.2 4.2 0 1 0 -8.4 0 Z M 510.8 1789 a 4.2 4.2 0 1 0 8.4 0 a 4.2 4.2 0 1 0 -8.4 0 Z M 500.8 1764 a 4.2 4.2 0 1 0 8.4 0 a 4.2 4.2 0 1 0 -8.4 0 Z M 510.8 1739 a 4.2 4.2 0 1 0 8.4 0 a 4.2 4.2 0 1 0 -8.4 0 Z M 535.8 1729 a 4.2 4.2 0 1 0 8.4 0 a 4.2 4.2 0 1 0 -8.4 0 Z M 560.8 1739 a 4.2 4.2 0 1 0 8.4 0 a 4.2 4.2 0 1 0 -8.4 0 Z" fill="#fdf7ea"/>
+<ellipse cx="540" cy="1764" rx="24" ry="19" fill="url(#frame_envelope_v3_jewel)"/>
+<ellipse cx="533" cy="1757" rx="9" ry="4.5" transform="rotate(-20 533 1757)" fill="#ffffff" opacity="0.6"/>
+</svg>

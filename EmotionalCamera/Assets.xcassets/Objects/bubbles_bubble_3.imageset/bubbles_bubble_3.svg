@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<clipPath id="bubbles_v3-clip"><circle cx="120" cy="120" r="107"/></clipPath>
+<radialGradient id="bubbles_v3-base" gradientUnits="userSpaceOnUse" cx="120" cy="120" r="107" fx="76" fy="64">
+<stop offset="0" stop-color="#fff9ef" stop-opacity=".9"/>
+<stop offset=".2" stop-color="#c8fff4" stop-opacity=".5"/>
+<stop offset=".5" stop-color="#66d9e8" stop-opacity=".3"/>
+<stop offset=".8" stop-color="#4746b8" stop-opacity=".5"/>
+<stop offset="1" stop-color="#221b6e" stop-opacity=".8"/>
+</radialGradient>
+<linearGradient id="bubbles_v3-filmA" gradientUnits="userSpaceOnUse" x1="26" y1="172" x2="214" y2="60">
+<stop offset="0" stop-color="#ffd76a" stop-opacity=".6"/>
+<stop offset=".3" stop-color="#ff6aa8" stop-opacity=".4"/>
+<stop offset=".6" stop-color="#9d6bff" stop-opacity=".4"/>
+<stop offset=".8" stop-color="#31e1d6" stop-opacity=".4"/>
+<stop offset="1" stop-color="#ffe8a3" stop-opacity=".5"/>
+</linearGradient>
+<linearGradient id="bubbles_v3-filmB" gradientUnits="userSpaceOnUse" x1="38" y1="42" x2="196" y2="198">
+<stop offset="0" stop-color="#6ffff0" stop-opacity=".5"/>
+<stop offset=".3" stop-color="#3fa7ff" stop-opacity=".3"/>
+<stop offset="1" stop-color="#ff6f9c" stop-opacity=".5"/>
+</linearGradient>
+<radialGradient id="bubbles_v3-glow" gradientUnits="userSpaceOnUse" cx="84" cy="70" r="52">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".7"/>
+<stop offset=".6" stop-color="#d9fff8" stop-opacity=".2"/>
+<stop offset="1" stop-color="#b3f3ff" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="bubbles_v3-gold" gradientUnits="userSpaceOnUse" x1="66" y1="44" x2="176" y2="200">
+<stop offset="0" stop-color="#fff4c2"/>
+<stop offset=".3" stop-color="#ffd875"/>
+<stop offset=".6" stop-color="#d99b3c"/>
+<stop offset="1" stop-color="#b27224"/>
+</linearGradient>
+<linearGradient id="bubbles_v3-gem" gradientUnits="userSpaceOnUse" x1="112" y1="86" x2="128" y2="112">
+<stop offset="0" stop-color="#fffbe0"/>
+<stop offset=".5" stop-color="#ffd35a"/>
+<stop offset="1" stop-color="#d38f2a"/>
+</linearGradient>
+<linearGradient id="bubbles_v3-rim" gradientUnits="userSpaceOnUse" x1="52" y1="32" x2="188" y2="212">
+<stop offset="0" stop-color="#fffbe8"/>
+<stop offset=".2" stop-color="#ffe28f"/>
+<stop offset=".4" stop-color="#e0a540"/>
+<stop offset=".7" stop-color="#b97a26"/>
+<stop offset=".9" stop-color="#7d4a18"/>
+<stop offset="1" stop-color="#5a3415"/>
+</linearGradient>
+<linearGradient id="bubbles_v3-sheen" gradientUnits="userSpaceOnUse" x1="52" y1="36" x2="108" y2="112">
+<stop offset="0" stop-color="#fffef4" stop-opacity="1"/>
+<stop offset=".5" stop-color="#ffeec2" stop-opacity=".8"/>
+<stop offset="1" stop-color="#ffedb8" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="bubbles_v3-bounce" gradientUnits="userSpaceOnUse" x1="194" y1="152" x2="124" y2="218">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".7"/>
+<stop offset=".5" stop-color="#ffe7a0" stop-opacity=".4"/>
+<stop offset="1" stop-color="#ff9fd0" stop-opacity="0"/>
+</linearGradient>
+<radialGradient id="bubbles_v3-pearl" cx=".4" cy=".3" r=".7" fx=".3" fy=".2">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset=".3" stop-color="#fff3ef"/>
+<stop offset=".6" stop-color="#e6d4e8"/>
+<stop offset=".8" stop-color="#b9a6d6"/>
+<stop offset="1" stop-color="#8a78b5"/>
+</radialGradient>
+</defs>
+<circle cx="120" cy="120" r="107" fill="url(#bubbles_v3-base)"/>
+<g clip-path="url(#bubbles_v3-clip)">
+<path d="M26 148 C48 186 94 200 142 188 C180 178 208 148 224 100 C217 166 181 207 122 222 C72 234 36 206 26 148 Z" fill="url(#bubbles_v3-filmA)"/>
+<path d="M24 110 C36 68 68 38 110 24 C78 46 58 78 54 117 C51 148 66 175 92 195 C52 182 22 150 24 110 Z" fill="url(#bubbles_v3-filmB)"/>
+<path d="M32 160 C52 198 96 216 138 206 C98 222 52 212 32 160 Z" fill="url(#bubbles_v3-filmA)" opacity=".7"/>
+<path d="M216 90 C214 146 180 192 128 208 C176 188 202 148 209 94 C210 86 216 84 216 90 Z" fill="url(#bubbles_v3-filmB)" opacity=".7"/>
+<ellipse cx="84" cy="70" rx="46" ry="28" transform="rotate(-36 84 70)" fill="url(#bubbles_v3-glow)"/>
+<path d="M117 122 C112 115 105 114 103 119 C102 124 108 127 111 122 C112 119 110 117 107 118" fill="none" stroke="url(#bubbles_v3-gold)" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M123 122 C128 115 135 114 137 119 C138 124 132 127 129 122 C128 119 130 117 133 118" fill="none" stroke="url(#bubbles_v3-gold)" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="120,86 129,99 120,112 111,99" fill="url(#bubbles_v3-gem)"/>
+<polygon points="120,91 125,99 120,107 115,99" fill="#fff7d1" opacity=".9"/>
+<circle cx="120" cy="99" r="2.4" fill="#ffffff"/>
+</g>
+<circle cx="120" cy="120" r="105" fill="none" stroke="url(#bubbles_v3-rim)" stroke-width="4.5"/>
+<circle cx="120" cy="120" r="98" fill="none" stroke="url(#bubbles_v3-rim)" stroke-width="1.4" opacity=".5"/>
+<path d="M47 102 C49 68 72 44 105 32 C83 49 65 74 60 105 C59 115 46 113 47 102 Z" fill="url(#bubbles_v3-sheen)"/>
+<ellipse cx="117" cy="34" rx="9" ry="3.5" transform="rotate(-10 117 34)" fill="#fffdf0" opacity=".8"/>
+<path d="M170 58 C171 63 173 65 178 66 C173 67 171 69 170 74 C169 69 167 67 162 66 C167 65 169 63 170 58 Z" fill="#ffe9a8" opacity=".9"/>
+<path d="M192 158 C182 188 156 208 124 217 C158 206 180 186 190 152 C192 146 194 150 192 158 Z" fill="url(#bubbles_v3-bounce)"/>
+<circle cx="201.2" cy="183.4" r="4.2" fill="url(#bubbles_v3-pearl)"/>
+<circle cx="168.3" cy="211" r="4.2" fill="url(#bubbles_v3-pearl)"/>
+<circle cx="120" cy="223" r="4.2" fill="url(#bubbles_v3-pearl)"/>
+<circle cx="71.7" cy="211" r="4.2" fill="url(#bubbles_v3-pearl)"/>
+<circle cx="38.8" cy="183.4" r="4.2" fill="url(#bubbles_v3-pearl)"/>
+</svg>

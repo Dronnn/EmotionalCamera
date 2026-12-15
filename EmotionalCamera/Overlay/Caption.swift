@@ -74,6 +74,12 @@ nonisolated struct CaptionFont: Identifiable, Equatable, Sendable {
     let title: String
 
     static let library = [
+        CaptionFont(id: "GreatVibes-Regular", title: "Vibes"),
+        CaptionFont(id: "Caveat-Regular", title: "Caveat"),
+        CaptionFont(id: "MarckScript-Regular", title: "Marck"),
+        CaptionFont(id: "Pacifico-Regular", title: "Pacifico"),
+        CaptionFont(id: "BadScript-Regular", title: "Script"),
+        CaptionFont(id: "Comfortaa-Light", title: "Round"),
         CaptionFont(id: "SnellRoundhand", title: "Snell"),
         CaptionFont(id: "Noteworthy-Light", title: "Note"),
         CaptionFont(id: "BradleyHandITCTT-Bold", title: "Hand"),
@@ -88,8 +94,16 @@ nonisolated struct CaptionFont: Identifiable, Equatable, Sendable {
         CaptionFont(id: "DINCondensed-Bold", title: "DIN"),
     ]
 
+    /// Free fonts with Cyrillic letters that come with the app.
+    private static let registered: Void = {
+        for url in Bundle.main.urls(forResourcesWithExtension: "ttf", subdirectory: nil) ?? [] {
+            CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
+        }
+    }()
+
     func uiFont(size: CGFloat) -> UIFont {
-        UIFont(name: id, size: size) ?? .systemFont(ofSize: size, weight: .bold)
+        _ = Self.registered
+        return UIFont(name: id, size: size) ?? .systemFont(ofSize: size, weight: .bold)
     }
 }
 

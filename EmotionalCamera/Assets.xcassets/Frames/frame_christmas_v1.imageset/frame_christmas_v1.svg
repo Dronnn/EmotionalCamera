@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360.543" height="640" viewBox="42 76 996 1768" preserveAspectRatio="none">
+<defs>
+<linearGradient id="frame_christmas-v1-emerald" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#2f8060"/>
+<stop offset="0.3" stop-color="#15533d"/>
+<stop offset="0.7" stop-color="#0a3025"/>
+<stop offset="1" stop-color="#041812"/>
+</linearGradient>
+<linearGradient id="frame_christmas-v1-gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff2bd"/>
+<stop offset="0.3" stop-color="#e2b453"/>
+<stop offset="0.6" stop-color="#a87523"/>
+<stop offset="1" stop-color="#523207"/>
+</linearGradient>
+<linearGradient id="frame_christmas-v1-gold-dark" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#8a5d1c"/>
+<stop offset="1" stop-color="#3b2407"/>
+</linearGradient>
+<linearGradient id="frame_christmas-v1-pine" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#a7d883"/>
+<stop offset="0.3" stop-color="#3d9561"/>
+<stop offset="0.7" stop-color="#176043"/>
+<stop offset="1" stop-color="#083223"/>
+</linearGradient>
+<radialGradient id="frame_christmas-v1-red" cx="0.3" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#ffc2c4"/>
+<stop offset="0.3" stop-color="#ff4d5c"/>
+<stop offset="0.6" stop-color="#d4112a"/>
+<stop offset="0.8" stop-color="#8f0a1e"/>
+<stop offset="1" stop-color="#45040f"/>
+</radialGradient>
+<radialGradient id="frame_christmas-v1-gold-orn" cx="0.3" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#fffbe0"/>
+<stop offset="0.3" stop-color="#ffe27a"/>
+<stop offset="0.6" stop-color="#e0a52e"/>
+<stop offset="0.8" stop-color="#996215"/>
+<stop offset="1" stop-color="#4a2b05"/>
+</radialGradient>
+<radialGradient id="frame_christmas-v1-light" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.3" stop-color="#fff2a0"/>
+<stop offset="0.6" stop-color="#ffd351"/>
+<stop offset="0.8" stop-color="#ffb02e" stop-opacity="0.5"/>
+<stop offset="1" stop-color="#ff9a1f" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<path id="frame_christmas-v1-body" d="M 120 76.8 H 960 A 76.8 76.8 0 0 1 1036.8 153.6 V 1766.4 A 76.8 76.8 0 0 1 960 1843.2 H 120 A 76.8 76.8 0 0 1 43.2 1766.4 V 153.6 A 76.8 76.8 0 0 1 120 76.8 Z M 153 240 H 927 A 18 18 0 0 1 945 258 V 1662 A 18 18 0 0 1 927 1680 H 153 A 18 18 0 0 1 135 1662 V 258 A 18 18 0 0 1 153 240 Z" fill="url(#frame_christmas-v1-emerald)" fill-rule="evenodd"/>
+<polygon id="frame_christmas-v1-bevel-top" points="135,240 945,240 921,216 159,216" fill="url(#frame_christmas-v1-gold)"/>
+<polygon id="frame_christmas-v1-bevel-left" points="135,240 113,262 113,1658 135,1680" fill="url(#frame_christmas-v1-gold)"/>
+<polygon id="frame_christmas-v1-bevel-right" points="945,240 967,262 967,1658 945,1680" fill="url(#frame_christmas-v1-gold-dark)"/>
+<polygon id="frame_christmas-v1-bevel-bottom" points="135,1680 945,1680 921,1704 159,1704" fill="url(#frame_christmas-v1-gold-dark)"/>
+<path id="frame_christmas-v1-rim" d="M 68 1780 L 68 130 Q 68 101 97 101 L 900 101" fill="none" stroke="#e3c477" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+<g id="frame_christmas-v1-bough-top-left">
+<path d="M 66 184 C 170 146 340 136 552 186" fill="none" stroke="#4a2f1a" stroke-width="9" stroke-linecap="round"/>
+<path d="M 84 176 Q 92 140 124 118 Q 112 150 96 178 Z M 118 170 Q 130 130 164 108 Q 150 142 132 172 Z M 156 163 Q 172 122 208 102 Q 190 136 170 166 Z M 198 157 Q 218 116 256 98 Q 234 132 212 160 Z M 238 154 Q 260 112 300 98 Q 274 132 252 158 Z M 284 153 Q 308 114 348 104 Q 320 136 298 158 Z M 330 156 Q 352 122 392 114 Q 364 144 344 162 Z M 374 161 Q 394 132 430 128 Q 404 154 388 168 Z M 418 166 Q 436 138 470 134 Q 448 158 432 173 Z M 460 171 Q 478 148 510 148 Q 488 170 472 180 Z M 90 180 Q 100 210 130 230 Q 112 204 100 178 Z M 124 174 Q 138 204 170 222 Q 150 196 136 172 Z M 162 166 Q 180 196 214 212 Q 190 188 176 164 Z M 202 160 Q 224 188 258 202 Q 232 180 216 158 Z M 246 156 Q 270 182 306 194 Q 278 174 260 154 Z M 292 155 Q 318 180 354 188 Q 326 170 306 153 Z M 338 157 Q 364 178 400 184 Q 372 168 352 155 Z M 382 162 Q 408 180 444 184 Q 416 170 396 160 Z M 426 167 Q 450 186 484 190 Q 458 178 440 164 Z M 468 172 Q 490 190 522 192 Q 498 180 482 170 Z M 520 180 Q 544 172 562 182 Q 542 188 524 186 Z" fill="url(#frame_christmas-v1-pine)"/>
+</g>
+<g id="frame_christmas-v1-bough-top-right" transform="translate(1080 0) scale(-1 1)">
+<path d="M 66 184 C 170 146 340 136 552 186" fill="none" stroke="#4a2f1a" stroke-width="9" stroke-linecap="round"/>
+<path d="M 84 176 Q 92 140 124 118 Q 112 150 96 178 Z M 118 170 Q 130 130 164 108 Q 150 142 132 172 Z M 156 163 Q 172 122 208 102 Q 190 136 170 166 Z M 198 157 Q 218 116 256 98 Q 234 132 212 160 Z M 238 154 Q 260 112 300 98 Q 274 132 252 158 Z M 284 153 Q 308 114 348 104 Q 320 136 298 158 Z M 330 156 Q 352 122 392 114 Q 364 144 344 162 Z M 374 161 Q 394 132 430 128 Q 404 154 388 168 Z M 418 166 Q 436 138 470 134 Q 448 158 432 173 Z M 460 171 Q 478 148 510 148 Q 488 170 472 180 Z M 90 180 Q 100 210 130 230 Q 112 204 100 178 Z M 124 174 Q 138 204 170 222 Q 150 196 136 172 Z M 162 166 Q 180 196 214 212 Q 190 188 176 164 Z M 202 160 Q 224 188 258 202 Q 232 180 216 158 Z M 246 156 Q 270 182 306 194 Q 278 174 260 154 Z M 292 155 Q 318 180 354 188 Q 326 170 306 153 Z M 338 157 Q 364 178 400 184 Q 372 168 352 155 Z M 382 162 Q 408 180 444 184 Q 416 170 396 160 Z M 426 167 Q 450 186 484 190 Q 458 178 440 164 Z M 468 172 Q 490 190 522 192 Q 498 180 482 170 Z M 520 180 Q 544 172 562 182 Q 542 188 524 186 Z" fill="url(#frame_christmas-v1-pine)"/>
+</g>
+<g id="frame_christmas-v1-bough-bottom-left" transform="translate(0 1610)">
+<path d="M 66 184 C 170 146 340 136 552 186" fill="none" stroke="#4a2f1a" stroke-width="9" stroke-linecap="round"/>
+<path d="M 84 176 Q 92 140 124 118 Q 112 150 96 178 Z M 118 170 Q 130 130 164 108 Q 150 142 132 172 Z M 156 163 Q 172 122 208 102 Q 190 136 170 166 Z M 198 157 Q 218 116 256 98 Q 234 132 212 160 Z M 238 154 Q 260 112 300 98 Q 274 132 252 158 Z M 284 153 Q 308 114 348 104 Q 320 136 298 158 Z M 330 156 Q 352 122 392 114 Q 364 144 344 162 Z M 374 161 Q 394 132 430 128 Q 404 154 388 168 Z M 418 166 Q 436 138 470 134 Q 448 158 432 173 Z M 460 171 Q 478 148 510 148 Q 488 170 472 180 Z M 90 180 Q 100 210 130 230 Q 112 204 100 178 Z M 124 174 Q 138 204 170 222 Q 150 196 136 172 Z M 162 166 Q 180 196 214 212 Q 190 188 176 164 Z M 202 160 Q 224 188 258 202 Q 232 180 216 158 Z M 246 156 Q 270 182 306 194 Q 278 174 260 154 Z M 292 155 Q 318 180 354 188 Q 326 170 306 153 Z M 338 157 Q 364 178 400 184 Q 372 168 352 155 Z M 382 162 Q 408 180 444 184 Q 416 170 396 160 Z M 426 167 Q 450 186 484 190 Q 458 178 440 164 Z M 468 172 Q 490 190 522 192 Q 498 180 482 170 Z M 520 180 Q 544 172 562 182 Q 542 188 524 186 Z" fill="url(#frame_christmas-v1-pine)"/>
+</g>
+<g id="frame_christmas-v1-bough-bottom-right" transform="translate(1080 1610) scale(-1 1)">
+<path d="M 66 184 C 170 146 340 136 552 186" fill="none" stroke="#4a2f1a" stroke-width="9" stroke-linecap="round"/>
+<path d="M 84 176 Q 92 140 124 118 Q 112 150 96 178 Z M 118 170 Q 130 130 164 108 Q 150 142 132 172 Z M 156 163 Q 172 122 208 102 Q 190 136 170 166 Z M 198 157 Q 218 116 256 98 Q 234 132 212 160 Z M 238 154 Q 260 112 300 98 Q 274 132 252 158 Z M 284 153 Q 308 114 348 104 Q 320 136 298 158 Z M 330 156 Q 352 122 392 114 Q 364 144 344 162 Z M 374 161 Q 394 132 430 128 Q 404 154 388 168 Z M 418 166 Q 436 138 470 134 Q 448 158 432 173 Z M 460 171 Q 478 148 510 148 Q 488 170 472 180 Z M 90 180 Q 100 210 130 230 Q 112 204 100 178 Z M 124 174 Q 138 204 170 222 Q 150 196 136 172 Z M 162 166 Q 180 196 214 212 Q 190 188 176 164 Z M 202 160 Q 224 188 258 202 Q 232 180 216 158 Z M 246 156 Q 270 182 306 194 Q 278 174 260 154 Z M 292 155 Q 318 180 354 188 Q 326 170 306 153 Z M 338 157 Q 364 178 400 184 Q 372 168 352 155 Z M 382 162 Q 408 180 444 184 Q 416 170 396 160 Z M 426 167 Q 450 186 484 190 Q 458 178 440 164 Z M 468 172 Q 490 190 522 192 Q 498 180 482 170 Z M 520 180 Q 544 172 562 182 Q 542 188 524 186 Z" fill="url(#frame_christmas-v1-pine)"/>
+</g>
+<path id="frame_christmas-v1-wire-top" d="M 72 190 C 160 214 250 210 330 200 C 420 190 470 214 540 216 C 610 214 660 190 750 200 C 830 210 920 214 1008 190" fill="none" stroke="#3b2a1a" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+<circle id="frame_christmas-v1-bulb-top-a" cx="140" cy="203" r="15" fill="url(#frame_christmas-v1-light)"/>
+<circle id="frame_christmas-v1-bulb-top-b" cx="360" cy="198" r="15" fill="url(#frame_christmas-v1-light)"/>
+<circle id="frame_christmas-v1-bulb-top-c" cx="685" cy="203" r="15" fill="url(#frame_christmas-v1-light)"/>
+<circle id="frame_christmas-v1-bulb-top-d" cx="930" cy="204" r="15" fill="url(#frame_christmas-v1-light)"/>
+<g id="frame_christmas-v1-bottom-lights" transform="translate(0 1610)">
+<path d="M 72 190 C 160 214 250 210 330 200 C 420 190 470 214 540 216 C 610 214 660 190 750 200 C 830 210 920 214 1008 190" fill="none" stroke="#3b2a1a" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+<circle cx="140" cy="203" r="15" fill="url(#frame_christmas-v1-light)"/>
+<circle cx="360" cy="198" r="15" fill="url(#frame_christmas-v1-light)"/>
+<circle cx="685" cy="203" r="15" fill="url(#frame_christmas-v1-light)"/>
+<circle cx="930" cy="204" r="15" fill="url(#frame_christmas-v1-light)"/>
+</g>
+<circle id="frame_christmas-v1-orn-red-a" cx="245" cy="196" r="34" fill="url(#frame_christmas-v1-red)"/>
+<rect id="frame_christmas-v1-cap-red-a" x="233" y="152" width="24" height="13" rx="4" fill="url(#frame_christmas-v1-gold)"/>
+<ellipse id="frame_christmas-v1-glint-red-a" cx="233" cy="182" rx="7" ry="13" transform="rotate(-32 233 182)" fill="#ffffff" opacity="0.75"/>
+<circle id="frame_christmas-v1-orn-gold-a" cx="540" cy="198" r="36" fill="url(#frame_christmas-v1-gold-orn)"/>
+<rect id="frame_christmas-v1-cap-gold-a" x="527" y="153" width="26" height="13" rx="4" fill="url(#frame_christmas-v1-gold-dark)"/>
+<ellipse id="frame_christmas-v1-glint-gold-a" cx="527" cy="183" rx="8" ry="14" transform="rotate(-32 527 183)" fill="#ffffff" opacity="0.75"/>
+<circle id="frame_christmas-v1-orn-red-b" cx="835" cy="196" r="34" fill="url(#frame_christmas-v1-red)"/>
+<rect id="frame_christmas-v1-cap-red-b" x="823" y="152" width="24" height="13" rx="4" fill="url(#frame_christmas-v1-gold)"/>
+<ellipse id="frame_christmas-v1-glint-red-b" cx="823" cy="182" rx="7" ry="13" transform="rotate(-32 823 182)" fill="#ffffff" opacity="0.75"/>
+<circle id="frame_christmas-v1-orn-gold-b" cx="260" cy="1780" r="34" fill="url(#frame_christmas-v1-gold-orn)"/>
+<rect id="frame_christmas-v1-cap-gold-b" x="248" y="1737" width="24" height="13" rx="4" fill="url(#frame_christmas-v1-gold-dark)"/>
+<ellipse id="frame_christmas-v1-glint-gold-b" cx="248" cy="1766" rx="7" ry="13" transform="rotate(-32 248 1766)" fill="#ffffff" opacity="0.75"/>
+<circle id="frame_christmas-v1-orn-red-c" cx="540" cy="1782" r="36" fill="url(#frame_christmas-v1-red)"/>
+<rect id="frame_christmas-v1-cap-red-c" x="527" y="1738" width="26" height="13" rx="4" fill="url(#frame_christmas-v1-gold)"/>
+<ellipse id="frame_christmas-v1-glint-red-c" cx="527" cy="1767" rx="8" ry="14" transform="rotate(-32 527 1767)" fill="#ffffff" opacity="0.75"/>
+<circle id="frame_christmas-v1-orn-gold-c" cx="820" cy="1780" r="34" fill="url(#frame_christmas-v1-gold-orn)"/>
+<rect id="frame_christmas-v1-cap-gold-c" x="808" y="1737" width="24" height="13" rx="4" fill="url(#frame_christmas-v1-gold-dark)"/>
+<ellipse id="frame_christmas-v1-glint-gold-c" cx="808" cy="1766" rx="7" ry="13" transform="rotate(-32 808 1766)" fill="#ffffff" opacity="0.75"/>
+</svg>

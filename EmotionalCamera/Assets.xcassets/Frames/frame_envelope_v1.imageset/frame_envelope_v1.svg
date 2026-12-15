@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="352.952" height="640" viewBox="58 86 964 1748" preserveAspectRatio="none">
+<defs>
+<radialGradient id="frame_envelope_v1_card" cx="0.3" cy="0.2" r="0.9" fx="0.2" fy="0.1">
+<stop offset="0" stop-color="#fffdf7"/>
+<stop offset="0.4" stop-color="#f6efe2"/>
+<stop offset="0.7" stop-color="#ddcfb9"/>
+<stop offset="1" stop-color="#b3a089"/>
+</radialGradient>
+<linearGradient id="frame_envelope_v1_bevel" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff6e3"/>
+<stop offset="0.5" stop-color="#e2c9a0"/>
+<stop offset="1" stop-color="#a98657"/>
+</linearGradient>
+<linearGradient id="frame_envelope_v1_lip" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#b2946c"/>
+<stop offset="0.5" stop-color="#8e7250"/>
+<stop offset="1" stop-color="#6c5338"/>
+</linearGradient>
+<linearGradient id="frame_envelope_v1_paper" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff4de"/>
+<stop offset="0.4" stop-color="#ecd9ba"/>
+<stop offset="0.7" stop-color="#cfb388"/>
+<stop offset="1" stop-color="#9f8057"/>
+</linearGradient>
+<linearGradient id="frame_envelope_v1_lining" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#e9b3a2"/>
+<stop offset="0.4" stop-color="#c67463"/>
+<stop offset="0.7" stop-color="#9e463d"/>
+<stop offset="1" stop-color="#6c2628"/>
+</linearGradient>
+<linearGradient id="frame_envelope_v1_pocket" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fdf2df"/>
+<stop offset="0.4" stop-color="#e6d2b0"/>
+<stop offset="0.7" stop-color="#c7aa7e"/>
+<stop offset="1" stop-color="#947550"/>
+</linearGradient>
+<linearGradient id="frame_envelope_v1_fold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff7e8"/>
+<stop offset="0.5" stop-color="#ecdabb"/>
+<stop offset="1" stop-color="#c3a679"/>
+</linearGradient>
+<radialGradient id="frame_envelope_v1_wax" cx="0.3" cy="0.25" r="0.85" fx="0.2" fy="0.2">
+<stop offset="0" stop-color="#e25765"/>
+<stop offset="0.4" stop-color="#b32134"/>
+<stop offset="0.8" stop-color="#7c0f1f"/>
+<stop offset="1" stop-color="#4a0712"/>
+</radialGradient>
+<radialGradient id="frame_envelope_v1_waxInner" cx="0.3" cy="0.25" r="0.85" fx="0.2" fy="0.2">
+<stop offset="0" stop-color="#e35c6a"/>
+<stop offset="0.5" stop-color="#b8293b"/>
+<stop offset="1" stop-color="#7f1222"/>
+</radialGradient>
+</defs>
+<path d="M 70 218 C 214 188 408 114 526 88 Q 540 84 554 88 C 672 114 866 188 1010 218 Z" fill="url(#frame_envelope_v1_paper)"/>
+<path d="M 118 204 C 250 174 430 118 532 96 Q 540 94 548 96 C 650 118 830 174 962 204 Z" fill="url(#frame_envelope_v1_lining)"/>
+<path d="M 84 208 C 220 180 406 112 526 90" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M 106 196 H 974 Q 1014 196 1014 236 V 1778 Q 1014 1818 974 1818 H 106 Q 66 1818 66 1778 V 236 Q 66 196 106 196 Z M 177 225 H 903 Q 945 225 945 267 V 1623 Q 945 1665 903 1665 H 177 Q 135 1665 135 1623 V 267 Q 135 225 177 225 Z" fill="url(#frame_envelope_v1_card)" fill-rule="evenodd"/>
+<path d="M 88 280 V 1560 M 992 280 V 1560" fill="none" stroke="#c9a35f" stroke-opacity="0.6" stroke-width="3" stroke-linecap="round"/>
+<path d="M 84 252 V 228 Q 84 214 98 207" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round"/>
+<path d="M 177 199 H 903 Q 971 199 971 267 V 1623 Q 971 1691 903 1691 H 177 Q 109 1691 109 1623 V 267 Q 109 199 177 199 Z M 177 225 H 903 Q 945 225 945 267 V 1623 Q 945 1665 903 1665 H 177 Q 135 1665 135 1623 V 267 Q 135 225 177 225 Z" fill="url(#frame_envelope_v1_bevel)" fill-rule="evenodd"/>
+<path d="M 177 210 H 903 Q 960 210 960 267 V 1623 Q 960 1680 903 1680 H 177 Q 120 1680 120 1623 V 267 Q 120 210 177 210 Z M 177 225 H 903 Q 945 225 945 267 V 1623 Q 945 1665 903 1665 H 177 Q 135 1665 135 1623 V 267 Q 135 225 177 225 Z" fill="url(#frame_envelope_v1_lip)" fill-rule="evenodd"/>
+<path d="M 185 204 H 895 M 114 300 V 1590" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M 58 1660 Q 289 1704 520 1710 Q 530 1712 540 1710 Q 550 1712 560 1710 Q 791 1704 1022 1660 L 1022 1800 Q 1022 1834 988 1834 L 92 1834 Q 58 1834 58 1800 Z" fill="url(#frame_envelope_v1_pocket)"/>
+<path d="M 78 1672 Q 290 1712 520 1718" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="3" stroke-linecap="round"/>
+<path d="M 58 1676 Q 170 1684 292 1702 L 92 1834 Q 58 1834 58 1800 Z" fill="url(#frame_envelope_v1_fold)"/>
+<path d="M 1022 1676 Q 910 1684 788 1702 L 988 1834 Q 1022 1834 1022 1800 Z" fill="url(#frame_envelope_v1_fold)"/>
+<path d="M 284 1708 L 100 1830 M 796 1708 L 980 1830" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="546" cy="1766" rx="70" ry="58" fill="#4b3522" opacity="0.3"/>
+<path d="M 490 1712 C 506 1694 538 1690 562 1702 C 582 1694 606 1712 604 1734 C 620 1748 616 1774 598 1786 C 592 1806 566 1818 544 1808 C 524 1820 498 1810 490 1792 C 470 1786 462 1762 474 1744 C 464 1726 474 1712 490 1712 Z" fill="url(#frame_envelope_v1_wax)"/>
+<ellipse cx="540" cy="1754" rx="43" ry="41" fill="url(#frame_envelope_v1_waxInner)"/>
+<path d="M 506 1740 Q 540 1714 574 1740" fill="none" stroke="#ffc5c8" stroke-opacity="0.4" stroke-width="3" stroke-linecap="round"/>
+<path d="M 540 1774 C 520 1758 516 1742 528 1736 C 535 1732 540 1739 540 1744 C 540 1739 545 1732 552 1736 C 564 1742 560 1758 540 1774 Z" fill="#d65d6b" fill-opacity="0.7" stroke="#ffc2c6" stroke-opacity="0.4" stroke-width="2"/>
+<ellipse cx="510" cy="1722" rx="16" ry="8" transform="rotate(-28 510 1722)" fill="#ffffff" opacity="0.5"/>
+</svg>

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="swallowtail_v3_rimL" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#36478f"/>
+<stop offset="0.5" stop-color="#1d2868"/>
+<stop offset="1" stop-color="#0e143e"/>
+</linearGradient>
+<linearGradient id="swallowtail_v3_rimR" x1="1" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#283775"/>
+<stop offset="0.5" stop-color="#141c50"/>
+<stop offset="1" stop-color="#0a0e2e"/>
+</linearGradient>
+<linearGradient id="swallowtail_v3_pearlL" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fffefa"/>
+<stop offset="0.4" stop-color="#fbf3dd"/>
+<stop offset="0.8" stop-color="#f0deb6"/>
+<stop offset="1" stop-color="#d6bc88"/>
+</linearGradient>
+<linearGradient id="swallowtail_v3_pearlR" x1="1" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#fbf5e4"/>
+<stop offset="0.4" stop-color="#f3e6c6"/>
+<stop offset="0.8" stop-color="#dcc492"/>
+<stop offset="1" stop-color="#b99a66"/>
+</linearGradient>
+<linearGradient id="swallowtail_v3_hindL" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fffdf4"/>
+<stop offset="0.4" stop-color="#f9e9c6"/>
+<stop offset="0.8" stop-color="#ecd49e"/>
+<stop offset="1" stop-color="#d2b173"/>
+</linearGradient>
+<linearGradient id="swallowtail_v3_hindR" x1="1" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#f7ecd2"/>
+<stop offset="0.4" stop-color="#edd9ae"/>
+<stop offset="0.8" stop-color="#d4b67e"/>
+<stop offset="1" stop-color="#b08e58"/>
+</linearGradient>
+<linearGradient id="swallowtail_v3_gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff8d0"/>
+<stop offset="0.3" stop-color="#ffe27a"/>
+<stop offset="0.6" stop-color="#e8a834"/>
+<stop offset="1" stop-color="#a56514"/>
+</linearGradient>
+<radialGradient id="swallowtail_v3_pearl" cx="0.4" cy="0.3" r="0.7">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.6" stop-color="#fff6e2"/>
+<stop offset="1" stop-color="#d3b276"/>
+</radialGradient>
+<radialGradient id="swallowtail_v3_sapphire" cx="0.4" cy="0.3" r="0.7">
+<stop offset="0" stop-color="#e0fbff"/>
+<stop offset="0.5" stop-color="#4a9cff"/>
+<stop offset="1" stop-color="#112b94"/>
+</radialGradient>
+<radialGradient id="swallowtail_v3_ruby" cx="0.4" cy="0.3" r="0.7">
+<stop offset="0" stop-color="#ffc7b4"/>
+<stop offset="0.5" stop-color="#ef4a5f"/>
+<stop offset="1" stop-color="#97152f"/>
+</radialGradient>
+<linearGradient id="swallowtail_v3_body" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff6d4"/>
+<stop offset="0.4" stop-color="#efc366"/>
+<stop offset="0.8" stop-color="#b57b2e"/>
+<stop offset="1" stop-color="#7c4a17"/>
+</linearGradient>
+</defs>
+<path d="M113 105 C101 80 81 51 55 30 C44 23 31 29 27 44 C21 66 34 99 59 121 C77 137 100 132 113 119 Z" fill="url(#swallowtail_v3_rimL)"/>
+<path d="M127 105 C139 80 159 51 185 30 C196 23 209 29 213 44 C219 66 206 99 181 121 C163 137 140 132 127 119 Z" fill="url(#swallowtail_v3_rimR)"/>
+<path d="M112 121 C94 125 70 139 58 158 C48 174 52 191 64 202 C73 210 78 219 74 230 C88 223 94 211 97 197 C106 191 114 176 117 159 C120 144 117 131 112 121 Z" fill="url(#swallowtail_v3_rimL)"/>
+<path d="M128 121 C146 125 170 139 182 158 C192 174 188 191 176 202 C167 210 162 219 166 230 C152 223 146 211 143 197 C134 191 126 176 123 159 C120 144 123 131 128 121 Z" fill="url(#swallowtail_v3_rimR)"/>
+<path d="M110 106 C99 84 81 58 58 39 C50 34 42 39 39 49 C34 68 45 95 65 112 C80 125 99 124 110 106 Z" fill="url(#swallowtail_v3_pearlL)" stroke="url(#swallowtail_v3_gold)" stroke-width="2"/>
+<path d="M130 106 C141 84 159 58 182 39 C190 34 198 39 201 49 C206 68 195 95 175 112 C160 125 141 124 130 106 Z" fill="url(#swallowtail_v3_pearlR)" stroke="url(#swallowtail_v3_gold)" stroke-width="2"/>
+<path d="M111 128 C96 133 77 145 66 161 C59 174 63 188 74 195 C82 200 88 199 93 191 C103 182 111 164 114 147 C115 138 113 131 111 128 Z" fill="url(#swallowtail_v3_hindL)" stroke="url(#swallowtail_v3_gold)" stroke-width="2"/>
+<path d="M129 128 C144 133 163 145 174 161 C181 174 177 188 166 195 C158 200 152 199 147 191 C137 182 129 164 126 147 C125 138 127 131 129 128 Z" fill="url(#swallowtail_v3_hindR)" stroke="url(#swallowtail_v3_gold)" stroke-width="2"/>
+<path d="M57 46 C67 60 76 76 86 94 M43 68 C54 84 64 100 75 118 M47 94 C54 105 61 114 68 122 M183 46 C173 60 164 76 154 94 M197 68 C186 84 176 100 165 118 M193 94 C186 105 179 114 172 122" fill="none" stroke="url(#swallowtail_v3_gold)" stroke-width="6" stroke-linecap="round"/>
+<path d="M109 133 C99 142 89 154 80 168 M105 152 C99 163 92 175 85 188 M131 133 C141 142 151 154 160 168 M135 152 C141 163 148 175 155 188" fill="none" stroke="url(#swallowtail_v3_gold)" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M100 101 C86 89 72 76 62 63 M98 113 C86 111 74 107 65 102 M140 101 C154 89 168 76 178 63 M142 113 C154 111 166 107 175 102" fill="none" stroke="url(#swallowtail_v3_gold)" stroke-width="1.4" opacity="0.8" stroke-linecap="round"/>
+<ellipse cx="80" cy="184" rx="10" ry="5.5" transform="rotate(-28 80 184)" fill="url(#swallowtail_v3_sapphire)" stroke="url(#swallowtail_v3_gold)" stroke-width="1.8"/>
+<ellipse cx="160" cy="184" rx="10" ry="5.5" transform="rotate(28 160 184)" fill="url(#swallowtail_v3_sapphire)" stroke="url(#swallowtail_v3_gold)" stroke-width="1.8"/>
+<circle cx="77" cy="181" r="1.6" fill="#ffffff" opacity="0.8"/>
+<circle cx="163" cy="181" r="1.6" fill="#ffffff" opacity="0.8"/>
+<circle cx="68" cy="195" r="5" fill="url(#swallowtail_v3_ruby)" stroke="url(#swallowtail_v3_gold)" stroke-width="1.6"/>
+<circle cx="172" cy="195" r="5" fill="url(#swallowtail_v3_ruby)" stroke="url(#swallowtail_v3_gold)" stroke-width="1.6"/>
+<g fill="url(#swallowtail_v3_pearl)">
+<circle cx="44" cy="32" r="2.2"/>
+<circle cx="31" cy="60" r="2.6"/>
+<circle cx="35" cy="84" r="2.6"/>
+<circle cx="51" cy="112" r="2.5"/>
+<circle cx="196" cy="32" r="2.2"/>
+<circle cx="209" cy="60" r="2.6"/>
+<circle cx="205" cy="84" r="2.6"/>
+<circle cx="189" cy="112" r="2.5"/>
+<circle cx="57" cy="170" r="2.5"/>
+<circle cx="63" cy="190" r="2.5"/>
+<circle cx="80" cy="211" r="2.5"/>
+<circle cx="183" cy="170" r="2.5"/>
+<circle cx="177" cy="190" r="2.5"/>
+<circle cx="160" cy="211" r="2.5"/>
+</g>
+<path d="M53 47 C64 51 78 64 90 84 C77 72 64 62 50 55 Z" fill="#ffffff" opacity="0.4"/>
+<path d="M72 159 C79 148 89 139 100 134 C92 142 84 153 79 165 Z" fill="#ffffff" opacity="0.4"/>
+<path d="M115 118 C113 138 116 160 120 182 C124 160 127 138 125 118 Z" fill="url(#swallowtail_v3_body)"/>
+<path d="M116 138 C118 140 122 140 124 138 M116 151 C118 153 122 153 124 151 M117 164 C119 166 121 166 123 164" fill="none" stroke="#8a5318" stroke-width="1.3" opacity="0.6" stroke-linecap="round"/>
+<ellipse cx="120" cy="108" rx="8.5" ry="15" fill="url(#swallowtail_v3_body)"/>
+<ellipse cx="120" cy="98" rx="10" ry="3.5" fill="url(#swallowtail_v3_gold)"/>
+<circle cx="120" cy="89" r="8" fill="url(#swallowtail_v3_body)"/>
+<circle cx="117" cy="86" r="2" fill="#ffffff" opacity="0.5"/>
+<path d="M116 87 C111 68 104 48 93 30 M124 87 C129 68 136 48 147 30" fill="none" stroke="url(#swallowtail_v3_gold)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="93" cy="29" r="2.8" fill="url(#swallowtail_v3_pearl)"/>
+<circle cx="147" cy="29" r="2.8" fill="url(#swallowtail_v3_pearl)"/>
+</svg>

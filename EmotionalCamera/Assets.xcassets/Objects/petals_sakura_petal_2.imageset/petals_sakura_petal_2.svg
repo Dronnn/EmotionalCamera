@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="petals_sakura_v2_petal_main" x1="0.1" y1="0" x2="0.9" y2="1">
+<stop offset="0" stop-color="#fff6fb"/>
+<stop offset="0.4" stop-color="#ffe0ef"/>
+<stop offset="0.8" stop-color="#ffc0dc"/>
+<stop offset="1" stop-color="#e8a8da"/>
+</linearGradient>
+<linearGradient id="petals_sakura_v2_petal_shade" x1="0" y1="0.2" x2="1" y2="0.8">
+<stop offset="0" stop-color="#d391d6" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#d391d6" stop-opacity="0.1"/>
+<stop offset="1" stop-color="#d391d6" stop-opacity="0.5"/>
+</linearGradient>
+<radialGradient id="petals_sakura_v2_petal_shine" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#ffffff" stop-opacity="0.8"/>
+<stop offset="0.6" stop-color="#ffffff" stop-opacity="0.3"/>
+<stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="petals_sakura_v2_petal_dew" cx="0.35" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.5" stop-color="#fff0f8"/>
+<stop offset="0.8" stop-color="#ffd6ea"/>
+<stop offset="1" stop-color="#f3b4dc"/>
+</radialGradient>
+</defs>
+<g transform="rotate(18 120 120)">
+<path d="M 120 214 C 82 206 40 172 38 124 C 36 82 64 48 96 44 C 110 42 116 54 120 68 C 124 54 130 42 144 44 C 176 48 204 82 202 124 C 200 172 158 206 120 214 Z" fill="url(#petals_sakura_v2_petal_main)"/>
+<path d="M 120 214 C 158 206 200 172 202 124 C 204 82 176 48 144 44 C 130 42 124 54 120 68 C 120 100 120 170 120 214 Z" fill="url(#petals_sakura_v2_petal_shade)"/>
+<ellipse cx="96" cy="102" rx="30" ry="42" fill="url(#petals_sakura_v2_petal_shine)"/>
+<ellipse cx="80" cy="86" rx="8" ry="17" transform="rotate(-30 80 86)" fill="#ffffff" opacity="0.9"/>
+<circle cx="92" cy="70" r="4" fill="#ffffff" opacity="0.9"/>
+<ellipse cx="82" cy="160" rx="15" ry="10" fill="#ff96b8" opacity="0.5"/>
+<ellipse cx="158" cy="160" rx="15" ry="10" fill="#ff96b8" opacity="0.5"/>
+<path d="M 120 200 C 120 180 120 160 120 142" fill="none" stroke="#e38ab8" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round"/>
+<path d="M 120 172 C 110 162 98 156 86 152" fill="none" stroke="#e38ab8" stroke-opacity="0.5" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M 120 172 C 130 162 142 156 154 152" fill="none" stroke="#e38ab8" stroke-opacity="0.5" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="164" cy="98" r="9" fill="url(#petals_sakura_v2_petal_dew)"/>
+<circle cx="161" cy="94" r="2.5" fill="#ffffff" opacity="0.9"/>
+<path d="M 152 58 C 154 65 156 67 163 69 C 156 71 154 73 152 80 C 150 73 148 71 141 69 C 148 67 150 65 152 58 Z" fill="#fff7d6"/>
+<circle cx="138" cy="60" r="2.5" fill="#ffffff" opacity="0.8"/>
+</g>
+</svg>

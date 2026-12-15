@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360.543" height="640" viewBox="42 76 996 1768" preserveAspectRatio="none">
+<defs>
+<radialGradient id="frame_scrapbook_v3_paper" cx="0.2" cy="0.1" r="0.9">
+<stop offset="0" stop-color="#fffdf8"/>
+<stop offset="0.2" stop-color="#fbf0e4"/>
+<stop offset="0.5" stop-color="#f2ddcf"/>
+<stop offset="0.8" stop-color="#dabca9"/>
+<stop offset="1" stop-color="#b8927d"/>
+</radialGradient>
+<linearGradient id="frame_scrapbook_v3_gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff8d8"/>
+<stop offset="0.2" stop-color="#f8d374"/>
+<stop offset="0.4" stop-color="#cb8c24"/>
+<stop offset="0.5" stop-color="#fbe39a"/>
+<stop offset="0.7" stop-color="#b4751b"/>
+<stop offset="0.9" stop-color="#6b420c"/>
+<stop offset="1" stop-color="#3f2706"/>
+</linearGradient>
+<linearGradient id="frame_scrapbook_v3_goldline" gradientUnits="userSpaceOnUse" x1="279" y1="146" x2="801" y2="186">
+<stop offset="0" stop-color="#8a5912"/>
+<stop offset="0.2" stop-color="#ffe28e"/>
+<stop offset="0.5" stop-color="#c58a25"/>
+<stop offset="0.8" stop-color="#fff0b3"/>
+<stop offset="1" stop-color="#996416"/>
+</linearGradient>
+<radialGradient id="frame_scrapbook_v3_pearlmat" cx="0.2" cy="0.1" r="0.9">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.2" stop-color="#fff9f1"/>
+<stop offset="0.5" stop-color="#f4e5d8"/>
+<stop offset="0.8" stop-color="#dcc5b6"/>
+<stop offset="1" stop-color="#b39786"/>
+</radialGradient>
+<radialGradient id="frame_scrapbook_v3_pearl" cx="0.5" cy="0.5" r="0.8" fx="0.4" fy="0.3">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.3" stop-color="#fff8ee"/>
+<stop offset="0.6" stop-color="#ead9cb"/>
+<stop offset="0.8" stop-color="#c2a796"/>
+<stop offset="1" stop-color="#8f7668"/>
+</radialGradient>
+<linearGradient id="frame_scrapbook_v3_wine" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#c55274"/>
+<stop offset="0.3" stop-color="#8e2244"/>
+<stop offset="0.6" stop-color="#5a122e"/>
+<stop offset="1" stop-color="#2a0614"/>
+</linearGradient>
+<linearGradient id="frame_scrapbook_v3_ribbon" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#c65a78"/>
+<stop offset="0.3" stop-color="#9c2a4d"/>
+<stop offset="0.6" stop-color="#6b1232"/>
+<stop offset="0.8" stop-color="#4a0a24"/>
+<stop offset="1" stop-color="#7c1a3c"/>
+</linearGradient>
+<linearGradient id="frame_scrapbook_v3_sheen" gradientUnits="userSpaceOnUse" x1="77" y1="111" x2="440" y2="200">
+<stop offset="0" stop-color="#ffffff" stop-opacity="0.7"/>
+<stop offset="0.5" stop-color="#ffffff" stop-opacity="0.3"/>
+<stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<path d="M 107 77 L 973 77 A 64 64 0 0 1 1037 141 L 1037 1779 A 64 64 0 0 1 973 1843 L 107 1843 A 64 64 0 0 1 43 1779 L 43 141 A 64 64 0 0 1 107 77 Z M 148 252 L 932 252 A 8 8 0 0 1 940 260 L 940 1666 A 8 8 0 0 1 932 1674 L 148 1674 A 8 8 0 0 1 140 1666 L 140 260 A 8 8 0 0 1 148 252 Z" fill="url(#frame_scrapbook_v3_paper)" fill-rule="evenodd"/>
+<path d="M 107 93 L 973 93 A 48 48 0 0 1 1021 141 L 1021 1779 A 48 48 0 0 1 973 1827 L 107 1827 A 48 48 0 0 1 59 1779 L 59 141 A 48 48 0 0 1 107 93 Z M 107 100 L 973 100 A 41 41 0 0 1 1014 141 L 1014 1779 A 41 41 0 0 1 973 1820 L 107 1820 A 41 41 0 0 1 66 1779 L 66 141 A 41 41 0 0 1 107 100 Z" fill="url(#frame_scrapbook_v3_gold)" fill-rule="evenodd"/>
+<path d="M 148 224 L 932 224 A 36 36 0 0 1 968 260 L 968 1656 A 36 36 0 0 1 932 1692 L 148 1692 A 36 36 0 0 1 112 1656 L 112 260 A 36 36 0 0 1 148 224 Z M 148 244 L 916 244 A 16 16 0 0 1 932 260 L 932 1656 A 16 16 0 0 1 916 1672 L 148 1672 A 16 16 0 0 1 132 1656 L 132 260 A 16 16 0 0 1 148 244 Z" fill="url(#frame_scrapbook_v3_pearlmat)" fill-rule="evenodd"/>
+<path d="M 148 244 L 916 244 A 16 16 0 0 1 932 260 L 932 1656 A 16 16 0 0 1 916 1672 L 148 1672 A 16 16 0 0 1 132 1656 L 132 260 A 16 16 0 0 1 148 244 Z M 148 252 L 932 252 A 8 8 0 0 1 940 260 L 940 1666 A 8 8 0 0 1 932 1674 L 148 1674 A 8 8 0 0 1 140 1666 L 140 260 A 8 8 0 0 1 148 252 Z" fill="url(#frame_scrapbook_v3_gold)" fill-rule="evenodd"/>
+<path d="M 126 220 L 184 220 Q 202 220 189 233 L 121 301 Q 108 314 108 296 L 108 238 Q 108 220 126 220 Z" fill="url(#frame_scrapbook_v3_gold)"/>
+<path d="M 954 220 L 896 220 Q 878 220 891 233 L 959 301 Q 972 314 972 296 L 972 238 Q 972 220 954 220 Z" fill="url(#frame_scrapbook_v3_gold)"/>
+<path d="M 126 1706 L 184 1706 Q 202 1706 189 1693 L 121 1625 Q 108 1612 108 1630 L 108 1688 Q 108 1706 126 1706 Z" fill="url(#frame_scrapbook_v3_gold)"/>
+<path d="M 954 1706 L 896 1706 Q 878 1706 891 1693 L 959 1625 Q 972 1612 972 1630 L 972 1688 Q 972 1706 954 1706 Z" fill="url(#frame_scrapbook_v3_gold)"/>
+<polygon points="136,227 157,248 136,269 115,248" fill="url(#frame_scrapbook_v3_wine)"/>
+<polygon points="944,227 965,248 944,269 923,248" fill="url(#frame_scrapbook_v3_wine)"/>
+<polygon points="136,1657 157,1678 136,1699 115,1678" fill="url(#frame_scrapbook_v3_wine)"/>
+<polygon points="944,1657 965,1678 944,1699 923,1678" fill="url(#frame_scrapbook_v3_wine)"/>
+<circle cx="136" cy="248" r="10" fill="url(#frame_scrapbook_v3_pearl)"/>
+<circle cx="944" cy="248" r="10" fill="url(#frame_scrapbook_v3_pearl)"/>
+<circle cx="136" cy="1678" r="10" fill="url(#frame_scrapbook_v3_pearl)"/>
+<circle cx="944" cy="1678" r="10" fill="url(#frame_scrapbook_v3_pearl)"/>
+<ellipse cx="133" cy="245" rx="3" ry="2" fill="#ffffff" fill-opacity="0.8"/>
+<ellipse cx="941" cy="245" rx="3" ry="2" fill="#ffffff" fill-opacity="0.8"/>
+<ellipse cx="133" cy="1675" rx="3" ry="2" fill="#ffffff" fill-opacity="0.8"/>
+<ellipse cx="941" cy="1675" rx="3" ry="2" fill="#ffffff" fill-opacity="0.8"/>
+<path d="M 246 166 L 276 144 L 804 144 L 834 166 L 804 188 L 276 188 Z" fill="url(#frame_scrapbook_v3_ribbon)"/>
+<path d="M 279 146 L 801 146 M 279 186 L 801 186" fill="none" stroke="url(#frame_scrapbook_v3_goldline)" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="540" cy="166" r="33" fill="url(#frame_scrapbook_v3_gold)"/>
+<circle cx="540" cy="166" r="17" fill="url(#frame_scrapbook_v3_pearl)"/>
+<ellipse cx="534" cy="160" rx="6" ry="4" fill="#ffffff" fill-opacity="0.8"/>
+<circle cx="365" cy="166" r="7" fill="url(#frame_scrapbook_v3_pearl)"/>
+<circle cx="715" cy="166" r="7" fill="url(#frame_scrapbook_v3_pearl)"/>
+<polygon points="430,156 440,166 430,176 420,166" fill="url(#frame_scrapbook_v3_gold)"/>
+<polygon points="650,156 660,166 650,176 640,166" fill="url(#frame_scrapbook_v3_gold)"/>
+<polygon points="470,1768 540,1746 610,1768 540,1790" fill="url(#frame_scrapbook_v3_gold)"/>
+<circle cx="540" cy="1768" r="13" fill="url(#frame_scrapbook_v3_pearl)"/>
+<ellipse cx="536" cy="1763" rx="4" ry="3" fill="#ffffff" fill-opacity="0.8"/>
+<circle cx="448" cy="1768" r="6" fill="url(#frame_scrapbook_v3_gold)"/>
+<circle cx="632" cy="1768" r="6" fill="url(#frame_scrapbook_v3_gold)"/>
+<path d="M 77 440 L 77 141 A 30 30 0 0 1 107 111 L 430 111" fill="none" stroke="url(#frame_scrapbook_v3_sheen)" stroke-width="9" stroke-linecap="round"/>
+</svg>

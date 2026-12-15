@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 1080 1920" preserveAspectRatio="none">
+<defs>
+<linearGradient id="frame_pets_v3_lacquer" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#1f705f"/>
+<stop offset="0.4" stop-color="#0c3a35"/>
+<stop offset="0.8" stop-color="#041a18"/>
+<stop offset="1" stop-color="#020b0a"/>
+</linearGradient>
+<linearGradient id="frame_pets_v3_gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff8d0"/>
+<stop offset="0.3" stop-color="#e8bd58"/>
+<stop offset="0.5" stop-color="#9a641f"/>
+<stop offset="0.8" stop-color="#f4d47f"/>
+<stop offset="1" stop-color="#6f4313"/>
+</linearGradient>
+<radialGradient id="frame_pets_v3_pawGold" cx="0.4" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#fffbe0"/>
+<stop offset="0.4" stop-color="#f2cd72"/>
+<stop offset="0.8" stop-color="#bd8128"/>
+<stop offset="1" stop-color="#6f4313"/>
+</radialGradient>
+<radialGradient id="frame_pets_v3_ruby" cx="0.4" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#ffe3e8"/>
+<stop offset="0.5" stop-color="#e13256"/>
+<stop offset="1" stop-color="#7a0c25"/>
+</radialGradient>
+<radialGradient id="frame_pets_v3_pearl" cx="0.4" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.4" stop-color="#fff1ea"/>
+<stop offset="0.8" stop-color="#e9c6c8"/>
+<stop offset="1" stop-color="#b98d9c"/>
+</radialGradient>
+<linearGradient id="frame_pets_v3_pearlBone" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.5" stop-color="#f7ebe4"/>
+<stop offset="1" stop-color="#c7a3a6"/>
+</linearGradient>
+</defs>
+<path d="M 84 0 H 996 Q 1080 0 1080 84 V 1836 Q 1080 1920 996 1920 H 84 Q 0 1920 0 1836 V 84 Q 0 0 84 0 Z M 230 225 H 850 Q 950 225 950 325 V 1585 Q 950 1685 850 1685 H 230 Q 130 1685 130 1585 V 325 Q 130 225 230 225 Z" fill="url(#frame_pets_v3_lacquer)" fill-rule="evenodd"/>
+<rect x="10" y="10" width="1060" height="1900" rx="74" fill="none" stroke="url(#frame_pets_v3_gold)" stroke-width="7" opacity="0.9"/>
+<path d="M 60 300 V 140 Q 60 60 140 60 H 520" fill="none" stroke="#fff4c9" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+<rect x="104" y="199" width="872" height="1512" rx="118" fill="none" stroke="#03100f" stroke-width="22" opacity="0.8"/>
+<rect x="116" y="211" width="848" height="1488" rx="108" fill="none" stroke="url(#frame_pets_v3_gold)" stroke-width="22"/>
+<rect x="128" y="223" width="824" height="1464" rx="98" fill="none" stroke="url(#frame_pets_v3_pearl)" stroke-width="5" opacity="0.9"/>
+<path d="M 112 500 V 330 Q 112 207 231 207 H 390" fill="none" stroke="#fff7d6" stroke-width="6" stroke-linecap="round" opacity="0.9"/>
+<path d="M 960 1480 V 1585 Q 960 1692 858 1692 H 800" fill="none" stroke="#ffeab0" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+<ellipse cx="540" cy="104" rx="96" ry="44" fill="url(#frame_pets_v3_gold)"/>
+<ellipse cx="540" cy="104" rx="76" ry="29" fill="#06201c"/>
+<circle cx="540" cy="104" r="20" fill="url(#frame_pets_v3_pearl)"/>
+<circle cx="534" cy="97" r="5" fill="#ffffff" opacity="0.8"/>
+<circle cx="412" cy="104" r="11" fill="url(#frame_pets_v3_pearl)"/>
+<circle cx="668" cy="104" r="11" fill="url(#frame_pets_v3_pearl)"/>
+<g transform="translate(112 124) rotate(-34) scale(1.2)">
+<path d="M 0 -22 C -12 -36 -36 -28 -40 -4 C -44 18 -24 38 0 44 C 24 38 44 18 40 -4 C 36 -28 12 -36 0 -22 Z" fill="url(#frame_pets_v3_pawGold)"/>
+<ellipse cx="-46" cy="-38" rx="15" ry="20" transform="rotate(-25 -46 -38)" fill="url(#frame_pets_v3_pawGold)"/>
+<ellipse cx="-16" cy="-56" rx="15" ry="20" transform="rotate(-8 -16 -56)" fill="url(#frame_pets_v3_pawGold)"/>
+<ellipse cx="16" cy="-56" rx="15" ry="20" transform="rotate(8 16 -56)" fill="url(#frame_pets_v3_pawGold)"/>
+<ellipse cx="46" cy="-38" rx="15" ry="20" transform="rotate(25 46 -38)" fill="url(#frame_pets_v3_pawGold)"/>
+<circle cx="0" cy="2" r="9" fill="url(#frame_pets_v3_ruby)"/>
+</g>
+<g transform="translate(968 124) rotate(34) scale(1.2)">
+<path d="M 0 -22 C -12 -36 -36 -28 -40 -4 C -44 18 -24 38 0 44 C 24 38 44 18 40 -4 C 36 -28 12 -36 0 -22 Z" fill="url(#frame_pets_v3_pawGold)"/>
+<ellipse cx="-46" cy="-38" rx="15" ry="20" transform="rotate(-25 -46 -38)" fill="url(#frame_pets_v3_pawGold)"/>
+<ellipse cx="-16" cy="-56" rx="15" ry="20" transform="rotate(-8 -16 -56)" fill="url(#frame_pets_v3_pawGold)"/>
+<ellipse cx="16" cy="-56" rx="15" ry="20" transform="rotate(8 16 -56)" fill="url(#frame_pets_v3_pawGold)"/>
+<ellipse cx="46" cy="-38" rx="15" ry="20" transform="rotate(25 46 -38)" fill="url(#frame_pets_v3_pawGold)"/>
+<circle cx="0" cy="2" r="9" fill="url(#frame_pets_v3_ruby)"/>
+</g>
+<g transform="translate(112 1796) rotate(-146) scale(1.2)">
+<path d="M 0 -22 C -12 -36 -36 -28 -40 -4 C -44 18 -24 38 0 44 C 24 38 44 18 40 -4 C 36 -28 12 -36 0 -22 Z" fill="url(#frame_pets_v3_pawGold)"/>
+<ellipse cx="-46" cy="-38" rx="15" ry="20" transform="rotate(-25 -46 -38)" fill="url(#frame_pets_v3_pawGold)"/>
+<ellipse cx="-16" cy="-56" rx="15" ry="20" transform="rotate(-8 -16 -56)" fill="url(#frame_pets_v3_pawGold)"/>
+<ellipse cx="16" cy="-56" rx="15" ry="20" transform="rotate(8 16 -56)" fill="url(#frame_pets_v3_pawGold)"/>
+<ellipse cx="46" cy="-38" rx="15" ry="20" transform="rotate(25 46 -38)" fill="url(#frame_pets_v3_pawGold)"/>
+<circle cx="0" cy="2" r="9" fill="url(#frame_pets_v3_ruby)"/>
+</g>
+<g transform="translate(968 1796) rotate(146) scale(1.2)">
+<path d="M 0 -22 C -12 -36 -36 -28 -40 -4 C -44 18 -24 38 0 44 C 24 38 44 18 40 -4 C 36 -28 12 -36 0 -22 Z" fill="url(#frame_pets_v3_pawGold)"/>
+<ellipse cx="-46" cy="-38" rx="15" ry="20" transform="rotate(-25 -46 -38)" fill="url(#frame_pets_v3_pawGold)"/>
+<ellipse cx="-16" cy="-56" rx="15" ry="20" transform="rotate(-8 -16 -56)" fill="url(#frame_pets_v3_pawGold)"/>
+<ellipse cx="16" cy="-56" rx="15" ry="20" transform="rotate(8 16 -56)" fill="url(#frame_pets_v3_pawGold)"/>
+<ellipse cx="46" cy="-38" rx="15" ry="20" transform="rotate(25 46 -38)" fill="url(#frame_pets_v3_pawGold)"/>
+<circle cx="0" cy="2" r="9" fill="url(#frame_pets_v3_ruby)"/>
+</g>
+<path d="M 84.5 -17 L -84.5 -17 A 28 28 0 1 0 -129.3 0 A 28 28 0 1 0 -84.5 17 L 84.5 17 A 28 28 0 1 0 129.3 0 A 28 28 0 1 0 84.5 -17 Z" transform="translate(540 1806) rotate(30) scale(0.7)" fill="url(#frame_pets_v3_gold)"/>
+<path d="M 84.5 -17 L -84.5 -17 A 28 28 0 1 0 -129.3 0 A 28 28 0 1 0 -84.5 17 L 84.5 17 A 28 28 0 1 0 129.3 0 A 28 28 0 1 0 84.5 -17 Z" transform="translate(540 1806) rotate(-30) scale(0.7)" fill="url(#frame_pets_v3_pearlBone)"/>
+<circle cx="540" cy="1806" r="17" fill="url(#frame_pets_v3_gold)"/>
+<circle cx="540" cy="1806" r="10" fill="url(#frame_pets_v3_ruby)"/>
+<path d="M 84.5 -17 L -84.5 -17 A 28 28 0 1 0 -129.3 0 A 28 28 0 1 0 -84.5 17 L 84.5 17 A 28 28 0 1 0 129.3 0 A 28 28 0 1 0 84.5 -17 Z" transform="translate(64 960) rotate(90) scale(0.5)" fill="url(#frame_pets_v3_pearlBone)"/>
+<path d="M 84.5 -17 L -84.5 -17 A 28 28 0 1 0 -129.3 0 A 28 28 0 1 0 -84.5 17 L 84.5 17 A 28 28 0 1 0 129.3 0 A 28 28 0 1 0 84.5 -17 Z" transform="translate(1016 960) rotate(90) scale(0.5)" fill="url(#frame_pets_v3_pearlBone)"/>
+</svg>

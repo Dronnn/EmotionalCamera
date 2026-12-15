@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="tree_prop_v1_tree_trunkGrad" x1="0.1" y1="0" x2="0.9" y2="1">
+<stop offset="0" stop-color="#DDA36C"/>
+<stop offset="0.5" stop-color="#9C5A2D"/>
+<stop offset="1" stop-color="#5B2F15"/>
+</linearGradient>
+<linearGradient id="tree_prop_v1_tree_tierGrad" x1="0.1" y1="0" x2="0.9" y2="1">
+<stop offset="0" stop-color="#9CEB76"/>
+<stop offset="0.3" stop-color="#4FC865"/>
+<stop offset="0.7" stop-color="#168A4D"/>
+<stop offset="1" stop-color="#0A5735"/>
+</linearGradient>
+<linearGradient id="tree_prop_v1_tree_glossGrad" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#F0FFD9" stop-opacity="0.8"/>
+<stop offset="0.5" stop-color="#B5F58E" stop-opacity="0.4"/>
+<stop offset="1" stop-color="#8AE36E" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="tree_prop_v1_tree_starGrad" x1="0.1" y1="0" x2="0.9" y2="1">
+<stop offset="0" stop-color="#FFFCD6"/>
+<stop offset="0.4" stop-color="#FFE45C"/>
+<stop offset="0.8" stop-color="#F3AE16"/>
+<stop offset="1" stop-color="#B86800"/>
+</linearGradient>
+<radialGradient id="tree_prop_v1_tree_redGrad" cx="0.4" cy="0.3" r="0.8" fx="0.3" fy="0.3">
+<stop offset="0" stop-color="#FFA18C"/>
+<stop offset="0.4" stop-color="#F02D3A"/>
+<stop offset="0.75" stop-color="#A10D22"/>
+<stop offset="1" stop-color="#6C0716"/>
+</radialGradient>
+<radialGradient id="tree_prop_v1_tree_goldGrad" cx="0.4" cy="0.3" r="0.8" fx="0.3" fy="0.3">
+<stop offset="0" stop-color="#FFFBD3"/>
+<stop offset="0.4" stop-color="#FFD95A"/>
+<stop offset="0.75" stop-color="#DF940C"/>
+<stop offset="1" stop-color="#945400"/>
+</radialGradient>
+<radialGradient id="tree_prop_v1_tree_blueGrad" cx="0.4" cy="0.3" r="0.8" fx="0.3" fy="0.3">
+<stop offset="0" stop-color="#B9F3FF"/>
+<stop offset="0.4" stop-color="#34B7F0"/>
+<stop offset="0.75" stop-color="#0D62A8"/>
+<stop offset="1" stop-color="#073866"/>
+</radialGradient>
+</defs>
+<path d="M104 190 L136 190 L135 222 C135 227 129 230 120 230 C111 230 105 227 105 222 Z" fill="url(#tree_prop_v1_tree_trunkGrad)"/>
+<path d="M122 190 L136 190 L135 222 C135 225 132 228 128 229 C128 217 124 202 122 190 Z" fill="#4A2410" opacity="0.5"/>
+<path d="M108 195 C107 206 107 217 109 225 C110 227 112 228 114 228 C112 219 112 207 113 195 Z" fill="#F4C28C" opacity="0.5"/>
+<path d="M120 104 C135 129 160 153 191 170 C202 175 214 181 224 189 C214 197 202 203 190 202 C178 200 167 201 156 206 C143 214 131 215 120 214 C109 215 97 214 84 206 C73 201 62 200 50 202 C38 203 26 197 16 189 C26 181 38 175 49 170 C80 153 105 129 120 104 Z" fill="url(#tree_prop_v1_tree_tierGrad)"/>
+<path d="M120 80 C136 105 158 128 185 144 C193 148 199 154 203 161 C195 169 185 173 174 172 C164 171 156 171 148 177 C137 185 129 190 120 191 C111 190 103 185 92 177 C84 171 76 171 66 172 C55 173 45 169 37 161 C41 154 47 148 55 144 C82 128 104 105 120 80 Z" fill="url(#tree_prop_v1_tree_tierGrad)"/>
+<path d="M120 52 C131 70 147 87 167 99 C174 103 179 108 182 113 C175 119 167 122 159 121 C152 120 146 120 140 125 C132 133 126 138 120 139 C114 138 108 133 100 125 C94 120 88 120 81 121 C73 122 65 119 58 113 C61 108 66 103 73 99 C93 87 109 70 120 52 Z" fill="url(#tree_prop_v1_tree_tierGrad)"/>
+<path d="M120 30 C128 44 138 57 151 68 C157 72 162 77 165 82 C158 87 151 89 144 88 C139 87 135 88 131 94 C126 101 123 104 120 105 C117 104 114 101 109 94 C105 88 101 87 96 88 C89 89 82 87 75 82 C78 77 83 72 89 68 C102 57 112 44 120 30 Z" fill="url(#tree_prop_v1_tree_tierGrad)"/>
+<path d="M117 116 C104 130 86 147 68 163 C54 175 42 183 36 190 C45 195 55 198 64 198 C68 184 82 164 98 147 C106 138 113 129 118 121 Z" fill="url(#tree_prop_v1_tree_glossGrad)"/>
+<path d="M117 90 C106 104 91 119 74 133 C60 144 48 151 40 159 C49 165 58 170 67 172 C71 159 84 143 99 129 C108 119 114 110 118 101 Z" fill="url(#tree_prop_v1_tree_glossGrad)"/>
+<path d="M118 60 C112 72 102 84 90 94 C80 102 70 107 64 113 C70 118 77 121 84 121 C84 114 89 104 97 96 C106 87 114 78 120 68 Z" fill="url(#tree_prop_v1_tree_glossGrad)"/>
+<path d="M118 37 C113 48 106 58 96 67 C88 73 82 78 78 82 C84 85 90 87 96 87 C97 80 104 71 111 63 C116 56 119 49 121 42 Z" fill="url(#tree_prop_v1_tree_glossGrad)"/>
+<circle cx="102" cy="81" r="5.5" fill="url(#tree_prop_v1_tree_goldGrad)"/>
+<ellipse cx="100" cy="78.8" rx="1.8" ry="1.2" fill="#FFFFFF" opacity="0.8"/>
+<circle cx="92" cy="110" r="6.2" fill="url(#tree_prop_v1_tree_blueGrad)"/>
+<ellipse cx="90" cy="107.8" rx="2" ry="1.4" fill="#FFFFFF" opacity="0.8"/>
+<circle cx="143" cy="116" r="6.6" fill="url(#tree_prop_v1_tree_redGrad)"/>
+<ellipse cx="140.8" cy="113.5" rx="2.2" ry="1.5" fill="#FFFFFF" opacity="0.8"/>
+<circle cx="78" cy="158" r="6.6" fill="url(#tree_prop_v1_tree_blueGrad)"/>
+<ellipse cx="75.8" cy="155.4" rx="2.2" ry="1.5" fill="#FFFFFF" opacity="0.8"/>
+<circle cx="120" cy="151" r="7.8" fill="url(#tree_prop_v1_tree_redGrad)"/>
+<ellipse cx="117.4" cy="148" rx="2.6" ry="1.8" fill="#FFFFFF" opacity="0.8"/>
+<circle cx="162" cy="160" r="6.8" fill="url(#tree_prop_v1_tree_goldGrad)"/>
+<ellipse cx="159.8" cy="157.4" rx="2.2" ry="1.5" fill="#FFFFFF" opacity="0.8"/>
+<circle cx="61" cy="188" r="7.2" fill="url(#tree_prop_v1_tree_blueGrad)"/>
+<ellipse cx="58.6" cy="185.2" rx="2.4" ry="1.6" fill="#FFFFFF" opacity="0.8"/>
+<circle cx="120" cy="198" r="8" fill="url(#tree_prop_v1_tree_redGrad)"/>
+<ellipse cx="117.2" cy="194.8" rx="2.7" ry="1.8" fill="#FFFFFF" opacity="0.8"/>
+<circle cx="174" cy="187" r="7.2" fill="url(#tree_prop_v1_tree_goldGrad)"/>
+<ellipse cx="171.6" cy="184.2" rx="2.4" ry="1.6" fill="#FFFFFF" opacity="0.8"/>
+<polygon points="120,10 126,20 138,22 129,31 132,45 120,38 108,45 111,31 102,22 114,20" fill="url(#tree_prop_v1_tree_starGrad)"/>
+<path d="M120 15 L123 21 L130 23 L125 28 L126 36 L120 32 L114 36 L115 28 L110 23 L117 21 Z" fill="#FFFBDD" opacity="0.6"/>
+</svg>

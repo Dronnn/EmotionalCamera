@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="petals_rose/v3_rose_petal_gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff3c2"/>
+<stop offset="0.3" stop-color="#f6d36e"/>
+<stop offset="0.5" stop-color="#d49a34"/>
+<stop offset="0.8" stop-color="#97621a"/>
+<stop offset="1" stop-color="#623a08"/>
+</linearGradient>
+<radialGradient id="petals_rose/v3_rose_petal_pearl" cx="0.3" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.2" stop-color="#fff7f8"/>
+<stop offset="0.5" stop-color="#ffe6ec"/>
+<stop offset="0.7" stop-color="#f3d3e3"/>
+<stop offset="0.9" stop-color="#d3b8df"/>
+<stop offset="1" stop-color="#b294cb"/>
+</radialGradient>
+<linearGradient id="petals_rose/v3_rose_petal_shade" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#8d4a6a" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#8d4a6a" stop-opacity="0.2"/>
+<stop offset="1" stop-color="#6c3659" stop-opacity="0.5"/>
+</linearGradient>
+<radialGradient id="petals_rose/v3_rose_petal_irid" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#ffffff" stop-opacity="0.8"/>
+<stop offset="0.5" stop-color="#ffe1f2" stop-opacity="0.3"/>
+<stop offset="1" stop-color="#d9e6ff" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="petals_rose/v3_rose_petal_goldline" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff2b8"/>
+<stop offset="0.5" stop-color="#dda63e"/>
+<stop offset="1" stop-color="#9b651a"/>
+</linearGradient>
+<radialGradient id="petals_rose/v3_rose_petal_dew" cx="0.3" cy="0.3" r="0.7">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.3" stop-color="#fff7da"/>
+<stop offset="0.6" stop-color="#ffe1c4"/>
+<stop offset="0.9" stop-color="#e6c7fa"/>
+<stop offset="1" stop-color="#bfa2e6"/>
+</radialGradient>
+<radialGradient id="petals_rose/v3_rose_petal_bead" cx="0.3" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.4" stop-color="#fff3f6"/>
+<stop offset="0.8" stop-color="#ecd2e4"/>
+<stop offset="1" stop-color="#b89bcf"/>
+</radialGradient>
+<clipPath id="petals_rose/v3_rose_petal_clip">
+<path d="M 124 222 C 92 215 47 194 28 155 C 10 116 22 69 52 42 C 74 23 100 18 117 39 C 122 47 123 58 120 68 C 144 50 178 45 200 66 C 228 95 223 146 191 182 C 170 204 146 216 124 222 Z"/>
+</clipPath>
+</defs>
+<path d="M 124 227 C 88 220 40 198 21 156 C 2 114 16 64 48 36 C 72 15 102 10 120 34 C 126 43 127 55 122 64 C 146 45 182 39 205 61 C 236 92 230 148 196 186 C 174 210 148 221 124 227 Z" fill="url(#petals_rose/v3_rose_petal_gold)"/>
+<path d="M 124 222 C 92 215 47 194 28 155 C 10 116 22 69 52 42 C 74 23 100 18 117 39 C 122 47 123 58 120 68 C 144 50 178 45 200 66 C 228 95 223 146 191 182 C 170 204 146 216 124 222 Z" fill="url(#petals_rose/v3_rose_petal_pearl)"/>
+<g clip-path="url(#petals_rose/v3_rose_petal_clip)">
+<ellipse cx="150" cy="154" rx="88" ry="80" fill="url(#petals_rose/v3_rose_petal_shade)"/>
+<ellipse cx="76" cy="72" rx="48" ry="32" transform="rotate(-24 76 72)" fill="url(#petals_rose/v3_rose_petal_irid)"/>
+<path d="M 34 86 C 30 68 40 50 57 37 C 64 32 72 38 68 46 C 61 61 55 75 48 89 C 44 98 35 95 34 86 Z" fill="#ffffff" opacity="0.9"/>
+<ellipse cx="88" cy="30" rx="8" ry="3.2" transform="rotate(-22 88 30)" fill="#ffffff" opacity="0.8"/>
+<circle cx="40" cy="108" r="2.6" fill="#ffffff" opacity="0.6"/>
+<path d="M 120 68 C 114 88 120 108 115 128 C 110 146 108 160 112 176 C 116 160 122 146 124 128 C 127 108 124 88 126 72 Z" fill="#9a6488" opacity="0.3"/>
+<path d="M 127 74 C 127 92 132 108 128 126 C 134 108 134 90 131 74 Z" fill="#ffffff" opacity="0.5"/>
+<path d="M 96 168 C 84 138 70 108 56 88" fill="none" stroke="url(#petals_rose/v3_rose_petal_goldline)" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
+<path d="M 134 172 C 144 140 158 108 174 86" fill="none" stroke="url(#petals_rose/v3_rose_petal_goldline)" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
+<path d="M 118 176 C 114 148 110 120 108 92" fill="none" stroke="url(#petals_rose/v3_rose_petal_goldline)" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
+<path d="M 82 126 C 73 116 75 104 85 102 C 93 100 97 108 91 114" fill="none" stroke="url(#petals_rose/v3_rose_petal_goldline)" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+<path d="M 156 132 C 165 121 163 109 153 107 C 145 105 141 113 147 119" fill="none" stroke="url(#petals_rose/v3_rose_petal_goldline)" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+<circle cx="52" cy="176" r="4.2" fill="url(#petals_rose/v3_rose_petal_bead)"/>
+<circle cx="78" cy="196" r="4.2" fill="url(#petals_rose/v3_rose_petal_bead)"/>
+<circle cx="110" cy="208" r="4.2" fill="url(#petals_rose/v3_rose_petal_bead)"/>
+<circle cx="150" cy="204" r="4.2" fill="url(#petals_rose/v3_rose_petal_bead)"/>
+<circle cx="176" cy="180" r="4.2" fill="url(#petals_rose/v3_rose_petal_bead)"/>
+<ellipse cx="156.5" cy="159" rx="9" ry="12" transform="rotate(22 156.5 159)" fill="#7a3c5c" opacity="0.3"/>
+<ellipse cx="154" cy="156" rx="9" ry="12" transform="rotate(22 154 156)" fill="url(#petals_rose/v3_rose_petal_dew)"/>
+<ellipse cx="86" cy="149" rx="7" ry="10" transform="rotate(-18 86 149)" fill="#7a3c5c" opacity="0.3"/>
+<ellipse cx="84" cy="146" rx="8" ry="11" transform="rotate(-18 84 146)" fill="url(#petals_rose/v3_rose_petal_dew)"/>
+<circle cx="150.5" cy="151" r="2.6" fill="#ffffff" opacity="0.9"/>
+<circle cx="81" cy="141" r="2.2" fill="#ffffff" opacity="0.9"/>
+<circle cx="158" cy="162" r="1.5" fill="#ffffff" opacity="0.5"/>
+<circle cx="88" cy="151" r="1.3" fill="#ffffff" opacity="0.5"/>
+<path d="M 190 69 L 193.2 76.8 L 201 80 L 193.2 83.2 L 190 91 L 186.8 83.2 L 179 80 L 186.8 76.8 Z" fill="#fff6ce" opacity="0.9"/>
+<path d="M 62 115 L 64 120 L 69 122 L 64 124 L 62 129 L 60 124 L 55 122 L 60 120 Z" fill="#fff6ce" opacity="0.8"/>
+<path d="M 56 192 C 78 206 102 214 130 215" fill="none" stroke="#f5e6ff" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+</g>
+<path d="M 124 222 C 92 215 47 194 28 155 C 10 116 22 69 52 42 C 74 23 100 18 117 39 C 122 47 123 58 120 68 C 144 50 178 45 200 66 C 228 95 223 146 191 182 C 170 204 146 216 124 222 Z" fill="none" stroke="url(#petals_rose/v3_rose_petal_goldline)" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M 17 130 C 15 110 19 90 27 73 C 32 61 40 50 50 41" fill="none" stroke="#fff8dc" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
+<path d="M 154 51 C 174 51 192 58 208 72" fill="none" stroke="#fff8dc" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+</svg>

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="bats_v3_bat_wingL" x1="0.1" y1="0" x2="0.8" y2="1">
+<stop offset="0" stop-color="#7a3fa0"/>
+<stop offset="0.3" stop-color="#4a247a"/>
+<stop offset="0.7" stop-color="#281552"/>
+<stop offset="1" stop-color="#140b30"/>
+</linearGradient>
+<linearGradient id="bats_v3_bat_wingR" x1="0.2" y1="0" x2="0.9" y2="1">
+<stop offset="0" stop-color="#5e2f8a"/>
+<stop offset="0.4" stop-color="#371b62"/>
+<stop offset="0.7" stop-color="#1b0f3c"/>
+<stop offset="1" stop-color="#0e0824"/>
+</linearGradient>
+<linearGradient id="bats_v3_bat_sheen" x1="0" y1="0" x2="0.6" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity="0.4"/>
+<stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="bats_v3_bat_gold" x1="0" y1="0" x2="0.9" y2="1">
+<stop offset="0" stop-color="#fff3bd"/>
+<stop offset="0.3" stop-color="#f4d374"/>
+<stop offset="0.6" stop-color="#c99236"/>
+<stop offset="0.9" stop-color="#96631b"/>
+<stop offset="1" stop-color="#6e4510"/>
+</linearGradient>
+<radialGradient id="bats_v3_bat_body" cx="0.4" cy="0.2" r="0.9">
+<stop offset="0" stop-color="#a184d9"/>
+<stop offset="0.4" stop-color="#5b3b9a"/>
+<stop offset="0.8" stop-color="#2a1856"/>
+<stop offset="1" stop-color="#150d36"/>
+</radialGradient>
+<radialGradient id="bats_v3_bat_head" cx="0.3" cy="0.2" r="0.9">
+<stop offset="0" stop-color="#d9c2ff"/>
+<stop offset="0.4" stop-color="#8a6bc4"/>
+<stop offset="0.8" stop-color="#3d2874"/>
+<stop offset="1" stop-color="#1b1242"/>
+</radialGradient>
+<linearGradient id="bats_v3_bat_ear" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#6a469c"/>
+<stop offset="1" stop-color="#2a1a52"/>
+</linearGradient>
+<linearGradient id="bats_v3_bat_earIn" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#ff9fc2"/>
+<stop offset="1" stop-color="#8f2a66"/>
+</linearGradient>
+<radialGradient id="bats_v3_bat_pearl" cx="0.4" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.3" stop-color="#fff8f2"/>
+<stop offset="0.7" stop-color="#e8dcf5"/>
+<stop offset="1" stop-color="#b9a8d8"/>
+</radialGradient>
+<radialGradient id="bats_v3_bat_ruby" cx="0.4" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#ffc2d4"/>
+<stop offset="0.4" stop-color="#ff5c8a"/>
+<stop offset="0.7" stop-color="#c41f54"/>
+<stop offset="1" stop-color="#710d35"/>
+</radialGradient>
+<radialGradient id="bats_v3_bat_eye" cx="0.4" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#fff7cf"/>
+<stop offset="0.3" stop-color="#ffd76a"/>
+<stop offset="0.6" stop-color="#e39a2e"/>
+<stop offset="0.9" stop-color="#9c4a14"/>
+<stop offset="1" stop-color="#5c2408"/>
+</radialGradient>
+</defs>
+<path d="M 109 128 C 96 102 78 68 60 48 C 44 28 26 14 10 16 C 36 46 36 90 20 120 C 36 134 46 158 42 188 C 58 178 68 192 78 228 C 86 196 98 180 109 182 Z" fill="url(#bats_v3_bat_wingL)"/>
+<path d="M 131 128 C 144 102 162 68 180 48 C 196 28 214 14 230 16 C 204 46 204 90 220 120 C 204 134 194 158 198 188 C 182 178 172 192 162 228 C 154 196 142 180 131 182 Z" fill="url(#bats_v3_bat_wingR)"/>
+<path d="M 105 124 C 92 100 76 70 62 54 C 48 58 36 78 28 98 C 46 88 70 98 84 118 Z" fill="url(#bats_v3_bat_sheen)"/>
+<path d="M 135 124 C 148 100 164 70 178 54 C 192 58 204 78 212 98 C 194 88 170 98 156 118 Z" fill="url(#bats_v3_bat_sheen)" opacity="0.5"/>
+<path d="M 55 48 C 42 32 27 18 13 18" fill="none" stroke="#fff3c9" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+<path d="M 185 48 C 198 32 213 18 227 18" fill="none" stroke="#d6b8ff" stroke-width="2.5" stroke-linecap="round" opacity="0.2"/>
+<path d="M 104 126 C 92 102 76 70 62 52" fill="none" stroke="url(#bats_v3_bat_gold)" stroke-width="2.4" stroke-linecap="round" opacity="0.8"/>
+<path d="M 60 52 C 46 78 34 98 24 116" fill="none" stroke="url(#bats_v3_bat_gold)" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+<path d="M 64 60 C 58 100 54 150 48 184" fill="none" stroke="url(#bats_v3_bat_gold)" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+<path d="M 136 126 C 148 102 164 70 178 52" fill="none" stroke="url(#bats_v3_bat_gold)" stroke-width="2.4" stroke-linecap="round" opacity="0.8"/>
+<path d="M 180 52 C 194 78 206 98 216 116" fill="none" stroke="url(#bats_v3_bat_gold)" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+<path d="M 176 60 C 182 100 186 150 192 184" fill="none" stroke="url(#bats_v3_bat_gold)" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+<path d="M 104 104 C 94 90 88 70 94 62 C 100 58 114 74 124 90 Z" fill="url(#bats_v3_bat_ear)"/>
+<path d="M 136 104 C 146 90 152 70 146 62 C 140 58 126 74 116 90 Z" fill="url(#bats_v3_bat_ear)"/>
+<path d="M 105 94 C 99 84 95 72 97 68 C 102 68 110 78 117 88 Z" fill="url(#bats_v3_bat_earIn)"/>
+<path d="M 135 94 C 141 84 145 72 143 68 C 138 68 130 78 123 88 Z" fill="url(#bats_v3_bat_earIn)"/>
+<path d="M 120 118 C 131 118 138 130 138 150 C 138 172 130 192 120 192 C 110 192 102 172 102 150 C 102 130 109 118 120 118 Z" fill="url(#bats_v3_bat_body)"/>
+<circle cx="120" cy="117" r="22" fill="url(#bats_v3_bat_head)"/>
+<path d="M 105 108 C 108 100 115 96 124 95" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+<path d="M 101 92 L 98 74 L 110 82 L 120 60 L 130 82 L 142 74 L 139 92 Q 120 99 101 92 Z" fill="url(#bats_v3_bat_gold)"/>
+<path d="M 103 91 Q 120 97 137 91" fill="none" stroke="#fff6cf" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+<circle cx="120" cy="58" r="4.2" fill="url(#bats_v3_bat_pearl)"/>
+<circle cx="97.5" cy="72" r="3.2" fill="url(#bats_v3_bat_pearl)"/>
+<circle cx="142.5" cy="72" r="3.2" fill="url(#bats_v3_bat_pearl)"/>
+<circle cx="120" cy="87" r="3.8" fill="url(#bats_v3_bat_ruby)"/>
+<ellipse cx="118.6" cy="85.6" rx="1.2" ry="2" fill="#ffffff" opacity="0.7"/>
+<circle cx="104" cy="138" r="2.8" fill="url(#bats_v3_bat_pearl)"/>
+<circle cx="111" cy="144" r="2.9" fill="url(#bats_v3_bat_pearl)"/>
+<circle cx="120" cy="147" r="3.2" fill="url(#bats_v3_bat_pearl)"/>
+<circle cx="129" cy="144" r="2.9" fill="url(#bats_v3_bat_pearl)"/>
+<circle cx="136" cy="138" r="2.8" fill="url(#bats_v3_bat_pearl)"/>
+<path d="M 120 151 C 126 157 125 165 120 167 C 115 165 114 157 120 151 Z" fill="url(#bats_v3_bat_ruby)"/>
+<ellipse cx="118.2" cy="158.5" rx="1.5" ry="2.5" fill="#ffffff" opacity="0.7"/>
+<ellipse cx="111" cy="119" rx="5.5" ry="6.5" fill="url(#bats_v3_bat_eye)" stroke="#2a143f" stroke-width="1.8"/>
+<ellipse cx="129" cy="119" rx="5.5" ry="6.5" fill="url(#bats_v3_bat_eye)" stroke="#2a143f" stroke-width="1.8"/>
+<ellipse cx="111" cy="119" rx="1.6" ry="3.5" fill="#1d102e"/>
+<ellipse cx="129" cy="119" rx="1.6" ry="3.5" fill="#1d102e"/>
+<circle cx="109.2" cy="116" r="1.5" fill="#ffffff"/>
+<circle cx="127.2" cy="116" r="1.5" fill="#ffffff"/>
+<path d="M 116 128 Q 120 125 124 128 Q 122 132 120 133 Q 118 132 116 128 Z" fill="#e878a0"/>
+<circle cx="118.5" cy="127.5" r="0.8" fill="#ffffff" opacity="0.5"/>
+<path d="M 114 136 Q 120 140 126 136" fill="none" stroke="#43225e" stroke-width="1.6" stroke-linecap="round"/>
+<polygon points="115,136 116.8,136 116,141.5" fill="#fff4d6"/>
+<polygon points="123.2,136 125,136 124,141.5" fill="#fff4d6"/>
+</svg>

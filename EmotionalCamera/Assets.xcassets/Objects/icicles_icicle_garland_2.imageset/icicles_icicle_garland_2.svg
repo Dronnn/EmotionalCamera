@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="51.9084" viewBox="0 0 786 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="icicles_v2_icicle_garland_blue" x1="0" y1="0" x2="0.7" y2="1">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="30%" stop-color="#d9f4ff"/>
+<stop offset="65%" stop-color="#a5e1ff"/>
+<stop offset="100%" stop-color="#7fbdf3"/>
+</linearGradient>
+<linearGradient id="icicles_v2_icicle_garland_lilac" x1="0" y1="0" x2="0.7" y2="1">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="30%" stop-color="#f0e5ff"/>
+<stop offset="65%" stop-color="#d1bcfa"/>
+<stop offset="100%" stop-color="#ae98ee"/>
+</linearGradient>
+<linearGradient id="icicles_v2_icicle_garland_mint" x1="0" y1="0" x2="0.7" y2="1">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="30%" stop-color="#e2fff6"/>
+<stop offset="65%" stop-color="#b0efe0"/>
+<stop offset="100%" stop-color="#84d8c6"/>
+</linearGradient>
+<linearGradient id="icicles_v2_icicle_garland_pink" x1="0" y1="0" x2="0.7" y2="1">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="30%" stop-color="#fff0f7"/>
+<stop offset="65%" stop-color="#ffd0e5"/>
+<stop offset="100%" stop-color="#f7a9cb"/>
+</linearGradient>
+<linearGradient id="icicles_v2_icicle_garland_snow_base" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="45%" stop-color="#f6f0ff"/>
+<stop offset="100%" stop-color="#d1c6f0"/>
+</linearGradient>
+<linearGradient id="icicles_v2_icicle_garland_snow_puff" x1="0" y1="0" x2="0.2" y2="1">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="35%" stop-color="#fbf6ff"/>
+<stop offset="70%" stop-color="#e2d9f7"/>
+<stop offset="100%" stop-color="#c3b7e8"/>
+</linearGradient>
+<linearGradient id="icicles_v2_icicle_garland_eye" x1="0" y1="0" x2="0.3" y2="1">
+<stop offset="0" stop-color="#5b70c0"/>
+<stop offset="50%" stop-color="#344586"/>
+<stop offset="100%" stop-color="#1d285e"/>
+</linearGradient>
+<radialGradient id="icicles_v2_icicle_garland_cheek" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#ff8fc0" stop-opacity="0.8"/>
+<stop offset="60%" stop-color="#ff9ec8" stop-opacity="0.4"/>
+<stop offset="100%" stop-color="#ffb3d4" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<g id="icicles_v2_icicle_garland">
+<path d="M26 22 C30 62 38 108 42 146 A16 16 0 0 0 74 146 C78 108 82 62 86 22 Z" fill="url(#icicles_v2_icicle_garland_blue)"/>
+<path d="M112 20 C116 60 130 112 136 194 A22 22 0 0 0 180 194 C186 112 194 58 196 20 Z" fill="url(#icicles_v2_icicle_garland_lilac)"/>
+<path d="M226 22 C230 54 238 88 244 128 A16 16 0 0 0 276 128 C282 88 286 54 290 22 Z" fill="url(#icicles_v2_icicle_garland_mint)"/>
+<path d="M314 20 C318 54 326 104 331 172 A23 23 0 0 0 377 172 C382 104 394 54 402 20 Z" fill="url(#icicles_v2_icicle_garland_pink)"/>
+<path d="M432 24 C436 48 446 78 450 112 A16 16 0 0 0 482 112 C486 78 492 48 496 24 Z" fill="url(#icicles_v2_icicle_garland_blue)"/>
+<path d="M522 20 C526 58 542 112 547 196 A23 23 0 0 0 593 196 C598 112 606 56 610 20 Z" fill="url(#icicles_v2_icicle_garland_pink)"/>
+<path d="M636 24 C640 52 644 92 649 140 A17 17 0 0 0 683 140 C688 92 692 52 700 24 Z" fill="url(#icicles_v2_icicle_garland_mint)"/>
+<path d="M726 26 C729 44 732 70 735 102 A13 13 0 0 0 761 102 C764 70 767 44 774 26 Z" fill="url(#icicles_v2_icicle_garland_lilac)"/>
+<ellipse cx="45" cy="84" rx="4.5" ry="22" fill="#ffffff" opacity="0.7" transform="rotate(6 45 84)"/>
+<ellipse cx="137" cy="84" rx="5" ry="28" fill="#ffffff" opacity="0.7" transform="rotate(5 137 84)"/>
+<ellipse cx="247" cy="67" rx="4.5" ry="16" fill="#ffffff" opacity="0.7" transform="rotate(5 247 67)"/>
+<ellipse cx="338" cy="82" rx="6" ry="30" fill="#ffffff" opacity="0.7" transform="rotate(5 338 82)"/>
+<ellipse cx="454" cy="66" rx="4.5" ry="15" fill="#ffffff" opacity="0.7" transform="rotate(5 454 66)"/>
+<ellipse cx="546" cy="86" rx="5" ry="30" fill="#ffffff" opacity="0.7" transform="rotate(6 546 86)"/>
+<ellipse cx="655" cy="72" rx="5" ry="19" fill="#ffffff" opacity="0.7" transform="rotate(6 655 72)"/>
+<ellipse cx="739" cy="68" rx="3.5" ry="12" fill="#ffffff" opacity="0.7" transform="rotate(4 739 68)"/>
+<rect x="0" y="0" width="786" height="34" fill="url(#icicles_v2_icicle_garland_snow_base)"/>
+<ellipse cx="40" cy="34" rx="40" ry="20" fill="url(#icicles_v2_icicle_garland_snow_puff)"/>
+<ellipse cx="124" cy="36" rx="48" ry="22" fill="url(#icicles_v2_icicle_garland_snow_puff)"/>
+<ellipse cx="212" cy="34" rx="46" ry="20" fill="url(#icicles_v2_icicle_garland_snow_puff)"/>
+<ellipse cx="302" cy="36" rx="48" ry="22" fill="url(#icicles_v2_icicle_garland_snow_puff)"/>
+<ellipse cx="394" cy="34" rx="48" ry="20" fill="url(#icicles_v2_icicle_garland_snow_puff)"/>
+<ellipse cx="486" cy="36" rx="48" ry="22" fill="url(#icicles_v2_icicle_garland_snow_puff)"/>
+<ellipse cx="578" cy="34" rx="48" ry="20" fill="url(#icicles_v2_icicle_garland_snow_puff)"/>
+<ellipse cx="670" cy="36" rx="48" ry="22" fill="url(#icicles_v2_icicle_garland_snow_puff)"/>
+<ellipse cx="752" cy="34" rx="34" ry="20" fill="url(#icicles_v2_icicle_garland_snow_puff)"/>
+<ellipse cx="302" cy="22" rx="32" ry="7" fill="#ffffff" opacity="0.6"/>
+<ellipse cx="670" cy="22" rx="32" ry="7" fill="#ffffff" opacity="0.6"/>
+<ellipse cx="146" cy="122" rx="6" ry="9" fill="url(#icicles_v2_icicle_garland_eye)"/>
+<ellipse cx="170" cy="122" rx="6" ry="9" fill="url(#icicles_v2_icicle_garland_eye)"/>
+<circle cx="144" cy="119" r="2.5" fill="#ffffff" opacity="0.9"/>
+<circle cx="168" cy="119" r="2.5" fill="#ffffff" opacity="0.9"/>
+<path d="M153 133 Q158 140 163 133" fill="none" stroke="#3b4a8d" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="143" cy="140" rx="6" ry="4.5" fill="url(#icicles_v2_icicle_garland_cheek)"/>
+<ellipse cx="173" cy="140" rx="6" ry="4.5" fill="url(#icicles_v2_icicle_garland_cheek)"/>
+<ellipse cx="558" cy="132" rx="6" ry="9" fill="url(#icicles_v2_icicle_garland_eye)"/>
+<ellipse cx="582" cy="132" rx="6" ry="9" fill="url(#icicles_v2_icicle_garland_eye)"/>
+<circle cx="556" cy="129" r="2.5" fill="#ffffff" opacity="0.9"/>
+<circle cx="580" cy="129" r="2.5" fill="#ffffff" opacity="0.9"/>
+<path d="M565 143 Q570 150 575 143" fill="none" stroke="#3b4a8d" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="555" cy="148" rx="6" ry="4.5" fill="url(#icicles_v2_icicle_garland_cheek)"/>
+<ellipse cx="585" cy="148" rx="6" ry="4.5" fill="url(#icicles_v2_icicle_garland_cheek)"/>
+<path d="M302 62 C304 70 308 74 316 76 C308 78 304 82 302 90 C300 82 296 78 288 76 C296 74 300 70 302 62 Z" fill="#ffffff" opacity="0.8"/>
+<path d="M712 62 C713.5 68 716.5 71 722 72 C716.5 73 713.5 76 712 82 C710.5 76 707.5 73 702 72 C707.5 71 710.5 68 712 62 Z" fill="#fff4c4" opacity="0.9"/>
+</g>
+</svg>

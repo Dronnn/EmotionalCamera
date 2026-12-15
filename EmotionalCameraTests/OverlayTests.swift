@@ -91,7 +91,8 @@ struct OverlayTests {
 
     @Test(arguments: CaptionFont.library.map(\.id))
     func fontsExistAndHaveCyrillicLetters(id: String) throws {
-        let font = try #require(UIFont(name: id, size: 20))
+        let font = try #require(CaptionFont.library.first { $0.id == id }).uiFont(size: 20)
+        #expect(font.fontName == id)
         var letters = Array("Ёлка Щётка ъыэюя".utf16), glyphs = [CGGlyph](repeating: 0, count: letters.count)
         #expect(CTFontGetGlyphsForCharacters(font, &letters, &glyphs, letters.count), "\(id) has no Cyrillic")
     }

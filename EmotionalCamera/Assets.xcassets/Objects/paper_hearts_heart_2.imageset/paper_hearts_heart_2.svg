@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<radialGradient id="v2_heart_scallop" cx="36%" cy="30%" r="78%">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="45%" stop-color="#fff8ee"/>
+<stop offset="100%" stop-color="#f4dfcc"/>
+</radialGradient>
+<radialGradient id="v2_heart_doily" cx="38%" cy="32%" r="80%">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="55%" stop-color="#fff8ef"/>
+<stop offset="100%" stop-color="#f7e6d6"/>
+</radialGradient>
+<radialGradient id="v2_heart_body" cx="34%" cy="26%" r="82%">
+<stop offset="0%" stop-color="#fff8f4"/>
+<stop offset="25%" stop-color="#ffe3e8"/>
+<stop offset="55%" stop-color="#ffbccd"/>
+<stop offset="85%" stop-color="#f998b5"/>
+<stop offset="100%" stop-color="#e37c9f"/>
+</radialGradient>
+<linearGradient id="v2_heart_tape" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#d6fbf0"/>
+<stop offset="50%" stop-color="#a8efdb"/>
+<stop offset="100%" stop-color="#7dd9c2"/>
+</linearGradient>
+</defs>
+<circle cx="208" cy="120" r="19" fill="url(#v2_heart_scallop)"/>
+<circle cx="201.3" cy="153.7" r="19" fill="url(#v2_heart_scallop)"/>
+<circle cx="182.2" cy="182.2" r="19" fill="url(#v2_heart_scallop)"/>
+<circle cx="153.7" cy="201.3" r="19" fill="url(#v2_heart_scallop)"/>
+<circle cx="120" cy="208" r="19" fill="url(#v2_heart_scallop)"/>
+<circle cx="86.3" cy="201.3" r="19" fill="url(#v2_heart_scallop)"/>
+<circle cx="57.8" cy="182.2" r="19" fill="url(#v2_heart_scallop)"/>
+<circle cx="38.7" cy="153.7" r="19" fill="url(#v2_heart_scallop)"/>
+<circle cx="32" cy="120" r="19" fill="url(#v2_heart_scallop)"/>
+<circle cx="38.7" cy="86.3" r="19" fill="url(#v2_heart_scallop)"/>
+<circle cx="57.8" cy="57.8" r="19" fill="url(#v2_heart_scallop)"/>
+<circle cx="86.3" cy="38.7" r="19" fill="url(#v2_heart_scallop)"/>
+<circle cx="120" cy="32" r="19" fill="url(#v2_heart_scallop)"/>
+<circle cx="153.7" cy="38.7" r="19" fill="url(#v2_heart_scallop)"/>
+<circle cx="182.2" cy="57.8" r="19" fill="url(#v2_heart_scallop)"/>
+<circle cx="201.3" cy="86.3" r="19" fill="url(#v2_heart_scallop)"/>
+<circle cx="120" cy="120" r="88" fill="url(#v2_heart_doily)"/>
+<path d="M120 206 C111 198 100 190 90 180 C64 160 40 136 38 106 C36 70 64 44 98 44 C110 44 117 51 120 64 C123 51 130 44 142 44 C176 44 204 70 202 106 C200 136 176 160 150 180 C140 190 129 198 120 206 Z" fill="url(#v2_heart_body)"/>
+<ellipse cx="77" cy="76" rx="20" ry="10.5" transform="rotate(-32 77 76)" fill="#ffffff" opacity="0.5"/>
+<circle cx="70" cy="72" r="4.6" fill="#ffffff" opacity="0.8"/>
+<ellipse cx="176" cy="88" rx="8" ry="4" transform="rotate(35 176 88)" fill="#ffffff" opacity="0.3"/>
+<circle cx="74" cy="112" r="5.5" fill="#ffffff" opacity="0.7"/>
+<circle cx="98" cy="130" r="4.5" fill="#ffffff" opacity="0.7"/>
+<circle cx="132" cy="102" r="4.5" fill="#ffffff" opacity="0.7"/>
+<circle cx="156" cy="125" r="5" fill="#ffffff" opacity="0.7"/>
+<circle cx="112" cy="154" r="4" fill="#ffffff" opacity="0.7"/>
+<circle cx="138" cy="150" r="4.5" fill="#ffffff" opacity="0.7"/>
+<circle cx="68" cy="146" r="3.5" fill="#ffffff" opacity="0.7"/>
+<circle cx="128" cy="178" r="3.5" fill="#ffffff" opacity="0.7"/>
+<rect x="148" y="58" width="34" height="12" rx="2" transform="rotate(24 165 64)" fill="url(#v2_heart_tape)"/>
+<rect x="152" y="61" width="22" height="2" rx="1" transform="rotate(24 165 64)" fill="#ffffff" opacity="0.6"/>
+</svg>

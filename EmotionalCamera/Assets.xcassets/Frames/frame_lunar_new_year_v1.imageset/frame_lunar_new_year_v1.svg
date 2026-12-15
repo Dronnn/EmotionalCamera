@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="346.55" height="640" viewBox="44 44 992 1832" preserveAspectRatio="none">
+<defs>
+<linearGradient id="frame_lunar_new_year-v1-body" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#ff8570"/>
+<stop offset="0.2" stop-color="#e8443a"/>
+<stop offset="0.4" stop-color="#c21f2a"/>
+<stop offset="0.6" stop-color="#a31322"/>
+<stop offset="0.8" stop-color="#7c0c1c"/>
+<stop offset="1" stop-color="#560814"/>
+</linearGradient>
+<linearGradient id="frame_lunar_new_year-v1-bevel" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff3c8"/>
+<stop offset="0.2" stop-color="#f0c969"/>
+<stop offset="0.4" stop-color="#bd822f"/>
+<stop offset="0.6" stop-color="#f4d480"/>
+<stop offset="0.8" stop-color="#a36b26"/>
+<stop offset="1" stop-color="#6f4715"/>
+</linearGradient>
+<linearGradient id="frame_lunar_new_year-v1-lip" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff1c2"/>
+<stop offset="0.4" stop-color="#e2ad4a"/>
+<stop offset="0.8" stop-color="#9a631e"/>
+<stop offset="1" stop-color="#6b4212"/>
+</linearGradient>
+<linearGradient id="frame_lunar_new_year-v1-goldtrim" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff4cc"/>
+<stop offset="0.3" stop-color="#eec25f"/>
+<stop offset="0.6" stop-color="#b77b2b"/>
+<stop offset="0.8" stop-color="#f2d07a"/>
+<stop offset="1" stop-color="#7b4c15"/>
+</linearGradient>
+<radialGradient id="frame_lunar_new_year-v1-medal" cx="0.3" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#fffbe6"/>
+<stop offset="0.3" stop-color="#ffe08f"/>
+<stop offset="0.6" stop-color="#e0a640"/>
+<stop offset="0.8" stop-color="#a96e24"/>
+<stop offset="1" stop-color="#7a4a14"/>
+</radialGradient>
+<radialGradient id="frame_lunar_new_year-v1-redmedal" cx="0.3" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#e54a3e"/>
+<stop offset="0.4" stop-color="#b51c2a"/>
+<stop offset="0.8" stop-color="#7d0c1d"/>
+<stop offset="1" stop-color="#560713"/>
+</radialGradient>
+<radialGradient id="frame_lunar_new_year-v1-lantern" cx="0.3" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#ffb09a"/>
+<stop offset="0.3" stop-color="#f25747"/>
+<stop offset="0.6" stop-color="#c9242c"/>
+<stop offset="0.8" stop-color="#8f1020"/>
+<stop offset="1" stop-color="#5c0713"/>
+</radialGradient>
+<linearGradient id="frame_lunar_new_year-v1-tassel" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#fff0c0"/>
+<stop offset="0.3" stop-color="#f3cb6c"/>
+<stop offset="0.7" stop-color="#c68a33"/>
+<stop offset="1" stop-color="#8b571a"/>
+</linearGradient>
+<clipPath id="frame_lunar_new_year-v1-clip">
+<path d="M132 44 H948 A88 88 0 0 1 1036 132 V1788 A88 88 0 0 1 948 1876 H132 A88 88 0 0 1 44 1788 V132 A88 88 0 0 1 132 44 Z M170 232 H910 A44 44 0 0 1 954 276 V1660 A44 44 0 0 1 910 1704 H170 A44 44 0 0 1 126 1660 V276 A44 44 0 0 1 170 232 Z" clip-rule="evenodd"/>
+</clipPath>
+</defs>
+<path d="M132 44 H948 A88 88 0 0 1 1036 132 V1788 A88 88 0 0 1 948 1876 H132 A88 88 0 0 1 44 1788 V132 A88 88 0 0 1 132 44 Z M170 232 H910 A44 44 0 0 1 954 276 V1660 A44 44 0 0 1 910 1704 H170 A44 44 0 0 1 126 1660 V276 A44 44 0 0 1 170 232 Z" fill="url(#frame_lunar_new_year-v1-body)" fill-rule="evenodd"/>
+<g clip-path="url(#frame_lunar_new_year-v1-clip)">
+<path d="M132 58 H948 A74 74 0 0 1 1022 132 V1788 A74 74 0 0 1 948 1862 H132 A74 74 0 0 1 58 1788 V132 A74 74 0 0 1 132 58 Z" fill="none" stroke="url(#frame_lunar_new_year-v1-bevel)" stroke-width="4"/>
+<path d="M58 250 V132 A74 74 0 0 1 132 58 H310" fill="none" stroke="#fff4e8" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+<path d="M170 232 H910 A44 44 0 0 1 954 276 V1660 A44 44 0 0 1 910 1704 H170 A44 44 0 0 1 126 1660 V276 A44 44 0 0 1 170 232 Z" fill="none" stroke="#4d0710" stroke-width="8"/>
+<path d="M170 220 H910 A56 56 0 0 1 966 276 V1660 A56 56 0 0 1 910 1716 H170 A56 56 0 0 1 114 1660 V276 A56 56 0 0 1 170 220 Z" fill="none" stroke="url(#frame_lunar_new_year-v1-lip)" stroke-width="4"/>
+<path d="M170 202 H910 A74 74 0 0 1 984 276 V1660 A74 74 0 0 1 910 1734 H170 A74 74 0 0 1 96 1660 V276 A74 74 0 0 1 170 202 Z" fill="none" stroke="url(#frame_lunar_new_year-v1-goldtrim)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="0.1 12"/>
+<path d="M430 122 C414 102 384 98 362 112 C340 126 338 150 358 158 C374 164 388 150 380 138 C374 128 360 130 360 142" fill="none" stroke="url(#frame_lunar_new_year-v1-goldtrim)" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M650 122 C666 102 696 98 718 112 C740 126 742 150 722 158 C706 164 692 150 700 138 C706 128 720 130 720 142" fill="none" stroke="url(#frame_lunar_new_year-v1-goldtrim)" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M214 46 V63" fill="none" stroke="url(#frame_lunar_new_year-v1-goldtrim)" stroke-width="4.5" stroke-linecap="round"/>
+<ellipse cx="214" cy="120" rx="50" ry="46" fill="url(#frame_lunar_new_year-v1-lantern)"/>
+<path d="M214 79 C188 94 188 146 214 161 M214 79 C240 94 240 146 214 161 M214 79 V161" fill="none" stroke="#ffd58c" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+<path d="M170.8 106 A46 41 0 0 1 206 79.6" fill="none" stroke="#ffe4d4" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+<polygon points="190,62 238,62 234,80 194,80" fill="url(#frame_lunar_new_year-v1-goldtrim)"/>
+<polygon points="194,158 234,158 238,174 190,174" fill="url(#frame_lunar_new_year-v1-goldtrim)"/>
+<circle cx="214" cy="178" r="5" fill="url(#frame_lunar_new_year-v1-medal)"/>
+<polygon points="207,182 221,182 226,226 202,226" fill="url(#frame_lunar_new_year-v1-tassel)"/>
+<path d="M209 188 L206 224 M214 188 V225 M219 188 L222 224" fill="none" stroke="#8a561b" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+<path d="M866 46 V63" fill="none" stroke="url(#frame_lunar_new_year-v1-goldtrim)" stroke-width="4.5" stroke-linecap="round"/>
+<ellipse cx="866" cy="120" rx="50" ry="46" fill="url(#frame_lunar_new_year-v1-lantern)"/>
+<path d="M866 79 C892 94 892 146 866 161 M866 79 C840 94 840 146 866 161 M866 79 V161" fill="none" stroke="#ffd58c" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+<path d="M822.8 106 A46 41 0 0 1 858 79.6" fill="none" stroke="#ffe4d4" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+<polygon points="842,62 890,62 886,80 846,80" fill="url(#frame_lunar_new_year-v1-goldtrim)"/>
+<polygon points="846,158 886,158 890,174 842,174" fill="url(#frame_lunar_new_year-v1-goldtrim)"/>
+<circle cx="866" cy="178" r="5" fill="url(#frame_lunar_new_year-v1-medal)"/>
+<polygon points="859,182 873,182 878,226 854,226" fill="url(#frame_lunar_new_year-v1-tassel)"/>
+<path d="M861 188 L858 224 M866 188 V225 M871 188 L874 224" fill="none" stroke="#8a561b" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+<path d="M496 1808 C472 1788 440 1788 420 1804 C402 1820 408 1842 430 1842 C448 1842 452 1820 436 1816 C426 1814 422 1824 430 1828" fill="none" stroke="url(#frame_lunar_new_year-v1-goldtrim)" stroke-width="5" stroke-linecap="round"/>
+<path d="M486 1804 C450 1780 396 1778 360 1800 C330 1818 292 1818 262 1798 C238 1782 204 1786 188 1808" fill="none" stroke="url(#frame_lunar_new_year-v1-goldtrim)" stroke-width="4" stroke-linecap="round"/>
+<path d="M584 1808 C608 1788 640 1788 660 1804 C678 1820 672 1842 650 1842 C632 1842 628 1820 644 1816 C654 1814 658 1824 650 1828" fill="none" stroke="url(#frame_lunar_new_year-v1-goldtrim)" stroke-width="5" stroke-linecap="round"/>
+<path d="M594 1804 C630 1780 684 1778 720 1800 C750 1818 788 1818 818 1798 C842 1782 876 1786 892 1808" fill="none" stroke="url(#frame_lunar_new_year-v1-goldtrim)" stroke-width="4" stroke-linecap="round"/>
+<circle cx="540" cy="1810" r="30" fill="url(#frame_lunar_new_year-v1-medal)"/>
+<rect x="526" y="1796" width="28" height="28" fill="#7c0c1c"/>
+<polygon points="540,58 554.8,70.9 574,67.1 580.3,85.7 598.9,92 595.1,111.2 608,126 595.1,140.8 598.9,160 580.3,166.3 574,184.9 554.8,181.1 540,194 525.2,181.1 506,184.9 499.7,166.3 481.1,160 484.9,140.8 472,126 484.9,111.2 481.1,92 499.7,85.7 506,67.1 525.2,70.9" fill="url(#frame_lunar_new_year-v1-medal)"/>
+<circle cx="540" cy="126" r="54" fill="url(#frame_lunar_new_year-v1-redmedal)"/>
+<circle cx="540" cy="126" r="47" fill="none" stroke="#ffd987" stroke-width="2" opacity="0.9"/>
+<polygon points="540,96 544.8,114.5 561.2,104.8 551.5,121.2 570,126 551.5,130.8 561.2,147.2 544.8,137.5 540,156 535.2,137.5 518.8,147.2 528.5,130.8 510,126 528.5,121.2 518.8,104.8 535.2,114.5" fill="url(#frame_lunar_new_year-v1-medal)"/>
+<circle cx="540" cy="126" r="7" fill="url(#frame_lunar_new_year-v1-lantern)"/>
+</g>
+</svg>

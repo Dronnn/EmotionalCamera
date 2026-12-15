@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="leaves_autumn_v2_oak_leaf_main" x1="0.1" y1="0" x2="0.9" y2="1">
+<stop offset="0" stop-color="#fff9e3"/>
+<stop offset="0.3" stop-color="#ffe6a8"/>
+<stop offset="0.7" stop-color="#ffc39e"/>
+<stop offset="1" stop-color="#f7aeb3"/>
+</linearGradient>
+<linearGradient id="leaves_autumn_v2_oak_leaf_shade" x1="0" y1="0.2" x2="1" y2="0.8">
+<stop offset="0" stop-color="#e48aa3" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#e48aa3" stop-opacity="0.1"/>
+<stop offset="1" stop-color="#e48aa3" stop-opacity="0.5"/>
+</linearGradient>
+<radialGradient id="leaves_autumn_v2_oak_leaf_shine" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#ffffff" stop-opacity="0.8"/>
+<stop offset="0.6" stop-color="#ffffff" stop-opacity="0.3"/>
+<stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="leaves_autumn_v2_oak_leaf_stem" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#e8b08a"/>
+<stop offset="1" stop-color="#cf8f73"/>
+</linearGradient>
+<radialGradient id="leaves_autumn_v2_oak_leaf_dew" cx="0.3" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.5" stop-color="#fff4ea"/>
+<stop offset="0.8" stop-color="#ffe4dc"/>
+<stop offset="1" stop-color="#ffbfc9"/>
+</radialGradient>
+</defs>
+<path d="M 120 208 C 98 202 74 192 60 174 C 50 160 60 144 82 142 C 50 140 24 126 24 104 C 24 84 54 78 82 88 C 62 74 50 54 62 38 C 74 24 98 28 110 48 C 108 32 114 18 124 18 C 138 18 146 34 142 52 C 154 32 180 26 192 40 C 204 56 190 76 168 90 C 196 80 222 88 222 106 C 222 126 196 140 164 142 C 186 144 194 160 182 174 C 168 192 142 202 120 208 Z" fill="url(#leaves_autumn_v2_oak_leaf_main)"/>
+<path d="M 120 208 C 142 202 168 192 182 174 C 194 160 186 144 164 142 C 196 140 222 126 222 106 C 222 88 196 80 168 90 C 190 76 204 56 192 40 C 180 26 154 32 142 52 C 146 34 138 18 124 18 C 122 19 121 20 120 22 C 120 80 120 150 120 208 Z" fill="url(#leaves_autumn_v2_oak_leaf_shade)"/>
+<path d="M 120 206 C 122 214 124 221 125 228" fill="none" stroke="url(#leaves_autumn_v2_oak_leaf_stem)" stroke-width="8" stroke-linecap="round"/>
+<path d="M 118 210 C 119 216 120 221 121 225" fill="none" stroke="#fff2dd" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M 120 198 C 119 160 121 100 124 32" fill="none" stroke="#fff8ea" stroke-opacity="0.8" stroke-width="4" stroke-linecap="round"/>
+<path d="M 120 172 C 102 174 82 176 64 170" fill="none" stroke="#fff8ea" stroke-opacity="0.8" stroke-width="3" stroke-linecap="round"/>
+<path d="M 121 136 C 100 134 68 132 40 112" fill="none" stroke="#fff8ea" stroke-opacity="0.8" stroke-width="3" stroke-linecap="round"/>
+<path d="M 121 100 C 106 86 90 66 70 48" fill="none" stroke="#fff8ea" stroke-opacity="0.8" stroke-width="3" stroke-linecap="round"/>
+<path d="M 120 174 C 138 176 160 174 176 168" fill="none" stroke="#fff8ea" stroke-opacity="0.8" stroke-width="3" stroke-linecap="round"/>
+<path d="M 120 136 C 142 134 174 132 206 112" fill="none" stroke="#fff8ea" stroke-opacity="0.8" stroke-width="3" stroke-linecap="round"/>
+<path d="M 121 98 C 138 84 156 64 180 46" fill="none" stroke="#fff8ea" stroke-opacity="0.8" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="82" cy="68" rx="22" ry="12" transform="rotate(-22 82 68)" fill="url(#leaves_autumn_v2_oak_leaf_shine)"/>
+<ellipse cx="70" cy="54" rx="7" ry="12" transform="rotate(-30 70 54)" fill="#ffffff" opacity="0.8"/>
+<circle cx="84" cy="46" r="3" fill="#ffffff" opacity="0.8"/>
+<ellipse cx="72" cy="176" rx="14" ry="8" fill="#ff9fae" opacity="0.4"/>
+<ellipse cx="170" cy="176" rx="14" ry="8" fill="#ff9fae" opacity="0.4"/>
+<circle cx="150" cy="94" r="10" fill="url(#leaves_autumn_v2_oak_leaf_dew)"/>
+<circle cx="147" cy="90" r="3" fill="#ffffff" opacity="0.9"/>
+<path d="M 172 56 C 174 62 176 64 182 66 C 176 68 174 70 172 76 C 170 70 168 68 162 66 C 168 64 170 62 172 56 Z" fill="#fff8dc"/>
+</svg>

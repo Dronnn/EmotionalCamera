@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<radialGradient id="candles_v3_candle-glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffe3a3" stop-opacity="0.6"/><stop offset="0.5" stop-color="#ffc27a" stop-opacity="0.3"/><stop offset="1" stop-color="#ff9e5a" stop-opacity="0"/></radialGradient>
+<linearGradient id="candles_v3_candle-body" x1="90" y1="0" x2="150" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#360819"/><stop offset="0.2" stop-color="#9a234e"/><stop offset="0.4" stop-color="#e2698e"/><stop offset="0.6" stop-color="#b73762"/><stop offset="0.8" stop-color="#6e1737"/><stop offset="1" stop-color="#2c0616"/></linearGradient>
+<linearGradient id="candles_v3_candle-gold" x1="64" y1="0" x2="176" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7a4a12"/><stop offset="0.2" stop-color="#f4cf77"/><stop offset="0.4" stop-color="#fff3c4"/><stop offset="0.7" stop-color="#d49a3c"/><stop offset="1" stop-color="#7c4a14"/></linearGradient>
+<radialGradient id="candles_v3_candle-pearl" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffffff"/><stop offset="0.4" stop-color="#fff8ea"/><stop offset="0.8" stop-color="#e6d3b4"/><stop offset="1" stop-color="#b89b6c"/></radialGradient>
+<linearGradient id="candles_v3_candle-pool" x1="95" y1="120" x2="146" y2="128" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7a1c3e"/><stop offset="0.5" stop-color="#c9577d"/><stop offset="1" stop-color="#5a102c"/></linearGradient>
+<linearGradient id="candles_v3_candle-flameOuter" x1="120" y1="22" x2="126" y2="114" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff0b0"/><stop offset="0.3" stop-color="#ffc44d"/><stop offset="0.7" stop-color="#ff7a2f"/><stop offset="1" stop-color="#c62a46"/></linearGradient>
+<linearGradient id="candles_v3_candle-flameMid" x1="122" y1="42" x2="122" y2="109" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fffbe0"/><stop offset="0.5" stop-color="#ffe38a"/><stop offset="1" stop-color="#ffb347"/></linearGradient>
+<radialGradient id="candles_v3_candle-core" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#fff2c4"/><stop offset="1" stop-color="#f7c96a"/></radialGradient>
+<linearGradient id="candles_v3_candle-blue" x1="120" y1="100" x2="120" y2="110" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e8dcff"/><stop offset="1" stop-color="#9a7cff"/></linearGradient>
+</defs>
+<ellipse cx="120" cy="60" rx="58" ry="50" fill="url(#candles_v3_candle-glow)"/>
+<ellipse cx="120" cy="212" rx="54" ry="10" fill="url(#candles_v3_candle-gold)"/>
+<path d="M94 126 C94 120 105 117 120 117 C135 117 146 120 146 126 L150 208 C150 213 138 218 120 218 C102 218 90 213 90 208 Z" fill="url(#candles_v3_candle-body)"/>
+<path d="M103 136 C100 156 100 184 104 204 C105 209 110 208 110 202 C107 184 107 158 110 138 C111 131 104 130 103 136 Z" fill="#ffffff" fill-opacity="0.3"/>
+<path d="M136 126 C143 128 146 132 146 137 L150 208 C150 213 140 217 127 218 C138 208 139 184 138 160 C137 143 137 133 136 126 Z" fill="#23040f" fill-opacity="0.4"/>
+<ellipse cx="120" cy="124" rx="26" ry="7" fill="url(#candles_v3_candle-pool)"/>
+<ellipse cx="114" cy="122" rx="11" ry="2.5" fill="#ffe6ef" fill-opacity="0.5"/>
+<path d="M93 129 C97 134 107 137 120 137 C133 137 143 134 147 129 L148 140 C143 146 132 149 120 149 C108 149 97 146 92 140 Z" fill="url(#candles_v3_candle-gold)"/>
+<circle cx="96" cy="142" r="4" fill="url(#candles_v3_candle-pearl)"/>
+<circle cx="110" cy="147" r="4" fill="url(#candles_v3_candle-pearl)"/>
+<circle cx="130" cy="147" r="4" fill="url(#candles_v3_candle-pearl)"/>
+<circle cx="144" cy="142" r="4" fill="url(#candles_v3_candle-pearl)"/>
+<path d="M90 196 C99 202 109 204 120 204 C131 204 141 202 150 196 L150 206 C141 212 131 214 120 214 C109 214 99 212 90 206 Z" fill="url(#candles_v3_candle-gold)"/>
+<polygon points="120,154 129,168 120,182 111,168" fill="url(#candles_v3_candle-gold)" stroke="#8a5a1c" stroke-width="1"/>
+<polygon points="120,160 125,168 120,176 115,168" fill="#fff4dc"/>
+<path d="M96 156 C94 168 94 184 97 194" fill="none" stroke="#e6b85c" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.8"/>
+<path d="M144 156 C146 168 146 184 143 194" fill="none" stroke="#e6b85c" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.8"/>
+<path d="M120 124 C119 118 121 114 122 109" fill="none" stroke="#2d1b1e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M120 114 C106 106 102 86 108 68 C113 54 121 44 125 22 C134 37 144 56 141 78 C138 98 131 109 120 114 Z" fill="url(#candles_v3_candle-flameOuter)"/>
+<path d="M125 22 C134 37 144 56 141 78 C138 98 131 109 120 114 C128 100 131 82 129 64 C128 50 125 36 125 22 Z" fill="#b52345" fill-opacity="0.4"/>
+<path d="M120 109 C111 102 108 88 113 74 C117 62 122 54 125 42 C132 54 136 68 133 83 C131 95 127 104 120 109 Z" fill="url(#candles_v3_candle-flameMid)"/>
+<ellipse cx="120" cy="105" rx="8" ry="5" fill="url(#candles_v3_candle-blue)" fill-opacity="0.8"/>
+<circle cx="122" cy="107" r="2.2" fill="#ffd27a"/>
+<path d="M121 106 C115 101 114 91 117 82 C119 75 122 68 124 60 C129 69 131 79 129 89 C128 98 125 103 121 106 Z" fill="url(#candles_v3_candle-core)"/>
+<ellipse cx="122.5" cy="86" rx="2" ry="7" fill="#ffffff" fill-opacity="0.8"/>
+<path d="M64 212 C68 222 92 230 120 230 C148 230 172 222 176 212 C164 218 143 222 120 222 C97 222 76 218 64 212 Z" fill="url(#candles_v3_candle-gold)"/>
+<path d="M66 212 C82 218 100 221 120 221 C140 221 158 218 174 212" fill="none" stroke="#fff0b8" stroke-width="2" stroke-linecap="round" stroke-opacity="0.8"/>
+<path d="M78 40 C80 48 82 50 90 52 C82 54 80 56 78 64 C76 56 74 54 66 52 C74 50 76 48 78 40 Z" fill="#ffe6a0"/>
+<circle cx="166" cy="58" r="2.5" fill="#ffd77a"/>
+</svg>

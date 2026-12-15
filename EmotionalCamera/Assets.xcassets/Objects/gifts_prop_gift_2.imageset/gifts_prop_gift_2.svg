@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="gifts_prop_v2_gift_bodyGrad" x1="0.05" y1="0" x2="0.95" y2="1">
+<stop offset="0" stop-color="#FFD9E8"/>
+<stop offset="0.35" stop-color="#FF9FC2"/>
+<stop offset="0.75" stop-color="#F26C9E"/>
+<stop offset="1" stop-color="#D24B7F"/>
+</linearGradient>
+<linearGradient id="gifts_prop_v2_gift_lidGrad" x1="0.05" y1="0" x2="0.95" y2="1">
+<stop offset="0" stop-color="#FFE6F0"/>
+<stop offset="0.4" stop-color="#FFB2D0"/>
+<stop offset="0.8" stop-color="#F47BA8"/>
+<stop offset="1" stop-color="#DB5689"/>
+</linearGradient>
+<linearGradient id="gifts_prop_v2_gift_ribbonGrad" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#E1FFF4"/>
+<stop offset="0.35" stop-color="#9DF0D4"/>
+<stop offset="0.7" stop-color="#5CD4B3"/>
+<stop offset="1" stop-color="#2EA98E"/>
+</linearGradient>
+<radialGradient id="gifts_prop_v2_gift_bowGrad" cx="0.4" cy="0.3" r="0.8" fx="0.3" fy="0.3">
+<stop offset="0" stop-color="#E7FFF7"/>
+<stop offset="0.4" stop-color="#A6F2D9"/>
+<stop offset="0.75" stop-color="#62D7B5"/>
+<stop offset="1" stop-color="#2FA98D"/>
+</radialGradient>
+<radialGradient id="gifts_prop_v2_gift_lemonGrad" cx="0.4" cy="0.3" r="0.8" fx="0.3" fy="0.3">
+<stop offset="0" stop-color="#FFFDE6"/>
+<stop offset="0.4" stop-color="#FFE98A"/>
+<stop offset="0.75" stop-color="#F6BE45"/>
+<stop offset="1" stop-color="#D19320"/>
+</radialGradient>
+</defs>
+<rect x="24" y="110" width="192" height="118" rx="28" fill="url(#gifts_prop_v2_gift_bodyGrad)"/>
+<path d="M42 126 C50 120 62 121 62 132 L62 205 C62 217 50 224 42 216 C36 210 34 199 34 188 L34 142 C34 135 37 130 42 126 Z" fill="#FFFFFF" opacity="0.2"/>
+<path d="M28 122 C58 130 182 130 212 122 L213 130 C180 139 60 139 27 130 Z" fill="#B63A70" opacity="0.2"/>
+<rect x="14" y="85" width="212" height="37" rx="20" fill="url(#gifts_prop_v2_gift_lidGrad)"/>
+<path d="M32 92 C64 87 118 86 158 88 C172 89 174 95 158 96 C118 95 68 98 36 103 C27 103 25 96 32 92 Z" fill="#FFFFFF" opacity="0.4"/>
+<rect x="104" y="85" width="32" height="143" rx="12" fill="url(#gifts_prop_v2_gift_ribbonGrad)"/>
+<path d="M112 96 C110 120 110 170 112 224 C116 226 119 224 119 220 C116 178 116 124 119 96 Z" fill="#FFFFFF" opacity="0.4"/>
+<rect x="16" y="96" width="208" height="21" rx="10.5" fill="url(#gifts_prop_v2_gift_ribbonGrad)"/>
+<path d="M32 100 C64 98 100 98 119 98 C130 98 130 103 118 103 C86 103 58 105 34 108 C27 108 26 101 32 100 Z" fill="#FFFFFF" opacity="0.4"/>
+<path d="M112 90 C103 102 86 110 68 113 C59 115 57 125 67 128 C90 127 112 116 124 99 Z" fill="url(#gifts_prop_v2_gift_ribbonGrad)"/>
+<path d="M128 90 C137 102 154 110 172 113 C181 115 183 125 173 128 C150 127 128 116 116 99 Z" fill="url(#gifts_prop_v2_gift_ribbonGrad)"/>
+<path d="M110 99 C101 107 88 113 75 117" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.4"/>
+<path d="M130 99 C139 107 152 113 165 117" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.4"/>
+<ellipse cx="64" cy="58" rx="54" ry="43" transform="rotate(-14 64 58)" fill="url(#gifts_prop_v2_gift_bowGrad)"/>
+<ellipse cx="176" cy="58" rx="54" ry="43" transform="rotate(14 176 58)" fill="url(#gifts_prop_v2_gift_bowGrad)"/>
+<ellipse cx="39" cy="38" rx="17" ry="7.5" transform="rotate(-20 39 38)" fill="#FFFFFF" opacity="0.5"/>
+<ellipse cx="151" cy="38" rx="17" ry="7.5" transform="rotate(18 151 38)" fill="#FFFFFF" opacity="0.5"/>
+<circle cx="120" cy="78" r="19" fill="url(#gifts_prop_v2_gift_bowGrad)"/>
+<ellipse cx="112" cy="70" rx="6.5" ry="3.6" fill="#FFFFFF" opacity="0.6"/>
+<path d="M120 88 C114 82 106 85 109 92 C111 97 120 101 120 101 C120 101 129 97 131 92 C134 85 126 82 120 88 Z" fill="url(#gifts_prop_v2_gift_lemonGrad)"/>
+<ellipse cx="114" cy="89" rx="2" ry="1.2" fill="#FFFFFF" opacity="0.7"/>
+</svg>

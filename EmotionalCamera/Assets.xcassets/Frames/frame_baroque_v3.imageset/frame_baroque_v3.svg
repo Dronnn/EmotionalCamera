@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360.543" height="640" viewBox="42 76 996 1768" preserveAspectRatio="none">
+<defs>
+<clipPath id="frame_baroque_v3_ring"><path d="M 83.2 76.8 H 996.8 A 40 40 0 0 1 1036.8 116.8 V 1803.2 A 40 40 0 0 1 996.8 1843.2 H 83.2 A 40 40 0 0 1 43.2 1803.2 V 116.8 A 40 40 0 0 1 83.2 76.8 Z M 138 218 H 942 A 16 16 0 0 1 958 234 V 1686 A 16 16 0 0 1 942 1702 H 138 A 16 16 0 0 1 122 1686 V 234 A 16 16 0 0 1 138 218 Z" clip-rule="evenodd"/></clipPath>
+<linearGradient id="frame_baroque_v3_lacquer" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#6fd8b4"/>
+<stop offset="0.2" stop-color="#2aa07e"/>
+<stop offset="0.4" stop-color="#0f6b56"/>
+<stop offset="0.7" stop-color="#074437"/>
+<stop offset="0.9" stop-color="#032a24"/>
+<stop offset="1" stop-color="#021d19"/>
+</linearGradient>
+<linearGradient id="frame_baroque_v3_gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fffbe0"/>
+<stop offset="0.2" stop-color="#ffe89a"/>
+<stop offset="0.4" stop-color="#e6b84f"/>
+<stop offset="0.7" stop-color="#a56a1a"/>
+<stop offset="0.9" stop-color="#6f420c"/>
+<stop offset="1" stop-color="#4a2a06"/>
+</linearGradient>
+<linearGradient id="frame_baroque_v3_gold_light" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fffdf0"/>
+<stop offset="0.3" stop-color="#ffedb0"/>
+<stop offset="0.6" stop-color="#e2b754"/>
+<stop offset="0.8" stop-color="#9e671d"/>
+<stop offset="1" stop-color="#69410d"/>
+</linearGradient>
+<linearGradient id="frame_baroque_v3_filigree" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fffce8"/>
+<stop offset="0.3" stop-color="#ffe393"/>
+<stop offset="0.6" stop-color="#dfae49"/>
+<stop offset="0.8" stop-color="#a36a1d"/>
+<stop offset="1" stop-color="#6c420d"/>
+</linearGradient>
+<radialGradient id="frame_baroque_v3_ruby" cx="0.3" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#fff0f0"/>
+<stop offset="0.2" stop-color="#ff9aaa"/>
+<stop offset="0.5" stop-color="#e02c54"/>
+<stop offset="0.8" stop-color="#8a0f31"/>
+<stop offset="1" stop-color="#43061a"/>
+</radialGradient>
+<radialGradient id="frame_baroque_v3_pearl" cx="0.3" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.3" stop-color="#fff7e8"/>
+<stop offset="0.6" stop-color="#f3dfd0"/>
+<stop offset="0.8" stop-color="#cbb7b5"/>
+<stop offset="1" stop-color="#8e7b8a"/>
+</radialGradient>
+<linearGradient id="frame_baroque_v3_glint" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+<stop offset="0.5" stop-color="#fff8dc" stop-opacity="0.4"/>
+<stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<path d="M 83.2 76.8 H 996.8 A 40 40 0 0 1 1036.8 116.8 V 1803.2 A 40 40 0 0 1 996.8 1843.2 H 83.2 A 40 40 0 0 1 43.2 1803.2 V 116.8 A 40 40 0 0 1 83.2 76.8 Z M 138 218 H 942 A 16 16 0 0 1 958 234 V 1686 A 16 16 0 0 1 942 1702 H 138 A 16 16 0 0 1 122 1686 V 234 A 16 16 0 0 1 138 218 Z" fill="url(#frame_baroque_v3_lacquer)" fill-rule="evenodd"/>
+<g clip-path="url(#frame_baroque_v3_ring)">
+<rect x="47.2" y="80.8" width="985.6" height="1758.4" rx="36" fill="none" stroke="url(#frame_baroque_v3_gold_light)" stroke-width="8"/>
+<rect x="68.2" y="102.8" width="943.6" height="1714.4" rx="34" fill="none" stroke="url(#frame_baroque_v3_gold)" stroke-width="26"/>
+<rect x="86.2" y="124.8" width="907.6" height="1670.4" rx="28" fill="none" stroke="#041f1a" stroke-width="5" opacity="0.8"/>
+<rect x="105.2" y="195.2" width="869.6" height="1529.6" rx="24" fill="none" stroke="url(#frame_baroque_v3_gold_light)" stroke-width="20"/>
+<rect x="122" y="218" width="836" height="1484" rx="16" fill="none" stroke="#031b17" stroke-width="14" opacity="0.8"/>
+<path d="M 48 250 V 116 C 49 98 62 85 82 82 M 100 81 H 240" fill="none" stroke="url(#frame_baroque_v3_glint)" stroke-width="4.5" stroke-linecap="round"/>
+<g>
+<path d="M 68 190 C 66 150 82 116 114 98 C 150 78 198 82 228 106 C 244 120 252 140 248 162 C 228 148 204 146 184 158 C 170 166 160 178 156 194 C 142 170 118 158 94 164 C 84 168 76 178 68 190 Z" fill="url(#frame_baroque_v3_filigree)"/>
+<path d="M 68 190 C 60 232 66 278 84 316 C 92 334 106 348 114 358 C 102 336 96 310 96 282 C 96 254 102 228 112 204 C 98 204 84 202 78 198 Z" fill="url(#frame_baroque_v3_filigree)"/>
+<path d="M 82 178 C 88 142 110 116 142 104 C 172 92 204 98 226 114" fill="none" stroke="url(#frame_baroque_v3_glint)" stroke-width="4" stroke-linecap="round"/>
+<circle cx="130" cy="148" r="18" fill="url(#frame_baroque_v3_ruby)"/>
+</g>
+<g transform="translate(1080 0) scale(-1 1)">
+<path d="M 68 190 C 66 150 82 116 114 98 C 150 78 198 82 228 106 C 244 120 252 140 248 162 C 228 148 204 146 184 158 C 170 166 160 178 156 194 C 142 170 118 158 94 164 C 84 168 76 178 68 190 Z" fill="url(#frame_baroque_v3_filigree)"/>
+<path d="M 68 190 C 60 232 66 278 84 316 C 92 334 106 348 114 358 C 102 336 96 310 96 282 C 96 254 102 228 112 204 C 98 204 84 202 78 198 Z" fill="url(#frame_baroque_v3_filigree)"/>
+<path d="M 82 178 C 88 142 110 116 142 104 C 172 92 204 98 226 114" fill="none" stroke="url(#frame_baroque_v3_glint)" stroke-width="4" stroke-linecap="round"/>
+<circle cx="130" cy="148" r="18" fill="url(#frame_baroque_v3_ruby)"/>
+</g>
+<g transform="translate(0 1920) scale(1 -1)">
+<path d="M 68 190 C 66 150 82 116 114 98 C 150 78 198 82 228 106 C 244 120 252 140 248 162 C 228 148 204 146 184 158 C 170 166 160 178 156 194 C 142 170 118 158 94 164 C 84 168 76 178 68 190 Z" fill="url(#frame_baroque_v3_filigree)"/>
+<path d="M 68 190 C 60 232 66 278 84 316 C 92 334 106 348 114 358 C 102 336 96 310 96 282 C 96 254 102 228 112 204 C 98 204 84 202 78 198 Z" fill="url(#frame_baroque_v3_filigree)"/>
+<path d="M 82 178 C 88 142 110 116 142 104 C 172 92 204 98 226 114" fill="none" stroke="url(#frame_baroque_v3_glint)" stroke-width="4" stroke-linecap="round"/>
+<circle cx="130" cy="148" r="18" fill="url(#frame_baroque_v3_ruby)"/>
+</g>
+<g transform="translate(1080 1920) scale(-1 -1)">
+<path d="M 68 190 C 66 150 82 116 114 98 C 150 78 198 82 228 106 C 244 120 252 140 248 162 C 228 148 204 146 184 158 C 170 166 160 178 156 194 C 142 170 118 158 94 164 C 84 168 76 178 68 190 Z" fill="url(#frame_baroque_v3_filigree)"/>
+<path d="M 68 190 C 60 232 66 278 84 316 C 92 334 106 348 114 358 C 102 336 96 310 96 282 C 96 254 102 228 112 204 C 98 204 84 202 78 198 Z" fill="url(#frame_baroque_v3_filigree)"/>
+<path d="M 82 178 C 88 142 110 116 142 104 C 172 92 204 98 226 114" fill="none" stroke="url(#frame_baroque_v3_glint)" stroke-width="4" stroke-linecap="round"/>
+<circle cx="130" cy="148" r="18" fill="url(#frame_baroque_v3_ruby)"/>
+</g>
+<path d="M 404 182 C 414 154 440 146 462 158 C 446 166 434 180 428 198 C 418 194 410 188 404 182 Z" fill="url(#frame_baroque_v3_filigree)"/>
+<path d="M 404 182 C 414 154 440 146 462 158 C 446 166 434 180 428 198 C 418 194 410 188 404 182 Z" fill="url(#frame_baroque_v3_filigree)" transform="translate(1080 0) scale(-1 1)"/>
+<path d="M 540 196 C 532 176 512 164 490 160 C 470 156 450 162 432 174 C 444 146 468 124 496 112 C 504 96 520 88 540 88 C 560 88 576 96 584 112 C 612 124 636 146 648 174 C 630 162 610 156 590 160 C 568 164 548 176 540 196 Z" fill="url(#frame_baroque_v3_filigree)"/>
+<path d="M 464 150 C 480 128 502 116 522 108" fill="none" stroke="url(#frame_baroque_v3_glint)" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="540" cy="132" rx="15" ry="20" fill="url(#frame_baroque_v3_ruby)"/>
+<path d="M 540 1728 C 572 1728 604 1746 616 1772 C 604 1798 572 1816 540 1816 C 508 1816 476 1798 464 1772 C 476 1746 508 1728 540 1728 Z" fill="url(#frame_baroque_v3_filigree)"/>
+<ellipse cx="540" cy="1772" rx="38" ry="22" fill="url(#frame_baroque_v3_ruby)"/>
+<path d="M 480 1764 C 492 1748 512 1738 534 1736" fill="none" stroke="url(#frame_baroque_v3_glint)" stroke-width="4" stroke-linecap="round"/>
+<circle cx="316" cy="152" r="13" fill="url(#frame_baroque_v3_pearl)"/>
+<circle cx="384" cy="152" r="13" fill="url(#frame_baroque_v3_pearl)"/>
+<circle cx="696" cy="152" r="13" fill="url(#frame_baroque_v3_pearl)"/>
+<circle cx="764" cy="152" r="13" fill="url(#frame_baroque_v3_pearl)"/>
+<circle cx="316" cy="1764" r="13" fill="url(#frame_baroque_v3_pearl)"/>
+<circle cx="384" cy="1764" r="13" fill="url(#frame_baroque_v3_pearl)"/>
+<circle cx="696" cy="1764" r="13" fill="url(#frame_baroque_v3_pearl)"/>
+<circle cx="764" cy="1764" r="13" fill="url(#frame_baroque_v3_pearl)"/>
+</g>
+</svg>

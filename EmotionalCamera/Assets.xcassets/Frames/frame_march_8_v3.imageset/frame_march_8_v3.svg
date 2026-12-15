@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360.543" height="640" viewBox="42 76 996 1768" preserveAspectRatio="none">
+<defs>
+<linearGradient id="frame_march_8_v3_frame" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#8b7bff"/>
+<stop offset="0.3" stop-color="#5644d6"/>
+<stop offset="0.6" stop-color="#2e2185"/>
+<stop offset="1" stop-color="#150d47"/>
+</linearGradient>
+<linearGradient id="frame_march_8_v3_gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff7d6"/>
+<stop offset="0.3" stop-color="#f5d27a"/>
+<stop offset="0.6" stop-color="#c9922f"/>
+<stop offset="0.8" stop-color="#8a5a14"/>
+<stop offset="1" stop-color="#4d3008"/>
+</linearGradient>
+<linearGradient id="frame_march_8_v3_goldleaf" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff6cc"/>
+<stop offset="0.4" stop-color="#f2c552"/>
+<stop offset="1" stop-color="#a66a14"/>
+</linearGradient>
+<radialGradient id="frame_march_8_v3_rubys" cx="0.4" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#ff9db5"/>
+<stop offset="0.4" stop-color="#e63a69"/>
+<stop offset="0.8" stop-color="#a80f3f"/>
+<stop offset="1" stop-color="#5e0624"/>
+</radialGradient>
+<radialGradient id="frame_march_8_v3_rubyc" cx="0.4" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#fff0f4"/>
+<stop offset="0.3" stop-color="#ff8fab"/>
+<stop offset="0.6" stop-color="#e0245a"/>
+<stop offset="0.8" stop-color="#9c0c3a"/>
+<stop offset="1" stop-color="#5c0622"/>
+</radialGradient>
+<radialGradient id="frame_march_8_v3_topazs" cx="0.4" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#fff3a8"/>
+<stop offset="0.4" stop-color="#ffd24a"/>
+<stop offset="0.8" stop-color="#e0960c"/>
+<stop offset="1" stop-color="#8a5200"/>
+</radialGradient>
+<radialGradient id="frame_march_8_v3_topazc" cx="0.4" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#fffde0"/>
+<stop offset="0.3" stop-color="#fff08a"/>
+<stop offset="0.6" stop-color="#ffc21f"/>
+<stop offset="0.8" stop-color="#d88800"/>
+<stop offset="1" stop-color="#7a4400"/>
+</radialGradient>
+<radialGradient id="frame_march_8_v3_pearls" cx="0.4" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.4" stop-color="#ffe4ef"/>
+<stop offset="0.8" stop-color="#e7b3cf"/>
+<stop offset="1" stop-color="#a86f96"/>
+</radialGradient>
+<radialGradient id="frame_march_8_v3_pearlc" cx="0.4" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.4" stop-color="#fff7fb"/>
+<stop offset="0.7" stop-color="#ffe1ee"/>
+<stop offset="0.9" stop-color="#e9bdd4"/>
+<stop offset="1" stop-color="#b884a4"/>
+</radialGradient>
+<radialGradient id="frame_march_8_v3_goldbead" cx="0.4" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#fffde0"/>
+<stop offset="0.3" stop-color="#fff2a0"/>
+<stop offset="0.6" stop-color="#ffd447"/>
+<stop offset="0.8" stop-color="#d69412"/>
+<stop offset="1" stop-color="#7a4a00"/>
+</radialGradient>
+<radialGradient id="frame_march_8_v3_pearl" cx="0.4" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.4" stop-color="#fff0f6"/>
+<stop offset="0.8" stop-color="#e3c7ef"/>
+<stop offset="1" stop-color="#9a82c4"/>
+</radialGradient>
+</defs>
+<path d="M 155.2 76.8 H 924.8 A 112 112 0 0 1 1036.8 188.8 V 1731.2 A 112 112 0 0 1 924.8 1843.2 H 155.2 A 112 112 0 0 1 43.2 1731.2 V 188.8 A 112 112 0 0 1 155.2 76.8 Z M 206 224 H 874 A 80 80 0 0 1 954 304 V 1616 A 80 80 0 0 1 874 1696 H 206 A 80 80 0 0 1 126 1616 V 304 A 80 80 0 0 1 206 224 Z" fill="url(#frame_march_8_v3_frame)" fill-rule="evenodd"/>
+<path d="M 206 200 H 874 A 104 104 0 0 1 978 304 V 1616 A 104 104 0 0 1 874 1720 H 206 A 104 104 0 0 1 102 1616 V 304 A 104 104 0 0 1 206 200 Z M 206 224 H 874 A 80 80 0 0 1 954 304 V 1616 A 80 80 0 0 1 874 1696 H 206 A 80 80 0 0 1 126 1616 V 304 A 80 80 0 0 1 206 224 Z" fill="url(#frame_march_8_v3_gold)" fill-rule="evenodd"/>
+<path d="M 206 207 H 600 M 108 304 V 700" fill="none" stroke="#fff6cf" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+<path d="M 120 140 H 960 A 50 50 0 0 1 1010 190 V 1730 A 50 50 0 0 1 960 1780 H 120 A 50 50 0 0 1 70 1730 V 190 A 50 50 0 0 1 120 140 Z" fill="none" stroke="url(#frame_march_8_v3_gold)" stroke-width="10" stroke-linecap="round" stroke-dasharray="0.1 28"/>
+<path d="M 51.2 880 V 188.8 A 104 104 0 0 1 155.2 84.8 H 620" fill="none" stroke="#d9d2ff" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+<path d="M 158 180 C 150 196 120 212 102 260 C 90 300 94 360 100 420" fill="none" stroke="url(#frame_march_8_v3_gold)" stroke-width="5" stroke-linecap="round"/>
+<path d="M 922 180 C 930 196 960 212 978 260 C 990 300 986 360 980 420" fill="none" stroke="url(#frame_march_8_v3_gold)" stroke-width="5" stroke-linecap="round"/>
+<path d="M 158 1804 C 150 1822 112 1824 92 1794" fill="none" stroke="url(#frame_march_8_v3_gold)" stroke-width="5" stroke-linecap="round"/>
+<path d="M 922 1804 C 930 1822 968 1824 988 1794" fill="none" stroke="url(#frame_march_8_v3_gold)" stroke-width="5" stroke-linecap="round"/>
+<g transform="translate(160 146) rotate(-8) scale(0.9)">
+<path d="M 0 36 C -34 32 -42 -4 -30 -40 C -24 -54 -12 -52 -8 -36 C -6 -12 -2 8 0 36 Z" fill="url(#frame_march_8_v3_rubys)" stroke="url(#frame_march_8_v3_gold)" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 0 36 C 34 32 42 -4 30 -40 C 24 -54 12 -52 8 -36 C 6 -12 2 8 0 36 Z" fill="url(#frame_march_8_v3_rubys)" stroke="url(#frame_march_8_v3_gold)" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 0 38 C -20 28 -26 2 -18 -28 C -12 -46 -4 -58 0 -58 C 4 -58 12 -46 18 -28 C 26 2 20 28 0 38 Z" fill="url(#frame_march_8_v3_rubyc)" stroke="url(#frame_march_8_v3_gold)" stroke-width="2.5" stroke-linejoin="round"/>
+<ellipse cx="-7" cy="-26" rx="5" ry="13" fill="#ffffff" opacity="0.5"/>
+</g>
+<g transform="translate(920 146) rotate(8) scale(0.9)">
+<path d="M 0 36 C -34 32 -42 -4 -30 -40 C -24 -54 -12 -52 -8 -36 C -6 -12 -2 8 0 36 Z" fill="url(#frame_march_8_v3_topazs)" stroke="url(#frame_march_8_v3_gold)" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 0 36 C 34 32 42 -4 30 -40 C 24 -54 12 -52 8 -36 C 6 -12 2 8 0 36 Z" fill="url(#frame_march_8_v3_topazs)" stroke="url(#frame_march_8_v3_gold)" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 0 38 C -20 28 -26 2 -18 -28 C -12 -46 -4 -58 0 -58 C 4 -58 12 -46 18 -28 C 26 2 20 28 0 38 Z" fill="url(#frame_march_8_v3_topazc)" stroke="url(#frame_march_8_v3_gold)" stroke-width="2.5" stroke-linejoin="round"/>
+<ellipse cx="-7" cy="-26" rx="5" ry="13" fill="#ffffff" opacity="0.5"/>
+</g>
+<g transform="translate(160 1772) rotate(-4) scale(0.9)">
+<path d="M 0 36 C -34 32 -42 -4 -30 -40 C -24 -54 -12 -52 -8 -36 C -6 -12 -2 8 0 36 Z" fill="url(#frame_march_8_v3_pearls)" stroke="url(#frame_march_8_v3_gold)" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 0 36 C 34 32 42 -4 30 -40 C 24 -54 12 -52 8 -36 C 6 -12 2 8 0 36 Z" fill="url(#frame_march_8_v3_pearls)" stroke="url(#frame_march_8_v3_gold)" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 0 38 C -20 28 -26 2 -18 -28 C -12 -46 -4 -58 0 -58 C 4 -58 12 -46 18 -28 C 26 2 20 28 0 38 Z" fill="url(#frame_march_8_v3_pearlc)" stroke="url(#frame_march_8_v3_gold)" stroke-width="2.5" stroke-linejoin="round"/>
+<ellipse cx="-7" cy="-26" rx="5" ry="13" fill="#ffffff" opacity="0.5"/>
+</g>
+<g transform="translate(920 1772) rotate(4) scale(0.9)">
+<path d="M 0 36 C -34 32 -42 -4 -30 -40 C -24 -54 -12 -52 -8 -36 C -6 -12 -2 8 0 36 Z" fill="url(#frame_march_8_v3_rubys)" stroke="url(#frame_march_8_v3_gold)" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 0 36 C 34 32 42 -4 30 -40 C 24 -54 12 -52 8 -36 C 6 -12 2 8 0 36 Z" fill="url(#frame_march_8_v3_rubys)" stroke="url(#frame_march_8_v3_gold)" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 0 38 C -20 28 -26 2 -18 -28 C -12 -46 -4 -58 0 -58 C 4 -58 12 -46 18 -28 C 26 2 20 28 0 38 Z" fill="url(#frame_march_8_v3_rubyc)" stroke="url(#frame_march_8_v3_gold)" stroke-width="2.5" stroke-linejoin="round"/>
+<ellipse cx="-7" cy="-26" rx="5" ry="13" fill="#ffffff" opacity="0.5"/>
+</g>
+<path d="M 0 0 C 12 -15 38 -17 50 -2 C 38 12 14 14 0 0 Z" transform="translate(205 166) rotate(10) scale(0.9)" fill="url(#frame_march_8_v3_goldleaf)"/>
+<path d="M 0 0 C 12 -15 38 -17 50 -2 C 38 12 14 14 0 0 Z" transform="translate(875 166) rotate(170) scale(0.9)" fill="url(#frame_march_8_v3_goldleaf)"/>
+<path d="M 0 0 C 12 -15 38 -17 50 -2 C 38 12 14 14 0 0 Z" transform="translate(205 1776) rotate(-10) scale(0.9)" fill="url(#frame_march_8_v3_goldleaf)"/>
+<path d="M 0 0 C 12 -15 38 -17 50 -2 C 38 12 14 14 0 0 Z" transform="translate(875 1776) rotate(190) scale(0.9)" fill="url(#frame_march_8_v3_goldleaf)"/>
+<path d="M 462 162 C 490 148 530 150 646 132" fill="none" stroke="url(#frame_march_8_v3_gold)" stroke-width="4" stroke-linecap="round"/>
+<circle cx="500" cy="140" r="16" fill="url(#frame_march_8_v3_goldbead)"/>
+<circle cx="524" cy="122" r="14" fill="url(#frame_march_8_v3_goldbead)"/>
+<circle cx="548" cy="138" r="21" fill="url(#frame_march_8_v3_goldbead)"/>
+<circle cx="574" cy="120" r="14" fill="url(#frame_march_8_v3_goldbead)"/>
+<circle cx="580" cy="150" r="14" fill="url(#frame_march_8_v3_goldbead)"/>
+<path d="M 462 1778 C 490 1792 530 1790 646 1808" fill="none" stroke="url(#frame_march_8_v3_gold)" stroke-width="4" stroke-linecap="round"/>
+<circle cx="500" cy="1782" r="16" fill="url(#frame_march_8_v3_goldbead)"/>
+<circle cx="524" cy="1800" r="14" fill="url(#frame_march_8_v3_goldbead)"/>
+<circle cx="548" cy="1784" r="21" fill="url(#frame_march_8_v3_goldbead)"/>
+<circle cx="574" cy="1802" r="14" fill="url(#frame_march_8_v3_goldbead)"/>
+<circle cx="580" cy="1770" r="14" fill="url(#frame_march_8_v3_goldbead)"/>
+<circle cx="70" cy="960" r="15" fill="url(#frame_march_8_v3_pearl)"/>
+<circle cx="1010" cy="960" r="15" fill="url(#frame_march_8_v3_pearl)"/>
+<path d="M 380 150 C 410 122 440 128 446 148 C 450 164 432 172 422 160 C 414 150 424 138 436 142 M 700 150 C 670 122 640 128 634 148 C 630 164 648 172 658 160 C 666 150 656 138 644 142 M 380 1768 C 410 1796 440 1790 446 1770 C 450 1754 432 1746 422 1758 C 414 1768 424 1780 436 1776 M 700 1768 C 670 1796 640 1790 634 1770 C 630 1754 648 1746 658 1758 C 666 1768 656 1780 644 1776" fill="none" stroke="url(#frame_march_8_v3_goldleaf)" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

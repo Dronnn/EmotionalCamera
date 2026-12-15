@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="medals_fall_v3_star_gold" gradientUnits="userSpaceOnUse" x1="15" y1="40" x2="200" y2="220">
+<stop offset="0%" stop-color="#fff5c4"/>
+<stop offset="25%" stop-color="#f7d56a"/>
+<stop offset="50%" stop-color="#e4ab3c"/>
+<stop offset="75%" stop-color="#bf8424"/>
+<stop offset="100%" stop-color="#8f5c12"/>
+</linearGradient>
+<linearGradient id="medals_fall_v3_star_pearl" gradientUnits="userSpaceOnUse" x1="50" y1="40" x2="185" y2="205">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="30%" stop-color="#fffaf0"/>
+<stop offset="60%" stop-color="#f4e7d3"/>
+<stop offset="85%" stop-color="#e0ccb0"/>
+<stop offset="100%" stop-color="#c7b08e"/>
+</linearGradient>
+<radialGradient id="medals_fall_v3_star_pearlBead" cx="35%" cy="30%" r="75%">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="40%" stop-color="#fff7ec"/>
+<stop offset="75%" stop-color="#ecd9c4"/>
+<stop offset="100%" stop-color="#c9af95"/>
+</radialGradient>
+<radialGradient id="medals_fall_v3_star_bead" cx="35%" cy="30%" r="75%">
+<stop offset="0%" stop-color="#fff7cc"/>
+<stop offset="45%" stop-color="#f4cf6a"/>
+<stop offset="100%" stop-color="#b57c22"/>
+</radialGradient>
+<linearGradient id="medals_fall_v3_star_bezel" gradientUnits="userSpaceOnUse" x1="102" y1="108" x2="138" y2="144">
+<stop offset="0%" stop-color="#fff5c4"/>
+<stop offset="40%" stop-color="#efbf55"/>
+<stop offset="100%" stop-color="#9d681a"/>
+</linearGradient>
+<radialGradient id="medals_fall_v3_star_gem" cx="38%" cy="30%" r="75%">
+<stop offset="0%" stop-color="#e0f0ff"/>
+<stop offset="25%" stop-color="#8fc0ff"/>
+<stop offset="55%" stop-color="#3f7bf2"/>
+<stop offset="80%" stop-color="#163ea8"/>
+<stop offset="100%" stop-color="#0a1e63"/>
+</radialGradient>
+</defs>
+<polygon points="120,11 143.5,93.6 229.4,90.5 158,138.4 187.6,219 120,166 52.4,219 82,138.4 10.6,90.5 96.5,93.6" fill="url(#medals_fall_v3_star_gold)"/>
+<polygon points="120,27 140.6,97.7 214.1,95.6 153.3,136.8 178.2,206.1 120,161 61.8,206.1 86.7,136.8 25.9,95.6 99.4,97.7" fill="url(#medals_fall_v3_star_pearl)"/>
+<path d="M120 104 L120 33" stroke="#c99434" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.9"/>
+<path d="M140.9 119.2 L207.5 97.6" stroke="#c99434" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.9"/>
+<path d="M132.9 143.8 L174.1 200.4" stroke="#c99434" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.9"/>
+<path d="M107.1 143.8 L65.9 200.4" stroke="#c99434" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.9"/>
+<path d="M99.1 119.2 L32.5 97.6" stroke="#c99434" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.9"/>
+<circle cx="140.6" cy="97.7" r="2.2" fill="url(#medals_fall_v3_star_bead)"/>
+<circle cx="153.3" cy="136.8" r="2.2" fill="url(#medals_fall_v3_star_bead)"/>
+<circle cx="120" cy="161" r="2.2" fill="url(#medals_fall_v3_star_bead)"/>
+<circle cx="86.7" cy="136.8" r="2.2" fill="url(#medals_fall_v3_star_bead)"/>
+<circle cx="99.4" cy="97.7" r="2.2" fill="url(#medals_fall_v3_star_bead)"/>
+<circle cx="120" cy="25" r="4.2" fill="url(#medals_fall_v3_star_pearlBead)"/>
+<circle cx="216.1" cy="94.8" r="4.2" fill="url(#medals_fall_v3_star_pearlBead)"/>
+<circle cx="179.4" cy="207.7" r="4.2" fill="url(#medals_fall_v3_star_pearlBead)"/>
+<circle cx="60.6" cy="207.7" r="4.2" fill="url(#medals_fall_v3_star_pearlBead)"/>
+<circle cx="23.9" cy="94.8" r="4.2" fill="url(#medals_fall_v3_star_pearlBead)"/>
+<circle cx="120" cy="126" r="21" fill="url(#medals_fall_v3_star_bezel)"/>
+<circle cx="120" cy="126" r="17" fill="url(#medals_fall_v3_star_gem)"/>
+<ellipse cx="114" cy="119" rx="7" ry="3" transform="rotate(-35 114 119)" fill="#ffffff" opacity="0.8"/>
+<circle cx="109.5" cy="115.5" r="1.8" fill="#ffffff" opacity="0.9"/>
+<path d="M118 21 L110 56" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.8"/>
+<path d="M28 92 L70 93.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.7"/>
+</svg>

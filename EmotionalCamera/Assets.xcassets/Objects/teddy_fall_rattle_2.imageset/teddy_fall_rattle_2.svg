@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="v2_rattle_ring" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#e8fff6"/>
+<stop offset="30%" stop-color="#b9f1df"/>
+<stop offset="65%" stop-color="#82d9c5"/>
+<stop offset="100%" stop-color="#4fae9d"/>
+</linearGradient>
+<linearGradient id="v2_rattle_handle" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0%" stop-color="#fff8d9"/>
+<stop offset="35%" stop-color="#ffecad"/>
+<stop offset="75%" stop-color="#f6cc77"/>
+<stop offset="100%" stop-color="#dba252"/>
+</linearGradient>
+<linearGradient id="v2_rattle_collar" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#ffd9e4"/>
+<stop offset="100%" stop-color="#f08fae"/>
+</linearGradient>
+<radialGradient id="v2_rattle_main" cx="34%" cy="26%" r="80%">
+<stop offset="0%" stop-color="#fff7ef"/>
+<stop offset="30%" stop-color="#ffe0d6"/>
+<stop offset="60%" stop-color="#ffb7c4"/>
+<stop offset="85%" stop-color="#fb93ae"/>
+<stop offset="100%" stop-color="#e67b9c"/>
+</radialGradient>
+<radialGradient id="v2_rattle_side" cx="32%" cy="26%" r="80%">
+<stop offset="0%" stop-color="#fbf5ff"/>
+<stop offset="35%" stop-color="#eadcff"/>
+<stop offset="70%" stop-color="#cbb5f7"/>
+<stop offset="100%" stop-color="#a68ae2"/>
+</radialGradient>
+<radialGradient id="v2_rattle_sideR" cx="32%" cy="26%" r="80%">
+<stop offset="0%" stop-color="#f6edff"/>
+<stop offset="40%" stop-color="#ddc9ff"/>
+<stop offset="80%" stop-color="#b89ff0"/>
+<stop offset="100%" stop-color="#9376d1"/>
+</radialGradient>
+</defs>
+<path d="M120 146 A41 41 0 1 0 120 228 A41 41 0 1 0 120 146 Z M120 168 A19 19 0 1 1 120 206 A19 19 0 1 1 120 168 Z" fill="url(#v2_rattle_ring)" fill-rule="evenodd"/>
+<path d="M93 174.5 A30 30 0 0 1 107.5 160" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.7"/>
+<path d="M103 104 C101 122 100 139 98 154 Q120 164 142 154 C140 139 139 122 137 104 Z" fill="url(#v2_rattle_handle)"/>
+<circle cx="120" cy="126" r="3.6" fill="#8fe3c8"/>
+<circle cx="120" cy="137" r="3.4" fill="#cbb5f7"/>
+<path d="M99 146 Q120 140 141 146 L140 158 Q120 152 100 158 Z" fill="url(#v2_rattle_collar)"/>
+<circle cx="60" cy="90" r="25" fill="url(#v2_rattle_side)"/>
+<circle cx="180" cy="90" r="25" fill="url(#v2_rattle_sideR)"/>
+<circle cx="120" cy="63" r="49" fill="url(#v2_rattle_main)"/>
+<ellipse cx="101" cy="38" rx="15" ry="8" transform="rotate(-32 101 38)" fill="#ffffff" opacity="0.6"/>
+<circle cx="98" cy="35" r="4" fill="#ffffff" opacity="0.9"/>
+<circle cx="52" cy="81" r="3.5" fill="#ffffff" opacity="0.7"/>
+<circle cx="172" cy="81" r="3.5" fill="#ffffff" opacity="0.7"/>
+<path d="M98 64 Q104 58 110 64" fill="none" stroke="#c7748d" stroke-width="4" stroke-linecap="round"/>
+<path d="M130 64 Q136 58 142 64" fill="none" stroke="#c7748d" stroke-width="4" stroke-linecap="round"/>
+<path d="M110 78 Q120 88 130 78" fill="none" stroke="#c7748d" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="95" cy="81" rx="8" ry="5" fill="#ff7f9f" opacity="0.5"/>
+<ellipse cx="145" cy="81" rx="8" ry="5" fill="#ff7f9f" opacity="0.5"/>
+</svg>

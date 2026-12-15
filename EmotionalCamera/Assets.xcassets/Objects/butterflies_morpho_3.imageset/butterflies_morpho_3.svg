@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="morpho_v3_rimL" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#f6f8ff"/>
+<stop offset="0.5" stop-color="#cbd2ec"/>
+<stop offset="1" stop-color="#8b95c2"/>
+</linearGradient>
+<linearGradient id="morpho_v3_rimR" x1="1" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#e6eaf8"/>
+<stop offset="0.5" stop-color="#b4bde0"/>
+<stop offset="1" stop-color="#7b85b3"/>
+</linearGradient>
+<linearGradient id="morpho_v3_panelL" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#e0fcff"/>
+<stop offset="0.3" stop-color="#6fd5ff"/>
+<stop offset="0.6" stop-color="#236ce2"/>
+<stop offset="0.8" stop-color="#142e9e"/>
+<stop offset="1" stop-color="#0a165c"/>
+</linearGradient>
+<linearGradient id="morpho_v3_panelR" x1="1" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#b8f2ff"/>
+<stop offset="0.3" stop-color="#3fb8f5"/>
+<stop offset="0.6" stop-color="#1757cc"/>
+<stop offset="0.8" stop-color="#0d2582"/>
+<stop offset="1" stop-color="#071046"/>
+</linearGradient>
+<linearGradient id="morpho_v3_hindL" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#d6fbff"/>
+<stop offset="0.4" stop-color="#5bc9ff"/>
+<stop offset="0.8" stop-color="#1d6de0"/>
+<stop offset="1" stop-color="#0c2b86"/>
+</linearGradient>
+<linearGradient id="morpho_v3_hindR" x1="1" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#a9efff"/>
+<stop offset="0.4" stop-color="#2fa8ef"/>
+<stop offset="0.8" stop-color="#134fbe"/>
+<stop offset="1" stop-color="#081d60"/>
+</linearGradient>
+<linearGradient id="morpho_v3_gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff8d8"/>
+<stop offset="0.3" stop-color="#ffdc72"/>
+<stop offset="0.6" stop-color="#e9a530"/>
+<stop offset="1" stop-color="#a56414"/>
+</linearGradient>
+<radialGradient id="morpho_v3_pearl" cx="0.4" cy="0.3" r="0.7">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.6" stop-color="#eef2ff"/>
+<stop offset="1" stop-color="#b9c2df"/>
+</radialGradient>
+<radialGradient id="morpho_v3_sapphire" cx="0.4" cy="0.3" r="0.7">
+<stop offset="0" stop-color="#e6fbff"/>
+<stop offset="0.5" stop-color="#4a9cff"/>
+<stop offset="1" stop-color="#102f9c"/>
+</radialGradient>
+<linearGradient id="morpho_v3_bodyGrad" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.4" stop-color="#e4eaff"/>
+<stop offset="0.8" stop-color="#aab7e8"/>
+<stop offset="1" stop-color="#6e7ab8"/>
+</linearGradient>
+</defs>
+<path d="M113 106 C102 80 80 51 51 30 C39 22 26 29 24 44 C20 67 32 100 57 122 C76 138 100 132 113 119 Z" fill="url(#morpho_v3_rimL)"/>
+<path d="M127 106 C138 80 160 51 189 30 C201 22 214 29 216 44 C220 67 208 100 183 122 C164 138 140 132 127 119 Z" fill="url(#morpho_v3_rimR)"/>
+<path d="M113 121 C96 125 72 139 60 157 C50 172 54 188 65 198 C73 205 79 212 84 224 C90 214 96 205 100 195 C108 190 115 175 117 158 C120 143 117 130 113 121 Z" fill="url(#morpho_v3_rimL)"/>
+<path d="M127 121 C144 125 168 139 180 157 C190 172 186 188 175 198 C167 205 161 212 156 224 C150 214 144 205 140 195 C132 190 125 175 123 158 C120 143 123 130 127 121 Z" fill="url(#morpho_v3_rimR)"/>
+<path d="M110 106 C100 82 80 57 55 39 C46 33 37 38 35 48 C32 67 43 94 63 111 C79 124 99 123 110 106 Z" fill="url(#morpho_v3_panelL)" stroke="url(#morpho_v3_gold)" stroke-width="2"/>
+<path d="M130 106 C140 82 160 57 185 39 C194 33 203 38 205 48 C208 67 197 94 177 111 C161 124 141 123 130 106 Z" fill="url(#morpho_v3_panelR)" stroke="url(#morpho_v3_gold)" stroke-width="2"/>
+<path d="M112 128 C98 133 81 146 71 161 C64 171 66 182 75 189 C82 195 88 199 92 193 C98 186 105 174 109 162 C113 148 114 136 112 128 Z" fill="url(#morpho_v3_hindL)" stroke="url(#morpho_v3_gold)" stroke-width="2"/>
+<path d="M128 128 C142 133 159 146 169 161 C176 171 174 182 165 189 C158 195 152 199 148 193 C142 186 135 174 131 162 C127 148 126 136 128 128 Z" fill="url(#morpho_v3_hindR)" stroke="url(#morpho_v3_gold)" stroke-width="2"/>
+<path d="M108 106 C90 91 69 73 46 52 M102 110 C84 101 62 92 41 86 M96 115 C81 112 66 108 54 102 M132 106 C150 91 171 73 194 52 M138 110 C156 101 178 92 199 86 M144 115 C159 112 174 108 186 102 M110 132 C100 142 88 156 79 172 M109 143 C101 156 92 173 84 191 M130 132 C140 142 152 156 161 172 M131 143 C139 156 148 173 156 191" fill="none" stroke="url(#morpho_v3_gold)" stroke-width="1.4" opacity="0.9" stroke-linecap="round"/>
+<g fill="url(#morpho_v3_pearl)">
+<circle cx="38" cy="35" r="2.5"/>
+<circle cx="30" cy="56" r="2.5"/>
+<circle cx="30" cy="77" r="2.5"/>
+<circle cx="39" cy="100" r="2.5"/>
+<circle cx="202" cy="35" r="2.5"/>
+<circle cx="210" cy="56" r="2.5"/>
+<circle cx="210" cy="77" r="2.5"/>
+<circle cx="201" cy="100" r="2.5"/>
+<circle cx="60" cy="170" r="2.5"/>
+<circle cx="62" cy="190" r="2.5"/>
+<circle cx="79" cy="203" r="2.5"/>
+<circle cx="180" cy="170" r="2.5"/>
+<circle cx="178" cy="190" r="2.5"/>
+<circle cx="161" cy="203" r="2.5"/>
+</g>
+<ellipse cx="68" cy="82" rx="6" ry="9" transform="rotate(-34 68 82)" fill="url(#morpho_v3_sapphire)" stroke="url(#morpho_v3_gold)" stroke-width="1.5"/>
+<ellipse cx="172" cy="82" rx="6" ry="9" transform="rotate(34 172 82)" fill="url(#morpho_v3_sapphire)" stroke="url(#morpho_v3_gold)" stroke-width="1.5"/>
+<circle cx="66" cy="79" r="1.5" fill="#ffffff" opacity="0.8"/>
+<circle cx="174" cy="79" r="1.5" fill="#ffffff" opacity="0.8"/>
+<path d="M50 48 C62 50 78 64 91 84 C77 72 62 62 48 57 Z" fill="#ffffff" opacity="0.4"/>
+<path d="M70 159 C77 148 88 139 100 134 C91 142 82 153 77 165 Z" fill="#ffffff" opacity="0.4"/>
+<path d="M115 118 C113 138 116 160 120 182 C124 160 127 138 125 118 Z" fill="url(#morpho_v3_bodyGrad)"/>
+<path d="M116 138 C118 140 122 140 124 138 M116 151 C118 153 122 153 124 151 M117 164 C119 166 121 166 123 164" fill="none" stroke="#5b6bb0" stroke-width="1.3" opacity="0.5" stroke-linecap="round"/>
+<ellipse cx="120" cy="108" rx="8.5" ry="15" fill="url(#morpho_v3_bodyGrad)"/>
+<ellipse cx="120" cy="98" rx="10" ry="3.5" fill="url(#morpho_v3_gold)"/>
+<circle cx="120" cy="89" r="8" fill="url(#morpho_v3_bodyGrad)"/>
+<circle cx="117" cy="86" r="2" fill="#ffffff" opacity="0.5"/>
+<path d="M116 87 C111 68 104 48 94 32 M124 87 C129 68 136 48 146 32" fill="none" stroke="url(#morpho_v3_gold)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="94" cy="32" r="2.8" fill="url(#morpho_v3_pearl)"/>
+<circle cx="146" cy="32" r="2.8" fill="url(#morpho_v3_pearl)"/>
+</svg>

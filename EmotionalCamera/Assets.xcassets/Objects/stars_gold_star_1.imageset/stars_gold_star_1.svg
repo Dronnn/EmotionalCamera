@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="stars_gold_v1_star-back" gradientUnits="userSpaceOnUse" x1="40" y1="30" x2="205" y2="225">
+<stop offset="0" stop-color="#e3a12a"/>
+<stop offset=".5" stop-color="#a45e08"/>
+<stop offset="1" stop-color="#5a2c02"/>
+</linearGradient>
+<linearGradient id="stars_gold_v1_star-front" gradientUnits="userSpaceOnUse" x1="48" y1="24" x2="196" y2="220">
+<stop offset="0" stop-color="#fff9d2"/>
+<stop offset=".2" stop-color="#ffe57c"/>
+<stop offset=".5" stop-color="#f6b326"/>
+<stop offset=".8" stop-color="#cf7a09"/>
+<stop offset="1" stop-color="#964b03"/>
+</linearGradient>
+<linearGradient id="stars_gold_v1_star-rim" gradientUnits="userSpaceOnUse" x1="50" y1="20" x2="190" y2="220">
+<stop offset="0" stop-color="#fff6bd"/>
+<stop offset=".4" stop-color="#ffd24a"/>
+<stop offset=".7" stop-color="#c97a0c"/>
+<stop offset="1" stop-color="#7a3d03"/>
+</linearGradient>
+<linearGradient id="stars_gold_v1_star-lightwash" gradientUnits="userSpaceOnUse" x1="40" y1="30" x2="150" y2="130">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".6"/>
+<stop offset=".5" stop-color="#fff8d2" stop-opacity=".2"/>
+<stop offset="1" stop-color="#fff8d2" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="stars_gold_v1_star-shade" gradientUnits="userSpaceOnUse" x1="120" y1="120" x2="215" y2="220">
+<stop offset="0" stop-color="#6b3403" stop-opacity="0"/>
+<stop offset=".5" stop-color="#6b3403" stop-opacity=".2"/>
+<stop offset="1" stop-color="#5a2902" stop-opacity=".6"/>
+</linearGradient>
+<linearGradient id="stars_gold_v1_star-t1" gradientUnits="userSpaceOnUse" x1="118.5" y1="126.5" x2="140" y2="58">
+<stop offset="0" stop-color="#5c2b02" stop-opacity="0"/>
+<stop offset=".5" stop-color="#5c2b02" stop-opacity=".3"/>
+<stop offset="1" stop-color="#4f2402" stop-opacity=".6"/>
+</linearGradient>
+<linearGradient id="stars_gold_v1_star-t2" gradientUnits="userSpaceOnUse" x1="118.5" y1="126.5" x2="210" y2="125">
+<stop offset="0" stop-color="#5c2b02" stop-opacity="0"/>
+<stop offset=".5" stop-color="#5c2b02" stop-opacity=".3"/>
+<stop offset="1" stop-color="#4f2402" stop-opacity=".6"/>
+</linearGradient>
+<linearGradient id="stars_gold_v1_star-t3" gradientUnits="userSpaceOnUse" x1="118.5" y1="126.5" x2="170" y2="215">
+<stop offset="0" stop-color="#5c2b02" stop-opacity="0"/>
+<stop offset=".5" stop-color="#5c2b02" stop-opacity=".3"/>
+<stop offset="1" stop-color="#4f2402" stop-opacity=".6"/>
+</linearGradient>
+<linearGradient id="stars_gold_v1_star-t4" gradientUnits="userSpaceOnUse" x1="118.5" y1="126.5" x2="90" y2="215">
+<stop offset="0" stop-color="#5c2b02" stop-opacity="0"/>
+<stop offset=".5" stop-color="#5c2b02" stop-opacity=".2"/>
+<stop offset="1" stop-color="#4f2402" stop-opacity=".4"/>
+</linearGradient>
+<linearGradient id="stars_gold_v1_star-t5" gradientUnits="userSpaceOnUse" x1="118.5" y1="126.5" x2="35" y2="120">
+<stop offset="0" stop-color="#5c2b02" stop-opacity="0"/>
+<stop offset=".5" stop-color="#5c2b02" stop-opacity=".2"/>
+<stop offset="1" stop-color="#4f2402" stop-opacity=".5"/>
+</linearGradient>
+<linearGradient id="stars_gold_v1_star-sheen" gradientUnits="userSpaceOnUse" x1="50" y1="50" x2="140" y2="115">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".8"/>
+<stop offset=".5" stop-color="#fffbe6" stop-opacity=".3"/>
+<stop offset="1" stop-color="#fff3b0" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="stars_gold_v1_star-spec" gradientUnits="userSpaceOnUse" x1="88" y1="42" x2="112" y2="62">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset=".5" stop-color="#fffdf0"/>
+<stop offset="1" stop-color="#fff4c2"/>
+</linearGradient>
+<radialGradient id="stars_gold_v1_star-glint" cx=".5" cy="1" r=".6">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset=".5" stop-color="#fff7cf"/>
+<stop offset="1" stop-color="#ffd65a" stop-opacity="0"/>
+</radialGradient>
+<clipPath id="stars_gold_v1_star-clip">
+<path d="M118.5 18.5 L146.1 88.5 L221.2 93.1 L163.2 141 L182 213.9 L118.5 173.5 L55 213.9 L73.8 141 L15.8 93.1 L90.9 88.5 Z"/>
+</clipPath>
+</defs>
+<path d="M118.5 18.5 L146.1 88.5 L221.2 93.1 L163.2 141 L182 213.9 L118.5 173.5 L55 213.9 L73.8 141 L15.8 93.1 L90.9 88.5 Z" fill="url(#stars_gold_v1_star-back)" stroke="url(#stars_gold_v1_star-back)" stroke-width="6" stroke-linejoin="round" transform="translate(7 8)"/>
+<path d="M118.5 18.5 L146.1 88.5 L221.2 93.1 L163.2 141 L182 213.9 L118.5 173.5 L55 213.9 L73.8 141 L15.8 93.1 L90.9 88.5 Z" fill="url(#stars_gold_v1_star-front)" stroke="url(#stars_gold_v1_star-rim)" stroke-width="5" stroke-linejoin="round"/>
+<g clip-path="url(#stars_gold_v1_star-clip)">
+<path d="M26 234 C86 192 160 132 234 24 L234 234 Z" fill="url(#stars_gold_v1_star-shade)"/>
+<path d="M8 6 L154 6 C126 50 82 88 8 138 Z" fill="url(#stars_gold_v1_star-lightwash)"/>
+<polygon points="118.5,126.5 118.5,18.5 146.1,88.5" fill="url(#stars_gold_v1_star-t1)"/>
+<polygon points="118.5,126.5 221.2,93.1 163.2,141" fill="url(#stars_gold_v1_star-t2)"/>
+<polygon points="118.5,126.5 182,213.9 118.5,173.5" fill="url(#stars_gold_v1_star-t3)"/>
+<polygon points="118.5,126.5 55,213.9 118.5,173.5" fill="url(#stars_gold_v1_star-t4)"/>
+<polygon points="118.5,126.5 15.8,93.1 73.8,141" fill="url(#stars_gold_v1_star-t5)"/>
+<ellipse cx="90" cy="82" rx="68" ry="25" transform="rotate(-36 90 82)" fill="url(#stars_gold_v1_star-sheen)"/>
+<ellipse cx="110" cy="56" rx="13" ry="3.4" transform="rotate(111.5 110 56)" fill="url(#stars_gold_v1_star-spec)" opacity=".9"/>
+<ellipse cx="53" cy="97.5" rx="15" ry="3" transform="rotate(-5 53 97.5)" fill="url(#stars_gold_v1_star-spec)" opacity=".8"/>
+<ellipse cx="185" cy="97.5" rx="14" ry="3" transform="rotate(-5 185 97.5)" fill="url(#stars_gold_v1_star-spec)" opacity=".6"/>
+<circle cx="96" cy="118" r="3.6" fill="url(#stars_gold_v1_star-glint)"/>
+</g>
+</svg>

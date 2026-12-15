@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="tulips_fall_v2_tulip_petalBackL" x1="0.1" y1="0" x2="0.85" y2="1">
+<stop offset="0%" stop-color="#fff2f6"/>
+<stop offset="30%" stop-color="#ffd3e1"/>
+<stop offset="68%" stop-color="#ffabc7"/>
+<stop offset="100%" stop-color="#f188ad"/>
+</linearGradient>
+<linearGradient id="tulips_fall_v2_tulip_petalBackR" x1="0.15" y1="0" x2="0.85" y2="1">
+<stop offset="0%" stop-color="#ffdbe7"/>
+<stop offset="35%" stop-color="#ffb3ce"/>
+<stop offset="72%" stop-color="#f994b8"/>
+<stop offset="100%" stop-color="#e57ba4"/>
+</linearGradient>
+<linearGradient id="tulips_fall_v2_tulip_petalFront" x1="0.15" y1="0" x2="0.85" y2="1">
+<stop offset="0%" stop-color="#fff7fa"/>
+<stop offset="20%" stop-color="#ffe3ed"/>
+<stop offset="50%" stop-color="#ffc0d8"/>
+<stop offset="80%" stop-color="#f89abb"/>
+<stop offset="100%" stop-color="#ef86ae"/>
+</linearGradient>
+<linearGradient id="tulips_fall_v2_tulip_leafL" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#dff8d4"/>
+<stop offset="35%" stop-color="#b1e6ba"/>
+<stop offset="75%" stop-color="#7dcda2"/>
+<stop offset="100%" stop-color="#5dbb92"/>
+</linearGradient>
+<linearGradient id="tulips_fall_v2_tulip_leafR" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#c5efcc"/>
+<stop offset="40%" stop-color="#94dcae"/>
+<stop offset="80%" stop-color="#68c29a"/>
+<stop offset="100%" stop-color="#4eab88"/>
+</linearGradient>
+<linearGradient id="tulips_fall_v2_tulip_stem" gradientUnits="userSpaceOnUse" x1="108" y1="158" x2="132" y2="226">
+<stop offset="0%" stop-color="#cdf0c2"/>
+<stop offset="45%" stop-color="#8fdaa8"/>
+<stop offset="100%" stop-color="#5fbd96"/>
+</linearGradient>
+</defs>
+<path d="M 120 156 C 132 176 108 194 124 220" fill="none" stroke="url(#tulips_fall_v2_tulip_stem)" stroke-width="13" stroke-linecap="round"/>
+<path d="M 117 164 C 124 176 114 192 118 212" fill="none" stroke="#e9fbe0" stroke-width="3.5" opacity="0.7" stroke-linecap="round"/>
+<path d="M 116 214 C 82 210 40 188 16 148 C 56 148 98 170 120 202 Z" fill="url(#tulips_fall_v2_tulip_leafL)"/>
+<path d="M 30 158 C 58 168 88 184 110 202" fill="none" stroke="#effbe6" stroke-width="3" opacity="0.7" stroke-linecap="round"/>
+<path d="M 126 214 C 160 206 200 180 224 136 C 188 142 144 166 122 198 Z" fill="url(#tulips_fall_v2_tulip_leafR)"/>
+<path d="M 208 146 C 182 160 154 178 134 196" fill="none" stroke="#e6fae0" stroke-width="3" opacity="0.7" stroke-linecap="round"/>
+<path d="M 120 162 C 64 162 14 136 12 92 C 10 56 36 30 66 22 C 80 44 92 74 104 102 C 112 124 118 144 120 162 Z" fill="url(#tulips_fall_v2_tulip_petalBackL)"/>
+<path d="M 120 162 C 176 162 226 136 228 92 C 230 56 204 30 174 22 C 160 44 148 74 136 102 C 128 124 122 144 120 162 Z" fill="url(#tulips_fall_v2_tulip_petalBackR)"/>
+<path d="M 120 164 C 84 156 70 122 76 90 C 82 54 100 30 120 16 C 140 30 158 54 164 90 C 170 122 156 156 120 164 Z" fill="url(#tulips_fall_v2_tulip_petalFront)"/>
+<path d="M 56 44 C 46 62 48 86 64 108" fill="none" stroke="#ffffff" stroke-width="5" opacity="0.5" stroke-linecap="round"/>
+<path d="M 100 52 C 92 64 88 78 88 92" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.5" stroke-linecap="round"/>
+<ellipse cx="102" cy="52" rx="4.5" ry="9" transform="rotate(24 102 52)" fill="#ffffff" opacity="0.9"/>
+<ellipse cx="104" cy="116" rx="4.5" ry="6" fill="#7a4a58"/>
+<ellipse cx="136" cy="116" rx="4.5" ry="6" fill="#7a4a58"/>
+<circle cx="102.5" cy="114" r="1.5" fill="#fffafc"/>
+<circle cx="134.5" cy="114" r="1.5" fill="#fffafc"/>
+<ellipse cx="92" cy="126" rx="8" ry="4.5" fill="#ff8fa3" opacity="0.6"/>
+<ellipse cx="148" cy="126" rx="8" ry="4.5" fill="#ff8fa3" opacity="0.6"/>
+<path d="M 113 128 Q 120 135 127 128" fill="none" stroke="#b35a76" stroke-width="3" stroke-linecap="round"/>
+<path d="M 98 140 C 106 148 113 154 120 158 C 127 154 135 147 142 138 C 134 150 126 158 120 160 C 113 157 105 150 98 140 Z" fill="#e0789f" opacity="0.4"/>
+</svg>

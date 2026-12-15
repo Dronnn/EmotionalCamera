@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<radialGradient id="firefly_v1_halo" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#fff4b0" stop-opacity="0.9"/>
+<stop offset="0.3" stop-color="#ffd76a" stop-opacity="0.6"/>
+<stop offset="0.6" stop-color="#ffb347" stop-opacity="0.2"/>
+<stop offset="1" stop-color="#ff9a2e" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="firefly_v1_wingL" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0" stop-color="#eefcff" stop-opacity="0.9"/>
+<stop offset="0.5" stop-color="#c4edff" stop-opacity="0.7"/>
+<stop offset="1" stop-color="#93d8ff" stop-opacity="0.5"/>
+</linearGradient>
+<linearGradient id="firefly_v1_wingR" x1="1" y1="1" x2="0" y2="0">
+<stop offset="0" stop-color="#dff8ff" stop-opacity="0.8"/>
+<stop offset="0.5" stop-color="#a7e0ff" stop-opacity="0.6"/>
+<stop offset="1" stop-color="#72c3f2" stop-opacity="0.4"/>
+</linearGradient>
+<radialGradient id="firefly_v1_lantern" cx="0.5" cy="0.4" r="0.65">
+<stop offset="0" stop-color="#fffde0"/>
+<stop offset="0.3" stop-color="#fff08a"/>
+<stop offset="0.6" stop-color="#ffd04d"/>
+<stop offset="0.9" stop-color="#ffa033"/>
+<stop offset="1" stop-color="#e8751c"/>
+</radialGradient>
+<radialGradient id="firefly_v1_core" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+<stop offset="0.6" stop-color="#fff6a8" stop-opacity="0.5"/>
+<stop offset="1" stop-color="#ffd75e" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="firefly_v1_pronotum" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#ffe08a"/>
+<stop offset="0.5" stop-color="#e5a23c"/>
+<stop offset="1" stop-color="#9c5a1e"/>
+</linearGradient>
+<radialGradient id="firefly_v1_patch" cx="0.5" cy="0.4" r="0.65">
+<stop offset="0" stop-color="#6b3c1a"/>
+<stop offset="1" stop-color="#2e180d"/>
+</radialGradient>
+<linearGradient id="firefly_v1_head" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#8a5a2c"/>
+<stop offset="1" stop-color="#3b2113"/>
+</linearGradient>
+</defs>
+<ellipse cx="120" cy="148" rx="103" ry="82" fill="url(#firefly_v1_halo)"/>
+<path d="M110 99 C92 72 66 52 38 42 C32 54 44 82 66 104 C82 118 100 120 112 112 Z" fill="url(#firefly_v1_wingL)"/>
+<path d="M130 99 C148 72 174 52 202 42 C208 54 196 82 174 104 C158 118 140 120 128 112 Z" fill="url(#firefly_v1_wingR)"/>
+<path d="M109 104 C90 85 67 64 44 50 M105 111 C88 96 68 82 49 72 M101 115 C87 106 72 96 59 88 M131 104 C150 85 173 64 196 50 M135 111 C152 96 172 82 191 72 M139 115 C153 106 168 96 181 88" fill="none" stroke="#d9f7ff" stroke-width="1.2" opacity="0.8" stroke-linecap="round"/>
+<path d="M52 52 C66 56 84 70 98 88 C84 76 66 64 48 58 Z" fill="#ffffff" opacity="0.4"/>
+<path d="M188 52 C176 56 162 66 150 78 C163 68 177 60 191 56 Z" fill="#ffffff" opacity="0.2"/>
+<path d="M109 104 C102 110 98 117 95 125 M111 112 C105 119 102 127 100 134 M114 119 C110 126 108 133 108 140 M131 104 C138 110 142 117 145 125 M129 112 C135 119 138 127 140 134 M126 119 C130 126 132 133 132 140" fill="none" stroke="#4a2b16" stroke-width="2" opacity="0.9" stroke-linecap="round"/>
+<path d="M99 132 C91 148 94 170 105 183 C112 191 128 191 135 183 C146 170 149 148 141 132 Z" fill="url(#firefly_v1_lantern)"/>
+<ellipse cx="120" cy="158" rx="15" ry="19" fill="url(#firefly_v1_core)" opacity="0.7"/>
+<path d="M98 151 C108 158 132 158 142 151 M100 166 C108 173 132 173 140 166 M107 180 C112 184 128 184 133 180" fill="none" stroke="#c96a1e" stroke-width="1.5" opacity="0.4" stroke-linecap="round"/>
+<ellipse cx="111" cy="149" rx="7" ry="12" fill="#ffffff" opacity="0.5"/>
+<path d="M104 93 C107 86 133 86 136 93 C143 102 141 119 131 125 C124 129 116 129 109 125 C99 119 97 102 104 93 Z" fill="url(#firefly_v1_pronotum)"/>
+<ellipse cx="120" cy="107" rx="11" ry="13" fill="url(#firefly_v1_patch)" opacity="0.8"/>
+<path d="M108 97 C112 93 122 92 130 95 C124 96 114 98 110 103 Z" fill="#ffffff" opacity="0.6"/>
+<circle cx="120" cy="82" r="10.5" fill="url(#firefly_v1_head)"/>
+<circle cx="116" cy="79" r="2.2" fill="#ffffff" opacity="0.5"/>
+<circle cx="124.5" cy="83" r="1.3" fill="#ffffff" opacity="0.3"/>
+<path d="M114 75 C108 62 100 50 90 40 M126 75 C132 62 140 50 150 40" fill="none" stroke="#3a2113" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="90" cy="40" r="2.2" fill="#5a341e"/>
+<circle cx="150" cy="40" r="2.2" fill="#5a341e"/>
+</svg>

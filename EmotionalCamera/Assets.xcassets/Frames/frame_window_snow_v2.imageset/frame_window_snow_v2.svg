@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360.543" height="640" viewBox="42 76 996 1768" preserveAspectRatio="none">
+<defs>
+<linearGradient id="frame_window_snow-v2-frame" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#e6edff"/>
+<stop offset="0.3" stop-color="#b4c6ff"/>
+<stop offset="0.6" stop-color="#8b9ff0"/>
+<stop offset="1" stop-color="#5a6cc4"/>
+</linearGradient>
+<linearGradient id="frame_window_snow-v2-snow" x1="0" y1="0" x2="0.6" y2="1">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.5" stop-color="#eff4ff"/>
+<stop offset="0.8" stop-color="#cad8f7"/>
+<stop offset="1" stop-color="#a9bfe8"/>
+</linearGradient>
+<linearGradient id="frame_window_snow-v2-pink" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff0f7"/>
+<stop offset="0.4" stop-color="#ffc0da"/>
+<stop offset="0.7" stop-color="#ff9cc2"/>
+<stop offset="1" stop-color="#e27ba6"/>
+</linearGradient>
+<linearGradient id="frame_window_snow-v2-butter" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fffbe0"/>
+<stop offset="0.5" stop-color="#ffeaa3"/>
+<stop offset="1" stop-color="#edc25a"/>
+</linearGradient>
+</defs>
+<path id="frame_window_snow-v2-body" d="M 173.2 76.8 H 906.8 A 130 130 0 0 1 1036.8 206.8 V 1713.2 A 130 130 0 0 1 906.8 1843.2 H 173.2 A 130 130 0 0 1 43.2 1713.2 V 206.8 A 130 130 0 0 1 173.2 76.8 Z M 193 240 H 887 A 58 58 0 0 1 945 298 V 1622 A 58 58 0 0 1 887 1680 H 193 A 58 58 0 0 1 135 1622 V 298 A 58 58 0 0 1 193 240 Z" fill="url(#frame_window_snow-v2-frame)" fill-rule="evenodd"/>
+<polygon id="frame_window_snow-v2-bevel-left" points="135,240 111,264 111,1656 135,1680" fill="#e6edff" opacity="0.8"/>
+<polygon id="frame_window_snow-v2-bevel-right" points="945,240 969,264 969,1656 945,1680" fill="#4c5eb5" opacity="0.5"/>
+<path id="frame_window_snow-v2-rim" d="M 84 1738 L 84 220 Q 84 112 190 108 L 860 108" fill="none" stroke="#f2f5ff" stroke-width="8" stroke-linecap="round" opacity="0.5"/>
+<path id="frame_window_snow-v2-drift" d="M 78 1792 C 86 1748 134 1726 190 1740 C 236 1702 310 1700 360 1734 C 420 1710 490 1712 540 1742 C 610 1712 684 1720 730 1752 C 792 1724 874 1732 920 1764 C 968 1750 1004 1772 1004 1806 C 1006 1826 990 1840 966 1840 L 116 1840 C 90 1838 76 1818 78 1792 Z" fill="url(#frame_window_snow-v2-snow)"/>
+<path id="frame_window_snow-v2-drift-glint" d="M 118 1792 C 160 1754 218 1756 260 1776 C 310 1744 372 1748 410 1774" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.9"/>
+<path id="frame_window_snow-v2-cap" d="M 116 122 C 174 84 286 84 360 104 C 436 78 548 82 628 106 C 704 82 812 80 896 112 C 948 102 996 122 1004 154 C 1012 184 988 206 956 204 C 932 224 892 224 864 210 C 824 232 770 230 736 214 C 692 234 630 234 592 216 C 548 236 488 236 448 216 C 402 234 350 232 318 212 C 276 226 232 222 208 202 C 164 204 130 188 122 164 C 112 148 110 134 116 122 Z" fill="url(#frame_window_snow-v2-snow)"/>
+<path id="frame_window_snow-v2-cap-glint" d="M 148 136 C 216 110 292 112 364 126 C 446 102 550 104 632 126" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.8"/>
+<circle id="frame_window_snow-v2-dot-a" cx="88" cy="560" r="22" fill="url(#frame_window_snow-v2-pink)"/>
+<circle id="frame_window_snow-v2-dot-glint-a" cx="81" cy="552" r="6" fill="#ffffff" opacity="0.8"/>
+<circle id="frame_window_snow-v2-dot-b" cx="88" cy="650" r="22" fill="url(#frame_window_snow-v2-pink)"/>
+<circle id="frame_window_snow-v2-dot-glint-b" cx="81" cy="642" r="6" fill="#ffffff" opacity="0.8"/>
+<circle id="frame_window_snow-v2-dot-c" cx="992" cy="1400" r="20" fill="url(#frame_window_snow-v2-butter)"/>
+<circle id="frame_window_snow-v2-dot-glint-c" cx="986" cy="1393" r="5" fill="#ffffff" opacity="0.8"/>
+<circle id="frame_window_snow-v2-snowman" cx="806" cy="1780" r="54" fill="url(#frame_window_snow-v2-snow)"/>
+<path id="frame_window_snow-v2-beanie" d="M 764 1750 C 766 1716 786 1694 812 1694 C 842 1694 860 1718 860 1750 C 846 1742 824 1738 806 1740 C 788 1738 774 1742 764 1750 Z" fill="url(#frame_window_snow-v2-pink)"/>
+<rect id="frame_window_snow-v2-cuff" x="761" y="1738" width="98" height="22" rx="11" fill="#ffe6f1"/>
+<circle id="frame_window_snow-v2-pom" cx="824" cy="1694" r="13" fill="#fff4fa"/>
+<circle id="frame_window_snow-v2-eye-a" cx="788" cy="1784" r="5" fill="#36437c"/>
+<circle id="frame_window_snow-v2-eye-b" cx="822" cy="1784" r="5" fill="#36437c"/>
+<polygon id="frame_window_snow-v2-nose" points="799,1791 815,1797 799,1804" fill="#ffb37a"/>
+<ellipse id="frame_window_snow-v2-cheek-a" cx="775" cy="1800" rx="9" ry="6" fill="#ffb7c9" opacity="0.8"/>
+<ellipse id="frame_window_snow-v2-cheek-b" cx="838" cy="1800" rx="9" ry="6" fill="#ffb7c9" opacity="0.8"/>
+<path id="frame_window_snow-v2-smile" d="M 799 1811 Q 807 1817 815 1811" fill="none" stroke="#36437c" stroke-width="3" stroke-linecap="round"/>
+<circle id="frame_window_snow-v2-snowball" cx="250" cy="1744" r="44" fill="url(#frame_window_snow-v2-snow)"/>
+<ellipse id="frame_window_snow-v2-snowball-glint" cx="236" cy="1728" rx="16" ry="9" fill="#ffffff" opacity="0.7"/>
+<circle id="frame_window_snow-v2-spark-a" cx="410" cy="130" r="7" fill="#ffffff" opacity="0.9"/>
+<circle id="frame_window_snow-v2-spark-b" cx="586" cy="142" r="5" fill="#ffffff" opacity="0.8"/>
+</svg>

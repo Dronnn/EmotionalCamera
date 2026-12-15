@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 1080 1920" preserveAspectRatio="none">
+<defs>
+<linearGradient id="frame_pets_v1_honey" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#f2c47c"/>
+<stop offset="0.5" stop-color="#c98748"/>
+<stop offset="1" stop-color="#77411f"/>
+</linearGradient>
+<linearGradient id="frame_pets_v1_mat" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fffbea"/>
+<stop offset="0.5" stop-color="#f3ddb8"/>
+<stop offset="1" stop-color="#cfa570"/>
+</linearGradient>
+<linearGradient id="frame_pets_v1_bone" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fffef6"/>
+<stop offset="0.5" stop-color="#f3e5ca"/>
+<stop offset="1" stop-color="#b99a73"/>
+</linearGradient>
+<radialGradient id="frame_pets_v1_paw" cx="0.4" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#ffe0d2"/>
+<stop offset="0.5" stop-color="#e99a85"/>
+<stop offset="0.8" stop-color="#a95649"/>
+<stop offset="1" stop-color="#743a34"/>
+</radialGradient>
+<linearGradient id="frame_pets_v1_toe" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#ffd8cb"/>
+<stop offset="0.5" stop-color="#e3917c"/>
+<stop offset="1" stop-color="#a55448"/>
+</linearGradient>
+</defs>
+<path d="M 100 0 H 980 Q 1080 0 1080 100 V 1820 Q 1080 1920 980 1920 H 100 Q 0 1920 0 1820 V 100 Q 0 0 100 0 Z M 240 225 H 840 Q 950 225 950 335 V 1575 Q 950 1685 840 1685 H 240 Q 130 1685 130 1575 V 335 Q 130 225 240 225 Z" fill="url(#frame_pets_v1_honey)" fill-rule="evenodd"/>
+<path d="M 50 300 V 150 Q 50 50 150 50 H 780" fill="none" stroke="#ffe9c2" stroke-width="11" stroke-linecap="round" opacity="0.5"/>
+<path d="M 1026 250 V 1780 Q 1026 1870 940 1870 H 320" fill="none" stroke="#4a2412" stroke-width="22" stroke-linecap="round" opacity="0.4"/>
+<path d="M 240 203 H 840 Q 972 203 972 335 V 1575 Q 972 1707 840 1707 H 240 Q 108 1707 108 1575 V 335 Q 108 203 240 203 Z M 240 225 H 840 Q 950 225 950 335 V 1575 Q 950 1685 840 1685 H 240 Q 130 1685 130 1575 V 335 Q 130 225 240 225 Z" fill="url(#frame_pets_v1_mat)" fill-rule="evenodd"/>
+<rect x="108" y="203" width="864" height="1504" rx="132" fill="none" stroke="#6b3c1e" stroke-width="3" opacity="0.6"/>
+<path d="M 119 500 V 336 Q 119 214 241 214 H 400" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.8"/>
+<path d="M 960 1400 V 1575 Q 960 1695 840 1695 H 720" fill="none" stroke="#b88755" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
+<g transform="translate(540 124)">
+<path d="M 84.5 -17 L -84.5 -17 A 28 28 0 1 0 -129.3 0 A 28 28 0 1 0 -84.5 17 L 84.5 17 A 28 28 0 1 0 129.3 0 A 28 28 0 1 0 84.5 -17 Z" fill="url(#frame_pets_v1_bone)"/>
+<path d="M -80 -8 C -40 -13 40 -13 80 -8" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+</g>
+<g transform="translate(540 1802) scale(0.95)">
+<path d="M 84.5 -17 L -84.5 -17 A 28 28 0 1 0 -129.3 0 A 28 28 0 1 0 -84.5 17 L 84.5 17 A 28 28 0 1 0 129.3 0 A 28 28 0 1 0 84.5 -17 Z" fill="url(#frame_pets_v1_bone)"/>
+<path d="M -80 -8 C -40 -13 40 -13 80 -8" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+</g>
+<g transform="translate(65 960) rotate(90) scale(0.56)">
+<path d="M 84.5 -17 L -84.5 -17 A 28 28 0 1 0 -129.3 0 A 28 28 0 1 0 -84.5 17 L 84.5 17 A 28 28 0 1 0 129.3 0 A 28 28 0 1 0 84.5 -17 Z" fill="url(#frame_pets_v1_bone)"/>
+<path d="M -80 -8 C -40 -13 40 -13 80 -8" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+</g>
+<g transform="translate(1015 960) rotate(90) scale(0.56)">
+<path d="M 84.5 -17 L -84.5 -17 A 28 28 0 1 0 -129.3 0 A 28 28 0 1 0 -84.5 17 L 84.5 17 A 28 28 0 1 0 129.3 0 A 28 28 0 1 0 84.5 -17 Z" fill="url(#frame_pets_v1_bone)"/>
+<path d="M -80 -8 C -40 -13 40 -13 80 -8" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+</g>
+<g transform="translate(112 124) rotate(-34) scale(1.2)">
+<path d="M 0 -22 C -12 -36 -36 -28 -40 -4 C -44 18 -24 38 0 44 C 24 38 44 18 40 -4 C 36 -28 12 -36 0 -22 Z" fill="url(#frame_pets_v1_paw)"/>
+<ellipse cx="-46" cy="-38" rx="16" ry="21" transform="rotate(-25 -46 -38)" fill="url(#frame_pets_v1_toe)"/>
+<ellipse cx="-16" cy="-56" rx="15" ry="21" transform="rotate(-8 -16 -56)" fill="url(#frame_pets_v1_toe)"/>
+<ellipse cx="16" cy="-56" rx="15" ry="21" transform="rotate(8 16 -56)" fill="url(#frame_pets_v1_toe)"/>
+<ellipse cx="46" cy="-38" rx="16" ry="21" transform="rotate(25 46 -38)" fill="url(#frame_pets_v1_toe)"/>
+<path d="M -28 -8 C -31 4 -25 16 -14 23" fill="none" stroke="#fff1e8" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+</g>
+<g transform="translate(968 124) rotate(34) scale(1.2)">
+<path d="M 0 -22 C -12 -36 -36 -28 -40 -4 C -44 18 -24 38 0 44 C 24 38 44 18 40 -4 C 36 -28 12 -36 0 -22 Z" fill="url(#frame_pets_v1_paw)"/>
+<ellipse cx="-46" cy="-38" rx="16" ry="21" transform="rotate(-25 -46 -38)" fill="url(#frame_pets_v1_toe)"/>
+<ellipse cx="-16" cy="-56" rx="15" ry="21" transform="rotate(-8 -16 -56)" fill="url(#frame_pets_v1_toe)"/>
+<ellipse cx="16" cy="-56" rx="15" ry="21" transform="rotate(8 16 -56)" fill="url(#frame_pets_v1_toe)"/>
+<ellipse cx="46" cy="-38" rx="16" ry="21" transform="rotate(25 46 -38)" fill="url(#frame_pets_v1_toe)"/>
+<path d="M -28 -8 C -31 4 -25 16 -14 23" fill="none" stroke="#fff1e8" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+</g>
+<g transform="translate(112 1796) rotate(-146) scale(1.2)">
+<path d="M 0 -22 C -12 -36 -36 -28 -40 -4 C -44 18 -24 38 0 44 C 24 38 44 18 40 -4 C 36 -28 12 -36 0 -22 Z" fill="url(#frame_pets_v1_paw)"/>
+<ellipse cx="-46" cy="-38" rx="16" ry="21" transform="rotate(-25 -46 -38)" fill="url(#frame_pets_v1_toe)"/>
+<ellipse cx="-16" cy="-56" rx="15" ry="21" transform="rotate(-8 -16 -56)" fill="url(#frame_pets_v1_toe)"/>
+<ellipse cx="16" cy="-56" rx="15" ry="21" transform="rotate(8 16 -56)" fill="url(#frame_pets_v1_toe)"/>
+<ellipse cx="46" cy="-38" rx="16" ry="21" transform="rotate(25 46 -38)" fill="url(#frame_pets_v1_toe)"/>
+<path d="M -28 -8 C -31 4 -25 16 -14 23" fill="none" stroke="#fff1e8" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+</g>
+<g transform="translate(968 1796) rotate(146) scale(1.2)">
+<path d="M 0 -22 C -12 -36 -36 -28 -40 -4 C -44 18 -24 38 0 44 C 24 38 44 18 40 -4 C 36 -28 12 -36 0 -22 Z" fill="url(#frame_pets_v1_paw)"/>
+<ellipse cx="-46" cy="-38" rx="16" ry="21" transform="rotate(-25 -46 -38)" fill="url(#frame_pets_v1_toe)"/>
+<ellipse cx="-16" cy="-56" rx="15" ry="21" transform="rotate(-8 -16 -56)" fill="url(#frame_pets_v1_toe)"/>
+<ellipse cx="16" cy="-56" rx="15" ry="21" transform="rotate(8 16 -56)" fill="url(#frame_pets_v1_toe)"/>
+<ellipse cx="46" cy="-38" rx="16" ry="21" transform="rotate(25 46 -38)" fill="url(#frame_pets_v1_toe)"/>
+<path d="M -28 -8 C -31 4 -25 16 -14 23" fill="none" stroke="#fff1e8" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+</g>
+</svg>

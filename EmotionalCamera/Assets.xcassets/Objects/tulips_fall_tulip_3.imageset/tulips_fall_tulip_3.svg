@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="tulips_fall_v3_tulip_rubyL" x1="0.1" y1="0" x2="0.85" y2="1">
+<stop offset="0%" stop-color="#ff8fa6"/>
+<stop offset="20%" stop-color="#e23458"/>
+<stop offset="48%" stop-color="#b1153a"/>
+<stop offset="78%" stop-color="#760a28"/>
+<stop offset="100%" stop-color="#450416"/>
+</linearGradient>
+<linearGradient id="tulips_fall_v3_tulip_rubyR" x1="0.1" y1="0" x2="0.85" y2="1">
+<stop offset="0%" stop-color="#d9244d"/>
+<stop offset="30%" stop-color="#a10f34"/>
+<stop offset="65%" stop-color="#6c0824"/>
+<stop offset="100%" stop-color="#3c0312"/>
+</linearGradient>
+<linearGradient id="tulips_fall_v3_tulip_rubyC" x1="0.2" y1="0" x2="0.85" y2="1">
+<stop offset="0%" stop-color="#ffa6b8"/>
+<stop offset="16%" stop-color="#f24d6e"/>
+<stop offset="42%" stop-color="#cf1d44"/>
+<stop offset="70%" stop-color="#960d30"/>
+<stop offset="100%" stop-color="#56061c"/>
+</linearGradient>
+<linearGradient id="tulips_fall_v3_tulip_rubyBack" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#8a0c2e"/>
+<stop offset="60%" stop-color="#5a0620"/>
+<stop offset="100%" stop-color="#330210"/>
+</linearGradient>
+<linearGradient id="tulips_fall_v3_tulip_goldEdge" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#fff4c2"/>
+<stop offset="35%" stop-color="#f3ce6a"/>
+<stop offset="70%" stop-color="#c08a2a"/>
+<stop offset="100%" stop-color="#7a4b0e"/>
+</linearGradient>
+<linearGradient id="tulips_fall_v3_tulip_emeraldStem" gradientUnits="userSpaceOnUse" x1="118" y1="146" x2="130" y2="226">
+<stop offset="0%" stop-color="#7fe0b4"/>
+<stop offset="35%" stop-color="#199070"/>
+<stop offset="75%" stop-color="#0c5c4a"/>
+<stop offset="100%" stop-color="#063a34"/>
+</linearGradient>
+<linearGradient id="tulips_fall_v3_tulip_emeraldL" x1="0.05" y1="0" x2="0.9" y2="1">
+<stop offset="0%" stop-color="#b9f2d4"/>
+<stop offset="28%" stop-color="#3cbe94"/>
+<stop offset="65%" stop-color="#10735c"/>
+<stop offset="100%" stop-color="#073d36"/>
+</linearGradient>
+<linearGradient id="tulips_fall_v3_tulip_emeraldR" x1="0.05" y1="0" x2="0.9" y2="1">
+<stop offset="0%" stop-color="#67d3ad"/>
+<stop offset="35%" stop-color="#1a9275"/>
+<stop offset="70%" stop-color="#0b5e4d"/>
+<stop offset="100%" stop-color="#052f2c"/>
+</linearGradient>
+<radialGradient id="tulips_fall_v3_tulip_emeraldGem" cx="35%" cy="28%" r="75%">
+<stop offset="0%" stop-color="#d8fff0"/>
+<stop offset="30%" stop-color="#4cd1a6"/>
+<stop offset="70%" stop-color="#0c705a"/>
+<stop offset="100%" stop-color="#04342f"/>
+</radialGradient>
+<radialGradient id="tulips_fall_v3_tulip_pearl" cx="35%" cy="28%" r="76%">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="35%" stop-color="#fff7e0"/>
+<stop offset="72%" stop-color="#e7c98f"/>
+<stop offset="100%" stop-color="#a67a38"/>
+</radialGradient>
+</defs>
+<path d="M 120 146 C 128 168 114 194 124 224" fill="none" stroke="url(#tulips_fall_v3_tulip_emeraldStem)" stroke-width="9" stroke-linecap="round"/>
+<path d="M 118 150 C 124 170 112 194 120 220" fill="none" stroke="#f6d987" stroke-width="2.2" opacity="0.8" stroke-linecap="round"/>
+<path d="M 114 216 C 84 202 44 170 14 120 C 54 134 96 170 119 202 Z" fill="url(#tulips_fall_v3_tulip_emeraldL)"/>
+<path d="M 22 128 C 56 150 90 178 112 206" fill="none" stroke="url(#tulips_fall_v3_tulip_goldEdge)" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M 78 174 C 70 162 64 150 60 140" fill="none" stroke="url(#tulips_fall_v3_tulip_goldEdge)" stroke-width="1.6" opacity="0.6" stroke-linecap="round"/>
+<path d="M 126 214 C 156 198 194 160 226 108 C 186 128 146 166 122 200 Z" fill="url(#tulips_fall_v3_tulip_emeraldR)"/>
+<path d="M 214 120 C 184 142 152 172 130 198" fill="none" stroke="url(#tulips_fall_v3_tulip_goldEdge)" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M 170 158 C 160 150 152 142 148 134" fill="none" stroke="url(#tulips_fall_v3_tulip_goldEdge)" stroke-width="1.6" opacity="0.6" stroke-linecap="round"/>
+<path d="M 120 132 C 94 114 78 82 82 46 C 86 30 96 20 108 12 C 106 46 112 84 121 114 Z" fill="url(#tulips_fall_v3_tulip_rubyBack)"/>
+<path d="M 122 132 C 148 114 164 82 160 46 C 156 30 146 20 134 12 C 136 46 130 84 121 114 Z" fill="url(#tulips_fall_v3_tulip_rubyBack)"/>
+<path d="M 118 142 C 80 134 48 104 42 68 C 38 46 50 28 68 14 C 74 48 92 84 114 112 C 118 122 120 134 118 142 Z" fill="url(#tulips_fall_v3_tulip_rubyL)"/>
+<path d="M 68 14 C 50 28 38 46 42 68 C 48 104 80 134 118 142" fill="none" stroke="url(#tulips_fall_v3_tulip_goldEdge)" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M 122 142 C 160 134 192 104 198 68 C 202 46 190 28 172 14 C 166 48 148 84 126 112 C 122 122 120 134 122 142 Z" fill="url(#tulips_fall_v3_tulip_rubyR)"/>
+<path d="M 172 14 C 190 28 202 46 198 68 C 192 104 160 134 122 142" fill="none" stroke="url(#tulips_fall_v3_tulip_goldEdge)" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M 120 148 C 90 134 78 100 84 64 C 88 42 104 26 120 10 C 136 26 152 42 156 64 C 162 100 150 134 120 148 Z" fill="url(#tulips_fall_v3_tulip_rubyC)"/>
+<path d="M 120 10 C 104 26 88 42 84 64 C 78 100 90 134 120 148 C 150 134 162 100 156 64 C 152 42 136 26 120 10 Z" fill="none" stroke="url(#tulips_fall_v3_tulip_goldEdge)" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 120 134 C 108 114 102 86 110 58 C 114 46 118 38 120 30" fill="none" stroke="url(#tulips_fall_v3_tulip_goldEdge)" stroke-width="2" stroke-linecap="round"/>
+<path d="M 120 134 C 132 114 138 86 130 58 C 126 46 122 38 120 30" fill="none" stroke="url(#tulips_fall_v3_tulip_goldEdge)" stroke-width="2" stroke-linecap="round"/>
+<path d="M 104 56 C 96 76 98 100 110 122" fill="none" stroke="#ffcdbf" stroke-width="5" opacity="0.4" stroke-linecap="round"/>
+<path d="M 110 38 C 105 44 102 50 100 56" fill="none" stroke="#fff4ea" stroke-width="3" opacity="0.9" stroke-linecap="round"/>
+<path d="M 95 136 C 102 152 138 152 145 136 C 140 146 130 151 120 151 C 110 151 100 146 95 136 Z" fill="url(#tulips_fall_v3_tulip_goldEdge)"/>
+<ellipse cx="120" cy="146" rx="6.5" ry="8.5" fill="url(#tulips_fall_v3_tulip_emeraldGem)"/>
+<ellipse cx="118" cy="143" rx="2" ry="3" fill="#ffffff" opacity="0.8"/>
+<circle cx="99" cy="86" r="4.5" fill="url(#tulips_fall_v3_tulip_pearl)"/>
+<circle cx="141" cy="86" r="4.5" fill="url(#tulips_fall_v3_tulip_pearl)"/>
+<circle cx="120" cy="112" r="4" fill="url(#tulips_fall_v3_tulip_pearl)"/>
+<path d="M 58 44 C 60 52 64 56 72 58 C 64 60 60 64 58 72 C 56 64 52 60 44 58 C 52 56 56 52 58 44 Z" fill="#fff6cf" opacity="0.9"/>
+<path d="M 188 36 C 189 41 192 44 197 45 C 192 46 189 49 188 54 C 187 49 184 46 179 45 C 184 44 187 41 188 36 Z" fill="#fff6cf" opacity="0.8"/>
+</svg>

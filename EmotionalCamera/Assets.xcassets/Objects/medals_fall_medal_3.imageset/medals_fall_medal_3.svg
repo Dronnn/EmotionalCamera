@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="medals_fall_v3_medal_ribbonL" gradientUnits="userSpaceOnUse" x1="14" y1="12" x2="130" y2="112">
+<stop offset="0%" stop-color="#3f6fd8"/>
+<stop offset="35%" stop-color="#2549a8"/>
+<stop offset="70%" stop-color="#152c78"/>
+<stop offset="100%" stop-color="#0a1a4c"/>
+</linearGradient>
+<linearGradient id="medals_fall_v3_medal_ribbonR" gradientUnits="userSpaceOnUse" x1="226" y1="12" x2="110" y2="112">
+<stop offset="0%" stop-color="#3a66cf"/>
+<stop offset="40%" stop-color="#23439e"/>
+<stop offset="100%" stop-color="#0c1c55"/>
+</linearGradient>
+<linearGradient id="medals_fall_v3_medal_gold" gradientUnits="userSpaceOnUse" x1="14" y1="12" x2="170" y2="160">
+<stop offset="0%" stop-color="#fff7cf"/>
+<stop offset="30%" stop-color="#f9dd88"/>
+<stop offset="60%" stop-color="#e7b24a"/>
+<stop offset="85%" stop-color="#c28726"/>
+<stop offset="100%" stop-color="#9a6416"/>
+</linearGradient>
+<radialGradient id="medals_fall_v3_medal_discGold" cx="35%" cy="30%" r="80%">
+<stop offset="0%" stop-color="#fff9d8"/>
+<stop offset="25%" stop-color="#ffe89a"/>
+<stop offset="50%" stop-color="#f2c65c"/>
+<stop offset="75%" stop-color="#cf9830"/>
+<stop offset="100%" stop-color="#9a671a"/>
+</radialGradient>
+<radialGradient id="medals_fall_v3_medal_bevelGold" cx="40%" cy="32%" r="78%">
+<stop offset="0%" stop-color="#fffbe8"/>
+<stop offset="35%" stop-color="#ffeaa0"/>
+<stop offset="65%" stop-color="#f6cc60"/>
+<stop offset="85%" stop-color="#d9a13a"/>
+<stop offset="100%" stop-color="#b47c24"/>
+</radialGradient>
+<radialGradient id="medals_fall_v3_medal_field" cx="42%" cy="35%" r="75%">
+<stop offset="0%" stop-color="#4f82ea"/>
+<stop offset="35%" stop-color="#244db5"/>
+<stop offset="70%" stop-color="#122c7a"/>
+<stop offset="100%" stop-color="#08174a"/>
+</radialGradient>
+<radialGradient id="medals_fall_v3_medal_pearl" cx="35%" cy="30%" r="75%">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="45%" stop-color="#fbf1e2"/>
+<stop offset="80%" stop-color="#ead6bd"/>
+<stop offset="100%" stop-color="#c1a683"/>
+</radialGradient>
+<linearGradient id="medals_fall_v3_medal_bezel" gradientUnits="userSpaceOnUse" x1="100" y1="138" x2="142" y2="176">
+<stop offset="0%" stop-color="#fff3bd"/>
+<stop offset="40%" stop-color="#eab953"/>
+<stop offset="100%" stop-color="#9c6718"/>
+</linearGradient>
+<radialGradient id="medals_fall_v3_medal_gem" cx="38%" cy="30%" r="75%">
+<stop offset="0%" stop-color="#ffd6df"/>
+<stop offset="25%" stop-color="#ff7f9f"/>
+<stop offset="55%" stop-color="#d32355"/>
+<stop offset="80%" stop-color="#941033"/>
+<stop offset="100%" stop-color="#5c0620"/>
+</radialGradient>
+<linearGradient id="medals_fall_v3_medal_rubyDark" gradientUnits="userSpaceOnUse" x1="100" y1="140" x2="170" y2="190">
+<stop offset="0%" stop-color="#b51a46"/>
+<stop offset="100%" stop-color="#690a27"/>
+</linearGradient>
+<linearGradient id="medals_fall_v3_medal_rubyMid" gradientUnits="userSpaceOnUse" x1="100" y1="140" x2="160" y2="190">
+<stop offset="0%" stop-color="#e03a66"/>
+<stop offset="100%" stop-color="#9a1238"/>
+</linearGradient>
+<linearGradient id="medals_fall_v3_medal_rubyLight" gradientUnits="userSpaceOnUse" x1="100" y1="140" x2="160" y2="190">
+<stop offset="0%" stop-color="#ff9bb2"/>
+<stop offset="100%" stop-color="#e0426c"/>
+</linearGradient>
+<linearGradient id="medals_fall_v3_medal_rubyTable" gradientUnits="userSpaceOnUse" x1="108" y1="145" x2="132" y2="168">
+<stop offset="0%" stop-color="#fff0f4"/>
+<stop offset="25%" stop-color="#ffb3c6"/>
+<stop offset="65%" stop-color="#ff6b8f"/>
+<stop offset="100%" stop-color="#e23a66"/>
+</linearGradient>
+</defs>
+<path d="M14 12 L76 12 C92 44 112 78 136 112 L94 114 C70 82 42 48 14 12 Z" fill="url(#medals_fall_v3_medal_ribbonL)"/>
+<path d="M226 12 L164 12 C148 44 128 78 104 112 L146 114 C170 82 198 48 226 12 Z" fill="url(#medals_fall_v3_medal_ribbonR)"/>
+<path d="M14 12 L30 12 C56 46 82 80 106 113 L94 114 C70 82 42 48 14 12 Z" fill="url(#medals_fall_v3_medal_gold)"/>
+<path d="M60 12 L76 12 C92 44 112 78 136 112 L122 112.5 C100 80 78 46 60 12 Z" fill="url(#medals_fall_v3_medal_gold)"/>
+<path d="M44 12 L50 12 C74 46 98 80 120 112 L114 113 C92 80 68 46 44 12 Z" fill="url(#medals_fall_v3_medal_gold)" opacity="0.9"/>
+<path d="M226 12 L210 12 C184 46 158 80 134 113 L146 114 C170 82 198 48 226 12 Z" fill="url(#medals_fall_v3_medal_gold)"/>
+<path d="M180 12 L164 12 C148 44 128 78 104 112 L118 112.5 C140 80 162 46 180 12 Z" fill="url(#medals_fall_v3_medal_gold)"/>
+<path d="M196 12 L190 12 C166 46 142 80 120 112 L126 113 C148 80 172 46 196 12 Z" fill="url(#medals_fall_v3_medal_gold)" opacity="0.9"/>
+<circle cx="65" cy="38" r="4.2" fill="url(#medals_fall_v3_medal_pearl)"/>
+<circle cx="91" cy="75" r="4.2" fill="url(#medals_fall_v3_medal_pearl)"/>
+<circle cx="175" cy="38" r="4.2" fill="url(#medals_fall_v3_medal_pearl)"/>
+<circle cx="151" cy="75" r="4.2" fill="url(#medals_fall_v3_medal_pearl)"/>
+<circle cx="120" cy="156" r="72" fill="url(#medals_fall_v3_medal_discGold)"/>
+<circle cx="120" cy="156" r="66" fill="url(#medals_fall_v3_medal_bevelGold)"/>
+<circle cx="120" cy="156" r="52" fill="url(#medals_fall_v3_medal_field)"/>
+<circle cx="179" cy="156" r="5.2" fill="url(#medals_fall_v3_medal_pearl)"/>
+<circle cx="161.7" cy="197.7" r="5.2" fill="url(#medals_fall_v3_medal_pearl)"/>
+<circle cx="120" cy="215" r="5.2" fill="url(#medals_fall_v3_medal_pearl)"/>
+<circle cx="78.3" cy="197.7" r="5.2" fill="url(#medals_fall_v3_medal_pearl)"/>
+<circle cx="61" cy="156" r="5.2" fill="url(#medals_fall_v3_medal_pearl)"/>
+<circle cx="78.3" cy="114.3" r="5.2" fill="url(#medals_fall_v3_medal_pearl)"/>
+<circle cx="120" cy="97" r="5.2" fill="url(#medals_fall_v3_medal_pearl)"/>
+<circle cx="161.7" cy="114.3" r="5.2" fill="url(#medals_fall_v3_medal_pearl)"/>
+<circle cx="120" cy="156" r="47" stroke="url(#medals_fall_v3_medal_gold)" stroke-width="2.2" fill="none"/>
+<circle cx="120" cy="156" r="30" fill="url(#medals_fall_v3_medal_bezel)"/>
+<circle cx="120" cy="156" r="27" fill="url(#medals_fall_v3_medal_gem)"/>
+<polygon points="131.1,160.6 124.6,167.1 130.3,180.9 144.9,166.3" fill="url(#medals_fall_v3_medal_rubyDark)"/>
+<polygon points="124.6,167.1 115.4,167.1 109.7,180.9 130.3,180.9" fill="url(#medals_fall_v3_medal_rubyDark)"/>
+<polygon points="115.4,167.1 108.9,160.6 95.1,166.3 109.7,180.9" fill="url(#medals_fall_v3_medal_rubyMid)"/>
+<polygon points="108.9,160.6 108.9,151.4 95.1,145.7 95.1,166.3" fill="url(#medals_fall_v3_medal_rubyLight)"/>
+<polygon points="108.9,151.4 115.4,144.9 109.7,131.1 95.1,145.7" fill="url(#medals_fall_v3_medal_rubyLight)"/>
+<polygon points="115.4,144.9 124.6,144.9 130.3,131.1 109.7,131.1" fill="url(#medals_fall_v3_medal_rubyLight)"/>
+<polygon points="124.6,144.9 131.1,151.4 144.9,145.7 130.3,131.1" fill="url(#medals_fall_v3_medal_rubyMid)"/>
+<polygon points="131.1,151.4 131.1,160.6 144.9,166.3 144.9,145.7" fill="url(#medals_fall_v3_medal_rubyMid)"/>
+<polygon points="131.1,160.6 124.6,167.1 115.4,167.1 108.9,160.6 108.9,151.4 115.4,144.9 124.6,144.9 131.1,151.4" fill="url(#medals_fall_v3_medal_rubyTable)"/>
+<ellipse cx="116" cy="150" rx="6" ry="2.8" transform="rotate(-35 116 150)" fill="#ffffff" opacity="0.8"/>
+<circle cx="111" cy="146" r="1.8" fill="#ffffff" opacity="0.9"/>
+<path d="M54.3 138.4 A68 68 0 0 1 102.4 90.3" stroke="#fffbe0" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.9"/>
+<ellipse cx="72" cy="109" rx="14" ry="4" transform="rotate(-45 72 109)" fill="#ffffff" opacity="0.8"/>
+<circle cx="61" cy="128" r="2" fill="#fff8d8" opacity="0.9"/>
+</svg>

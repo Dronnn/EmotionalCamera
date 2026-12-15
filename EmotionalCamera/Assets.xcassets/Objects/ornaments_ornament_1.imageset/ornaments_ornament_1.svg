@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<radialGradient id="ornaments_v1_ornament_ruby" cx="0.3" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#FFE8D6"/>
+<stop offset="0.2" stop-color="#F7846E"/>
+<stop offset="0.5" stop-color="#C92B3B"/>
+<stop offset="0.8" stop-color="#7A1228"/>
+<stop offset="1" stop-color="#3C0917"/>
+</radialGradient>
+<linearGradient id="ornaments_v1_ornament_shade" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#6B0E20" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#5A0C1D" stop-opacity="0.3"/>
+<stop offset="1" stop-color="#2A0410" stop-opacity="0.7"/>
+</linearGradient>
+<linearGradient id="ornaments_v1_ornament_gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FFF1B8"/>
+<stop offset="0.3" stop-color="#F2C45E"/>
+<stop offset="0.6" stop-color="#C58A2D"/>
+<stop offset="0.9" stop-color="#8C5A18"/>
+<stop offset="1" stop-color="#6D4210"/>
+</linearGradient>
+<linearGradient id="ornaments_v1_ornament_goldrim" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#FFF0B5"/>
+<stop offset="0.3" stop-color="#E8B24A"/>
+<stop offset="0.7" stop-color="#A66A1C"/>
+<stop offset="1" stop-color="#7A4A12"/>
+</linearGradient>
+<clipPath id="ornaments_v1_ornament_ballclip">
+<circle cx="120" cy="150" r="77"/>
+</clipPath>
+</defs>
+<path d="M 120 10 C 124 22 116 34 120 43" fill="none" stroke="#B08D55" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M 121 11 C 124 21 118 31 121 39" fill="none" stroke="#F4E3BD" stroke-width="1.2" stroke-linecap="round" opacity="0.9"/>
+<circle cx="120" cy="47" r="7.5" fill="none" stroke="url(#ornaments_v1_ornament_gold)" stroke-width="4.5"/>
+<path d="M 114 44 Q 117 40 123 41" fill="none" stroke="#FFF0BE" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="120" cy="150" r="77" fill="url(#ornaments_v1_ornament_ruby)"/>
+<g clip-path="url(#ornaments_v1_ornament_ballclip)">
+<ellipse cx="163" cy="166" rx="58" ry="74" transform="rotate(-18 163 166)" fill="url(#ornaments_v1_ornament_shade)"/>
+<path d="M 65 187 C 79 214 112 228 145 221" fill="none" stroke="#FFB9A6" stroke-width="6" stroke-linecap="round" opacity="0.4"/>
+<ellipse cx="92" cy="112" rx="23" ry="11" transform="rotate(-33 92 112)" fill="#FFFDF4" opacity="0.9"/>
+<ellipse cx="76" cy="139" rx="5.5" ry="9.5" transform="rotate(20 76 139)" fill="#FFFFFF" opacity="0.6"/>
+<circle cx="84" cy="93" r="3" fill="#FFFFFF" opacity="0.9"/>
+</g>
+<rect x="113" y="55" width="14" height="13" rx="3" fill="url(#ornaments_v1_ornament_gold)"/>
+<path d="M 100 78 Q 102 60 120 54 Q 138 60 140 78 Q 120 87 100 78 Z" fill="url(#ornaments_v1_ornament_gold)"/>
+<ellipse cx="120" cy="78" rx="21" ry="6.2" fill="url(#ornaments_v1_ornament_goldrim)"/>
+<path d="M 104 74 Q 108 63 118 58" fill="none" stroke="#FFF3C8" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
+<path d="M 102 76 Q 117 82 136 77" fill="none" stroke="#FFEEC0" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+</svg>

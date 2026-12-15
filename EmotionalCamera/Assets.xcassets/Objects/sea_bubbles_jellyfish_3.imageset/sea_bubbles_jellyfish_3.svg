@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<radialGradient id="sea_bubbles_v3_jellyfish_bell" cx="0.36" cy="0.28" r="0.85">
+<stop offset="0" stop-color="#fffdf7"/>
+<stop offset="0.26" stop-color="#ffedd2"/>
+<stop offset="0.52" stop-color="#f8c6d9"/>
+<stop offset="0.78" stop-color="#c993dd"/>
+<stop offset="1" stop-color="#6847a8"/>
+</radialGradient>
+<radialGradient id="sea_bubbles_v3_jellyfish_glow" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+<stop offset="0.6" stop-color="#ffe5f0" stop-opacity="0.3"/>
+<stop offset="1" stop-color="#ffe5f0" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="sea_bubbles_v3_jellyfish_gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fffbe0"/>
+<stop offset="0.35" stop-color="#ffe286"/>
+<stop offset="0.7" stop-color="#dba235"/>
+<stop offset="1" stop-color="#9c6718"/>
+</linearGradient>
+<linearGradient id="sea_bubbles_v3_jellyfish_gold_s" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff2b0"/>
+<stop offset="0.5" stop-color="#e0aa3a"/>
+<stop offset="1" stop-color="#9c6414"/>
+</linearGradient>
+<radialGradient id="sea_bubbles_v3_jellyfish_gem" cx="0.35" cy="0.3" r="0.75">
+<stop offset="0" stop-color="#fff9c9"/>
+<stop offset="0.35" stop-color="#ffc94a"/>
+<stop offset="0.75" stop-color="#e0701a"/>
+<stop offset="1" stop-color="#9c2f12"/>
+</radialGradient>
+<radialGradient id="sea_bubbles_v3_jellyfish_pearl" cx="0.35" cy="0.3" r="0.75">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.4" stop-color="#fff8e8"/>
+<stop offset="0.8" stop-color="#f0dcb6"/>
+<stop offset="1" stop-color="#c7a05a"/>
+</radialGradient>
+<linearGradient id="sea_bubbles_v3_jellyfish_tent" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#fff7d6"/>
+<stop offset="0.45" stop-color="#ffd58a"/>
+<stop offset="1" stop-color="#cf8e2e"/>
+</linearGradient>
+<linearGradient id="sea_bubbles_v3_jellyfish_arm" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#fff1cf"/>
+<stop offset="0.55" stop-color="#ffc8dc"/>
+<stop offset="1" stop-color="#c7a4f0"/>
+</linearGradient>
+<linearGradient id="sea_bubbles_v3_jellyfish_arm2" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffe6e6"/>
+<stop offset="0.5" stop-color="#e2b8f5"/>
+<stop offset="1" stop-color="#b38ae8"/>
+</linearGradient>
+</defs>
+<path d="M54 128 C46 154 64 172 54 196 C48 208 60 214 54 218" fill="none" stroke="url(#sea_bubbles_v3_jellyfish_tent)" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M84 130 C76 158 98 174 86 198 C80 210 90 216 84 220" fill="none" stroke="url(#sea_bubbles_v3_jellyfish_tent)" stroke-width="5" stroke-linecap="round"/>
+<path d="M156 130 C164 158 142 174 154 198 C160 210 150 216 156 220" fill="none" stroke="url(#sea_bubbles_v3_jellyfish_tent)" stroke-width="5" stroke-linecap="round"/>
+<path d="M186 126 C194 152 176 170 186 194 C192 206 180 212 186 216" fill="none" stroke="url(#sea_bubbles_v3_jellyfish_tent)" stroke-width="4.5" stroke-linecap="round"/>
+<circle cx="54" cy="218" r="5" fill="url(#sea_bubbles_v3_jellyfish_pearl)"/>
+<circle cx="84" cy="220" r="5" fill="url(#sea_bubbles_v3_jellyfish_pearl)"/>
+<circle cx="156" cy="220" r="5" fill="url(#sea_bubbles_v3_jellyfish_pearl)"/>
+<circle cx="186" cy="216" r="5" fill="url(#sea_bubbles_v3_jellyfish_pearl)"/>
+<path d="M104 130 C92 152 118 168 102 190 C94 200 108 206 100 212" fill="none" stroke="url(#sea_bubbles_v3_jellyfish_arm)" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+<path d="M132 130 C144 150 120 170 134 190 C142 200 128 206 138 212" fill="none" stroke="url(#sea_bubbles_v3_jellyfish_arm2)" stroke-width="9" stroke-linecap="round" opacity="0.8"/>
+<path d="M15 122 C15 60 62 14 120 14 C178 14 225 60 225 122 C214 133 200 135 186 128 C172 139 156 139 144 128 C133 140 107 140 96 128 C84 139 68 139 54 128 C40 135 26 133 15 122 Z" fill="url(#sea_bubbles_v3_jellyfish_bell)"/>
+<ellipse cx="120" cy="80" rx="50" ry="42" fill="url(#sea_bubbles_v3_jellyfish_glow)"/>
+<path d="M225 122 C214 133 200 135 186 128 C172 139 156 139 144 128 C133 140 107 140 96 128 C84 139 68 139 54 128 C40 135 26 133 15 122" fill="none" stroke="url(#sea_bubbles_v3_jellyfish_gold)" stroke-width="4.5" stroke-linecap="round"/>
+<circle cx="120" cy="44" r="12" fill="none" stroke="url(#sea_bubbles_v3_jellyfish_gold)" stroke-width="2.5"/>
+<circle cx="120" cy="44" r="9" fill="url(#sea_bubbles_v3_jellyfish_gem)"/>
+<circle cx="117" cy="41" r="3" fill="#ffffff" opacity="0.85"/>
+<path d="M62 96 C72 68 88 50 108 41" fill="none" stroke="url(#sea_bubbles_v3_jellyfish_gold_s)" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M178 96 C168 68 152 50 132 41" fill="none" stroke="url(#sea_bubbles_v3_jellyfish_gold_s)" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M54 94 C58 58 88 32 126 28 C98 40 74 66 68 102 Z" fill="#ffffff" opacity="0.6"/>
+<ellipse cx="84" cy="55" rx="15" ry="6" transform="rotate(-35 84 55)" fill="#ffffff" opacity="0.7"/>
+<circle cx="104" cy="35" r="3.5" fill="#ffffff" opacity="0.8"/>
+<circle cx="60" cy="128" r="4" fill="url(#sea_bubbles_v3_jellyfish_pearl)"/>
+<circle cx="90" cy="134" r="4" fill="url(#sea_bubbles_v3_jellyfish_pearl)"/>
+<circle cx="120" cy="136" r="4" fill="url(#sea_bubbles_v3_jellyfish_pearl)"/>
+<circle cx="150" cy="134" r="4" fill="url(#sea_bubbles_v3_jellyfish_pearl)"/>
+<circle cx="180" cy="128" r="4" fill="url(#sea_bubbles_v3_jellyfish_pearl)"/>
+<path d="M48 32 L51.5 40.5 L60 44 L51.5 47.5 L48 56 L44.5 47.5 L36 44 L44.5 40.5 Z" fill="#fff6d0" opacity="0.9"/>
+<path d="M192 165 L195 173 L203 176 L195 179 L192 187 L189 179 L181 176 L189 173 Z" fill="#fff6d0" opacity="0.9"/>
+<circle cx="74" cy="184" r="3" fill="#ffe9a8" opacity="0.8"/>
+<circle cx="206" cy="152" r="2.5" fill="#ffe9a8" opacity="0.8"/>
+<circle cx="142" cy="186" r="2.2" fill="#ffe9a8" opacity="0.8"/>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="medals_fall_v1_star_top" gradientUnits="userSpaceOnUse" x1="100" y1="20" x2="160" y2="95">
+<stop offset="0%" stop-color="#fffbe0"/>
+<stop offset="45%" stop-color="#ffe07a"/>
+<stop offset="100%" stop-color="#f4b63c"/>
+</linearGradient>
+<linearGradient id="medals_fall_v1_star_ur" gradientUnits="userSpaceOnUse" x1="150" y1="85" x2="215" y2="155">
+<stop offset="0%" stop-color="#fff3b8"/>
+<stop offset="50%" stop-color="#ffd45c"/>
+<stop offset="100%" stop-color="#eaa72c"/>
+</linearGradient>
+<linearGradient id="medals_fall_v1_star_lr" gradientUnits="userSpaceOnUse" x1="135" y1="140" x2="180" y2="215">
+<stop offset="0%" stop-color="#e8a52e"/>
+<stop offset="50%" stop-color="#c9851e"/>
+<stop offset="100%" stop-color="#a36210"/>
+</linearGradient>
+<linearGradient id="medals_fall_v1_star_ll" gradientUnits="userSpaceOnUse" x1="75" y1="140" x2="120" y2="215">
+<stop offset="0%" stop-color="#ffe07a"/>
+<stop offset="50%" stop-color="#f2b83c"/>
+<stop offset="100%" stop-color="#cf8a1d"/>
+</linearGradient>
+<linearGradient id="medals_fall_v1_star_ul" gradientUnits="userSpaceOnUse" x1="25" y1="90" x2="115" y2="140">
+<stop offset="0%" stop-color="#fffce8"/>
+<stop offset="50%" stop-color="#ffe88f"/>
+<stop offset="100%" stop-color="#f6c247"/>
+</linearGradient>
+</defs>
+<polygon points="120,124 93,88.8 120,11 147,88.8" fill="url(#medals_fall_v1_star_top)"/>
+<polygon points="120,124 147,88.8 229.4,90.5 163.7,140.2" fill="url(#medals_fall_v1_star_ur)"/>
+<polygon points="120,124 163.7,140.2 187.6,219 120,172" fill="url(#medals_fall_v1_star_lr)"/>
+<polygon points="120,124 120,172 52.4,219 76.3,140.2" fill="url(#medals_fall_v1_star_ll)"/>
+<polygon points="120,124 76.3,140.2 10.6,90.5 93,88.8" fill="url(#medals_fall_v1_star_ul)"/>
+<path d="M120 11 L147 88.8 L229.4 90.5 L163.7 140.2 L187.6 219 L120 172 L52.4 219 L76.3 140.2 L10.6 90.5 L93 88.8 Z" fill="none" stroke="#9a5f14" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M120 116 L120 30" stroke="#fff6cc" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M127.6 121.7 L209.9 96.5" stroke="#fff6cc" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M124.6 130.5 L174.5 200.6" stroke="#fff6cc" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M115.4 130.5 L65.5 200.6" stroke="#fff6cc" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.5"/>
+<path d="M112.4 121.7 L30.1 96.5" stroke="#fff6cc" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.5"/>
+<ellipse cx="114" cy="40" rx="3.2" ry="8" transform="rotate(25 114 40)" fill="#ffffff" opacity="0.7"/>
+<path d="M44 98 Q62 92 80 95 Q64 99 48 106 Z" fill="#ffffff" opacity="0.7"/>
+<circle cx="106" cy="62" r="2" fill="#ffffff" opacity="0.9"/>
+</svg>

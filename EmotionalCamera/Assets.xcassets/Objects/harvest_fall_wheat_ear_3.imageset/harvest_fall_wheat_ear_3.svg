@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="harvest_fall_v3_wheat_ear_gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff7cf"/>
+<stop offset="0.4" stop-color="#ffd76a"/>
+<stop offset="0.7" stop-color="#e2a233"/>
+<stop offset="0.9" stop-color="#a56c1a"/>
+<stop offset="1" stop-color="#6f4610"/>
+</linearGradient>
+<linearGradient id="harvest_fall_v3_wheat_ear_stem" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#ffe9a8"/>
+<stop offset="0.5" stop-color="#c98f2a"/>
+<stop offset="1" stop-color="#7a4f12"/>
+</linearGradient>
+<radialGradient id="harvest_fall_v3_wheat_ear_pearl" cx="0.3" cy="0.2" r="0.8" fx="0.2" fy="0.2">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.4" stop-color="#fff8ef"/>
+<stop offset="0.7" stop-color="#f6e1e6"/>
+<stop offset="0.9" stop-color="#d8b4c2"/>
+<stop offset="1" stop-color="#9a7388"/>
+</radialGradient>
+<radialGradient id="harvest_fall_v3_wheat_ear_warm" cx="0.3" cy="0.2" r="0.8" fx="0.2" fy="0.2">
+<stop offset="0" stop-color="#fffdf8"/>
+<stop offset="0.4" stop-color="#ffeef0"/>
+<stop offset="0.7" stop-color="#ffc9d6"/>
+<stop offset="0.9" stop-color="#e79db5"/>
+<stop offset="1" stop-color="#9e607c"/>
+</radialGradient>
+<linearGradient id="harvest_fall_v3_wheat_ear_leaf" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#d9fbe7"/>
+<stop offset="0.4" stop-color="#6fd1a8"/>
+<stop offset="0.8" stop-color="#1f8f72"/>
+<stop offset="1" stop-color="#0c5648"/>
+</linearGradient>
+</defs>
+<g transform="translate(122 225) rotate(-6)">
+<path d="M0 0 C-6 -40 6 -90 0 -150 C-2 -175 0 -188 0 -200" fill="none" stroke="url(#harvest_fall_v3_wheat_ear_stem)" stroke-width="6" stroke-linecap="round"/>
+<path d="M-2 -34 C-28 -54 -62 -58 -92 -50 C-66 -34 -34 -24 -2 -20 Z" fill="url(#harvest_fall_v3_wheat_ear_leaf)"/>
+<path d="M2 -24 C32 -40 68 -48 98 -50 C74 -34 40 -22 2 -12 Z" fill="url(#harvest_fall_v3_wheat_ear_leaf)"/>
+<path d="M-10 -32 C-34 -42 -58 -46 -82 -48 M10 -24 C36 -34 62 -42 88 -46" fill="none" stroke="#ffe8a3" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+<path d="M-4 -198 C-10 -204 -14 -206 -18 -206" fill="none" stroke="url(#harvest_fall_v3_wheat_ear_gold)" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M0 -200 L0 -210" fill="none" stroke="url(#harvest_fall_v3_wheat_ear_gold)" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M4 -198 C10 -204 14 -206 18 -206" fill="none" stroke="url(#harvest_fall_v3_wheat_ear_gold)" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="-18" cy="-208" r="3" fill="url(#harvest_fall_v3_wheat_ear_pearl)"/>
+<circle cx="0" cy="-211" r="3" fill="url(#harvest_fall_v3_wheat_ear_warm)"/>
+<circle cx="18" cy="-208" r="3" fill="url(#harvest_fall_v3_wheat_ear_pearl)"/>
+<g transform="translate(-6 -86) rotate(-38)">
+<path d="M-13 2 C-9 15 9 15 13 2 C6 8 -6 8 -13 2 Z" fill="url(#harvest_fall_v3_wheat_ear_gold)"/>
+<path d="M0 10 C-16 6 -20 -14 0 -32 C20 -14 16 6 0 10 Z" fill="url(#harvest_fall_v3_wheat_ear_pearl)"/>
+<ellipse cx="-5" cy="-15" rx="4" ry="8" fill="#ffffff" opacity="0.8"/>
+</g>
+<g transform="translate(6 -86) rotate(38)">
+<path d="M-13 2 C-9 15 9 15 13 2 C6 8 -6 8 -13 2 Z" fill="url(#harvest_fall_v3_wheat_ear_gold)"/>
+<path d="M0 10 C-16 6 -20 -14 0 -32 C20 -14 16 6 0 10 Z" fill="url(#harvest_fall_v3_wheat_ear_pearl)"/>
+<ellipse cx="-5" cy="-15" rx="4" ry="8" fill="#ffffff" opacity="0.8"/>
+</g>
+<g transform="translate(-6 -112) rotate(-38)">
+<path d="M-13 2 C-9 15 9 15 13 2 C6 8 -6 8 -13 2 Z" fill="url(#harvest_fall_v3_wheat_ear_gold)"/>
+<path d="M0 10 C-16 6 -20 -14 0 -32 C20 -14 16 6 0 10 Z" fill="url(#harvest_fall_v3_wheat_ear_pearl)"/>
+<ellipse cx="-5" cy="-15" rx="4" ry="8" fill="#ffffff" opacity="0.8"/>
+</g>
+<g transform="translate(6 -112) rotate(38)">
+<path d="M-13 2 C-9 15 9 15 13 2 C6 8 -6 8 -13 2 Z" fill="url(#harvest_fall_v3_wheat_ear_gold)"/>
+<path d="M0 10 C-16 6 -20 -14 0 -32 C20 -14 16 6 0 10 Z" fill="url(#harvest_fall_v3_wheat_ear_pearl)"/>
+<ellipse cx="-5" cy="-15" rx="4" ry="8" fill="#ffffff" opacity="0.8"/>
+</g>
+<g transform="translate(-6 -138) rotate(-38)">
+<path d="M-13 2 C-9 15 9 15 13 2 C6 8 -6 8 -13 2 Z" fill="url(#harvest_fall_v3_wheat_ear_gold)"/>
+<path d="M0 10 C-16 6 -20 -14 0 -32 C20 -14 16 6 0 10 Z" fill="url(#harvest_fall_v3_wheat_ear_pearl)"/>
+<ellipse cx="-5" cy="-15" rx="4" ry="8" fill="#ffffff" opacity="0.8"/>
+</g>
+<g transform="translate(6 -138) rotate(38)">
+<path d="M-13 2 C-9 15 9 15 13 2 C6 8 -6 8 -13 2 Z" fill="url(#harvest_fall_v3_wheat_ear_gold)"/>
+<path d="M0 10 C-16 6 -20 -14 0 -32 C20 -14 16 6 0 10 Z" fill="url(#harvest_fall_v3_wheat_ear_pearl)"/>
+<ellipse cx="-5" cy="-15" rx="4" ry="8" fill="#ffffff" opacity="0.8"/>
+</g>
+<g transform="translate(-6 -162) rotate(-38)">
+<path d="M-13 2 C-9 15 9 15 13 2 C6 8 -6 8 -13 2 Z" fill="url(#harvest_fall_v3_wheat_ear_gold)"/>
+<path d="M0 10 C-16 6 -20 -14 0 -32 C20 -14 16 6 0 10 Z" fill="url(#harvest_fall_v3_wheat_ear_pearl)"/>
+<ellipse cx="-5" cy="-15" rx="4" ry="8" fill="#ffffff" opacity="0.8"/>
+</g>
+<g transform="translate(6 -162) rotate(38)">
+<path d="M-13 2 C-9 15 9 15 13 2 C6 8 -6 8 -13 2 Z" fill="url(#harvest_fall_v3_wheat_ear_gold)"/>
+<path d="M0 10 C-16 6 -20 -14 0 -32 C20 -14 16 6 0 10 Z" fill="url(#harvest_fall_v3_wheat_ear_pearl)"/>
+<ellipse cx="-5" cy="-15" rx="4" ry="8" fill="#ffffff" opacity="0.8"/>
+</g>
+<g transform="translate(0 -184)">
+<path d="M-13 2 C-9 15 9 15 13 2 C6 8 -6 8 -13 2 Z" fill="url(#harvest_fall_v3_wheat_ear_gold)"/>
+<path d="M0 10 C-16 6 -20 -14 0 -32 C20 -14 16 6 0 10 Z" fill="url(#harvest_fall_v3_wheat_ear_warm)"/>
+<ellipse cx="-5" cy="-15" rx="4" ry="8" fill="#ffffff" opacity="0.8"/>
+</g>
+</g>
+<path d="M48 54 C49.5 58.5 51.5 60.5 56 62 C51.5 63.5 49.5 65.5 48 70 C46.5 65.5 44.5 63.5 40 62 C44.5 60.5 46.5 58.5 48 54 Z" fill="#ffe89a"/>
+<path d="M196 75 C197.5 79.5 199.5 81.5 204 83 C199.5 84.5 197.5 86.5 196 91 C194.5 86.5 192.5 84.5 188 83 C192.5 81.5 194.5 79.5 196 75 Z" fill="#ffe89a"/>
+<path d="M44 105 C45.5 108.5 47 110 50.5 111.5 C47 113 45.5 114.5 44 118 C42.5 114.5 41 113 37.5 111.5 C41 110 42.5 108.5 44 105 Z" fill="#ffe89a"/>
+</svg>

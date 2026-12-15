@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<radialGradient id="balloons_v2_glossy_balloon_body" cx="0.3" cy="0.3" r="0.8" fx="0.3" fy="0.2">
+<stop offset="0" stop-color="#fff7fc"/>
+<stop offset="0.2" stop-color="#ffe0ee"/>
+<stop offset="0.4" stop-color="#ffc0dd"/>
+<stop offset="0.6" stop-color="#eaa4d7"/>
+<stop offset="0.8" stop-color="#cf8dd3"/>
+<stop offset="1" stop-color="#b27dc9"/>
+</radialGradient>
+<linearGradient id="balloons_v2_glossy_balloon_shade" x1="0.3" y1="0.1" x2="1" y2="0.9">
+<stop offset="0" stop-color="#c47fc0" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#a976c2" stop-opacity="0.4"/>
+<stop offset="1" stop-color="#8b67b3" stop-opacity="0.6"/>
+</linearGradient>
+<linearGradient id="balloons_v2_glossy_balloon_glow" x1="0" y1="0" x2="0.8" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity="0.8"/>
+<stop offset="0.6" stop-color="#ffffff" stop-opacity="0.3"/>
+<stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="balloons_v2_glossy_balloon_bow" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#f2fff9"/>
+<stop offset="0.4" stop-color="#c9f2e3"/>
+<stop offset="0.8" stop-color="#9fdfd0"/>
+<stop offset="1" stop-color="#7ac7bf"/>
+</linearGradient>
+<linearGradient id="balloons_v2_glossy_balloon_ribbon" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#f2fff9"/>
+<stop offset="0.4" stop-color="#c9f2e3"/>
+<stop offset="0.8" stop-color="#9fdfd0"/>
+<stop offset="1" stop-color="#7ac7bf"/>
+</linearGradient>
+<clipPath id="balloons_v2_glossy_balloon_clip">
+<path d="M 120 16 C 180 16 230 58 230 112 C 230 158 188 190 133 194 C 128 195 125 197 124 200 L 116 200 C 115 197 112 195 107 194 C 52 190 10 158 10 112 C 10 58 60 16 120 16 Z"/>
+</clipPath>
+</defs>
+<path d="M 120 16 C 180 16 230 58 230 112 C 230 158 188 190 133 194 C 128 195 125 197 124 200 L 116 200 C 115 197 112 195 107 194 C 52 190 10 158 10 112 C 10 58 60 16 120 16 Z" fill="url(#balloons_v2_glossy_balloon_body)" stroke="#d69bc9" stroke-width="1.6" stroke-opacity="0.7"/>
+<path d="M 126 22 C 162 46 184 88 182 132 C 179 164 152 187 110 194 C 157 189 199 166 212 128 C 222 92 206 56 170 36 C 154 27 140 22 126 22 Z" fill="url(#balloons_v2_glossy_balloon_shade)" clip-path="url(#balloons_v2_glossy_balloon_clip)"/>
+<ellipse cx="123" cy="170" rx="85" ry="34" fill="#9a6bb8" opacity="0.2" clip-path="url(#balloons_v2_glossy_balloon_clip)"/>
+<ellipse cx="88" cy="92" rx="32" ry="44" fill="url(#balloons_v2_glossy_balloon_glow)" clip-path="url(#balloons_v2_glossy_balloon_clip)"/>
+<path d="M 62 96 C 65 70 80 47 103 34 C 92 50 84 69 80 96 C 76 106 63 105 62 96 Z" fill="#ffffff" opacity="0.9" clip-path="url(#balloons_v2_glossy_balloon_clip)"/>
+<ellipse cx="115" cy="42" rx="5" ry="9" fill="#ffffff" opacity="0.8" clip-path="url(#balloons_v2_glossy_balloon_clip)"/>
+<circle cx="65" cy="127" r="4" fill="#ffffff" opacity="0.4" clip-path="url(#balloons_v2_glossy_balloon_clip)"/>
+<ellipse cx="95" cy="112" rx="5.5" ry="8" fill="#7b4a78"/>
+<ellipse cx="145" cy="112" rx="5.5" ry="8" fill="#7b4a78"/>
+<circle cx="93.5" cy="109.5" r="1.8" fill="#ffffff" opacity="0.9"/>
+<circle cx="143.5" cy="109.5" r="1.8" fill="#ffffff" opacity="0.9"/>
+<ellipse cx="75" cy="133" rx="10" ry="6" fill="#ff8fc4" opacity="0.4"/>
+<ellipse cx="165" cy="133" rx="10" ry="6" fill="#ff8fc4" opacity="0.4"/>
+<path d="M 111 130 C 115 137 125 137 129 130" fill="none" stroke="#8f567f" stroke-width="2.6" stroke-linecap="round" opacity="0.9"/>
+<path d="M 120 202 C 109 192 96 193 99 204 C 101 212 112 208 120 205 Z" fill="url(#balloons_v2_glossy_balloon_bow)" stroke="#8fcabf" stroke-width="1" stroke-opacity="0.7" stroke-linejoin="round"/>
+<path d="M 120 202 C 131 192 144 193 141 204 C 139 212 128 208 120 205 Z" fill="url(#balloons_v2_glossy_balloon_bow)" stroke="#8fcabf" stroke-width="1" stroke-opacity="0.7" stroke-linejoin="round"/>
+<circle cx="120" cy="204" r="5.5" fill="url(#balloons_v2_glossy_balloon_bow)" stroke="#8fcabf" stroke-width="1" stroke-opacity="0.7"/>
+<circle cx="118.5" cy="202.5" r="1.8" fill="#ffffff" opacity="0.8"/>
+<path d="M 120 209 C 128 213 137 214 135 218 C 133 222 119 221 111 223 C 106 225 111 227 122 228 C 130 228 136 227 140 225" fill="none" stroke="url(#balloons_v2_glossy_balloon_ribbon)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 121 211 C 128 214 133 216 133 218" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+<path d="M 121 209 C 113 213 104 214 106 218 C 107 221 114 221 119 221" fill="none" stroke="url(#balloons_v2_glossy_balloon_ribbon)" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

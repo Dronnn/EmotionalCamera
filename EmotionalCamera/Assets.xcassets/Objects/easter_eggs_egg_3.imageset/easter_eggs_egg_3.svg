@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<clipPath id="v3_egg-clip"><path d="M120 5 C154 5 210 44 214 116 C218 176 176 235 120 235 C64 235 22 176 26 116 C30 44 86 5 120 5 Z"/></clipPath>
+<radialGradient id="v3_egg-enamel" gradientUnits="userSpaceOnUse" cx="116" cy="92" r="195" fx="104" fy="32">
+<stop offset="0%" stop-color="#a4f9d8"/>
+<stop offset="20%" stop-color="#2fca95"/>
+<stop offset="55%" stop-color="#0a8464"/>
+<stop offset="82%" stop-color="#045045"/>
+<stop offset="100%" stop-color="#012b2b"/>
+</radialGradient>
+<linearGradient id="v3_egg-gold" gradientUnits="userSpaceOnUse" x1="18" y1="22" x2="222" y2="190">
+<stop offset="0%" stop-color="#fff4c8"/>
+<stop offset="30%" stop-color="#f8d374"/>
+<stop offset="58%" stop-color="#d99c36"/>
+<stop offset="82%" stop-color="#a96d1a"/>
+<stop offset="100%" stop-color="#7d4c0e"/>
+</linearGradient>
+<linearGradient id="v3_egg-goldLight" gradientUnits="userSpaceOnUse" x1="12" y1="72" x2="140" y2="176">
+<stop offset="0%" stop-color="#fffbe2"/>
+<stop offset="35%" stop-color="#ffeeb7"/>
+<stop offset="70%" stop-color="#f4cf7b"/>
+<stop offset="100%" stop-color="#d8a044"/>
+</linearGradient>
+<linearGradient id="v3_egg-goldDeep" gradientUnits="userSpaceOnUse" x1="10" y1="116" x2="140" y2="176">
+<stop offset="0%" stop-color="#edc66f"/>
+<stop offset="50%" stop-color="#d59c3e"/>
+<stop offset="100%" stop-color="#aa701f"/>
+</linearGradient>
+<radialGradient id="v3_egg-pearl" cx="0.4" cy="0.3" r="0.7">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="35%" stop-color="#fff8ea"/>
+<stop offset="70%" stop-color="#ecd8bd"/>
+<stop offset="90%" stop-color="#c2a785"/>
+<stop offset="100%" stop-color="#9c8263"/>
+</radialGradient>
+<radialGradient id="v3_egg-ruby" cx="0.4" cy="0.3" r="0.7">
+<stop offset="0%" stop-color="#ff9a9a"/>
+<stop offset="35%" stop-color="#e83a52"/>
+<stop offset="70%" stop-color="#b01531"/>
+<stop offset="100%" stop-color="#6a0a1c"/>
+</radialGradient>
+<radialGradient id="v3_egg-rubyGlow" gradientUnits="userSpaceOnUse" cx="114" cy="48" r="24">
+<stop offset="0%" stop-color="#ffd6d0" stop-opacity="0.8"/>
+<stop offset="50%" stop-color="#ff8b86" stop-opacity="0.3"/>
+<stop offset="100%" stop-color="#ff8b86" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="v3_egg-bottom" gradientUnits="userSpaceOnUse" cx="164" cy="196" r="106">
+<stop offset="0%" stop-color="#001a17" stop-opacity="0.7"/>
+<stop offset="55%" stop-color="#00231e" stop-opacity="0.3"/>
+<stop offset="100%" stop-color="#00231e" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="v3_egg-shine" gradientUnits="userSpaceOnUse" cx="70" cy="70" r="28">
+<stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+<stop offset="55%" stop-color="#ffffff" stop-opacity="0.5"/>
+<stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="v3_egg-sheen" gradientUnits="userSpaceOnUse" cx="84" cy="84" r="76">
+<stop offset="0%" stop-color="#ffffff" stop-opacity="0.3"/>
+<stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<g transform="rotate(-32 120 120)">
+<path d="M120 5 C154 5 210 44 214 116 C218 176 176 235 120 235 C64 235 22 176 26 116 C30 44 86 5 120 5 Z" fill="url(#v3_egg-enamel)"/>
+<g clip-path="url(#v3_egg-clip)">
+<path d="M8 49 L232 206" fill="none" stroke="url(#v3_egg-gold)" stroke-width="3.2" stroke-linecap="round" opacity="0.9"/>
+<path d="M8 117 L206 259" fill="none" stroke="url(#v3_egg-gold)" stroke-width="3.2" stroke-linecap="round" opacity="0.9"/>
+<path d="M52 -18 L243 149" fill="none" stroke="url(#v3_egg-gold)" stroke-width="3.2" stroke-linecap="round" opacity="0.9"/>
+<path d="M232 49 L8 206" fill="none" stroke="url(#v3_egg-gold)" stroke-width="3.2" stroke-linecap="round" opacity="0.9"/>
+<path d="M232 117 L34 259" fill="none" stroke="url(#v3_egg-gold)" stroke-width="3.2" stroke-linecap="round" opacity="0.9"/>
+<path d="M188 -18 L-3 149" fill="none" stroke="url(#v3_egg-gold)" stroke-width="3.2" stroke-linecap="round" opacity="0.9"/>
+<circle cx="120" cy="127.5" r="6.5" fill="url(#v3_egg-pearl)"/>
+<circle cx="71" cy="162" r="5.5" fill="url(#v3_egg-pearl)"/>
+<circle cx="169" cy="162" r="5.5" fill="url(#v3_egg-pearl)"/>
+<circle cx="65" cy="89" r="4.2" fill="url(#v3_egg-pearl)"/>
+<circle cx="175" cy="89" r="4.2" fill="url(#v3_egg-pearl)"/>
+<path d="M10 94 C65 108 175 108 230 94 L230 107 C175 121 65 121 10 107 Z" fill="url(#v3_egg-gold)"/>
+<path d="M10 180 C65 193 175 193 230 180 L230 192 C175 205 65 205 10 192 Z" fill="url(#v3_egg-gold)"/>
+<circle cx="58" cy="109" r="4.2" fill="url(#v3_egg-pearl)"/>
+<circle cx="92" cy="110.5" r="4.2" fill="url(#v3_egg-pearl)"/>
+<circle cx="120" cy="111" r="4.6" fill="url(#v3_egg-pearl)"/>
+<circle cx="148" cy="110.5" r="4.2" fill="url(#v3_egg-pearl)"/>
+<circle cx="182" cy="109" r="4.2" fill="url(#v3_egg-pearl)"/>
+<circle cx="84" cy="194.5" r="4.6" fill="url(#v3_egg-ruby)"/>
+<circle cx="120" cy="195.8" r="5.2" fill="url(#v3_egg-ruby)"/>
+<circle cx="156" cy="194.5" r="4.6" fill="url(#v3_egg-ruby)"/>
+<ellipse cx="120" cy="55" rx="39" ry="43" fill="none" stroke="url(#v3_egg-gold)" stroke-width="2.8"/>
+<ellipse cx="120" cy="55" rx="30" ry="35" fill="url(#v3_egg-gold)"/>
+<ellipse cx="120" cy="55" rx="18" ry="23" fill="url(#v3_egg-ruby)"/>
+<ellipse cx="120" cy="55" rx="18" ry="23" fill="url(#v3_egg-rubyGlow)"/>
+<ellipse cx="113" cy="45" rx="4.5" ry="8" fill="#ffffff" opacity="0.9"/>
+<circle cx="119" cy="40" r="2" fill="#ffffff" opacity="0.7"/>
+<polygon points="120,6 126,12 120,18 114,12" fill="url(#v3_egg-gold)"/>
+<polygon points="74,55 82,47 90,55 82,63" fill="url(#v3_egg-gold)"/>
+<polygon points="166,55 174,47 182,55 174,63" fill="url(#v3_egg-gold)"/>
+<polygon points="120,94 126,100 120,106 114,100" fill="url(#v3_egg-gold)"/>
+<ellipse cx="148" cy="184" rx="104" ry="86" fill="url(#v3_egg-bottom)"/>
+<ellipse cx="84" cy="84" rx="48" ry="70" fill="url(#v3_egg-sheen)"/>
+<ellipse cx="70" cy="70" rx="10" ry="25" transform="rotate(24 70 70)" fill="url(#v3_egg-shine)"/>
+<ellipse cx="80" cy="88" rx="3.5" ry="8" transform="rotate(22 80 88)" fill="#ffffff" opacity="0.9"/>
+<path d="M188 208 C170 226 140 234 104 231 C136 227 164 215 180 197 Z" fill="#b9ffe0" opacity="0.4"/>
+</g>
+</g>
+</svg>

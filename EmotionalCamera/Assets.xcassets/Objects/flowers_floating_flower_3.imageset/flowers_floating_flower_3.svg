@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<radialGradient id="flowers_floating/v3_flower_outer" gradientUnits="userSpaceOnUse" cx="120" cy="120" r="112">
+<stop offset="0" stop-color="#4f0625"/>
+<stop offset="0.3" stop-color="#8a0e3a"/>
+<stop offset="0.6" stop-color="#c51b50"/>
+<stop offset="0.8" stop-color="#ea4372"/>
+<stop offset="1" stop-color="#ff96b5"/>
+</radialGradient>
+<radialGradient id="flowers_floating/v3_flower_inner" gradientUnits="userSpaceOnUse" cx="120" cy="120" r="80">
+<stop offset="0" stop-color="#96163f"/>
+<stop offset="0.4" stop-color="#e3386b"/>
+<stop offset="0.8" stop-color="#ff86a8"/>
+<stop offset="1" stop-color="#ffd2dc"/>
+</radialGradient>
+<linearGradient id="flowers_floating/v3_flower_gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff1bf"/>
+<stop offset="0.3" stop-color="#e6b85c"/>
+<stop offset="0.6" stop-color="#b57a24"/>
+<stop offset="0.8" stop-color="#f4d58a"/>
+<stop offset="1" stop-color="#c18a32"/>
+</linearGradient>
+<radialGradient id="flowers_floating/v3_flower_goldRing" cx="0.5" cy="0.5" r="0.6" fx="0.3" fy="0.3">
+<stop offset="0" stop-color="#fff6cf"/>
+<stop offset="0.4" stop-color="#edc165"/>
+<stop offset="0.8" stop-color="#a96f20"/>
+<stop offset="1" stop-color="#6c420d"/>
+</radialGradient>
+<radialGradient id="flowers_floating/v3_flower_velvet" cx="0.5" cy="0.5" r="0.6" fx="0.3" fy="0.3">
+<stop offset="0" stop-color="#8a1640"/>
+<stop offset="0.5" stop-color="#5a0a2b"/>
+<stop offset="1" stop-color="#330316"/>
+</radialGradient>
+<radialGradient id="flowers_floating/v3_flower_pearl" cx="0.5" cy="0.5" r="0.6" fx="0.3" fy="0.3">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.4" stop-color="#fff5e8"/>
+<stop offset="0.8" stop-color="#e4c9bb"/>
+<stop offset="1" stop-color="#a98689"/>
+</radialGradient>
+<linearGradient id="flowers_floating/v3_flower_spark" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fffbe3"/>
+<stop offset="0.5" stop-color="#f4d27e"/>
+<stop offset="1" stop-color="#c7933d"/>
+</linearGradient>
+</defs>
+<g transform="rotate(0 120 120)">
+<path d="M 120 124 C 101 114 84 94 80 72 C 76 54 86 38 100 26 C 108 18 114 14 120 11 C 126 14 132 18 140 26 C 154 38 164 54 160 72 C 156 94 139 114 120 124 Z" fill="url(#flowers_floating/v3_flower_outer)" stroke="url(#flowers_floating/v3_flower_gold)" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 120 116 C 118 94 118 66 120 36" fill="none" stroke="#f6d98d" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+<path d="M 95 68 C 85 54 92 36 108 25 C 105 38 104 50 107 64 C 103 72 98 74 95 68 Z" fill="#ffffff" opacity="0.3"/>
+</g>
+<g transform="rotate(45 120 120)">
+<path d="M 120 124 C 101 114 84 94 80 72 C 76 54 86 38 100 26 C 108 18 114 14 120 11 C 126 14 132 18 140 26 C 154 38 164 54 160 72 C 156 94 139 114 120 124 Z" fill="url(#flowers_floating/v3_flower_outer)" stroke="url(#flowers_floating/v3_flower_gold)" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 120 116 C 118 94 118 66 120 36" fill="none" stroke="#f6d98d" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+<path d="M 95 68 C 85 54 92 36 108 25 C 105 38 104 50 107 64 C 103 72 98 74 95 68 Z" fill="#ffffff" opacity="0.3"/>
+</g>
+<g transform="rotate(90 120 120)">
+<path d="M 120 124 C 101 114 84 94 80 72 C 76 54 86 38 100 26 C 108 18 114 14 120 11 C 126 14 132 18 140 26 C 154 38 164 54 160 72 C 156 94 139 114 120 124 Z" fill="url(#flowers_floating/v3_flower_outer)" stroke="url(#flowers_floating/v3_flower_gold)" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 120 116 C 118 94 118 66 120 36" fill="none" stroke="#f6d98d" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+</g>
+<g transform="rotate(135 120 120)">
+<path d="M 120 124 C 101 114 84 94 80 72 C 76 54 86 38 100 26 C 108 18 114 14 120 11 C 126 14 132 18 140 26 C 154 38 164 54 160 72 C 156 94 139 114 120 124 Z" fill="url(#flowers_floating/v3_flower_outer)" stroke="url(#flowers_floating/v3_flower_gold)" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 120 116 C 118 94 118 66 120 36" fill="none" stroke="#f6d98d" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+</g>
+<g transform="rotate(180 120 120)">
+<path d="M 120 124 C 101 114 84 94 80 72 C 76 54 86 38 100 26 C 108 18 114 14 120 11 C 126 14 132 18 140 26 C 154 38 164 54 160 72 C 156 94 139 114 120 124 Z" fill="url(#flowers_floating/v3_flower_outer)" stroke="url(#flowers_floating/v3_flower_gold)" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 120 116 C 118 94 118 66 120 36" fill="none" stroke="#f6d98d" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+</g>
+<g transform="rotate(225 120 120)">
+<path d="M 120 124 C 101 114 84 94 80 72 C 76 54 86 38 100 26 C 108 18 114 14 120 11 C 126 14 132 18 140 26 C 154 38 164 54 160 72 C 156 94 139 114 120 124 Z" fill="url(#flowers_floating/v3_flower_outer)" stroke="url(#flowers_floating/v3_flower_gold)" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 120 116 C 118 94 118 66 120 36" fill="none" stroke="#f6d98d" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+</g>
+<g transform="rotate(270 120 120)">
+<path d="M 120 124 C 101 114 84 94 80 72 C 76 54 86 38 100 26 C 108 18 114 14 120 11 C 126 14 132 18 140 26 C 154 38 164 54 160 72 C 156 94 139 114 120 124 Z" fill="url(#flowers_floating/v3_flower_outer)" stroke="url(#flowers_floating/v3_flower_gold)" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 120 116 C 118 94 118 66 120 36" fill="none" stroke="#f6d98d" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+</g>
+<g transform="rotate(315 120 120)">
+<path d="M 120 124 C 101 114 84 94 80 72 C 76 54 86 38 100 26 C 108 18 114 14 120 11 C 126 14 132 18 140 26 C 154 38 164 54 160 72 C 156 94 139 114 120 124 Z" fill="url(#flowers_floating/v3_flower_outer)" stroke="url(#flowers_floating/v3_flower_gold)" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 120 116 C 118 94 118 66 120 36" fill="none" stroke="#f6d98d" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+<path d="M 145 68 C 155 54 148 36 132 25 C 135 38 136 50 133 64 C 137 72 142 74 145 68 Z" fill="#ffffff" opacity="0.3"/>
+</g>
+<g transform="rotate(22.5 120 120)">
+<path d="M 120 122 C 107 112 97 99 95 85 C 93 72 102 60 111 52 C 115 47 125 47 129 52 C 138 60 147 72 145 85 C 143 99 133 112 120 122 Z" fill="url(#flowers_floating/v3_flower_inner)" stroke="url(#flowers_floating/v3_flower_gold)" stroke-width="1.6" stroke-linejoin="round"/>
+</g>
+<g transform="rotate(67.5 120 120)">
+<path d="M 120 122 C 107 112 97 99 95 85 C 93 72 102 60 111 52 C 115 47 125 47 129 52 C 138 60 147 72 145 85 C 143 99 133 112 120 122 Z" fill="url(#flowers_floating/v3_flower_inner)" stroke="url(#flowers_floating/v3_flower_gold)" stroke-width="1.6" stroke-linejoin="round"/>
+</g>
+<g transform="rotate(112.5 120 120)">
+<path d="M 120 122 C 107 112 97 99 95 85 C 93 72 102 60 111 52 C 115 47 125 47 129 52 C 138 60 147 72 145 85 C 143 99 133 112 120 122 Z" fill="url(#flowers_floating/v3_flower_inner)" stroke="url(#flowers_floating/v3_flower_gold)" stroke-width="1.6" stroke-linejoin="round"/>
+</g>
+<g transform="rotate(157.5 120 120)">
+<path d="M 120 122 C 107 112 97 99 95 85 C 93 72 102 60 111 52 C 115 47 125 47 129 52 C 138 60 147 72 145 85 C 143 99 133 112 120 122 Z" fill="url(#flowers_floating/v3_flower_inner)" stroke="url(#flowers_floating/v3_flower_gold)" stroke-width="1.6" stroke-linejoin="round"/>
+</g>
+<g transform="rotate(202.5 120 120)">
+<path d="M 120 122 C 107 112 97 99 95 85 C 93 72 102 60 111 52 C 115 47 125 47 129 52 C 138 60 147 72 145 85 C 143 99 133 112 120 122 Z" fill="url(#flowers_floating/v3_flower_inner)" stroke="url(#flowers_floating/v3_flower_gold)" stroke-width="1.6" stroke-linejoin="round"/>
+</g>
+<g transform="rotate(247.5 120 120)">
+<path d="M 120 122 C 107 112 97 99 95 85 C 93 72 102 60 111 52 C 115 47 125 47 129 52 C 138 60 147 72 145 85 C 143 99 133 112 120 122 Z" fill="url(#flowers_floating/v3_flower_inner)" stroke="url(#flowers_floating/v3_flower_gold)" stroke-width="1.6" stroke-linejoin="round"/>
+</g>
+<g transform="rotate(292.5 120 120)">
+<path d="M 120 122 C 107 112 97 99 95 85 C 93 72 102 60 111 52 C 115 47 125 47 129 52 C 138 60 147 72 145 85 C 143 99 133 112 120 122 Z" fill="url(#flowers_floating/v3_flower_inner)" stroke="url(#flowers_floating/v3_flower_gold)" stroke-width="1.6" stroke-linejoin="round"/>
+</g>
+<g transform="rotate(337.5 120 120)">
+<path d="M 120 122 C 107 112 97 99 95 85 C 93 72 102 60 111 52 C 115 47 125 47 129 52 C 138 60 147 72 145 85 C 143 99 133 112 120 122 Z" fill="url(#flowers_floating/v3_flower_inner)" stroke="url(#flowers_floating/v3_flower_gold)" stroke-width="1.6" stroke-linejoin="round"/>
+</g>
+<circle cx="120" cy="120" r="28" fill="url(#flowers_floating/v3_flower_goldRing)"/>
+<circle cx="120" cy="120" r="23" fill="url(#flowers_floating/v3_flower_velvet)"/>
+<circle cx="136" cy="120" r="4" fill="url(#flowers_floating/v3_flower_pearl)"/>
+<circle cx="128" cy="133.9" r="4" fill="url(#flowers_floating/v3_flower_pearl)"/>
+<circle cx="112" cy="133.9" r="4" fill="url(#flowers_floating/v3_flower_pearl)"/>
+<circle cx="104" cy="120" r="4" fill="url(#flowers_floating/v3_flower_pearl)"/>
+<circle cx="112" cy="106.1" r="4" fill="url(#flowers_floating/v3_flower_pearl)"/>
+<circle cx="128" cy="106.1" r="4" fill="url(#flowers_floating/v3_flower_pearl)"/>
+<circle cx="120" cy="120" r="10" fill="url(#flowers_floating/v3_flower_pearl)"/>
+<circle cx="116" cy="116" r="2.5" fill="#ffffff" opacity="0.8"/>
+<path d="M 28 28 Q 28 34 34 34 Q 28 34 28 40 Q 28 34 22 34 Q 28 34 28 28 Z" fill="url(#flowers_floating/v3_flower_spark)"/>
+<path d="M 212 34 Q 212 41 219 41 Q 212 41 212 48 Q 212 41 205 41 Q 212 41 212 34 Z" fill="url(#flowers_floating/v3_flower_spark)"/>
+<path d="M 206 198 Q 206 204 212 204 Q 206 204 206 210 Q 206 204 200 204 Q 206 204 206 198 Z" fill="url(#flowers_floating/v3_flower_spark)"/>
+</svg>

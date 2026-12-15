@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="359.095" height="640" viewBox="44 76 992 1768" preserveAspectRatio="none">
+<defs>
+<linearGradient id="frame_easter_v1_body" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fffbf0"/><stop offset="34%" stop-color="#f9e7bf"/><stop offset="70%" stop-color="#d5a965"/><stop offset="100%" stop-color="#8c5f34"/></linearGradient>
+<linearGradient id="frame_easter_v1_bevel" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="30%" stop-color="#fff3d1"/><stop offset="68%" stop-color="#d9ad68"/><stop offset="100%" stop-color="#9a6c3c"/></linearGradient>
+<linearGradient id="frame_easter_v1_lip" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#69461f"/><stop offset="35%" stop-color="#b78b4a"/><stop offset="72%" stop-color="#ecd39a"/><stop offset="100%" stop-color="#fff4c9"/></linearGradient>
+<linearGradient id="frame_easter_v1_wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#9b6a37"/><stop offset="50%" stop-color="#7b4d25"/><stop offset="100%" stop-color="#5c3719"/></linearGradient>
+<radialGradient id="frame_easter_v1_catkin" cx="35%" cy="25%" r="85%"><stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#f3efe4"/><stop offset="65%" stop-color="#cfc6b4"/><stop offset="100%" stop-color="#9a917f"/></radialGradient>
+<linearGradient id="frame_easter_v1_leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e2f2a8"/><stop offset="55%" stop-color="#7db65f"/><stop offset="100%" stop-color="#3f7a3d"/></linearGradient>
+<linearGradient id="frame_easter_v1_grassBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#cbe88f"/><stop offset="100%" stop-color="#6ea54d"/></linearGradient>
+<linearGradient id="frame_easter_v1_grassFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8fc562"/><stop offset="100%" stop-color="#356e36"/></linearGradient>
+<radialGradient id="frame_easter_v1_eggBlue" cx="32%" cy="26%" r="82%"><stop offset="0%" stop-color="#f4feff"/><stop offset="22%" stop-color="#b9eaf0"/><stop offset="55%" stop-color="#4fa5ba"/><stop offset="84%" stop-color="#25718b"/><stop offset="100%" stop-color="#174a61"/></radialGradient>
+<radialGradient id="frame_easter_v1_eggCream" cx="32%" cy="26%" r="82%"><stop offset="0%" stop-color="#fffdf3"/><stop offset="32%" stop-color="#fcebc5"/><stop offset="68%" stop-color="#ddb57a"/><stop offset="100%" stop-color="#9b6a3d"/></radialGradient>
+<radialGradient id="frame_easter_v1_eggSage" cx="32%" cy="26%" r="82%"><stop offset="0%" stop-color="#fbffe9"/><stop offset="30%" stop-color="#d7e8a6"/><stop offset="65%" stop-color="#8fb05f"/><stop offset="100%" stop-color="#4f753b"/></radialGradient>
+<radialGradient id="frame_easter_v1_eggRose" cx="32%" cy="26%" r="82%"><stop offset="0%" stop-color="#fff1e8"/><stop offset="30%" stop-color="#f7c9be"/><stop offset="65%" stop-color="#cf867d"/><stop offset="100%" stop-color="#8f4e4b"/></radialGradient>
+</defs>
+<path fill-rule="evenodd" fill="url(#frame_easter_v1_body)" d="M92 77 H988 Q1036 77 1036 125 V1795 Q1036 1843 988 1843 H92 Q44 1843 44 1795 V125 Q44 77 92 77 Z M172 226 H908 Q944 226 944 262 V1622 Q944 1658 908 1658 H172 Q136 1658 136 1622 V262 Q136 226 172 226 Z"/>
+<path fill-rule="evenodd" fill="url(#frame_easter_v1_bevel)" d="M98 91 H982 Q1022 91 1022 131 V1789 Q1022 1829 982 1829 H98 Q58 1829 58 1789 V131 Q58 91 98 91 Z M106 105 H974 Q1008 105 1008 139 V1781 Q1008 1815 974 1815 H106 Q72 1815 72 1781 V139 Q72 105 106 105 Z"/>
+<path fill-rule="evenodd" fill="url(#frame_easter_v1_lip)" d="M172 206 H908 Q964 206 964 262 V1622 Q964 1678 908 1678 H172 Q116 1678 116 1622 V262 Q116 206 172 206 Z M172 226 H908 Q944 226 944 262 V1622 Q944 1658 908 1658 H172 Q136 1658 136 1622 V262 Q136 226 172 226 Z"/>
+<path fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.9" d="M64 150 V116 Q64 98 82 98 H998 Q1014 98 1016 112"/>
+<path fill="none" stroke="#6f4e28" stroke-width="6" stroke-linecap="round" opacity="0.5" d="M1019 1770 V1780 Q1019 1822 977 1822 H100"/>
+<path fill="none" stroke="url(#frame_easter_v1_wood)" stroke-width="11" stroke-linecap="round" d="M92 196 C130 135 230 124 350 132 C480 141 575 106 700 118 C770 125 850 126 952 164"/>
+<path fill="none" stroke="#6e4422" stroke-width="7" stroke-linecap="round" d="M520 124 C560 150 620 172 690 188"/>
+<path fill="url(#frame_easter_v1_leaf)" d="M282 142 C266 122 274 108 296 110 C304 124 300 138 282 142 Z"/>
+<path fill="url(#frame_easter_v1_leaf)" d="M452 136 C440 116 450 104 472 106 C478 122 470 134 452 136 Z"/>
+<path fill="url(#frame_easter_v1_leaf)" d="M742 136 C730 116 740 104 762 108 C768 124 760 134 742 136 Z"/>
+<ellipse cx="150" cy="178" rx="16" ry="28" transform="rotate(-28 150 178)" fill="url(#frame_easter_v1_catkin)"/>
+<ellipse cx="235" cy="158" rx="17" ry="27" transform="rotate(20 235 158)" fill="url(#frame_easter_v1_catkin)"/>
+<ellipse cx="322" cy="150" rx="15" ry="25" transform="rotate(-8 322 150)" fill="url(#frame_easter_v1_catkin)"/>
+<ellipse cx="418" cy="134" rx="16" ry="26" transform="rotate(30 418 134)" fill="url(#frame_easter_v1_catkin)"/>
+<ellipse cx="507" cy="162" rx="17" ry="28" transform="rotate(-25 507 162)" fill="url(#frame_easter_v1_catkin)"/>
+<ellipse cx="598" cy="140" rx="15" ry="26" transform="rotate(18 598 140)" fill="url(#frame_easter_v1_catkin)"/>
+<ellipse cx="686" cy="182" rx="18" ry="27" transform="rotate(35 686 182)" fill="url(#frame_easter_v1_catkin)"/>
+<ellipse cx="792" cy="128" rx="16" ry="26" transform="rotate(-30 792 128)" fill="url(#frame_easter_v1_catkin)"/>
+<ellipse cx="884" cy="136" rx="17" ry="25" transform="rotate(18 884 136)" fill="url(#frame_easter_v1_catkin)"/>
+<path fill="url(#frame_easter_v1_grassBack)" d="M70 1816 C80 1774 88 1728 104 1688 C108 1730 120 1772 132 1816 Z M142 1820 C150 1782 164 1738 180 1706 C182 1748 194 1784 206 1820 Z M218 1818 C230 1778 240 1745 254 1716 C258 1754 270 1788 280 1818 Z M510 1816 C520 1778 528 1748 540 1716 C546 1752 556 1786 568 1816 Z M590 1818 C602 1782 618 1746 636 1714 C640 1752 648 1788 664 1818 Z M740 1816 C750 1780 764 1744 780 1710 C784 1750 794 1786 804 1816 Z M830 1818 C842 1780 860 1742 880 1708 C884 1750 894 1788 904 1818 Z M910 1820 C916 1786 924 1754 940 1724 C946 1760 958 1788 970 1820 Z"/>
+<g transform="translate(345 1732) rotate(-12)">
+<path fill="url(#frame_easter_v1_eggBlue)" d="M0 -62 C22 -62 43 -35 43 4 C43 38 24 62 0 62 C-24 62 -43 38 -43 4 C-43 -35 -22 -62 0 -62 Z"/>
+<path fill="#5e3e2e" opacity="0.5" d="M-18 -16 q5 7 0 14 q-5 -7 0 -14 Z M14 -34 q4 6 0 12 q-4 -6 0 -12 Z M20 8 q5 8 0 16 q-5 -8 0 -16 Z M-20 24 q4 6 0 12 q-4 -6 0 -12 Z M-4 -44 q3 5 0 10 q-3 -5 0 -10 Z"/>
+<ellipse cx="-17" cy="-25" rx="7" ry="16" transform="rotate(-25 -17 -25)" fill="#ffffff" opacity="0.6"/>
+</g>
+<g transform="translate(520 1726) rotate(7)">
+<path fill="url(#frame_easter_v1_eggCream)" d="M0 -62 C22 -62 43 -35 43 4 C43 38 24 62 0 62 C-24 62 -43 38 -43 4 C-43 -35 -22 -62 0 -62 Z"/>
+<path fill="#a86e3e" opacity="0.7" d="M-18 -16 q5 7 0 14 q-5 -7 0 -14 Z M14 -34 q4 6 0 12 q-4 -6 0 -12 Z M20 8 q5 8 0 16 q-5 -8 0 -16 Z M-20 24 q4 6 0 12 q-4 -6 0 -12 Z M-4 -44 q3 5 0 10 q-3 -5 0 -10 Z"/>
+<ellipse cx="-17" cy="-25" rx="7" ry="16" transform="rotate(-25 -17 -25)" fill="#ffffff" opacity="0.6"/>
+</g>
+<g transform="translate(710 1736) rotate(15)">
+<path fill="url(#frame_easter_v1_eggSage)" d="M0 -62 C22 -62 43 -35 43 4 C43 38 24 62 0 62 C-24 62 -43 38 -43 4 C-43 -35 -22 -62 0 -62 Z"/>
+<path fill="#f9f1d4" opacity="0.6" d="M-18 -16 q5 7 0 14 q-5 -7 0 -14 Z M14 -34 q4 6 0 12 q-4 -6 0 -12 Z M20 8 q5 8 0 16 q-5 -8 0 -16 Z M-20 24 q4 6 0 12 q-4 -6 0 -12 Z M-4 -44 q3 5 0 10 q-3 -5 0 -10 Z"/>
+<ellipse cx="-17" cy="-25" rx="7" ry="16" transform="rotate(-25 -17 -25)" fill="#ffffff" opacity="0.6"/>
+</g>
+<g transform="translate(886 1742) rotate(-14) scale(0.7)">
+<path fill="url(#frame_easter_v1_eggRose)" d="M0 -62 C22 -62 43 -35 43 4 C43 38 24 62 0 62 C-24 62 -43 38 -43 4 C-43 -35 -22 -62 0 -62 Z"/>
+<path fill="#fff4ec" opacity="0.5" d="M-18 -16 q5 7 0 14 q-5 -7 0 -14 Z M14 -34 q4 6 0 12 q-4 -6 0 -12 Z M20 8 q5 8 0 16 q-5 -8 0 -16 Z M-20 24 q4 6 0 12 q-4 -6 0 -12 Z M-4 -44 q3 5 0 10 q-3 -5 0 -10 Z"/>
+<ellipse cx="-17" cy="-25" rx="7" ry="16" transform="rotate(-25 -17 -25)" fill="#ffffff" opacity="0.6"/>
+</g>
+<path fill="url(#frame_easter_v1_grassFront)" d="M96 1832 C106 1800 114 1766 126 1740 C132 1774 142 1804 156 1832 Z M186 1834 C198 1802 214 1772 232 1752 C236 1784 248 1812 260 1834 Z M300 1832 C316 1798 330 1770 350 1746 C354 1780 366 1810 378 1832 Z M430 1834 C444 1804 460 1780 478 1762 C482 1792 492 1816 506 1834 Z M620 1834 C632 1800 646 1774 662 1752 C666 1784 678 1812 690 1834 Z M790 1832 C802 1804 818 1782 836 1762 C840 1790 852 1816 864 1832 Z M938 1834 C948 1808 960 1784 974 1766 C978 1794 990 1818 1002 1834 Z"/>
+</svg>

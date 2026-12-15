@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 1080 1920" preserveAspectRatio="none">
+<defs>
+<linearGradient id="frame_tv_retro_v2_body" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#d9fff3"/>
+<stop offset="0.4" stop-color="#8fe3ce"/>
+<stop offset="0.8" stop-color="#4eb3a1"/>
+<stop offset="1" stop-color="#2c837c"/>
+</linearGradient>
+<linearGradient id="frame_tv_retro_v2_cream" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fffef5"/>
+<stop offset="0.5" stop-color="#ffeccb"/>
+<stop offset="1" stop-color="#e9bd97"/>
+</linearGradient>
+<radialGradient id="frame_tv_retro_v2_coral" cx="0.4" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#fff0e8"/>
+<stop offset="0.5" stop-color="#ffa18f"/>
+<stop offset="1" stop-color="#e26862"/>
+</radialGradient>
+<radialGradient id="frame_tv_retro_v2_butter" cx="0.4" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#fffde8"/>
+<stop offset="0.5" stop-color="#ffe08f"/>
+<stop offset="1" stop-color="#eab05a"/>
+</radialGradient>
+<linearGradient id="frame_tv_retro_v2_plate" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fffdf0"/>
+<stop offset="0.5" stop-color="#ffe4a3"/>
+<stop offset="1" stop-color="#eab45f"/>
+</linearGradient>
+<linearGradient id="frame_tv_retro_v2_slot" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#2f857c"/>
+<stop offset="1" stop-color="#195650"/>
+</linearGradient>
+</defs>
+<path d="M 190 0 H 890 Q 1080 0 1080 190 V 1730 Q 1080 1920 890 1920 H 190 Q 0 1920 0 1730 V 190 Q 0 0 190 0 Z M 245 235 H 835 Q 950 235 950 350 V 1585 Q 950 1700 835 1700 H 245 Q 130 1700 130 1585 V 350 Q 130 235 245 235 Z" fill="url(#frame_tv_retro_v2_body)" fill-rule="evenodd"/>
+<path d="M 60 360 V 236 Q 60 60 236 60 H 740" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round" opacity="0.5"/>
+<path d="M 1020 260 V 1660 Q 1020 1860 820 1860 H 330" fill="none" stroke="#1c6a64" stroke-width="26" stroke-linecap="round" opacity="0.4"/>
+<path d="M 404 172 L 344 88" fill="none" stroke="#2f8f84" stroke-width="36" stroke-linecap="round"/>
+<path d="M 676 172 L 736 88" fill="none" stroke="#2f8f84" stroke-width="36" stroke-linecap="round"/>
+<path d="M 376 151 L 343 105" fill="none" stroke="#c8fff2" stroke-width="10" stroke-linecap="round" opacity="0.8"/>
+<path d="M 684 137 L 717 95" fill="none" stroke="#c8fff2" stroke-width="10" stroke-linecap="round" opacity="0.8"/>
+<circle cx="344" cy="88" r="21" fill="url(#frame_tv_retro_v2_coral)"/>
+<circle cx="736" cy="88" r="21" fill="url(#frame_tv_retro_v2_coral)"/>
+<circle cx="404" cy="170" r="22" fill="url(#frame_tv_retro_v2_coral)"/>
+<circle cx="676" cy="170" r="22" fill="url(#frame_tv_retro_v2_coral)"/>
+<path d="M 240 199 H 840 Q 986 199 986 345 V 1590 Q 986 1736 840 1736 H 240 Q 94 1736 94 1590 V 345 Q 94 199 240 199 Z M 245 235 H 835 Q 950 235 950 350 V 1585 Q 950 1700 835 1700 H 245 Q 130 1700 130 1585 V 350 Q 130 235 245 235 Z" fill="url(#frame_tv_retro_v2_cream)" fill-rule="evenodd"/>
+<path d="M 112 430 V 347 Q 112 217 242 217 H 340" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
+<path d="M 968 1480 V 1588 Q 968 1718 838 1718 H 740" fill="none" stroke="#d38f95" stroke-width="9" stroke-linecap="round" opacity="0.5"/>
+<rect x="140" y="1758" width="520" height="112" rx="56" fill="url(#frame_tv_retro_v2_plate)" stroke="#ffffff" stroke-width="3" stroke-opacity="0.6"/>
+<rect x="310" y="1786" width="28" height="56" rx="14" fill="url(#frame_tv_retro_v2_slot)"/>
+<rect x="386" y="1786" width="28" height="56" rx="14" fill="url(#frame_tv_retro_v2_slot)"/>
+<rect x="462" y="1786" width="28" height="56" rx="14" fill="url(#frame_tv_retro_v2_slot)"/>
+<circle cx="764" cy="1808" r="54" fill="url(#frame_tv_retro_v2_coral)"/>
+<circle cx="764" cy="1808" r="20" fill="url(#frame_tv_retro_v2_cream)"/>
+<ellipse cx="744" cy="1788" rx="18" ry="11" fill="#ffffff" opacity="0.5"/>
+<circle cx="900" cy="1808" r="46" fill="url(#frame_tv_retro_v2_butter)"/>
+<circle cx="900" cy="1808" r="17" fill="url(#frame_tv_retro_v2_cream)"/>
+<ellipse cx="884" cy="1792" rx="14" ry="8" fill="#ffffff" opacity="0.5"/>
+<circle cx="944" cy="112" r="6" fill="#ffffff" opacity="0.5"/>
+<circle cx="78" cy="1770" r="7" fill="#ffffff" opacity="0.4"/>
+</svg>

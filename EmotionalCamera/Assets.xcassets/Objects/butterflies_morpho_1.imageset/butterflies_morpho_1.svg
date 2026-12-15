@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="morpho_v1_rimL" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#33457f"/>
+<stop offset="0.5" stop-color="#1a2350"/>
+<stop offset="1" stop-color="#0e1438"/>
+</linearGradient>
+<linearGradient id="morpho_v1_rimR" x1="1" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#273667"/>
+<stop offset="0.6" stop-color="#131b45"/>
+<stop offset="1" stop-color="#0a0f2b"/>
+</linearGradient>
+<linearGradient id="morpho_v1_blueL" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#dcfeff"/>
+<stop offset="0.3" stop-color="#6fe3ff"/>
+<stop offset="0.6" stop-color="#1d9bff"/>
+<stop offset="0.8" stop-color="#0d55d6"/>
+<stop offset="1" stop-color="#0a2e8a"/>
+</linearGradient>
+<linearGradient id="morpho_v1_blueR" x1="1" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#b8f5ff"/>
+<stop offset="0.3" stop-color="#38bfff"/>
+<stop offset="0.6" stop-color="#1575e6"/>
+<stop offset="1" stop-color="#0a3aa0"/>
+</linearGradient>
+<linearGradient id="morpho_v1_hindL" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#c4f8ff"/>
+<stop offset="0.4" stop-color="#46c7ff"/>
+<stop offset="0.8" stop-color="#1676e8"/>
+<stop offset="1" stop-color="#0c3b9c"/>
+</linearGradient>
+<linearGradient id="morpho_v1_hindR" x1="1" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#98ecff"/>
+<stop offset="0.4" stop-color="#2baef5"/>
+<stop offset="0.8" stop-color="#0f5ed0"/>
+<stop offset="1" stop-color="#082a7a"/>
+</linearGradient>
+<linearGradient id="morpho_v1_body" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#6a8bd0"/>
+<stop offset="0.5" stop-color="#2a3f7a"/>
+<stop offset="1" stop-color="#131c42"/>
+</linearGradient>
+<radialGradient id="morpho_v1_head" cx="0.4" cy="0.3" r="0.7">
+<stop offset="0" stop-color="#7b9be0"/>
+<stop offset="0.6" stop-color="#2a3f7a"/>
+<stop offset="1" stop-color="#121a40"/>
+</radialGradient>
+</defs>
+<path d="M112 107 C101 84 79 57 50 36 C37 28 23 35 20 51 C16 74 30 103 54 122 C73 137 98 131 111 119 Z" fill="url(#morpho_v1_rimL)"/>
+<path d="M128 107 C139 84 161 57 190 36 C203 28 217 35 220 51 C224 74 210 103 186 122 C167 137 142 131 129 119 Z" fill="url(#morpho_v1_rimR)"/>
+<path d="M113 122 C93 126 66 139 53 160 C41 180 49 204 70 216 C88 226 102 211 112 188 C120 169 119 142 113 122 Z" fill="url(#morpho_v1_rimL)"/>
+<path d="M127 122 C147 126 174 139 187 160 C199 180 191 204 170 216 C152 226 138 211 128 188 C120 169 121 142 127 122 Z" fill="url(#morpho_v1_rimR)"/>
+<path d="M109 106 C99 85 80 62 55 44 C45 38 35 43 33 53 C30 71 42 96 60 112 C76 125 97 122 109 106 Z" fill="url(#morpho_v1_blueL)"/>
+<path d="M131 106 C141 85 160 62 185 44 C195 38 205 43 207 53 C210 71 198 96 180 112 C164 125 143 122 131 106 Z" fill="url(#morpho_v1_blueR)"/>
+<path d="M112 129 C96 133 74 146 63 163 C54 178 60 197 73 205 C87 212 98 199 106 180 C114 163 115 143 112 129 Z" fill="url(#morpho_v1_hindL)"/>
+<path d="M128 129 C144 133 166 146 177 163 C186 178 180 197 167 205 C153 212 142 199 134 180 C126 163 125 143 128 129 Z" fill="url(#morpho_v1_hindR)"/>
+<path d="M105 105 C89 89 68 72 44 54 M100 109 C82 100 61 92 39 86 M96 114 C81 111 65 107 51 101 M108 134 C98 145 85 161 74 179 M108 144 C100 157 90 176 80 194 M135 105 C151 89 172 72 196 54 M140 109 C158 100 179 92 201 86 M144 114 C159 111 175 107 189 101 M132 134 C142 145 158 161 166 179 M132 144 C140 157 150 176 160 194" fill="none" stroke="#062a7a" stroke-width="1.3" opacity="0.5" stroke-linecap="round"/>
+<g fill="#d9fbff">
+<circle cx="31" cy="44" r="2.2"/>
+<circle cx="25" cy="69" r="2.5"/>
+<circle cx="31" cy="90" r="2.5"/>
+<circle cx="45" cy="111" r="2.5"/>
+<circle cx="209" cy="44" r="2.2"/>
+<circle cx="215" cy="69" r="2.5"/>
+<circle cx="209" cy="90" r="2.5"/>
+<circle cx="195" cy="111" r="2.5"/>
+<circle cx="58" cy="171" r="2.4"/>
+<circle cx="58" cy="190" r="2.4"/>
+<circle cx="68" cy="204" r="2.3"/>
+<circle cx="182" cy="171" r="2.4"/>
+<circle cx="182" cy="190" r="2.4"/>
+<circle cx="172" cy="204" r="2.3"/>
+</g>
+<path d="M44 47 C55 50 68 60 80 75 C68 65 54 57 42 54 Z" fill="#ffffff" opacity="0.5"/>
+<path d="M68 164 C74 153 84 143 96 136 C88 145 81 156 77 168 Z" fill="#e6fdff" opacity="0.4"/>
+<path d="M194 46 C186 50 179 55 172 62 C180 55 188 51 196 50 Z" fill="#c9f7ff" opacity="0.3"/>
+<path d="M114 117 C113 138 116 160 120 180 C124 160 127 138 126 117 Z" fill="url(#morpho_v1_body)"/>
+<ellipse cx="120" cy="108" rx="9" ry="15" fill="url(#morpho_v1_body)"/>
+<circle cx="120" cy="88" r="8.5" fill="url(#morpho_v1_head)"/>
+<circle cx="117" cy="85" r="2.3" fill="#ffffff" opacity="0.5"/>
+<path d="M115 137 C118 139 122 139 125 137 M115 149 C118 151 122 151 125 149 M116 161 C118 163 122 163 124 161" fill="none" stroke="#93b9ff" stroke-width="1.2" opacity="0.5" stroke-linecap="round"/>
+<path d="M116 86 C111 68 102 48 90 30 M124 86 C129 68 138 48 150 30" fill="none" stroke="#17224d" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="90" cy="30" r="2" fill="#2a3a72"/>
+<circle cx="150" cy="30" r="2" fill="#2a3a72"/>
+</svg>

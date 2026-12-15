@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170" viewBox="0 0 240 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="v2_pumpkin-back" x1="0.2" y1="0" x2="0.9" y2="1">
+<stop offset="0" stop-color="#e8a3b4"/>
+<stop offset="0.5" stop-color="#cf8fab"/>
+<stop offset="1" stop-color="#ad7398"/>
+</linearGradient>
+<linearGradient id="v2_pumpkin-stem" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#dff5d6"/>
+<stop offset="0.5" stop-color="#a8d9b5"/>
+<stop offset="1" stop-color="#6fab8d"/>
+</linearGradient>
+<linearGradient id="v2_pumpkin-leaf" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#e3f7d3"/>
+<stop offset="0.5" stop-color="#aee0aa"/>
+<stop offset="1" stop-color="#77be8e"/>
+</linearGradient>
+<linearGradient id="v2_pumpkin-left" x1="0.1" y1="0" x2="0.9" y2="1">
+<stop offset="0" stop-color="#fff1e6"/>
+<stop offset="0.3" stop-color="#ffd2c4"/>
+<stop offset="0.7" stop-color="#f6b3b8"/>
+<stop offset="1" stop-color="#e799ad"/>
+</linearGradient>
+<linearGradient id="v2_pumpkin-right" x1="0.1" y1="0" x2="0.9" y2="1">
+<stop offset="0" stop-color="#ffe6e8"/>
+<stop offset="0.3" stop-color="#f7c3d4"/>
+<stop offset="0.7" stop-color="#e6a3c7"/>
+<stop offset="1" stop-color="#c986b3"/>
+</linearGradient>
+<radialGradient id="v2_pumpkin-center" cx="0.4" cy="0.3" r="0.9">
+<stop offset="0" stop-color="#fff7ea"/>
+<stop offset="0.3" stop-color="#ffe0cc"/>
+<stop offset="0.6" stop-color="#ffc2b3"/>
+<stop offset="0.8" stop-color="#f3a0a5"/>
+<stop offset="1" stop-color="#e89aa8"/>
+</radialGradient>
+<radialGradient id="v2_pumpkin-aura" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#fff6bf" stop-opacity="0.6"/>
+<stop offset="0.6" stop-color="#ffe59a" stop-opacity="0.3"/>
+<stop offset="1" stop-color="#ffd68a" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="v2_pumpkin-face" cx="0.5" cy="0.4" r="0.7">
+<stop offset="0" stop-color="#fffde7"/>
+<stop offset="0.5" stop-color="#fff0b8"/>
+<stop offset="1" stop-color="#ffd98a"/>
+</radialGradient>
+<linearGradient id="v2_pumpkin-gloss" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity="0.6"/>
+<stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<path d="M 120 66 C 180 62 224 88 226 140 C 228 190 186 224 120 224 C 54 224 12 190 14 140 C 16 88 60 62 120 66 Z" fill="url(#v2_pumpkin-back)"/>
+<path d="M 106 74 C 106 54 112 38 128 26 C 138 18 152 20 158 30 C 148 34 144 46 144 60 C 144 67 146 72 150 76 Z" fill="url(#v2_pumpkin-stem)"/>
+<path d="M 116 64 C 116 50 122 38 134 30" fill="none" stroke="#f2fff0" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+<path d="M 150 34 C 166 26 180 30 188 40 C 174 48 160 46 150 34 Z" fill="url(#v2_pumpkin-leaf)"/>
+<path d="M 154 34 C 166 34 176 36 184 39" fill="none" stroke="#5da57e" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/>
+<ellipse cx="74" cy="146" rx="57" ry="73" transform="rotate(8 74 146)" fill="url(#v2_pumpkin-left)"/>
+<ellipse cx="166" cy="146" rx="57" ry="73" transform="rotate(-8 166 146)" fill="url(#v2_pumpkin-right)"/>
+<ellipse cx="120" cy="147" rx="52" ry="78" fill="url(#v2_pumpkin-center)"/>
+<ellipse cx="120" cy="152" rx="52" ry="38" fill="url(#v2_pumpkin-aura)"/>
+<ellipse cx="101" cy="136" rx="14" ry="15" fill="#ffe58c" opacity="0.4"/>
+<ellipse cx="139" cy="136" rx="14" ry="15" fill="#ffe58c" opacity="0.4"/>
+<ellipse cx="101" cy="136" rx="7" ry="10" fill="url(#v2_pumpkin-face)" stroke="#e39a8a" stroke-width="1.8"/>
+<ellipse cx="139" cy="136" rx="7" ry="10" fill="url(#v2_pumpkin-face)" stroke="#e39a8a" stroke-width="1.8"/>
+<path d="M 120 146 Q 125 151 126 155 Q 120 156 114 155 Q 115 151 120 146 Z" fill="url(#v2_pumpkin-face)" stroke="#e39a8a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M 106 163 Q 120 178 134 163 Q 120 170 106 163 Z" fill="url(#v2_pumpkin-face)" stroke="#e39a8a" stroke-width="1.8" stroke-linejoin="round"/>
+<ellipse cx="77" cy="158" rx="11" ry="6" fill="#ff9fb0" opacity="0.4"/>
+<ellipse cx="163" cy="158" rx="11" ry="6" fill="#ff9fb0" opacity="0.4"/>
+<circle cx="98.5" cy="132" r="2.2" fill="#ffffff" opacity="0.8"/>
+<circle cx="136.5" cy="132" r="2.2" fill="#ffffff" opacity="0.8"/>
+<ellipse cx="83" cy="105" rx="17" ry="29" transform="rotate(20 83 105)" fill="url(#v2_pumpkin-gloss)"/>
+<ellipse cx="114" cy="94" rx="9" ry="19" fill="url(#v2_pumpkin-gloss)"/>
+<circle cx="74" cy="86" r="3.5" fill="#ffffff" opacity="0.5"/>
+<path d="M 211 38 C 212 46 214 49 222 52 C 214 55 212 58 211 66 C 210 58 208 55 200 52 C 208 49 210 46 211 38 Z" fill="#fffbe8"/>
+<path d="M 30 150 C 31 157 33 160 40 164 C 33 168 31 171 30 178 C 29 171 27 168 20 164 C 27 160 29 157 30 150 Z" fill="#fffbe8" opacity="0.9"/>
+<circle cx="192" cy="76" r="2.5" fill="#fffbe8" opacity="0.8"/>
+</svg>
