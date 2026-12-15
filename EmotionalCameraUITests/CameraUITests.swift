@@ -75,9 +75,18 @@ final class CameraUITests: XCTestCase {
     }
 
     @MainActor
-    func testStrengthSliderReplacesTheEffects() {
-        app.buttons["Effect strength"].tap()
-        XCTAssertTrue(app.sliders.firstMatch.waitForExistence(timeout: 5))
+    func testSlidersReplaceTheEffects() {
+        app.buttons["Adjust effects"].tap()
+        XCTAssertTrue(app.sliders["Amount"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.sliders["Size"].exists)
+        XCTAssertTrue(app.sliders["Depth"].exists)
         XCTAssertFalse(app.buttons["Glass Hearts"].exists)
+    }
+
+    @MainActor
+    func testSwitchesToTheOtherCamera() {
+        app.buttons["Switch camera"].tap()
+        XCTAssertTrue(app.buttons["Record"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Switch camera"].isEnabled)
     }
 }

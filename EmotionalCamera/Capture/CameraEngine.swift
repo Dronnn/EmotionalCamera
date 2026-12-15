@@ -29,7 +29,6 @@ actor CameraEngine {
     private var layer: CAMetalLayer?
     private var isConfigured = false
 
-    private var amount: Float = 0.7
     private var firstFrame: CMTime?
     private var mask: (value: SubjectMask, time: CMTime)?
     private var isMasking = false
@@ -75,13 +74,13 @@ actor CameraEngine {
         try renderer.setEmitters(emitters)
     }
 
-    func setAmount(_ amount: Float) {
-        self.amount = amount
+    func setTuning(_ tuning: EffectTuning) {
+        renderer.tuning = tuning
     }
 
     func start(_ position: AVCaptureDevice.Position, withMicrophone: Bool) throws {
         #if targetEnvironment(simulator)
-        startSimulatedCamera()
+        startSimulatedCamera(position)
         #else
         try configure(position, withMicrophone: withMicrophone)
         if !session.isRunning { session.startRunning() }
@@ -90,6 +89,9 @@ actor CameraEngine {
 
     func stop() {
         session.stopRunning()
+        #if targetEnvironment(simulator)
+        simulatedCamera = nil
+        #endif
     }
 
     private func configure(_ position: AVCaptureDevice.Position, withMicrophone: Bool) throws {
@@ -191,7 +193,7 @@ actor CameraEngine {
         }
         guard let target else { return }
 
-        renderer.draw(frame: inputTexture, mask: maskTexture, time: (time - start).seconds, amount: amount, into: target, using: commands)
+        renderer.draw(frame: inputTexture, mask: maskTexture, time: (time - start).seconds, into: target, using: commands)
         if let drawable {
             if target !== drawable.texture, let blit = commands.makeBlitCommandEncoder() {
                 blit.copy(from: target, to: drawable.texture)
@@ -256,9 +258,8 @@ actor CameraEngine {
     #if targetEnvironment(simulator)
     private var simulatedCamera: SimulatedCamera?
 
-    private func startSimulatedCamera() {
-        guard simulatedCamera == nil else { return }
-        simulatedCamera = SimulatedCamera(queue: queue) { [weak self] frame, mask, time in
+    private func startSimulatedCamera(_ position: AVCaptureDevice.Position) {
+        simulatedCamera = SimulatedCamera(position: position, queue: queue) { [weak self] frame, mask, time in
             self?.assumeIsolated {
                 $0.mask = mask.map { ($0, time) }
                 $0.isMasking = true

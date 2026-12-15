@@ -63,7 +63,7 @@ nonisolated extension Effect {
     ])
 
     private static func lights(_ sprites: [String], size: Float, cover: String) -> Look {
-        Look(cover: cover, emitters: [Emitter(mechanic: .garland, sprites: sprites + ["wire"], count: 8, depth: 0.1...0.1, size: size...size)])
+        Look(cover: cover, emitters: [Emitter(mechanic: .garland, sprites: sprites + ["wire"], count: 11, depth: 0.1...0.1, size: size...size)])
     }
 
     private static let fireworks = Effect(id: "fireworks", title: "Midnight Fireworks", looks: [

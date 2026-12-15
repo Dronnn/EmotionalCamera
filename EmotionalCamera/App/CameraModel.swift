@@ -28,8 +28,9 @@ final class CameraModel {
 
     /// Chosen look for every active effect, in the order they were added.
     private(set) var active: [(effect: Effect, look: Int)] = []
-    var amount: Float = 0.7 {
-        didSet { Task { [amount] in await engine?.setAmount(amount) } }
+    /// One setting for all active effects.
+    var tuning = EffectTuning() {
+        didSet { Task { [tuning] in await engine?.setTuning(tuning) } }
     }
 
     let engine: CameraEngine?

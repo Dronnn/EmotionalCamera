@@ -7,43 +7,99 @@
 
 #if targetEnvironment(simulator)
 import AVFoundation
-import UIKit
 
-/// The simulator has no camera: a still frame and its mask are delivered 60 times a second.
-/// `SIMULATED_FRAME` and `SIMULATED_MASK` in the environment may point to image files.
+/// The simulator has no camera: looped clips replace it, one for each side, with a ready subject mask.
+///
+/// The clips live next to the repository in `SimulatorFootage`: `front.mp4`, `front-mask.mp4`, `back.mp4`, `back-mask.mp4`.
+/// Without them a drawn figure is shown, which is enough for tests.
 nonisolated final class SimulatedCamera {
-    private let timer: any DispatchSourceTimer
+    typealias Handler = @Sendable (CVReadOnlyPixelBuffer, SubjectMask?, CMTime) -> Void
 
-    init(queue: DispatchSerialQueue, handler: @escaping @Sendable (CVReadOnlyPixelBuffer, SubjectMask?, CMTime) -> Void) {
+    private let task: Task<Void, Never>
+
+    init(position: AVCaptureDevice.Position, queue: DispatchSerialQueue, handler: @escaping Handler) {
+        let folder = URL(filePath: #filePath).appending(path: "../../../../SimulatorFootage").standardizedFileURL
+        let name = position == .front ? "front" : "back"
+        let picture = folder.appending(path: "\(name).mp4"), mask = folder.appending(path: "\(name)-mask.mp4")
+        let deliver: @Sendable (CVReadOnlyPixelBuffer, SubjectMask?) -> Void = { frame, mask in
+            queue.async { handler(frame, mask, CMClockGetTime(CMClockGetHostTimeClock())) }
+        }
+        task = Task.detached {
+            if FileManager.default.fileExists(atPath: picture.path()) {
+                while !Task.isCancelled {
+                    do {
+                        try await Self.play(picture, mask: mask, deliver: deliver)
+                    } catch {
+                        return
+                    }
+                }
+            } else {
+                let figure = Self.figure(isFront: position == .front)
+                while !Task.isCancelled {
+                    deliver(figure.frame, figure.mask)
+                    try? await Task.sleep(for: .seconds(1.0 / 60))
+                }
+            }
+        }
+    }
+
+    deinit {
+        task.cancel()
+    }
+
+    /// Plays a clip once, 60 frames per second; a clip with fewer frames repeats them.
+    private static func play(_ picture: URL, mask: URL, deliver: (CVReadOnlyPixelBuffer, SubjectMask?) -> Void) async throws {
+        let pictures = try await reader(for: picture), masks = try await reader(for: mask)
+        let clock = ContinuousClock(), start = clock.now
+        var tick = 0
+        while let sample = try await pictures.provider.next() {
+            let shape = try await masks.provider.next().flatMap(pixels).map { SubjectMask(buffer: $0, coverage: 1) }
+            guard let frame = pixels(sample) else { continue }
+            let end = sample.presentationTimeStamp.seconds + 1.0 / 24
+            while Double(tick) / 60 < end {
+                try await Task.sleep(until: start + .seconds(Double(tick) / 60), clock: clock)
+                deliver(frame, shape)
+                tick += 1
+            }
+        }
+    }
+
+    private typealias Sample = CMReadySampleBuffer<CMSampleBuffer.DynamicContent>
+
+    private static func reader(for url: URL) async throws -> (reader: AVAssetReader, provider: AVAssetReaderOutput.Provider<Sample>) {
+        let asset = AVURLAsset(url: url)
+        guard let track = try await asset.loadTracks(withMediaType: .video).first else { throw CameraEngine.Failure.noCamera }
+        let reader = try AVAssetReader(asset: asset)
+        let provider = reader.outputProvider(for: AVAssetReaderTrackOutput(track: track, outputSettings: [
+            kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA,
+            kCVPixelBufferMetalCompatibilityKey as String: true,
+        ]))
+        try reader.start()
+        return (reader, provider)
+    }
+
+    private static func pixels(_ sample: Sample) -> CVReadOnlyPixelBuffer? {
+        sample.withUnsafeSampleBuffer { sample in
+            guard let image = sample.imageBuffer else { return nil }
+            nonisolated(unsafe) let buffer = image
+            return CVReadOnlyPixelBuffer(unsafeBuffer: buffer)
+        }
+    }
+
+    private static func figure(isFront: Bool) -> (frame: CVReadOnlyPixelBuffer, mask: SubjectMask) {
         let size = CGRect(x: 0, y: 0, width: Renderer.width, height: Renderer.heightInPixels)
-        let figure = [CGRect(x: 390, y: 560, width: 300, height: 380), CGRect(x: 190, y: 960, width: 700, height: 1400)]
-        func image(_ key: String) -> CGImage? {
-            ProcessInfo.processInfo.environment[key].flatMap(UIImage.init(contentsOfFile:))?.cgImage
-        }
-        func fill(_ image: CGImage, in context: CGContext) {
-            let scale = max(size.width / Double(image.width), size.height / Double(image.height))
-            let fitted = CGSize(width: Double(image.width) * scale, height: Double(image.height) * scale)
-            context.draw(image, in: CGRect(origin: CGPoint(x: (size.width - fitted.width) / 2, y: (size.height - fitted.height) / 2), size: fitted))
-        }
-        let photo = image("SIMULATED_FRAME"), cutout = image("SIMULATED_MASK")
-        let frame = Self.buffer(kCVPixelFormatType_32BGRA) { context in
-            context.setFillColor(CGColor(srgbRed: 0.36, green: 0.33, blue: 0.42, alpha: 1))
+        let parts = [CGRect(x: 390, y: 980, width: 300, height: 380), CGRect(x: 190, y: -440, width: 700, height: 1400)]
+        let frame = buffer(kCVPixelFormatType_32BGRA) { context in
+            context.setFillColor(isFront ? CGColor(srgbRed: 0.36, green: 0.33, blue: 0.42, alpha: 1) : CGColor(srgbRed: 0.25, green: 0.38, blue: 0.36, alpha: 1))
             context.fill(size)
-            if let photo { return fill(photo, in: context) }
             context.setFillColor(CGColor(srgbRed: 0.86, green: 0.7, blue: 0.62, alpha: 1))
-            for part in figure { context.fillEllipse(in: part.flipped(in: size)) }
+            parts.forEach(context.fillEllipse)
         }
-        let mask = Self.buffer(kCVPixelFormatType_OneComponent8) { context in
-            if let cutout { return fill(cutout, in: context) }
+        let mask = buffer(kCVPixelFormatType_OneComponent8) { context in
             context.setFillColor(gray: 1, alpha: 1)
-            for part in figure { context.fillEllipse(in: part.flipped(in: size)) }
+            parts.forEach(context.fillEllipse)
         }
-        let subject = photo == nil || cutout != nil ? SubjectMask(buffer: mask, coverage: 0.3) : nil
-
-        timer = DispatchSource.makeTimerSource(queue: queue)
-        timer.setEventHandler { handler(frame, subject, CMClockGetTime(CMClockGetHostTimeClock())) }
-        timer.schedule(deadline: .now(), repeating: 1.0 / 60)
-        timer.resume()
+        return (frame, SubjectMask(buffer: mask, coverage: 0.3))
     }
 
     private static func buffer(_ format: OSType, draw: (CGContext) -> Void) -> CVReadOnlyPixelBuffer {
@@ -60,18 +116,12 @@ nonisolated final class SimulatedCamera {
                 data: CVPixelBufferGetBaseAddress(buffer), width: Renderer.width, height: Renderer.heightInPixels,
                 bitsPerComponent: 8, bytesPerRow: CVPixelBufferGetBytesPerRow(buffer),
                 space: isMask ? CGColorSpaceCreateDeviceGray() : CGColorSpace(name: CGColorSpace.sRGB)!,
-                bitmapInfo: isMask ? CGImageAlphaInfo.alphaOnly.rawValue : CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue
+                bitmapInfo: isMask ? CGImageAlphaInfo.none.rawValue : CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue
             )!
             context.clear(CGRect(x: 0, y: 0, width: Renderer.width, height: Renderer.heightInPixels))
             draw(context)
         }
         return CVReadOnlyPixelBuffer(buffer)
-    }
-}
-
-private nonisolated extension CGRect {
-    func flipped(in frame: CGRect) -> CGRect {
-        CGRect(x: minX, y: frame.height - maxY, width: width, height: height)
     }
 }
 #endif

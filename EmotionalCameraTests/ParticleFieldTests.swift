@@ -56,10 +56,10 @@ struct ParticleFieldTests {
     }
 
     @Test func amountThinsOutEvenly() {
-        let all = field().particles(at: 3).count, half = field().particles(at: 3, amount: 0.5).count
+        let all = field().particles(at: 3).count, half = field().particles(at: 3, tuning: .init(amount: 0.5)).count
         #expect(all == 60)
         #expect((18...42).contains(half))
-        #expect(field().particles(at: 3, amount: 0).isEmpty)
+        #expect(field().particles(at: 3, tuning: .init(amount: 0)).isEmpty)
     }
 
     @Test func depthSwayCarriesSpritesPastTheSubject() {
@@ -75,6 +75,30 @@ struct ParticleFieldTests {
         #expect(early.size.x < open.size.x)
         #expect(open.light == 1)
         #expect(field.particles(at: 1.9).contains { $0.particle.opacity < 0.2 })
+    }
+
+    @Test func amountWorksForFireworksAndGarlands() {
+        let shells = field { $0.mechanic = .firework; $0.count = 24; $0.size = 0.5...0.6 }
+        func shown(_ amount: Float) -> Int {
+            stride(from: 0.0, to: 18, by: 0.25).reduce(0) { $0 + shells.particles(at: 18 + $1, tuning: .init(amount: amount)).count }
+        }
+        #expect(shown(0.3) < shown(1))
+        let garland = field { $0.mechanic = .garland; $0.sprites = ["bulb", "wire"]; $0.count = 10 }
+        #expect(garland.particles(at: 0, tuning: .init(amount: 0.5)).filter { $0.particle.slice == 0 }.count == 10)
+    }
+
+    @Test func sizeScalesSpritesWithoutMovingThem() {
+        let normal = field().particles(at: 4), large = field().particles(at: 4, tuning: .init(amount: 1, size: 2))
+        #expect(zip(normal, large).allSatisfy { abs($1.particle.size.y - 2 * $0.particle.size.y) < 0.0001 })
+        #expect(normal.map(\.particle.center) == large.map(\.particle.center))
+    }
+
+    @Test func depthMovesEverythingBehindOrInFront() {
+        let field = field { $0.depth = 0.05...1 }
+        #expect(field.particles(at: 4, tuning: .init(amount: 1, depth: -1)).allSatisfy { $0.depth < Emitter.subjectDepth })
+        #expect(field.particles(at: 4, tuning: .init(amount: 1, depth: 1)).allSatisfy { $0.depth >= Emitter.subjectDepth })
+        let backdrop = self.field { $0.mechanic = .prop(x: 0.5, y: 1); $0.depth = 0...0 }
+        #expect(backdrop.particles(at: 0, tuning: .init(size: 2, depth: 1))[0].depth == 0)
     }
 
     @Test func garlandHangsFromTheTop() {

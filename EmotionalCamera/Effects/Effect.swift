@@ -39,6 +39,7 @@ nonisolated struct Emitter: Sendable {
     var count = 1
     var seed: UInt64 = 1
     /// 0 is far away, 1 is at the lens. Sprites below `subjectDepth` pass behind the subject.
+    /// An emitter at 0...0 is the backdrop: the sliders don't change it.
     var depth: ClosedRange<Float>
     /// How far a sprite travels towards the viewer and back.
     var depthSway: Float = 0
@@ -61,4 +62,20 @@ nonisolated struct Emitter: Sendable {
     var isFlat = false
 
     static let subjectDepth: Float = 0.5
+
+    var isBackdrop: Bool { depth.upperBound == 0 }
+}
+
+/// The sliders. They act on all active effects at once.
+nonisolated struct EffectTuning: Equatable, Sendable {
+    /// Share of the sprites to show, 0...1.
+    var amount: Float = 0.7
+    /// Size multiplier.
+    var size: Float = 1
+    /// -1: everything behind the subject, 0: as designed, 1: everything in front.
+    var depth: Float = 0
+
+    static let amounts: ClosedRange<Float> = 0.15...1
+    static let sizes: ClosedRange<Float> = 0.5...2
+    static let depths: ClosedRange<Float> = -1...1
 }

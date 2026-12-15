@@ -32,8 +32,15 @@ nonisolated final class Renderer {
     private let textureCache: CVMetalTextureCache
     private var fields: [ParticleField] = []
 
+    var tuning = EffectTuning()
+
     /// Far sprites need a subject mask.
-    private(set) var needsSubject = false
+    var needsSubject: Bool {
+        fields.contains { field in
+            let emitter = field.emitter
+            return !emitter.isFlat && (emitter.isBackdrop || emitter.depth.lowerBound + tuning.depth * 0.55 < Emitter.subjectDepth)
+        }
+    }
 
     struct OverlayItem {
         var texture: any MTLTexture
@@ -74,7 +81,6 @@ nonisolated final class Renderer {
 
     func setEmitters(_ emitters: [Emitter]) throws {
         fields = try emitters.map { ParticleField($0, slices: try sprites.slices(for: $0.sprites), height: Self.height) }
-        needsSubject = emitters.contains { !$0.isFlat && $0.depth.lowerBound < Emitter.subjectDepth }
     }
 
     /// The texture shares memory with the pixel buffer. Keep the returned object until the GPU is done.
@@ -87,7 +93,7 @@ nonisolated final class Renderer {
         return texture
     }
 
-    func draw(frame: any MTLTexture, mask: (any MTLTexture)?, time: Double, amount: Float, overlay: [OverlayItem] = [],
+    func draw(frame: any MTLTexture, mask: (any MTLTexture)?, time: Double, overlay: [OverlayItem] = [],
               into target: any MTLTexture, using commands: any MTLCommandBuffer) {
         let pass = MTLRenderPassDescriptor()
         pass.colorAttachments[0].texture = target
@@ -97,7 +103,7 @@ nonisolated final class Renderer {
         defer { encoder.endEncoding() }
 
         var far: [PlacedParticle] = [], near: [PlacedParticle] = [], flat: [Particle] = []
-        for placed in fields.flatMap({ $0.particles(at: time, amount: amount) }) {
+        for placed in fields.flatMap({ $0.particles(at: time, tuning: tuning) }) {
             if placed.isFlat { flat.append(placed.particle) }
             else if placed.depth < Emitter.subjectDepth { far.append(placed) }
             else { near.append(placed) }

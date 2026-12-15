@@ -26,7 +26,7 @@ struct RendererTests {
         let target = try #require(renderer.device.makeTexture(descriptor: descriptor))
         let commands = try #require(renderer.queue.makeCommandBuffer())
         renderer.draw(frame: CVMetalTextureGetTexture(frame)!, mask: withMask ? CVMetalTextureGetTexture(mask) : nil,
-                      time: 0, amount: 1, into: target, using: commands)
+                      time: 0, into: target, using: commands)
         commands.commit()
         commands.waitUntilCompleted()
 
@@ -79,6 +79,8 @@ struct RendererTests {
         #expect(!renderer.needsSubject)
         try renderer.setEmitters([heart(depth: 0.1)])
         #expect(renderer.needsSubject)
+        renderer.tuning.depth = 1
+        #expect(!renderer.needsSubject)
     }
 
     @Test func unknownSpriteIsAnError() throws {

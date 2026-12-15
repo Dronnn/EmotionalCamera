@@ -62,7 +62,7 @@ struct CameraView: View {
                     Task { await model.stopRecording() }
                 }
                 Spacer()
-                Button("Effect strength", systemImage: "dial.medium") { isAdjusting.toggle() }
+                Button("Adjust effects", systemImage: "slider.horizontal.3") { isAdjusting.toggle() }
                     .labelStyle(.iconOnly)
                     .buttonStyle(GlyphButtonStyle())
                     .opacity(model.isRecording ? 0 : 1)
@@ -72,14 +72,12 @@ struct CameraView: View {
 
             Group {
                 if isAdjusting {
-                    Slider(value: $model.amount, in: 0.15...1) { Text("Effect strength") }
-                        .tint(.blush)
-                        .padding(.horizontal, 40)
+                    TuningPanel(tuning: $model.tuning)
                 } else {
                     EffectStrip(model: model)
                 }
             }
-            .frame(height: 84)
+            .frame(height: isAdjusting ? 138 : 84)
             .opacity(model.isRecording ? 0 : 1)
             .disabled(model.isRecording)
         }
@@ -118,6 +116,39 @@ struct CameraView: View {
                 .buttonStyle(.borderedProminent)
                 .tint(.blush)
         }
+    }
+}
+
+private struct TuningPanel: View {
+    @Binding var tuning: EffectTuning
+
+    var body: some View {
+        VStack(spacing: 2) {
+            row("Amount", value: $tuning.amount, in: EffectTuning.amounts, low: "circle", high: "circle.grid.3x3")
+            row("Size", value: $tuning.size, in: EffectTuning.sizes, low: "minus", high: "plus")
+            row("Depth", value: $tuning.depth, in: EffectTuning.depths, low: "person.fill", high: "person")
+        }
+        .padding(.horizontal, 24)
+    }
+
+    private func row(_ title: LocalizedStringResource, value: Binding<Float>, in range: ClosedRange<Float>, low: String, high: String) -> some View {
+        HStack(spacing: 12) {
+            Text(title)
+                .font(.system(size: 13, weight: .medium))
+                .frame(width: 62, alignment: .leading)
+                .accessibilityHidden(true)
+            Slider(value: value, in: range) {
+                Text(title)
+            } minimumValueLabel: {
+                Image(systemName: low)
+            } maximumValueLabel: {
+                Image(systemName: high)
+            }
+            .font(.system(size: 13))
+            .tint(.blush)
+        }
+        .foregroundStyle(Color.ivory)
+        .frame(height: 44)
     }
 }
 
