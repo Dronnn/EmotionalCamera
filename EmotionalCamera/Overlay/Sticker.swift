@@ -20,7 +20,7 @@ struct Sticker: Identifiable {
         self.looks = (1...looks).map { "sticker_\(id)_\($0)" }
     }
 
-    var isFree: Bool { Self.library.prefix(3).contains { $0.id == id } }
+    var isFree: Bool { Self.library.prefix(24).contains { $0.id == id } }
 
     /// The assets are vectors, so the picture stays sharp when the sticker is made larger.
     func image(look: Int) -> CGImage? {

@@ -46,6 +46,9 @@ nonisolated struct PictureFrame: Identifiable, Sendable {
     let title: LocalizedStringResource
     let looks: [Look]
 
+    /// One frame for any day needs no purchase.
+    var isFree: Bool { id == "museum" }
+
     /// Recordings carry the name of their frame, so that the watermark finds its place later.
     static func window(of recording: URL) -> CGRect? {
         let parts = recording.lastPathComponent.split(separator: ".")

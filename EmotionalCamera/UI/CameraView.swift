@@ -201,13 +201,13 @@ struct CameraView: View {
             }
             Spacer()
             HStack {
-                HStack(spacing: 4) {
+                HStack(spacing: 10) {
                     Button("Stickers", systemImage: "face.smiling") { isChoosingSticker = true }
                     Button("Text", systemImage: "textformat") { editing = Editing(caption: Caption(), isNew: true) }
                 }
                 .labelStyle(.iconOnly)
                 .buttonStyle(GlyphButtonStyle())
-                .frame(width: 92)
+                .frame(width: 98)
                 .opacity(model.isRecording ? 0 : 1)
                 .disabled(model.isRecording)
                 Spacer()
@@ -217,12 +217,17 @@ struct CameraView: View {
                     Task { await model.stopRecording() }
                 }
                 Spacer()
-                Button("Adjust effects", systemImage: "slider.horizontal.3") { isAdjusting.toggle() }
-                    .labelStyle(.iconOnly)
-                    .buttonStyle(GlyphButtonStyle())
-                    .opacity(model.isRecording ? 0 : 1)
-                    .disabled(model.isRecording)
-                    .frame(width: 92, alignment: .trailing)
+                HStack(spacing: 10) {
+                    if !model.isRecording {
+                        Button("Switch camera", systemImage: "arrow.triangle.2.circlepath.camera") {
+                            Task { await model.flip() }
+                        }
+                        Button("Adjust effects", systemImage: "slider.horizontal.3") { isAdjusting.toggle() }
+                    }
+                }
+                .labelStyle(.iconOnly)
+                .buttonStyle(GlyphButtonStyle())
+                .frame(width: 98, height: 44)
             }
             .padding(.horizontal, 18)
             // The shutter stands on the picture, the effects below it when there is room.
@@ -272,9 +277,6 @@ struct CameraView: View {
                 Button(model.isWindowOn ? "Close second camera" : "Open second camera", systemImage: model.isWindowOn ? "pip.remove" : "pip") {
                     Task { await model.toggleWindow() }
                 }
-            }
-            Button("Switch camera", systemImage: "arrow.triangle.2.circlepath.camera") {
-                Task { await model.flip() }
             }
         }
         .labelStyle(.iconOnly)

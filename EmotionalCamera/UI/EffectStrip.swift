@@ -37,21 +37,17 @@ struct EffectStrip: View {
     }
 
     var body: some View {
-        HStack(spacing: 8) {
-            ScrollView(.horizontal) {
-                LazyHStack(spacing: 10) {
-                    ForEach(shown) { effect in
-                        tile(effect)
-                    }
+        ScrollView(.horizontal) {
+            LazyHStack(spacing: 12) {
+                ForEach(shown) { effect in
+                    tile(effect)
                 }
-                .padding(.leading, 20)
-                .padding(.trailing, 8)
-                .padding(.vertical, 6)
+                moreButton
             }
-            .scrollIndicators(.hidden)
-            // Always in sight: six effects are not all there is.
-            moreButton.padding(.trailing, 14)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 6)
         }
+        .scrollIndicators(.hidden)
         #if !LOCKED_CAPTURE
         .popoverTip(model.isRecording || choosing != nil ? nil : LookTip(), arrowEdge: .bottom)
         .tipBackground(Color.ivory)

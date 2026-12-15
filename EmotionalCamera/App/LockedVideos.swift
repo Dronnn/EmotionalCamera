@@ -21,22 +21,21 @@ struct LockedVideos {
 
     /// Only the copy for sharing can go in the temporary directory.
     @concurrent
-    static func collect(_ folders: [URL], includePrevious: Bool) async -> [URL] {
-        let storage = URL.applicationSupportDirectory.appending(path: "LockedVideos", directoryHint: .isDirectory)
+    static func collect(_ folders: [URL]) async -> [URL] {
+        let storage = Recordings.folder
         let files = FileManager.default
         var imported: [URL] = []
         do {
             try files.createDirectory(at: storage, withIntermediateDirectories: true)
-            if includePrevious {
-                imported = try files.contentsOfDirectory(at: storage, includingPropertiesForKeys: nil).filter { $0.pathExtension == "mp4" }
-            }
         } catch {
             Logger().error("Cannot open the video folder: \(error)")
             return []
         }
         for folder in folders {
             do {
-                imported += try moveVideos(from: folder, to: storage, temporary: .temporaryDirectory)
+                for video in try moveVideos(from: folder, to: storage, temporary: .temporaryDirectory) where await Recordings.isPlayable(video) {
+                    imported.append(video)
+                }
                 try await LockedCameraCaptureManager.shared.invalidateSessionContent(at: folder)
             } catch {
                 Logger().error("Cannot import a camera session: \(error)")

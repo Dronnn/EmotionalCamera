@@ -64,8 +64,10 @@ final class CameraModel {
     private(set) var cover: CGImage?
     private var isSwitching = false
     /// Between the touch and the first recorded frame: effects and frames may still be loading.
-    private var isPreparing = false
+    private(set) var isPreparing = false
     private var stopsWhenPrepared = false
+    private var finishing: Task<Void, Never>?
+    private var observers: [any NSObjectProtocol] = []
     /// The writer stopped, usually because the storage is full.
     var lostRecording = false
     private var wantsUltraHD = UserDefaults.standard.bool(forKey: "records4K")
@@ -174,11 +176,32 @@ final class CameraModel {
             guard phase == previous else { return }
             phase = .ready
             listenForShakes()
+            listenForInterruptions()
             // A control may have chosen the other camera during startup.
             if previous == .starting, camera != position { await start() }
         } catch {
             if phase == previous { phase = .failed }
         }
+    }
+
+    /// Calls, other apps and errors of the system: the recording ends at once, so everything before is kept.
+    private func listenForInterruptions() {
+        guard observers.isEmpty else { return }
+        func on(_ name: Notification.Name, resumes: Bool) {
+            observers.append(NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
+                Task { @MainActor in
+                    await self?.stopRecording()
+                    guard resumes else { return }
+                    // The system needs a moment before the camera can start again.
+                    try? await Task.sleep(for: .seconds(1))
+                    await self?.engine?.resume()
+                }
+            })
+        }
+        on(AVCaptureSession.wasInterruptedNotification, resumes: false)
+        on(AVCaptureSession.interruptionEndedNotification, resumes: true)
+        on(AVCaptureSession.runtimeErrorNotification, resumes: true)
+        on(AVAudioSession.mediaServicesWereResetNotification, resumes: true)
     }
 
     func suspend() async {
@@ -572,13 +595,15 @@ final class CameraModel {
     }
 
     /// Everything can be tried on the camera, but not recorded.
+    private var hasPaidFrame: Bool { PictureFrame.library.contains { !$0.isFree && look(of: $0) != nil } }
+
     var usesPaid: Bool {
-        !isPro && (active.contains { !$0.effect.isFree } || frame != nil || !paidCaptions.isEmpty || !paidStickers.isEmpty)
+        !isPro && (active.contains { !$0.effect.isFree } || hasPaidFrame || !paidCaptions.isEmpty || !paidStickers.isEmpty)
     }
 
     func turnOffPaid() {
         for (effect, _) in active where !effect.isFree { toggle(effect) }
-        setFrame(nil)
+        if hasPaidFrame { setFrame(nil) }
         paidStickers.forEach(toggle)
         for index in paidCaptions {
             guard case var .text(caption) = items[index].content else { continue }
@@ -595,6 +620,10 @@ final class CameraModel {
             asksToTurnOffPaid = true
             return
         }
+        guard Recordings.canStart else {
+            lostRecording = true
+            return
+        }
         isPreparing = true
         stopsWhenPrepared = false
         await loading?.value
@@ -609,12 +638,13 @@ final class CameraModel {
             #if LOCKED_CAPTURE
             let folder = session.sessionContentURL
             #else
-            let folder = URL.temporaryDirectory
+            let folder = Recordings.folder
             #endif
             try await engine.startRecording(in: folder, withSound: isSoundOn && hasMicrophone) { [weak self] in
                 Task { await self?.stopRecording() }
             }
             phase = .recording(since: .now)
+            watchSpace()
         } catch {
             lostRecording = true
         }
@@ -623,9 +653,32 @@ final class CameraModel {
     }
 
     func stopRecording() async {
-        if isPreparing { stopsWhenPrepared = true }
-        guard let engine, isRecording else { return }
-        phase = .saving
+        if isPreparing {
+            stopsWhenPrepared = true
+            // The camera must not be stopped before the recording has begun and ended.
+            while isPreparing { try? await Task.sleep(for: .milliseconds(10)) }
+        }
+        if isRecording {
+            phase = .saving
+            finishing = Task { await finishRecording() }
+        }
+        // The app may go to the background while the video is being finished.
+        await finishing?.value
+    }
+
+    private func watchSpace() {
+        Task {
+            while isRecording {
+                try? await Task.sleep(for: .seconds(3))
+                if await Task.detached(operation: { Recordings.mustStop }).value { await stopRecording() }
+            }
+        }
+    }
+
+    private func finishRecording() async {
+        guard let engine else { return }
+        let done = Recordings.stayAwake()
+        defer { done.signal() }
         do {
             let url = try await engine.finishRecording()
             motion?.stopAccelerometerUpdates()
@@ -691,7 +744,7 @@ final class CameraModel {
         #endif
         do {
             try await PHPhotoLibrary.shared().performChanges { @Sendable in
-                _ = PHAssetChangeRequest.creationRequestForAssetFromVideo(atFileURL: url)
+                PHAssetCreationRequest.forAsset().addResource(with: .video, fileURL: url, options: nil)
             }
             return .saved
         } catch {

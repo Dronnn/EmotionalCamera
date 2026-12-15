@@ -19,10 +19,12 @@ struct ProTests {
         try #require(Effect.library.first { $0.id == id })
     }
 
-    @Test func threeOfEachAreFree() {
-        #expect(Effect.library.filter(\.isFree).map(\.id).sorted() == ["confetti_foil", "hearts_glass", "snow"])
-        #expect(CaptionFont.library.filter(\.isFree).map(\.title) == ["Vibes", "Caveat", "Marck"])
-        #expect(Sticker.library.filter(\.isFree).map(\.id) == ["red_heart", "gold_star", "ribbon_bow"])
+    @Test func theFreeSet() {
+        #expect(Effect.library.filter(\.isFree).map(\.id).sorted() == ["balloons", "confetti_foil", "fairy_lights", "hearts_glass", "snow"])
+        #expect(Effect.featured(on: .now).prefix(5).filter(\.isFree).count == 5)
+        #expect(CaptionFont.library.filter(\.isFree).count == 5)
+        #expect(Sticker.library.filter(\.isFree).count == 24)
+        #expect(PictureFrame.library.filter(\.isFree).map(\.id) == ["museum"])
     }
 
     @Test func paidThingsAreShownButNotRecorded() async throws {
@@ -31,9 +33,9 @@ struct ProTests {
         model.toggle(try effect("snow"))
         #expect(!model.usesPaid)
         model.toggle(try effect("tree"))
-        model.toggle(PictureFrame.library[0])
+        model.toggle(PictureFrame.library[2])
         model.set(Caption(text: "Hi", font: CaptionFont.library[5]), isNew: true)
-        model.add(Sticker.library[3], look: 0)
+        model.add(Sticker.library[24], look: 0)
         #expect(model.active.count == 2)
         #expect(model.usesPaid)
         await model.startRecording()

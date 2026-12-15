@@ -95,7 +95,7 @@ nonisolated struct CaptionFont: Identifiable, Equatable, Sendable {
         CaptionFont(id: "DINCondensed-Bold", title: "DIN"),
     ]
 
-    var isFree: Bool { Self.library.prefix(3).contains(self) }
+    var isFree: Bool { Self.library.prefix(5).contains(self) }
 
     /// Free fonts with Cyrillic letters that come with the app.
     private static let registered: Void = {

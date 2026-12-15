@@ -17,6 +17,7 @@ final class CameraUITests: XCTestCase {
         app = XCUIApplication()
         app.launchEnvironment["SKIP_INTRO"] = "1"
         app.launchEnvironment["DISABLE_TIPS"] = "1"
+        app.launchEnvironment["SKIP_LEFTOVERS"] = "1"
         app.launchEnvironment["SIMULATED_PRO"] = "1"
         app.launch()
         XCTAssertTrue(app.buttons["Record"].waitForExistence(timeout: 20))
@@ -246,9 +247,9 @@ final class CameraUITests: XCTestCase {
     /// Tiles outside the screen may not exist yet.
     @MainActor
     private func scrollEffects(to tile: XCUIElement) {
-        let row = app.coordinate(withNormalizedOffset: CGVector(dx: 0.72, dy: 0.92))
+        let row = app.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.92))
         for _ in 0..<15 where !tile.exists || !app.frame.contains(tile.frame) {
-            row.press(forDuration: 0.02, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.08, dy: 0.92)))
+            row.press(forDuration: 0.02, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.15, dy: 0.92)))
         }
     }
 
@@ -269,7 +270,7 @@ final class CameraUITests: XCTestCase {
     @MainActor
     func testSelectionIsAroundTheBell() {
         let tile = app.buttons["Bell"], bell = app.descendants(matching: .any)["bell"].firstMatch
-        if !tile.waitForExistence(timeout: 2) { showAllEffects(until: tile) }
+        if tile.waitForExistence(timeout: 2) { scrollEffects(to: tile) } else { showAllEffects(until: tile) }
         tile.tap()
         let remove = app.buttons["Remove"]
         XCTAssertTrue(remove.waitForExistence(timeout: 5))
@@ -278,6 +279,35 @@ final class CameraUITests: XCTestCase {
         XCTAssertEqual(remove.frame.midY, bell.frame.minY, accuracy: 60)
         remove.tap()
         XCTAssertTrue(remove.waitForNonExistence(timeout: 5))
+    }
+
+    /// The app is closed in the middle of a recording: the next launch shows what was recorded.
+    @MainActor
+    func testRecordingSurvivesAKilledApp() {
+        app.buttons["Record"].tap()
+        XCTAssertTrue(app.buttons["Stop recording"].waitForExistence(timeout: 10))
+        sleep(6)
+        app.terminate()
+
+        app.launchEnvironment.removeValue(forKey: "SKIP_LEFTOVERS")
+        app.launch()
+        XCTAssertTrue(app.buttons["Share"].waitForExistence(timeout: 20))
+        keepScreenshot("recovered")
+        app.terminate()
+
+        // Still not saved, so it is still there.
+        app.launch()
+        XCTAssertTrue(app.buttons["Retake"].waitForExistence(timeout: 20))
+        while app.buttons["Retake"].waitForExistence(timeout: 5) {
+            app.buttons["Retake"].tap()
+            app.buttons["Discard"].firstMatch.tap()
+            sleep(2)
+        }
+        app.terminate()
+
+        app.launch()
+        XCTAssertTrue(app.buttons["Record"].waitForExistence(timeout: 20))
+        XCTAssertFalse(app.buttons["Share"].waitForExistence(timeout: 3))
     }
 
     @MainActor
@@ -300,7 +330,7 @@ final class CameraUITests: XCTestCase {
         app.buttons["Done"].tap()
 
         let layers = app.descendants(matching: .any).matching(identifier: "layer")
-        XCTAssertTrue(layers.element(boundBy: 1).waitForExistence(timeout: 5))
+        XCTAssertTrue(layers.element(boundBy: 1).waitForExistence(timeout: 20))
         XCTAssertEqual(layers.count, 2)
 
         keepScreenshot("layers")

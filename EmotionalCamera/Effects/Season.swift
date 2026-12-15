@@ -29,9 +29,9 @@ nonisolated extension Effect {
         Season(first: 1015, last: 1031, effects: ["halloween"]),
         Season(first: 1115, last: 1130, effects: ["harvest"]),
     ]
-    /// These three need no purchase, so they are always at hand.
-    private static let free = ["hearts_glass", "confetti_foil", "snow"]
-    private static let always = ["fairy_lights", "firework_show", "balloons", "bubbles", "butterflies", "rose_petals"]
+    /// These need no purchase, so they are always at hand.
+    private static let free = ["hearts_glass", "confetti_foil", "snow", "balloons", "fairy_lights"]
+    private static let always = ["firework_show", "bubbles", "butterflies", "rose_petals"]
 
     var isFree: Bool { Self.free.contains(id) }
 

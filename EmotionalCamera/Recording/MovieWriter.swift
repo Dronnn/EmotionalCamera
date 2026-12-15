@@ -22,7 +22,7 @@ nonisolated final class MovieWriter {
     private let audio: AVAssetWriterInput.SampleBufferReceiver?
     private var start: CMTime?
     var hasFailed: Bool { writer.status == .failed }
-    var isEmpty: Bool { start == nil }
+    private(set) var isEmpty = true
     var hasSound: Bool { audio != nil }
     private(set) var droppedFrames = 0
     private(set) var droppedSounds = 0
@@ -31,8 +31,8 @@ nonisolated final class MovieWriter {
         self.url = url
         let writer = try AVAssetWriter(outputURL: url, fileType: .mp4)
         self.writer = writer
-        // Fragments keep a long recording readable if the app is interrupted.
-        writer.movieFragmentInterval = CMTime(seconds: 10, preferredTimescale: 600)
+        // If the app is closed or the writer fails, the file can be played up to the last fragment.
+        writer.movieFragmentInterval = CMTime(seconds: 2, preferredTimescale: 600)
 
         let videoInput = AVAssetWriterInput(mediaType: .video, outputSettings: [
             AVVideoCodecKey: resolution.codec,
@@ -75,7 +75,7 @@ nonisolated final class MovieWriter {
     }
 
     func append(_ frame: CVReadOnlyPixelBuffer, at time: CMTime) throws {
-        if try !video.appendImmediately(frame, with: time) { droppedFrames += 1 }
+        if try video.appendImmediately(frame, with: time) { isEmpty = false } else { droppedFrames += 1 }
     }
 
     func append(_ sound: CMReadySampleBuffer<CMSampleBuffer.DynamicContent>, at time: CMTime) throws {

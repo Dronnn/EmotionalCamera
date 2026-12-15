@@ -81,7 +81,7 @@ actor CameraEngine {
     private var framesBeforeStart = 0
     private var stillRequest: CheckedContinuation<CGImage?, Never>?
     /// Frames missing in the current recording: late at the camera and skipped because the GPU was busy.
-    private var lost = (late: 0, busy: 0)
+    private var lost = (late: 0, busy: 0, undrawn: 0)
     /// Time between a frame and its mask: how many frames, the sum and the longest, in seconds.
     private var maskAge = (count: 0, sum: 0.0, longest: 0.0)
     private static let log = Logger(subsystem: "EmotionalCamera", category: "recording")
@@ -195,6 +195,16 @@ actor CameraEngine {
         #if targetEnvironment(simulator)
         simulatedCameras = []
         #endif
+    }
+
+    /// After a call, another app with the camera, or a restart of the media services.
+    func resume() {
+        guard isRunning else { return }
+        try? SoundSession.prepare()
+        #if !targetEnvironment(simulator)
+        if !session.isRunning { session.startRunning() }
+        #endif
+        updateLiveSound()
     }
 
     /// A small copy of the next picture on the screen. It covers the change of cameras.
@@ -414,8 +424,10 @@ actor CameraEngine {
         pending.window = windowFrame
         pending.time = time
         pending.output = consume output
-        commands.addCompletedHandler { [self] _ in
-            queue.async { self.assumeIsolated { $0.complete(slot) } }
+        commands.addCompletedHandler { [self] commands in
+            // In the background the GPU refuses the work: such a frame has no picture.
+            let isDrawn = commands.error == nil
+            queue.async { self.assumeIsolated { $0.complete(slot, isDrawn: isDrawn) } }
         }
         commands.commit()
     }
@@ -432,15 +444,16 @@ actor CameraEngine {
         soundEnd = start + CMTime(value: CMTimeValue(count), timescale: CMTimeScale(SoundBank.rate))
     }
 
-    private func complete(_ number: Int) {
+    private func complete(_ number: Int, isDrawn: Bool) {
         let frame = pending[number]
         frame.frame = nil
         frame.window = nil
         frame.textures.removeAll(keepingCapacity: true)
         if let still = frame.still.take() {
-            stillRequest.take()?.resume(returning: Renderer.image(of: still))
+            stillRequest.take()?.resume(returning: isDrawn ? Renderer.image(of: still) : nil)
         }
-        if let output = frame.output.take() {
+        if !isDrawn { lost.undrawn += 1 }
+        if let output = frame.output.take(), isDrawn {
             let picture = CVReadOnlyPixelBuffer(output)
             record { try recording?.append(picture, at: frame.time) }
             preview?.show(picture)
@@ -473,16 +486,17 @@ actor CameraEngine {
     func startRecording(in folder: URL, withSound: Bool, onFailure: @escaping @Sendable () -> Void = {}) async throws {
         await reloadingFrame?.value
         guard recording == nil else { return }
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         // Frames from before the touch are not part of the video.
         renderWaiting(leaving: 0)
-        lost = (0, 0)
+        lost = (0, 0, 0)
         maskAge = (0, 0, 0)
         let url = folder.appending(path: ([UUID().uuidString, look?.sprite].compactMap(\.self) + ["mp4"]).joined(separator: "."))
         recordsMicrophone = withSound && session.outputs.contains(audioOutput)
         mixesEffects = !recordsMicrophone || !SoundSession.microphoneHearsEffects
         soundEnd = nil
         let effects: [String: Any] = [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: SoundBank.rate, AVNumberOfChannelsKey: 1]
-        let sound = recordsMicrophone ? audioOutput.recommendedAudioSettingsForAssetWriter(writingTo: .mp4)
+        let sound = recordsMicrophone ? audioOutput.recommendedAudioSettingsForAssetWriter(writingTo: .mp4) ?? effects
             : !soundtrack.isEmpty && renderer.tuning.sound > 0 ? effects : nil
         recording = try MovieWriter(url: url, resolution: resolution, audioSettings: sound)
         self.onFailure = onFailure
@@ -505,11 +519,18 @@ actor CameraEngine {
         renderWaiting(leaving: 0)
         await drain()
         guard !recording.isEmpty else {
+            Self.log.error("Nothing recorded: writer dropped \(recording.droppedFrames), not drawn \(self.lost.undrawn)")
             recording.cancel()
             throw Failure.notRecording
         }
         Self.log.notice("Lost frames: late \(self.lost.late), GPU busy \(self.lost.busy), writer \(recording.droppedFrames); sounds \(recording.droppedSounds); effects mixed \(self.mixesEffects); mask off by \(1000 * self.maskAge.sum / Double(max(1, self.maskAge.count)), format: .fixed(precision: 1)) ms, at most \(1000 * self.maskAge.longest, format: .fixed(precision: 1)); heat \(ProcessInfo.processInfo.thermalState.rawValue)")
-        try await recording.finish()
+        do {
+            try await recording.finish()
+        } catch {
+            Self.log.error("Recording ended early: \(error)")
+            // Everything up to the last fragment is in the file.
+            guard await Recordings.isPlayable(recording.url) else { throw error }
+        }
         return recording.url
     }
 

@@ -17,6 +17,8 @@ struct ResultView: View {
     @State private var looper: AVPlayerLooper?
     @State private var time = 0.0
     @State private var isSaved = false
+    /// The whole video is in Photos, not only a part of it.
+    @State private var isKept = false
     @State private var showsSaved = false
     @State private var problem: Problem?
     @State private var isConfirming = false
@@ -36,7 +38,9 @@ struct ResultView: View {
     init(model: CameraModel, url: URL, area: PictureArea) {
         self.model = model
         self.area = area
-        _isSaved = State(initialValue: url.lastPathComponent.hasSuffix(".saved.mp4"))
+        let isSaved = url.lastPathComponent.hasSuffix(".saved.mp4") || url.isSavedVideo
+        _isSaved = State(initialValue: isSaved)
+        _isKept = State(initialValue: isSaved)
         _export = State(initialValue: ExportModel(source: url))
     }
 
@@ -109,7 +113,7 @@ struct ResultView: View {
         .onChange(of: export.isTrimming) { _, isTrimming in
             if !isTrimming { play() }
         }
-        .onChange(of: model.isPro) { isSaved = false }
+        .onChange(of: model.isPro) { (isSaved, isKept) = (false, false) }
         .onDisappear {
             player.pause()
             export.cancel()
@@ -133,7 +137,7 @@ struct ResultView: View {
     private var topBar: some View {
         HStack {
             Button("Retake", systemImage: "xmark") {
-                if isSaved { Task { await model.discardResult() } } else { isConfirming = true }
+                if isKept { Task { await model.discardResult() } } else { isConfirming = true }
             }
             .labelStyle(.iconOnly)
             .buttonStyle(GlyphButtonStyle())
@@ -192,11 +196,16 @@ struct ResultView: View {
     private func save() {
         Task {
             do {
+                let isWhole = export.settings.trim == nil
                 let url = try await export.file(marked: !model.isPro)
                 isAdjusting = false
                 switch await model.saveToPhotos(url) {
                 case .saved:
                     (isSaved, showsSaved) = (true, true)
+                    if isWhole {
+                        isKept = true
+                        export.source.markAsSaved()
+                    }
                     try? await Task.sleep(for: .seconds(2))
                     showsSaved = false
                 case .noAccess: problem = .noAccess
