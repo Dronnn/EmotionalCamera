@@ -16,6 +16,7 @@ nonisolated final class MovieWriter {
     private let audio: AVAssetWriterInput.SampleBufferReceiver?
     private var start: CMTime?
     private(set) var droppedFrames = 0
+    private(set) var droppedSounds = 0
 
     init(url: URL, width: Int, height: Int, audioSettings: [String: Any]?) throws {
         self.url = url
@@ -68,7 +69,7 @@ nonisolated final class MovieWriter {
 
     func append(_ sound: CMReadySampleBuffer<CMSampleBuffer.DynamicContent>, at time: CMTime) throws {
         guard let audio, let start, time >= start else { return }
-        _ = try audio.appendImmediately(sound)
+        if try !audio.appendImmediately(sound) { droppedSounds += 1 }
     }
 
     func finish() async throws {

@@ -43,4 +43,29 @@ struct CameraModelTests {
         model.toggle(hearts)
         #expect(model.active.map(\.effect.id) == [snow.id])
     }
+
+    /// Playback needs the GPU and the neural engine: nothing may run under the result.
+    @Test func cameraRestsWhileTheResultIsShown() async throws {
+        await model.start()
+        try await Task.sleep(for: .seconds(0.5))
+        await model.startRecording()
+        try await Task.sleep(for: .seconds(0.7))
+        await model.stopRecording()
+        guard case .result = model.phase else {
+            Issue.record("No result: \(model.phase)")
+            return
+        }
+        let engine = try #require(model.engine)
+        try await Task.sleep(for: .seconds(0.2))
+        let before = await engine.receivedFrames
+        // Coming back to the app must not start the camera either.
+        await model.start()
+        try await Task.sleep(for: .seconds(0.7))
+        #expect(await engine.receivedFrames == before)
+
+        await model.discardResult()
+        try await Task.sleep(for: .seconds(0.7))
+        #expect(model.phase == .ready)
+        #expect(await engine.receivedFrames > before)
+    }
 }

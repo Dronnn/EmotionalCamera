@@ -74,7 +74,7 @@ nonisolated extension Effect {
 
     private static func salute(_ sprites: [String], cover: String) -> Look {
         Look(cover: cover, emitters: [
-            Emitter(mechanic: .prop(x: 0.5, y: 1), sprites: ["night"], depth: 0...0, size: 3...3, opacity: 0.55),
+            Emitter(mechanic: .prop(x: 0.5, y: 1), sprites: ["night"], depth: 0...0, size: 3...3, opacity: 0.55, isVeil: true),
             Emitter(mechanic: .firework, sprites: sprites, count: 8, seed: 3, depth: 0.1...0.1, size: 0.55...0.8, isLight: true),
         ])
     }

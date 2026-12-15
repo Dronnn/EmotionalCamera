@@ -32,10 +32,10 @@ struct ResultView: View {
     private var actions: some View {
         HStack {
             Button("Retake", systemImage: "arrow.counterclockwise") {
-                if saved == true { model.discardResult() } else { isConfirming = true }
+                if saved == true { Task { await model.discardResult() } } else { isConfirming = true }
             }
             .confirmationDialog("Discard this video?", isPresented: $isConfirming, titleVisibility: .visible) {
-                Button("Discard", role: .destructive) { model.discardResult() }
+                Button("Discard", role: .destructive) { Task { await model.discardResult() } }
             }
             Spacer()
             Button(saved == true ? "Saved" : "Save", systemImage: saved == true ? "checkmark" : "square.and.arrow.down") {

@@ -94,6 +94,17 @@ struct RendererTests {
         #expect(isFrame(pixel(0.5, 0.5 + 0.19 / Double(Renderer.height))))
     }
 
+    /// The dark veil must not draw a line around the subject.
+    @Test func veilFadesOutAroundTheSubject() throws {
+        let night = Emitter(mechanic: .prop(x: 0.5, y: 1), sprites: ["night"], depth: 0...0, size: 3...3, opacity: 0.55, isVeil: true)
+        let pixel = try render([night])
+        let row = (0..<270).map { Int(pixel((Double($0) + 0.5) / 270, 0.5).blue) }
+        #expect(row[100] > 195, "The subject stays bright")
+        #expect(row[134] > 190, "The outline stays bright too")
+        #expect(row[265] < 120, "The background is dark")
+        #expect(zip(row, row.dropFirst()).map { abs($0 - $1) }.max()! < 10, "No visible step")
+    }
+
     @Test func onlyFarSpritesNeedAMask() throws {
         let renderer = try Renderer()
         try renderer.setEmitters([heart(depth: 0.8), heart(depth: 0.1, isFlat: true)])

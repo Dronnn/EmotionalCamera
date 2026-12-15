@@ -30,6 +30,11 @@ nonisolated final class Renderer {
     private let spritePipeline: any MTLRenderPipelineState
     private let overlayPipeline: any MTLRenderPipelineState
     private let windowPipeline: any MTLRenderPipelineState
+    private let veilPipeline: any MTLRenderPipelineState
+    private let softMaskPipeline: any MTLRenderPipelineState
+    private let softMask: any MTLTexture
+    /// The soft mask follows the subject over a few frames, so it never jumps.
+    private var isSoftMaskFresh = true
     private let textureCache: CVMetalTextureCache
     private var fields: [ParticleField] = []
 
@@ -54,7 +59,7 @@ nonisolated final class Renderer {
         guard let device = MTLCreateSystemDefaultDevice(), let queue = device.makeCommandQueue(), let library = device.makeDefaultLibrary() else {
             throw RendererError.setup
         }
-        func pipeline(_ vertex: String, _ fragment: String) throws -> any MTLRenderPipelineState {
+        func pipeline(_ vertex: String, _ fragment: String, averages: Bool = false) throws -> any MTLRenderPipelineState {
             let descriptor = MTLRenderPipelineDescriptor()
             descriptor.vertexFunction = library.makeFunction(name: vertex)
             descriptor.fragmentFunction = library.makeFunction(name: fragment)
@@ -65,6 +70,11 @@ nonisolated final class Renderer {
             color.sourceAlphaBlendFactor = .one
             color.destinationRGBBlendFactor = .oneMinusSourceAlpha
             color.destinationAlphaBlendFactor = .oneMinusSourceAlpha
+            if averages {
+                color.pixelFormat = .r8Unorm
+                color.sourceRGBBlendFactor = .blendColor
+                color.destinationRGBBlendFactor = .oneMinusBlendColor
+            }
             return try device.makeRenderPipelineState(descriptor: descriptor)
         }
         framePipeline = try pipeline("frameVertex", "frameFragment")
@@ -72,6 +82,13 @@ nonisolated final class Renderer {
         spritePipeline = try pipeline("spriteVertex", "spriteFragment")
         overlayPipeline = try pipeline("spriteVertex", "overlayFragment")
         windowPipeline = try pipeline("spriteVertex", "windowFragment")
+        veilPipeline = try pipeline("spriteVertex", "veilFragment")
+        softMaskPipeline = try pipeline("frameVertex", "softMaskFragment", averages: true)
+        let soft = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .r8Unorm, width: 68, height: 120, mipmapped: false)
+        soft.usage = [.renderTarget, .shaderRead]
+        soft.storageMode = .private
+        guard let softMask = device.makeTexture(descriptor: soft) else { throw RendererError.setup }
+        self.softMask = softMask
 
         var cache: CVMetalTextureCache?
         CVMetalTextureCacheCreate(nil, nil, device, nil, &cache)
@@ -125,6 +142,10 @@ nonisolated final class Renderer {
 
     func draw(frame: any MTLTexture, mask: (any MTLTexture)?, time: Double, window: Window? = nil,
               into target: any MTLTexture, using commands: any MTLCommandBuffer) {
+        let particles = fields.flatMap { $0.particles(at: time, tuning: tuning) }
+        let veils = particles.filter(\.isVeil).map(\.particle)
+        if veils.isEmpty { isSoftMaskFresh = true } else { updateSoftMask(with: mask, using: commands) }
+
         let pass = MTLRenderPassDescriptor()
         pass.colorAttachments[0].texture = target
         pass.colorAttachments[0].loadAction = .dontCare
@@ -133,7 +154,7 @@ nonisolated final class Renderer {
         defer { encoder.endEncoding() }
 
         var far: [PlacedParticle] = [], near: [PlacedParticle] = [], flat: [Particle] = []
-        for placed in fields.flatMap({ $0.particles(at: time, tuning: tuning) }) {
+        for placed in particles where !placed.isVeil {
             if placed.isFlat { flat.append(placed.particle) }
             else if placed.depth < Emitter.subjectDepth { far.append(placed) }
             else { near.append(placed) }
@@ -146,6 +167,12 @@ nonisolated final class Renderer {
         encoder.setFragmentTexture(frame, index: 0)
         encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
 
+        if !veils.isEmpty {
+            var size = SIMD2(Float(target.width), Float(target.height))
+            encoder.setFragmentTexture(softMask, index: 1)
+            encoder.setFragmentBytes(&size, length: MemoryLayout.size(ofValue: size), index: 0)
+            draw(veils, pipeline: veilPipeline, with: encoder)
+        }
         draw(sorted(far), with: encoder)
         if let mask, !far.isEmpty {
             encoder.setRenderPipelineState(subjectPipeline)
@@ -173,9 +200,26 @@ nonisolated final class Renderer {
         }
     }
 
-    private func draw(_ particles: [Particle], with encoder: any MTLRenderCommandEncoder) {
+    private func updateSoftMask(with mask: (any MTLTexture)?, using commands: any MTLCommandBuffer) {
+        let pass = MTLRenderPassDescriptor()
+        pass.colorAttachments[0].texture = softMask
+        pass.colorAttachments[0].loadAction = isSoftMaskFresh ? .clear : .load
+        pass.colorAttachments[0].storeAction = .store
+        // Without a mask the last one stays until a new one comes.
+        guard mask != nil || isSoftMaskFresh, let encoder = commands.makeRenderCommandEncoder(descriptor: pass) else { return }
+        defer { encoder.endEncoding() }
+        guard let mask else { return }
+        let share: Float = isSoftMaskFresh ? 1 : 0.3
+        isSoftMaskFresh = false
+        encoder.setRenderPipelineState(softMaskPipeline)
+        encoder.setBlendColor(red: share, green: share, blue: share, alpha: share)
+        encoder.setFragmentTexture(mask, index: 0)
+        encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
+    }
+
+    private func draw(_ particles: [Particle], pipeline: (any MTLRenderPipelineState)? = nil, with encoder: any MTLRenderCommandEncoder) {
         guard !particles.isEmpty else { return }
-        encoder.setRenderPipelineState(spritePipeline)
+        encoder.setRenderPipelineState(pipeline ?? spritePipeline)
         encoder.setFragmentTexture(sprites.texture, index: 0)
         setInstances(particles, on: encoder)
         encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4, instanceCount: particles.count)

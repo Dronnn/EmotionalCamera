@@ -75,6 +75,28 @@ fragment float4 spriteFragment(SpriteVertex in [[stage_in]], texture2d_array<flo
     return color;
 }
 
+// A small, wide and soft copy of the subject mask. It reaches beyond the outline, so nothing that fades with it
+// shows the outline or the delay of the mask.
+fragment float4 softMaskFragment(FrameVertex in [[stage_in]], texture2d<float> mask [[texture(0)]]) {
+    float sum = 0, total = 0;
+    for (int y = -7; y <= 7; y++) {
+        for (int x = -7; x <= 7; x++) {
+            float weight = exp(-float(x * x + y * y) / 24);
+            sum += weight * mask.sample(smooth, in.uv + float2(x, y) * float2(1.0 / 68, 1.0 / 120)).r;
+            total += weight;
+        }
+    }
+    return smoothstep(0.02, 0.45, sum / total);
+}
+
+fragment float4 veilFragment(SpriteVertex in [[stage_in]],
+                             texture2d_array<float> sprites [[texture(0)]],
+                             texture2d<float> softMask [[texture(1)]],
+                             constant float2 &target [[buffer(0)]]) {
+    float4 color = sprites.sample(smooth, in.uv, in.slice) * in.opacity;
+    return color * (1 - softMask.sample(smooth, in.position.xy / target).r);
+}
+
 // The second camera in a rounded window. The picture fills the window and is cropped to its shape.
 fragment float4 windowFragment(SpriteVertex in [[stage_in]], texture2d<float> picture [[texture(0)]], constant float2 &size [[buffer(0)]]) {
     float pictureAspect = float(picture.get_height()) / float(picture.get_width());

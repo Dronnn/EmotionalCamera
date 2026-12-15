@@ -15,6 +15,11 @@ nonisolated final class CaptureDelegate: NSObject, AVCaptureVideoDataOutputSampl
         self.engine = engine
     }
 
+    func captureOutput(_ output: AVCaptureOutput, didDrop sampleBuffer: CMSampleBuffer, from connection: AVCaptureConnection) {
+        let source = ObjectIdentifier(output)
+        engine?.assumeIsolated { $0.lostFrame(from: source) }
+    }
+
     func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer, from connection: AVCaptureConnection) {
         let time = sampleBuffer.presentationTimeStamp
         if output is AVCaptureAudioDataOutput {

@@ -59,6 +59,8 @@ nonisolated struct Emitter: Sendable {
     var blur: Float = 0
     var opacity: Float = 1
     var isLight = false
+    /// Darkens the background. It fades out smoothly around the subject.
+    var isVeil = false
     /// Flat sprites are drawn over everything and ignore the subject.
     var isFlat = false
 

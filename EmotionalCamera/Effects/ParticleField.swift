@@ -23,6 +23,7 @@ nonisolated struct PlacedParticle: Sendable {
     var particle: Particle
     var depth: Float
     var isFlat: Bool
+    var isVeil = false
 }
 
 /// Places the sprites of one emitter. The result depends only on the emitter and the time.
@@ -91,7 +92,7 @@ nonisolated struct ParticleField: Sendable {
         particle.opacity *= emitter.opacity
         particle.light = emitter.isLight ? 1 : 0
         particle.outset = SpriteStore.outset(blur: emitter.blur)
-        return PlacedParticle(particle: particle, depth: depth, isFlat: emitter.isFlat)
+        return PlacedParticle(particle: particle, depth: depth, isFlat: emitter.isFlat, isVeil: emitter.isVeil)
     }
 
     private func fall(at time: Double, tuning: EffectTuning) -> [PlacedParticle] {

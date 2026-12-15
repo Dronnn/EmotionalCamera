@@ -7,6 +7,7 @@
 
 import AVFoundation
 import Metal
+import OSLog
 import QuartzCore
 
 /// Owns the capture session, renders every frame and records it.
@@ -37,6 +38,7 @@ actor CameraEngine {
     private let audioOutput = AVCaptureAudioDataOutput()
     private lazy var delegate = CaptureDelegate(engine: self)
     private var layer: CAMetalLayer?
+    private var preview: PreviewPresenter?
 
     private var firstFrame: CMTime?
     private var mask: (value: SubjectMask, time: CMTime)?
@@ -50,6 +52,10 @@ actor CameraEngine {
     private var isFinishing = false
     private var pending: [Int: PendingFrame] = [:]
     private var frameNumber = 0
+    private(set) var receivedFrames = 0
+    /// Frames missing in the current recording: late at the camera and skipped because the GPU was busy.
+    private var lost = (late: 0, busy: 0)
+    private static let log = Logger(subsystem: "EmotionalCamera", category: "recording")
     private var drained: CheckedContinuation<Void, Never>?
 
     /// Keeps everything the GPU reads or writes alive until it is done.
@@ -79,6 +85,7 @@ actor CameraEngine {
         layer.colorspace = CGColorSpace(name: CGColorSpace.sRGB)
         layer.framebufferOnly = false
         layer.drawableSize = CGSize(width: Renderer.width, height: Renderer.heightInPixels)
+        preview = PreviewPresenter(layer: layer, device: renderer.device)
         self.layer = layer
     }
 
@@ -204,14 +211,23 @@ actor CameraEngine {
 
     /// Main camera frames set the pace of the picture.
     private func consume(_ frame: CVReadOnlyPixelBuffer, at time: CMTime) {
+        receivedFrames += 1
+        guard !isFinishing else { return }
         updateMask(with: frame, at: time)
         // Three frames on the GPU is the limit; later ones are dropped.
-        guard pending.count < 3, !isFinishing else { return }
+        guard pending.count < 3 else {
+            lost.busy += 1
+            return
+        }
         do {
             try render(frame, at: time)
         } catch {
             assertionFailure("Frame failed: \(error)")
         }
+    }
+
+    func lostFrame(from output: ObjectIdentifier) {
+        if output == ObjectIdentifier(videoOutput) { lost.late += 1 }
     }
 
     func consume(sound: CMReadySampleBuffer<CMSampleBuffer.DynamicContent>, at time: CMTime) {
@@ -239,7 +255,8 @@ actor CameraEngine {
             windowLayer = Renderer.Window(picture: picture, placement: window)
         }
 
-        let drawable = layer?.nextDrawable()
+        // While recording, the finished frame goes to the screen from `complete`: waiting for a drawable here would cost frames.
+        let drawable = recording == nil ? layer?.nextDrawable() : nil
         var output: CVMutablePixelBuffer?
         var target = drawable?.texture
         if let recording {
@@ -253,10 +270,6 @@ actor CameraEngine {
 
         renderer.draw(frame: inputTexture, mask: maskTexture, time: (time - start).seconds, window: windowLayer, into: target, using: commands)
         if let drawable {
-            if target !== drawable.texture, let blit = commands.makeBlitCommandEncoder() {
-                blit.copy(from: target, to: drawable.texture)
-                blit.endEncoding()
-            }
             commands.present(drawable)
         }
 
@@ -273,7 +286,9 @@ actor CameraEngine {
     private func complete(_ number: Int) {
         guard let frame = pending.removeValue(forKey: number) else { return }
         if let output = frame.output.take() {
-            try? recording?.append(CVReadOnlyPixelBuffer(output), at: frame.time)
+            let picture = CVReadOnlyPixelBuffer(output)
+            try? recording?.append(picture, at: frame.time)
+            preview?.show(picture)
         }
         if pending.isEmpty {
             drained?.resume()
@@ -296,6 +311,7 @@ actor CameraEngine {
 
     func startRecording(withSound: Bool) throws {
         guard recording == nil else { return }
+        lost = (0, 0)
         let url = URL.temporaryDirectory.appending(path: "\(UUID().uuidString).mp4")
         let sound = withSound && session.outputs.contains(audioOutput) ? audioOutput.recommendedAudioSettingsForAssetWriter(writingTo: .mp4) : nil
         recording = try MovieWriter(url: url, width: Renderer.width, height: Renderer.heightInPixels, audioSettings: sound)
@@ -309,6 +325,7 @@ actor CameraEngine {
             isFinishing = false
         }
         if !pending.isEmpty { await withCheckedContinuation { drained = $0 } }
+        Self.log.notice("Lost frames: late \(self.lost.late), GPU busy \(self.lost.busy), writer \(recording.droppedFrames); sounds \(recording.droppedSounds); heat \(ProcessInfo.processInfo.thermalState.rawValue)")
         try await recording.finish()
         return recording.url
     }

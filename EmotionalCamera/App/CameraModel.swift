@@ -70,6 +70,8 @@ final class CameraModel {
 
     func start() async {
         guard let engine else { return }
+        // The camera rests while a result is played.
+        if case .result = phase { return }
         #if !targetEnvironment(simulator)
         guard await AVCaptureDevice.requestAccess(for: .video) else {
             phase = .denied
@@ -266,15 +268,19 @@ final class CameraModel {
         guard let engine, isRecording else { return }
         phase = .saving
         do {
-            phase = .result(try await engine.finishRecording())
+            let url = try await engine.finishRecording()
+            await engine.stop()
+            phase = .result(url)
         } catch {
             phase = .ready
         }
     }
 
-    func discardResult() {
-        if case let .result(url) = phase { try? FileManager.default.removeItem(at: url) }
-        phase = .ready
+    func discardResult() async {
+        guard case let .result(url) = phase else { return }
+        try? FileManager.default.removeItem(at: url)
+        phase = .starting
+        await start()
     }
 
     func saveToPhotos(_ url: URL) async -> Bool {
