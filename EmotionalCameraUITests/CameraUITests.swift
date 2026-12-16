@@ -323,6 +323,7 @@ final class CameraUITests: XCTestCase {
 
         app.buttons["Text"].tap()
         XCTAssertTrue(app.buttons["Gold"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 20))
         app.typeText("Hello")
         app.buttons["Gold"].tap()
         app.sliders["Weight"].adjust(toNormalizedSliderPosition: 0.8)
@@ -358,6 +359,7 @@ final class CameraUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Text"].waitForExistence(timeout: 10))
         app.buttons["Text"].tap()
         if app.buttons["Continue"].waitForExistence(timeout: 1) { app.buttons["Continue"].tap() }
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 20))
         app.typeText("Happy birthday to you and to everybody who came to our big party today, we love you all very much")
         sleep(1)
         keepScreenshot("longcaption")
