@@ -15,6 +15,7 @@ import LockedCameraCapture
 #else
 import TipKit
 #endif
+import OSLog
 import Observation
 import Photos
 import SwiftUI
@@ -63,6 +64,11 @@ final class CameraModel {
     /// The last picture. It hides the cameras while they change.
     private(set) var cover: CGImage?
     private var isSwitching = false
+    private var starting = false
+    private var suspended = false
+    private var revision = 0
+    private var attempt: Task<Void, Never>?
+    private static let log = Logger(subsystem: "EmotionalCamera", category: "recording")
     /// Between the touch and the first recorded frame: effects and frames may still be loading.
     private(set) var isPreparing = false
     private var stopsWhenPrepared = false
@@ -71,7 +77,8 @@ final class CameraModel {
     /// The writer stopped, usually because the storage is full.
     var lostRecording = false
     private var wantsUltraHD = UserDefaults.standard.bool(forKey: "records4K")
-    var canRecordUltraHD: Bool { !isWindowOn && CameraEngine.supportsUltraHD(position) }
+    private var ultraHDPositions: Set<AVCaptureDevice.Position>?
+    var canRecordUltraHD: Bool { !isWindowOn && ultraHDPositions?.contains(position) == true }
     var resolution: Resolution { isPro && wantsUltraHD && canRecordUltraHD ? .ultraHD : .fullHD }
     private(set) var window = SelfieWindow.start
 
@@ -98,7 +105,7 @@ final class CameraModel {
         case item(OverlayItem.ID)
     }
 
-    let engine = try? CameraEngine()
+    private(set) var engine = try? CameraEngine()
 
     #if LOCKED_CAPTURE
     let session: LockedCameraCaptureSession
@@ -133,6 +140,7 @@ final class CameraModel {
     // MARK: - Camera
 
     func welcomeOrStart() async {
+        suspended = false
         guard phase == .starting || phase == .ready || phase == .denied else { return }
         #if targetEnvironment(simulator) && !LOCKED_CAPTURE
         if let state = ProcessInfo.processInfo.environment["SIMULATED_ACCESS"] {
@@ -149,10 +157,16 @@ final class CameraModel {
     }
 
     func start() async {
-        guard let engine, !isRecording, phase != .saving else { return }
-        // The camera rests while a result is played.
+        if engine == nil { engine = try? CameraEngine() }
+        guard let engine, !isRecording, !starting, phase != .saving else { return }
+        if phase == .failed { phase = .starting }
+        if case .result = phase { return }
+        suspended = false
+        revision += 1
+        let current = revision
+        starting = true
+        defer { if revision == current { starting = false } }
         let previous = phase
-        if case .result = previous { return }
         #if targetEnvironment(simulator)
         hasMicrophone = ProcessInfo.processInfo.environment["SIMULATED_ACCESS"] != "silent"
         #elseif LOCKED_CAPTURE
@@ -168,33 +182,82 @@ final class CameraModel {
         }
         hasMicrophone = await AVCaptureDevice.requestAccess(for: .audio)
         #endif
-        guard phase == previous else { return }
-        do {
+        guard phase == previous, current == revision else { return }
+        listenForInterruptions()
+        for simple in [false, true] {
             let camera = position
-            try await engine.start(camera, window: isWindowOn ? window : nil, resolution: resolution, withMicrophone: hasMicrophone)
-            await engine.waitForPicture()
-            guard phase == previous else { return }
-            phase = .ready
-            listenForShakes()
-            listenForInterruptions()
-            // A control may have chosen the other camera during startup.
-            if previous == .starting, camera != position { await start() }
-        } catch {
-            if phase == previous { phase = .failed }
+            if simple {
+                isWindowOn = false
+                wantsUltraHD = false
+            }
+            let inset = isWindowOn ? window : nil
+            // startRunning can block the capture queue. Keep the deadline on the main actor.
+            let (results, sender) = AsyncStream<Bool>.makeStream()
+            let work = Task { [hasMicrophone] in
+                defer { sender.finish() }
+                do {
+                    if !simple, ultraHDPositions == nil {
+                        let supported = await Task.detached {
+                            Set([AVCaptureDevice.Position.front, .back].filter { CameraEngine.supportsUltraHD($0) })
+                        }.value
+                        try Task.checkCancellation()
+                        ultraHDPositions = supported
+                    }
+                    try await engine.start(camera, window: inset, resolution: resolution, withMicrophone: hasMicrophone, simple: simple)
+                    try await engine.waitForPicture()
+                    sender.yield(true)
+                } catch {
+                    Self.log.error("Camera start: \(String(describing: error), privacy: .public)")
+                }
+            }
+            attempt = work
+            let timeout = Task {
+                try await Task.sleep(for: .seconds(3))
+                Self.log.error("Camera timeout, simple=\(simple)")
+                work.cancel()
+                sender.finish()
+            }
+            var iterator = results.makeAsyncIterator()
+            let ready = await iterator.next() == true
+            timeout.cancel()
+            work.cancel()
+            guard current == revision, phase == previous, !Task.isCancelled else { return }
+            attempt = nil
+            if camera != position {
+                starting = false
+                await start()
+                return
+            }
+            if ready {
+                phase = .ready
+                listenForShakes()
+                return
+            }
         }
+        phase = .failed
+        Task { if revision == current { await engine.stop() } }
     }
 
     /// Calls, other apps and errors of the system: the recording ends at once, so everything before is kept.
     private func listenForInterruptions() {
         guard observers.isEmpty else { return }
         func on(_ name: Notification.Name, resumes: Bool) {
-            observers.append(NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
+            observers.append(NotificationCenter.default.addObserver(forName: name, object: nil, queue: nil) { [weak self] note in
+                let id = (note.object as? AVCaptureSession).map(ObjectIdentifier.init)
+                let detail = String(describing: note.userInfo?[AVCaptureSessionErrorKey])
                 Task { @MainActor in
-                    await self?.stopRecording()
-                    guard resumes else { return }
-                    // The system needs a moment before the camera can start again.
-                    try? await Task.sleep(for: .seconds(1))
-                    await self?.engine?.resume()
+                    Self.log.notice("Capture \(name.rawValue, privacy: .public) \(detail, privacy: .public)")
+                    guard let self, !self.suspended, !self.starting else { return }
+                    let current = self.revision
+                    if let id, await self.engine?.owns(id) != true { return }
+                    guard self.revision == current else { return }
+                    await self.stopRecording()
+                    guard self.revision == current, self.phase == .ready || self.phase == .starting else { return }
+                    // A missing interruption-ended notification must not leave the spinner up forever.
+                    self.phase = .starting
+                    try? await Task.sleep(for: .seconds(resumes ? 1 : 3))
+                    guard self.revision == current, self.phase == .starting else { return }
+                    await self.start()
                 }
             })
         }
@@ -202,14 +265,21 @@ final class CameraModel {
         on(AVCaptureSession.interruptionEndedNotification, resumes: true)
         on(AVCaptureSession.runtimeErrorNotification, resumes: true)
         on(AVAudioSession.mediaServicesWereResetNotification, resumes: true)
-        observers.append(NotificationCenter.default.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main) { [weak engine] _ in
+        observers.append(NotificationCenter.default.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: nil) { [weak engine] _ in
             Task { await engine?.refreshAudioSettings() }
         })
     }
 
     func suspend() async {
+        suspended = true
+        revision += 1
+        let current = revision
+        attempt?.cancel()
+        starting = false
+        cover = nil
         motion?.stopAccelerometerUpdates()
         await stopRecording()
+        guard revision == current else { return }
         await engine?.stop()
     }
 
@@ -263,12 +333,15 @@ final class CameraModel {
             change()
             return
         }
-        guard !isSwitching, !isPreparing else { return }
+        guard !starting, !suspended, !isSwitching, !isPreparing else { return }
         isSwitching = true
         defer { isSwitching = false }
+        let current = revision
         let still = await engine?.still()
+        guard current == revision else { return }
         withAnimation(.easeOut(duration: 0.2)) { cover = still }
         try? await Task.sleep(for: .milliseconds(200))
+        guard current == revision, phase == .ready else { cover = nil; return }
         change()
         await start()
         withAnimation(.easeInOut(duration: 0.4)) { cover = nil }
@@ -626,7 +699,7 @@ final class CameraModel {
 
     func startRecording(trace: RecordingTrace = RecordingTrace()) async {
         trace.step("record tap")
-        guard let engine, phase == .ready, !isSwitching, !isPreparing else { return }
+        guard let engine, phase == .ready, !starting, !suspended, !isSwitching, !isPreparing else { return }
         guard !usesPaid else {
             asksToTurnOffPaid = true
             return

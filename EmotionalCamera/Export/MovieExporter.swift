@@ -11,11 +11,17 @@ import AVFoundation
 nonisolated enum MovieExporter {
     enum Failure: Error { case noVideo }
 
+    static func sourceRate(of track: AVAssetTrack) async -> Int {
+        guard let rate = try? await track.load(.nominalFrameRate), rate > 0 else { return 60 }
+        return rate < 45 ? 30 : 60
+    }
+
     @concurrent
     static func export(_ source: URL, with settings: ExportSettings, progress: @escaping @Sendable (Double) -> Void) async throws -> URL {
         let movie = AVURLAsset(url: source)
         let duration = try await movie.load(.duration)
         guard let picture = try await movie.loadTracks(withMediaType: .video).first else { throw Failure.noVideo }
+        let sourceRate = await sourceRate(of: picture)
         let sound = try await movie.loadTracks(withMediaType: .audio).first
 
         let reader = try AVAssetReader(asset: movie)
@@ -37,7 +43,7 @@ nonisolated enum MovieExporter {
             AVVideoColorPropertiesKey: MovieWriter.colors,
             AVVideoCompressionPropertiesKey: [
                 AVVideoAverageBitRateKey: settings.bitRate,
-                AVVideoExpectedSourceFrameRateKey: settings.frameRate,
+                AVVideoExpectedSourceFrameRateKey: min(settings.frameRate, sourceRate),
                 // Faster to write.
                 AVVideoAllowFrameReorderingKey: false,
             ],
@@ -65,7 +71,7 @@ nonisolated enum MovieExporter {
             try await withThrowingTaskGroup { group in
                 group.addTask {
                     let length = (end - start).seconds
-                    var pace = FramePace(start: start, rate: settings.frameRate)
+                    var pace = FramePace(start: start, rate: settings.frameRate, sourceRate: sourceRate)
                     while let sample = try picturePair.next() {
                         try Task.checkCancellation()
                         let time = sample.presentationTimeStamp
@@ -123,21 +129,23 @@ nonisolated enum MovieExporter {
     struct FramePace {
         let start: CMTime
         let rate: Int
+        let sourceRate: Int
         private var next = 0
 
-        init(start: CMTime, rate: Int) {
+        init(start: CMTime, rate: Int, sourceRate: Int = 60) {
+            self.sourceRate = sourceRate
             self.start = start
             self.rate = rate
         }
 
         /// The new time of a frame, or nil to skip it.
         mutating func moment(for time: CMTime) -> CMTime? {
-            // At 60 nothing is skipped or moved.
-            if rate == 60 { return time }
+            if rate >= sourceRate { return time }
             let passed = (time - start).seconds * Double(rate)
             // Half a recorded frame of tolerance.
-            guard passed >= Double(next) - Double(rate) / 120 else { return nil }
-            next = max(next, Int((passed + Double(rate) / 120).rounded(.down)))
+            let tolerance = Double(rate) / (2 * Double(sourceRate))
+            guard passed >= Double(next) - tolerance else { return nil }
+            next = max(next, Int((passed + tolerance).rounded(.down)))
             defer { next += 1 }
             return start + CMTime(value: CMTimeValue(next), timescale: CMTimeScale(rate))
         }

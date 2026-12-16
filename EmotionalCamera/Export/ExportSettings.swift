@@ -28,9 +28,8 @@ nonisolated struct ExportSettings: Equatable, Sendable {
 
     /// Bits per second of the picture.
     var bitRate: Int {
-        let frames: Double = switch frameRate { case 24: 0.5; case 30: 0.6; default: 1 }
         let detail: Double = switch quality { case .small: 0.25; case .medium: 0.5; case .high: 1 }
-        let rate = Double(resolution.bitRate(format == .hevc ? .hevc : .h264)) * frames * detail
+        let rate = Double(resolution.bitRate(format == .hevc ? .hevc : .h264, frameRate: frameRate)) * detail
         return Int(rate)
     }
 

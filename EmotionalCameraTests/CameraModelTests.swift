@@ -15,60 +15,63 @@ struct CameraModelTests {
     private let model = CameraModel(pro: Pro(isOwned: true))
     private let hearts = Effect.library[0], snow = Effect.library[2]
 
-    @Test func tapTurnsEffectOnAndOff() throws {
+    @Test func tapTurnsEffectOnAndOff() async throws {
         model.toggle(hearts)
         #expect(hearts.looks.indices.contains(try #require(model.look(of: hearts))))
         model.toggle(hearts)
         #expect(model.look(of: hearts) == nil)
+        await waitForEngine(model)
     }
 
-    @Test func tapPicksDifferentLooks() {
+    @Test func tapPicksDifferentLooks() async {
         let looks = (0..<60).compactMap { _ in
             model.toggle(hearts)
             defer { model.toggle(hearts) }
             return model.look(of: hearts)
         }
         #expect(Set(looks).count == hearts.looks.count)
+        await waitForEngine(model)
     }
 
-    @Test func choosingReplacesTheLook() {
+    @Test func choosingReplacesTheLook() async {
         model.choose(1, of: hearts)
         model.choose(2, of: hearts)
         #expect(model.look(of: hearts) == 2)
         #expect(model.active.count == 1)
+        await waitForEngine(model)
     }
 
-    @Test func severalEffectsWorkTogether() {
+    @Test func severalEffectsWorkTogether() async {
         model.toggle(hearts)
         model.toggle(snow)
         #expect(model.active.map(\.effect.id) == [hearts.id, snow.id])
         model.toggle(hearts)
         #expect(model.active.map(\.effect.id) == [snow.id])
+        await waitForEngine(model)
     }
 
     /// Playback needs the GPU and the neural engine: nothing may run under the result.
     @Test func cameraRestsWhileTheResultIsShown() async throws {
         await model.start()
-        try await Task.sleep(for: .seconds(0.5))
+        let engine = try #require(model.engine)
         await model.startRecording()
-        try await Task.sleep(for: .seconds(0.7))
+        let start = await engine.receivedFrames
+        #expect(await waitUntil { await engine.receivedFrames >= start + 20 })
         await model.stopRecording()
         guard case .result = model.phase else {
             Issue.record("No result: \(model.phase)")
             return
         }
-        let engine = try #require(model.engine)
-        try await Task.sleep(for: .seconds(0.2))
         let before = await engine.receivedFrames
         // Coming back to the app must not start the camera either.
         await model.start()
-        try await Task.sleep(for: .seconds(0.7))
+        let moved = await waitUntil(timeout: .milliseconds(700)) { await engine.receivedFrames > before }
+        #expect(!moved)
         #expect(await engine.receivedFrames == before)
 
         await model.discardResult()
-        try await Task.sleep(for: .seconds(0.7))
+        #expect(await waitUntil { await engine.receivedFrames > before })
         #expect(model.phase == .ready)
-        #expect(await engine.receivedFrames > before)
     }
 
     /// Without a microphone the video still has the sound of the effects.
@@ -76,9 +79,10 @@ struct CameraModelTests {
         model.choose(0, of: try #require(Effect.library.first { $0.id == "firework_show" }))
         model.tuning.sound = 0.6
         await model.start()
-        try await Task.sleep(for: .seconds(0.5))
+        let engine = try #require(model.engine)
         await model.startRecording()
-        try await Task.sleep(for: .seconds(2.5))
+        let start = await engine.receivedFrames
+        #expect(await waitUntil { await engine.receivedFrames >= start + 150 })
         await model.stopRecording()
         guard case let .result(url) = model.phase else {
             Issue.record("No result: \(model.phase)")
@@ -122,13 +126,17 @@ struct CameraModelTests {
         await model.discardResult()
     }
 
-    @Test func recordsInUltraHD() async throws {
+    /// 4K setup and encoding need a real GPU.
+    @Test(.enabled(if: ProcessInfo.processInfo.environment["CI"] == nil))
+    func recordsInUltraHD() async throws {
         defer { UserDefaults.standard.removeObject(forKey: "records4K") }
         await model.start()
+        let engine = try #require(model.engine)
         await model.toggleResolution()
         #expect(model.resolution == .ultraHD)
         await model.startRecording()
-        try await Task.sleep(for: .seconds(1))
+        let start = await engine.receivedFrames
+        #expect(await waitUntil { await engine.receivedFrames >= start + 60 })
         await model.stopRecording()
         guard case let .result(url) = model.phase else {
             Issue.record("No result: \(model.phase)")
@@ -145,4 +153,68 @@ struct CameraModelTests {
         await model.toggleWindow()
         #expect(model.resolution == .ultraHD)
     }
+
+    @Test func switchesBothDirectionsAndResumes() async {
+        await model.start()
+        #expect(model.phase == .ready)
+        await model.flip()
+        #expect(model.position == .back)
+        await model.toggleWindow()
+        #expect(model.isWindowOn && model.position == .back)
+        await model.flip()
+        #expect(model.isWindowOn && model.position == .front)
+        await model.suspend()
+        await model.welcomeOrStart()
+        #expect(model.phase == .ready)
+        await model.toggleWindow()
+        #expect(!model.isWindowOn && model.position == .front)
+        await model.toggleWindow()
+        #expect(model.isWindowOn && model.position == .back)
+        await model.toggleWindow()
+        #expect(!model.isWindowOn && model.position == .back)
+        await model.flip()
+        #expect(model.position == .front && model.cover == nil)
+        await model.suspend()
+    }
+
+    #if targetEnvironment(simulator)
+    @Test func silentStartRetriesOnceAndAllowsManualRecovery() async throws {
+        let engine = try #require(model.engine)
+        await engine.simulateMissingFrames(starts: 1)
+        await model.start()
+        #expect(model.phase == .ready)
+        await engine.simulateMissingFrames(starts: 2)
+        await model.toggleWindow()
+        #expect(model.phase == .failed)
+        #expect(!model.isWindowOn && model.cover == nil)
+        await model.start()
+        #expect(model.phase == .ready)
+        await model.suspend()
+    }
+
+    @Test func interruptionAndRuntimeErrorRestartThePreview() async {
+        await model.start()
+        await model.engine?.simulateNotification(AVCaptureSession.wasInterruptedNotification)
+        #expect(await waitUntil(timeout: .seconds(1)) { model.phase == .starting })
+        await model.engine?.simulateNotification(AVCaptureSession.interruptionEndedNotification)
+        #expect(await waitUntil(timeout: .seconds(3)) { model.phase == .ready })
+        await model.engine?.simulateNotification(AVCaptureSession.runtimeErrorNotification)
+        #expect(await waitUntil(timeout: .seconds(1)) { model.phase == .starting })
+        #expect(await waitUntil(timeout: .seconds(3)) { model.phase == .ready })
+        await model.suspend()
+    }
+
+    @Test func suspensionCancelsRapidSwitches() async {
+        await model.start()
+        let flip = Task { await model.flip() }
+        await Task.yield()
+        await model.toggleWindow()
+        await model.suspend()
+        await flip.value
+        await model.welcomeOrStart()
+        #expect(model.phase == .ready)
+        #expect(model.position == .front && !model.isWindowOn && model.cover == nil)
+        await model.suspend()
+    }
+    #endif
 }

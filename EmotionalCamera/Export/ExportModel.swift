@@ -16,6 +16,7 @@ final class ExportModel {
     var settings = ExportSettings()
     /// These settings keep the recorded file as it is.
     private var original = ExportSettings()
+    var frameRates: [Int] { ExportSettings.frameRates.filter { $0 <= original.frameRate } }
     var resolutions: [Resolution] { Resolution.allCases.filter { $0.rawValue <= original.resolution.rawValue } }
     /// A finger is on a handle: the player waits until it is lifted.
     var isTrimming = false
@@ -39,10 +40,15 @@ final class ExportModel {
     func load() async {
         let movie = AVURLAsset(url: source)
         duration = (try? await movie.load(.duration).seconds) ?? 0
-        guard original.resolution != .ultraHD, let picture = try? await movie.loadTracks(withMediaType: .video).first,
-              let size = try? await picture.load(.naturalSize), Int(size.width) == Resolution.ultraHD.width
-        else { return }
-        original = ExportSettings(resolution: .ultraHD, format: .hevc)
+        guard let picture = try? await movie.loadTracks(withMediaType: .video).first else { return }
+        var detected = ExportSettings()
+        detected.frameRate = await MovieExporter.sourceRate(of: picture)
+        if let size = try? await picture.load(.naturalSize), Int(size.width) == Resolution.ultraHD.width {
+            detected.resolution = .ultraHD
+            detected.format = .hevc
+        }
+        guard detected != original else { return }
+        original = detected
         settings = original
     }
 

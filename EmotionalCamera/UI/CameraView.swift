@@ -115,6 +115,7 @@ struct CameraView: View {
                     if context != model.context { try? await CameraIntent.updateAppContext(model.context) }
                     #endif
                     #endif
+                    guard scenePhase == .active else { return }
                     await model.welcomeOrStart()
                 case .background: await model.suspend()
                 default: break
@@ -157,7 +158,8 @@ struct CameraView: View {
                 Group {
                     ZStack {
                         CameraPreview(engine: engine)
-                            .opacity(model.isCameraVisible || model.phase == .saving ? 1 : 0)
+                            // Keep the Metal layer visible to the display link during warm-up.
+                            .overlay { if !model.isCameraVisible && model.phase != .saving { Color.black } }
                             .animation(.easeOut(duration: 0.3), value: model.isCameraVisible)
                         if let cover = model.cover {
                             Image(decorative: cover, scale: 1)
@@ -212,7 +214,11 @@ struct CameraView: View {
                 CameraOffView()
                 #endif
             case .failed:
-                ContentUnavailableView("The camera is unavailable", systemImage: "video.slash")
+                ContentUnavailableView {
+                    Label("The camera is unavailable", systemImage: "video.slash")
+                } actions: {
+                    Button("Try again") { Task { await model.start() } }
+                }
             }
         }
     }

@@ -31,7 +31,7 @@ nonisolated final class MovieWriter {
 
     private let trace: RecordingTrace?
 
-    init(url: URL, resolution: Resolution, audioSettings: [String: Any]?, trace: RecordingTrace? = nil) throws {
+    init(url: URL, resolution: Resolution, audioSettings: [String: Any]?, frameRate: Int = 60, trace: RecordingTrace? = nil) throws {
         self.trace = trace
         self.url = url
         let writer = try AVAssetWriter(outputURL: url, fileType: .mp4)
@@ -46,8 +46,8 @@ nonisolated final class MovieWriter {
             AVVideoHeightKey: resolution.height,
             AVVideoColorPropertiesKey: Self.colors,
             AVVideoCompressionPropertiesKey: [
-                AVVideoAverageBitRateKey: resolution.bitRate(resolution.codec),
-                AVVideoExpectedSourceFrameRateKey: 60,
+                AVVideoAverageBitRateKey: resolution.bitRate(resolution.codec, frameRate: frameRate),
+                AVVideoExpectedSourceFrameRateKey: frameRate,
                 // With reordered frames a missing frame can break the next fragment, and the whole recording with it (-16341).
                 AVVideoAllowFrameReorderingKey: false,
             ],
@@ -158,6 +158,7 @@ nonisolated final class MovieRecording {
     // Immutable AVFoundation settings passed once to the writer task.
     nonisolated struct Settings: @unchecked Sendable {
         let audio: [String: Any]?
+        let frameRate: Int
     }
 
     private let input: AsyncStream<Sample>.Continuation
@@ -179,7 +180,7 @@ nonisolated final class MovieRecording {
             do {
                 try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
                 trace.step("directory ready")
-                let writer = try MovieWriter(url: url, resolution: resolution, audioSettings: settings.audio, trace: trace)
+                let writer = try MovieWriter(url: url, resolution: resolution, audioSettings: settings.audio, frameRate: settings.frameRate, trace: trace)
                 for await sample in stream {
                     switch sample {
                     case .start(let time): writer.startSessionIfNeeded(at: time)

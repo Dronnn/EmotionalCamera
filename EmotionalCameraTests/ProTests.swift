@@ -163,8 +163,10 @@ struct ProTests {
 
     private static func record(with model: CameraModel) async throws -> URL {
         await model.start()
+        let engine = try #require(model.engine)
         await model.startRecording()
-        try await Task.sleep(for: .seconds(1))
+        let start = await engine.receivedFrames
+        #expect(await waitUntil { await engine.receivedFrames >= start + 60 })
         await model.stopRecording()
         guard case let .result(url) = model.phase else { throw CameraEngine.Failure.notRecording }
         return url

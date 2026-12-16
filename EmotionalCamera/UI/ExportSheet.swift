@@ -27,7 +27,7 @@ struct ExportSheet: View {
                     }
                 }
                 TrimStrip(export: export)
-                choice("Frames per second", ExportSettings.frameRates, $export.settings.frameRate) { Text(verbatim: "\($0)") }
+                choice("Frames per second", export.frameRates, $export.settings.frameRate) { Text(verbatim: "\($0)") }
                 choice("Resolution", export.resolutions, $export.settings.resolution) { Text(verbatim: $0.title) }
                 choice("Quality", ExportSettings.Quality.allCases, $export.settings.quality) { quality in
                     switch quality {
@@ -47,6 +47,10 @@ struct ExportSheet: View {
                     Button("Save", action: save).buttonStyle(WideButtonStyle(isMain: false, height: 50))
                     Button("Share", action: share).buttonStyle(WideButtonStyle(isMain: true, height: 50))
                 }
+                Link("Privacy Policy", destination: .privacyPolicy)
+                    .font(.system(size: 12))
+                    .foregroundStyle(Color.ivory.opacity(0.6))
+                    .frame(maxWidth: .infinity)
             }
             .padding(.horizontal, 20)
             .padding(.top, 22)

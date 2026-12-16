@@ -18,13 +18,14 @@ nonisolated enum Resolution: Int, CaseIterable, Sendable {
     /// The codec of recordings.
     var codec: AVVideoCodecType { self == .ultraHD ? .hevc : .h264 }
 
-    /// Bits per second at 60 frames per second.
-    func bitRate(_ codec: AVVideoCodecType) -> Int {
+    /// Bits per second at the selected frame rate.
+    func bitRate(_ codec: AVVideoCodecType, frameRate: Int) -> Int {
         let rate = switch self {
         case .hd: 10_000_000
         case .fullHD: 20_000_000
         case .ultraHD: 100_000_000
         }
-        return codec == .hevc ? rate * 6 / 10 : rate
+        let frames: Double = switch frameRate { case 24: 0.5; case 30: 0.6; default: 1 }
+        return Int(Double(codec == .hevc ? rate * 6 / 10 : rate) * frames)
     }
 }

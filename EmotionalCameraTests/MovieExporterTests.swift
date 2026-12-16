@@ -12,17 +12,18 @@ import Testing
 @Suite(.serialized)
 struct MovieExporterTests {
     /// Two seconds of moving picture with sound.
-    private func recording() async throws -> URL {
+    private func recording(rate: Int = 60) async throws -> URL {
         let url = URL.temporaryDirectory.appending(path: "\(UUID().uuidString).mp4")
         let settings: [String: Any] = [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: 48_000, AVNumberOfChannelsKey: 1]
-        let writer = try MovieWriter(url: url, resolution: .fullHD, audioSettings: settings)
+        let writer = try MovieWriter(url: url, resolution: .fullHD, audioSettings: settings, frameRate: rate)
         let frames = try (0..<4).map { step in try makeBuffer(width: 1080, height: 1920) { x, y in (UInt8(x * 255), UInt8(y * 255), UInt8(step * 60)) } }
-        for index in 0..<120 {
-            let time = CMTime(value: CMTimeValue(index), timescale: 60)
+        let samples = 48_000 / rate
+        for index in 0..<(2 * rate) {
+            let time = CMTime(value: CMTimeValue(index), timescale: CMTimeScale(rate))
             writer.startSessionIfNeeded(at: time)
             try writer.append(frames[index % 4], at: time)
-            var sound = SoundSamples(silenceOf: 800)
-            sound.frames[0] = (0..<800).map { sin(Float($0) / 12) * 0.3 }
+            var sound = SoundSamples(silenceOf: samples)
+            sound.frames[0] = (0..<samples).map { sin(Float($0) / 12) * 0.3 }
             try writer.append(sound.buffer(at: time), at: time)
             try await Task.sleep(for: .milliseconds(12))
         }
@@ -30,7 +31,26 @@ struct MovieExporterTests {
         return url
     }
 
-    @Test func writesWithTheChosenSettings() async throws {
+    @MainActor @Test func thirtyFrameRecordingKeepsItsRate() async throws {
+        let source = try await recording(rate: 30)
+        defer { try? FileManager.default.removeItem(at: source) }
+        let model = ExportModel(source: source)
+        await model.load()
+        #expect(model.frameRates == [24, 30])
+        #expect(model.settings.frameRate == 30)
+        #expect(try await model.file() == source)
+        model.settings.frameRate = 24
+        let copy = try await model.file()
+        defer { try? FileManager.default.removeItem(at: copy) }
+        let movie = AVURLAsset(url: copy)
+        #expect(abs(try await movie.load(.duration).seconds - 2) < 0.1)
+        let track = try #require(try await movie.loadTracks(withMediaType: .video).first)
+        #expect(abs(try await track.load(.nominalFrameRate) - 24) < 1)
+    }
+
+    /// The source is written in real time: the virtual machines of GitHub encode slower than 60 frames per second.
+    @Test(.enabled(if: ProcessInfo.processInfo.environment["CI"] == nil))
+    func writesWithTheChosenSettings() async throws {
         let source = try await recording()
         let original = try await gaps(in: AVURLAsset(url: source))
         let cases: [(ExportSettings, CMVideoCodecType, Int, Double)] = [

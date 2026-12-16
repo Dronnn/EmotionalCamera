@@ -27,22 +27,19 @@ actor CameraEngine {
 
     private let renderer: Renderer
     nonisolated let clock = EffectClock()
-    private let masker = SubjectMasker()
+    private var masker = SubjectMasker()
     /// Both cameras can run at once.
-    nonisolated static var supportsWindow: Bool {
+    nonisolated static let supportsWindow: Bool = {
         #if targetEnvironment(simulator)
         true
         #else
         AVCaptureMultiCamSession.isMultiCamSupported
         #endif
-    }
+    }()
 
-    /// 4K at 60 frames per second works only in a session for one camera.
-    private static func makeSession(for resolution: Resolution) -> AVCaptureSession {
-        resolution != .ultraHD && AVCaptureMultiCamSession.isMultiCamSupported ? AVCaptureMultiCamSession() : AVCaptureSession()
-    }
-
-    private var session = makeSession(for: .fullHD)
+    private var session = AVCaptureSession()
+    private var startedAt = 0.0
+    private var previewReady = false
     private var resolution = Resolution.fullHD
     private var look: PictureFrame.Look?
     private var reloadingFrame: Task<Void, Never>?
@@ -68,7 +65,8 @@ actor CameraEngine {
     private var isMasking = false
     /// A mask is ready a moment after its frame. Frames wait for it, otherwise the outline lags behind a moving head.
     private var waiting: [(frame: Picture, window: Picture?, time: CMTime, writer: MovieRecording?)] = []
-    private static let framesToWait = 2
+    private var frameRate = 60
+    private var framesToWait: Int { frameRate / 30 }
     private var generation = 0
 
     private var window: Placement?
@@ -101,7 +99,8 @@ actor CameraEngine {
     private var framesBeforeStart = 0
     private var stillRequest: CheckedContinuation<CGImage?, Never>?
     /// Frames missing in the current recording: late at the camera and skipped because the GPU was busy.
-    private var lost = (late: 0, busy: 0, undrawn: 0)
+    private var lost = (late: 0, busy: 0, undrawn: 0, pool: 0)
+    private var blockedSince: CMTime?
     /// Time between a frame and its mask: how many frames, the sum and the longest, in seconds.
     private var maskAge = (count: 0, sum: 0.0, longest: 0.0)
     private static let log = Logger(subsystem: "EmotionalCamera", category: "recording")
@@ -217,26 +216,32 @@ actor CameraEngine {
     }
 
     /// - Parameter window: place of the window with the other camera, or nil for one camera.
-    func start(_ position: AVCaptureDevice.Position, window: Placement?, resolution: Resolution = .fullHD, withMicrophone: Bool) throws {
+    func start(_ position: AVCaptureDevice.Position, window: Placement?, resolution: Resolution = .fullHD, withMicrophone: Bool, simple: Bool = false) throws {
+        try Task.checkCancellation()
+        startedAt = CACurrentMediaTime()
+        stop()
+        previewReady = false
+        firstFrame = nil
+        masker = SubjectMasker()
+        isMasking = false
         if resolution != self.resolution { change(to: resolution) }
         self.window = window
-        windowFrame = nil
         lastFrame = nil
-        latest = nil
-        live = nil
-        recorded.removeAll(keepingCapacity: true)
         statistics = PreviewStatistics()
         framesBeforeStart = receivedFrames
-        try? SoundSession.prepare()
+        do { try SoundSession.prepare() }
+        catch { Self.log.error("Audio session: \(error)") }
         #if targetEnvironment(simulator)
         startSimulatedCameras(position)
         #else
-        try configure(position, withMicrophone: withMicrophone)
-        if !session.isRunning { session.startRunning() }
+        try configure(position, withMicrophone: withMicrophone, simple: simple)
+        try Task.checkCancellation()
+        session.startRunning()
+        guard session.isRunning else { throw Failure.noCamera }
         #endif
         microphoneConnected = session.outputs.contains(audioOutput)
         refreshAudioSettings()
-        if pool == nil { try preparePool() }
+        try Task.checkCancellation()
         isRunning = true
         updatePreview()
         updateLiveSound()
@@ -245,12 +250,7 @@ actor CameraEngine {
     private func change(to resolution: Resolution) {
         pool = nil
         self.resolution = resolution
-        session.stopRunning()
-        session = Self.makeSession(for: resolution)
-        // Outputs cannot move: the old session still holds them when it goes away.
-        videoOutput = AVCaptureVideoDataOutput()
-        windowOutput = AVCaptureVideoDataOutput()
-        audioOutput = AVCaptureAudioDataOutput()
+        reloadingFrame?.cancel()
         if let look { reloadingFrame = Task { try? await setFrame(look) } }
     }
 
@@ -263,8 +263,12 @@ actor CameraEngine {
         live = nil
         recorded.removeAll(keepingCapacity: true)
         Task { [liveSound] in await liveSound.stop() }
-        session.stopRunning()
+        generation += 1
+        windowFrame = nil
         waiting = []
+        masks = []
+        stillRequest.take()?.resume(returning: nil)
+        session.stopRunning()
         #if targetEnvironment(simulator)
         simulatedCameras = []
         #endif
@@ -276,16 +280,7 @@ actor CameraEngine {
         microphoneHearsEffects = SoundSession.microphoneHearsEffects
     }
 
-    /// After a call, another app with the camera, or a restart of the media services.
-    func resume() {
-        guard isRunning else { return }
-        try? SoundSession.prepare()
-        #if !targetEnvironment(simulator)
-        if !session.isRunning { session.startRunning() }
-        #endif
-        refreshAudioSettings()
-        updateLiveSound()
-    }
+    func owns(_ id: ObjectIdentifier) -> Bool { ObjectIdentifier(session) == id }
 
     /// A small copy of the next picture on the screen. It covers the change of cameras.
     func still() async -> CGImage? {
@@ -298,28 +293,82 @@ actor CameraEngine {
     }
 
     /// Waits until the started cameras deliver pictures and the exposure has settled.
-    func waitForPicture() async {
-        for _ in 0..<120 where receivedFrames < framesBeforeStart + 6 || (window != nil && windowFrame == nil) {
-            try? await Task.sleep(for: .milliseconds(16))
+    func waitForPicture() async throws {
+        let current = generation
+        while isRunning, current == generation {
+            try Task.checkCancellation()
+            if receivedFrames >= framesBeforeStart + 6, window == nil || windowFrame != nil,
+               preview == nil || previewReady { return }
+            try await Task.sleep(for: .milliseconds(16))
+        }
+        throw CancellationError()
+    }
+
+    nonisolated struct Plan: Equatable {
+        let main: Int32
+        let rate: Int
+        let inset: Int32
+        let insetRate: Int
+
+        static func choices(width: Int32, dual: Bool, simple: Bool) -> [Plan] {
+            if !dual {
+                return (simple ? [30, 60] : [60, 30]).map { Plan(main: width, rate: $0, inset: 0, insetRate: 0) }
+            }
+            var plans = [Plan]()
+            for main: Int32 in [1920, 1280] {
+                for rate in [60, 30] {
+                    for inset: Int32 in [1280, 960, 640, 1920] {
+                        for insetRate in [60, 30] {
+                            plans.append(Plan(main: main, rate: rate, inset: inset, insetRate: insetRate))
+                        }
+                    }
+                }
+            }
+            return plans
         }
     }
 
-    private func configure(_ position: AVCaptureDevice.Position, withMicrophone: Bool) throws {
+    private func configure(_ position: AVCaptureDevice.Position, withMicrophone: Bool, simple: Bool) throws {
+        let dual = window != nil
+        guard !dual || Self.supportsWindow else { throw Failure.noCamera }
+        let other: AVCaptureDevice.Position = position == .front ? .back : .front
+        guard let main = Camera(position) else { throw Failure.noCamera }
+        let inset = dual ? Camera(other) : nil
+        for plan in Plan.choices(width: Int32(resolution.height), dual: dual, simple: simple) {
+            try Task.checkCancellation()
+            guard let primary = main.format(plan.main, rate: plan.rate, dual: dual) else { continue }
+            let secondary = inset?.format(plan.inset, rate: plan.insetRate, dual: true)
+            guard !dual || secondary != nil else { continue }
+            session = dual ? AVCaptureMultiCamSession() : AVCaptureSession()
+            videoOutput = AVCaptureVideoDataOutput()
+            windowOutput = AVCaptureVideoDataOutput()
+            audioOutput = AVCaptureAudioDataOutput()
+            do {
+                try build(primary, secondary, withMicrophone: withMicrophone)
+            } catch {
+                Self.log.error("Configuration failed: \(String(describing: error), privacy: .public)")
+                continue
+            }
+            let hardware = session.hardwareCost
+            let pressure = (session as? AVCaptureMultiCamSession)?.systemPressureCost ?? 0
+            Self.log.notice("hardwareCost \(hardware), systemPressureCost \(pressure)")
+            guard hardware <= 1, pressure <= 1 else { continue }
+            return
+        }
+        throw Failure.noCamera
+    }
+
+    private func build(_ main: Selection, _ inset: Selection?, withMicrophone: Bool) throws {
         session.beginConfiguration()
         defer { session.commitConfiguration() }
         session.automaticallyConfiguresCaptureDeviceForWideColor = false
         session.automaticallyConfiguresApplicationAudioSession = false
 
-        for case let input as AVCaptureDeviceInput in session.inputs where input.device.hasMediaType(.video) {
-            session.removeInput(input)
-        }
-        for output in [videoOutput, windowOutput] where session.outputs.contains(output) {
-            session.removeOutput(output)
-        }
-        try connect(position, to: videoOutput, width: Int32(resolution.height))
-        if window != nil { try connect(position == .front ? .back : .front, to: windowOutput, width: 1280) }
+        if inset == nil { session.sessionPreset = .inputPriority }
+        try connect(main, to: videoOutput)
+        if let inset { try connect(inset, to: windowOutput) }
 
-        if withMicrophone, !session.outputs.contains(audioOutput), let microphone = AVCaptureDevice.default(for: .audio) {
+        if withMicrophone, let microphone = AVCaptureDevice.default(for: .audio) {
             let input = try AVCaptureDeviceInput(device: microphone)
             if session.canAddInput(input), session.canAddOutput(audioOutput) {
                 audioOutput.setSampleBufferDelegate(delegate, queue: queue)
@@ -327,25 +376,54 @@ actor CameraEngine {
                 session.addOutput(audioOutput)
             }
         }
-
-        // Two cameras may ask for more than the hardware gives: slow down the window, never the main picture.
-        if window != nil, let session = session as? AVCaptureMultiCamSession, session.hardwareCost > 1,
-           let camera = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: position == .front ? .back : .front) {
-            try camera.lockForConfiguration()
-            camera.activeVideoMinFrameDuration = CMTime(value: 1, timescale: 30)
-            camera.unlockForConfiguration()
-        }
-        masks = []
-        waiting = []
-        generation += 1
     }
 
-    private nonisolated static func formats(of camera: AVCaptureDevice, width: Int32) -> [AVCaptureDevice.Format] {
-        camera.formats.filter { format in
-            let size = format.formatDescription.dimensions
-            return size.width == width && size.height * 16 == width * 9
-                && format.supportedColorSpaces.contains(.sRGB)
-                && format.videoSupportedFrameRateRanges.contains { $0.maxFrameRate >= 60 }
+    nonisolated struct Format {
+        let width: Int32
+        let height: Int32
+        let sRGB: Bool
+        let multiCam: Bool
+        let fieldOfView: Float
+        let rates: [ClosedRange<Double>]
+
+        static func best(in formats: [Format], width: Int32, multiCam: Bool, rates: [Int] = [60, 30]) -> (index: Int, rate: Int)? {
+            for rate in rates {
+                let eligible = formats.indices.filter { index in
+                    let format = formats[index]
+                    return format.width == width && format.height * 16 == width * 9
+                        && format.sRGB && (!multiCam || format.multiCam)
+                        && format.rates.contains { $0.contains(Double(rate)) }
+                }
+                if let index = eligible.max(by: { formats[$0].fieldOfView < formats[$1].fieldOfView }) {
+                    return (index, rate)
+                }
+            }
+            return nil
+        }
+    }
+
+    private typealias Selection = (camera: AVCaptureDevice, format: AVCaptureDevice.Format, rate: Int)
+
+    private nonisolated struct Camera {
+        let device: AVCaptureDevice
+        let formats: [AVCaptureDevice.Format]
+        let choices: [Format]
+
+        init?(_ position: AVCaptureDevice.Position) {
+            guard let camera = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: position) else { return nil }
+            device = camera
+            formats = camera.formats
+            choices = formats.map { format in
+                let size = format.formatDescription.dimensions
+                return Format(width: size.width, height: size.height, sRGB: format.supportedColorSpaces.contains(.sRGB),
+                              multiCam: format.isMultiCamSupported, fieldOfView: format.videoFieldOfView,
+                              rates: format.videoSupportedFrameRateRanges.map { $0.minFrameRate...$0.maxFrameRate })
+            }
+        }
+
+        func format(_ width: Int32, rate: Int, dual: Bool) -> Selection? {
+            guard let best = Format.best(in: choices, width: width, multiCam: dual, rates: [rate]) else { return nil }
+            return (device, formats[best.index], rate)
         }
     }
 
@@ -353,31 +431,28 @@ actor CameraEngine {
         #if targetEnvironment(simulator)
         true
         #else
-        AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: position).map { !formats(of: $0, width: 3840).isEmpty } ?? false
+        Camera(position).map { Format.best(in: $0.choices, width: 3840, multiCam: false) != nil } ?? false
         #endif
     }
 
-    /// Connects a camera to an output: upright, 60 frames per second, the front camera mirrored.
-    private func connect(_ position: AVCaptureDevice.Position, to output: AVCaptureVideoDataOutput, width: Int32) throws {
-        guard let camera = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: position) else { throw Failure.noCamera }
-        let isMulti = session is AVCaptureMultiCamSession
-        // The widest field of view among the suitable formats.
-        let formats = Self.formats(of: camera, width: width).filter { !isMulti || $0.isMultiCamSupported }
-        guard let format = formats.max(by: { $0.videoFieldOfView < $1.videoFieldOfView }) else { throw Failure.noCamera }
-
+    /// Connects a camera to an output: upright, the front camera mirrored.
+    private func connect(_ selection: Selection, to output: AVCaptureVideoDataOutput) throws {
+        let (camera, format, rate) = selection
+        let position = camera.position
         let input = try AVCaptureDeviceInput(device: camera)
-        output.videoSettings = [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA]
         output.alwaysDiscardsLateVideoFrames = true
         output.setSampleBufferDelegate(delegate, queue: queue)
-        guard session.canAddInput(input), session.canAddOutput(output) else { throw Failure.noCamera }
+        guard session.canAddInput(input) else { throw Failure.noCamera }
         session.addInputWithNoConnections(input)
+        guard session.canAddOutput(output) else { throw Failure.noCamera }
         session.addOutputWithNoConnections(output)
 
-        guard let port = input.ports(for: .video, sourceDeviceType: camera.deviceType, sourceDevicePosition: position).first else { throw Failure.noCamera }
+        guard let port = input.ports.first(where: { $0.mediaType == .video }) else { throw Failure.noCamera }
         let connection = AVCaptureConnection(inputPorts: [port], output: output)
         guard session.canAddConnection(connection) else { throw Failure.noCamera }
         session.addConnection(connection)
-        if connection.isVideoRotationAngleSupported(90) { connection.videoRotationAngle = 90 }
+        guard connection.isVideoRotationAngleSupported(90) else { throw Failure.noCamera }
+        connection.videoRotationAngle = 90
         if connection.isVideoMirroringSupported {
             connection.automaticallyAdjustsVideoMirroring = false
             connection.isVideoMirrored = position == .front
@@ -386,18 +461,27 @@ actor CameraEngine {
         try camera.lockForConfiguration()
         camera.activeFormat = format
         camera.activeColorSpace = .sRGB
-        camera.activeVideoMinFrameDuration = CMTime(value: 1, timescale: 60)
-        camera.activeVideoMaxFrameDuration = CMTime(value: 1, timescale: 30)
-        if !isMulti || output === videoOutput { camera.activeVideoMaxFrameDuration = CMTime(value: 1, timescale: 60) }
+        let duration = CMTime(value: 1, timescale: CMTimeScale(rate))
+        camera.activeVideoMinFrameDuration = duration
+        camera.activeVideoMaxFrameDuration = duration
         camera.unlockForConfiguration()
+        // Frame durations alone do not reduce the session's reserved hardware budget.
+        input.videoMinFrameDurationOverride = duration
+        output.videoSettings = [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA]
+        if output === videoOutput { frameRate = rate }
+        Self.log.notice("Camera \(position.rawValue) width \(format.formatDescription.dimensions.width) at \(rate) fps")
     }
 
     // MARK: - Frames
 
     func consume(_ frame: Picture, from output: ObjectIdentifier, at time: CMTime) {
+        guard isRunning else { return }
         if output == ObjectIdentifier(windowOutput) {
+            if windowFrame == nil {
+                Self.log.notice("First window frame after \(CACurrentMediaTime() - self.startedAt) s")
+            }
             windowFrame = frame
-        } else {
+        } else if output == ObjectIdentifier(videoOutput) {
             consume(frame, at: time)
         }
     }
@@ -405,7 +489,10 @@ actor CameraEngine {
     /// Main camera frames set the pace of the picture.
     private func consume(_ frame: Picture, at time: CMTime) {
         guard time.isNumeric, lastFrame.map({ time > $0 }) ?? true else { return }
-        if let lastFrame, (time - lastFrame).seconds > 0.025 { statistics.gaps += 1 }
+        if let lastFrame, (time - lastFrame).seconds > 1.5 / Double(frameRate) { statistics.gaps += 1 }
+        if lastFrame == nil {
+            Self.log.notice("First frame after \(CACurrentMediaTime() - self.startedAt) s")
+        }
         lastFrame = time
         receivedFrames += 1
         statistics.reportIfNeeded(late: lost.late, busy: lost.busy)
@@ -413,13 +500,29 @@ actor CameraEngine {
         writer?.start(at: time)
         updateMask(with: frame, at: time)
         // Keep the mask delay steady across the start of recording. Earlier frames remain preview-only.
-        if writer != nil, waiting.count >= Self.framesToWait + movieSlots.count {
+        if writer != nil, waiting.count >= framesToWait + movieSlots.count {
             lost.busy += 1
-            onFailure.take()?()
+            skippedFrame(at: time)
             return
         }
         waiting.append((frame, windowFrame, time, writer))
-        renderWaiting(leaving: renderer.needsSubject ? Self.framesToWait : 0)
+        renderWaiting(leaving: renderer.needsSubject ? framesToWait : 0)
+    }
+
+    /// The encoder may hold every surface while warming up. Keep capture timestamps
+    /// and retry on the next frame without blocking capture or growing the pool.
+    private func skippedFrame(at time: CMTime) {
+        guard let blockedSince else {
+            self.blockedSince = time
+            if lost.busy + lost.pool == 1 {
+                Self.log.notice("Recording backpressure: GPU busy \(self.lost.busy), pool full \(self.lost.pool)")
+            }
+            return
+        }
+        if (time - blockedSince).seconds >= 3, let stop = onFailure.take() {
+            Self.log.error("Recording stalled for three seconds")
+            stop()
+        }
     }
 
     private func renderWaiting(leaving count: Int) {
@@ -448,8 +551,13 @@ actor CameraEngine {
             }
             record {
                 if writer.firstDraw { writer.trace.step("mask wait complete") }
+                guard let picture = try makePicture() else {
+                    lost.pool += 1
+                    skippedFrame(at: next.time)
+                    return
+                }
                 guard let source = input(next.frame, window: next.window, at: next.time),
-                      let output = Texture(try makePicture(), renderer: renderer),
+                      let output = Texture(picture, renderer: renderer),
                       let commands = renderer.queue.makeCommandBuffer() else { throw RendererError.setup }
                 if writer.firstDraw { writer.trace.step("first pool buffer ready") }
                 let frame = pending[slot]
@@ -464,6 +572,7 @@ actor CameraEngine {
                 }
                 appendEffectSound(until: next.time)
                 submit(commands, slot: slot)
+                blockedSince = nil
             }
         }
     }
@@ -523,7 +632,7 @@ actor CameraEngine {
         let commands: any MTLCommandBuffer
         let pts: Double
         // Keep animating the live picture until the first movie PTS is due.
-        let cutoff = refresh.target - EffectClock.screenDelay + 1.0 / 120
+        let cutoff = refresh.target - EffectClock.screenDelay + 0.5 / Double(frameRate)
         let early = recorded.count == 1 && recorded[0].time > cutoff
         if !recorded.isEmpty && (!early || isFinishing) {
             if recorded.count == 2 && recorded[1].time <= cutoff {
@@ -589,10 +698,17 @@ actor CameraEngine {
     }
 
     private func submit(_ commands: any MTLCommandBuffer, slot: Int) {
+        let current = generation
+        let previewFrame = previewSlots.contains(slot) && pending[slot].input != nil && (window == nil || pending[slot].input?.window != nil)
         commands.addCompletedHandler { [self] commands in
             let drawn = commands.error == nil
             let gpu = commands.gpuEndTime - commands.gpuStartTime
-            queue.async { self.assumeIsolated { $0.complete(slot, isDrawn: drawn, gpu: gpu) } }
+            queue.async {
+                self.assumeIsolated { engine in
+                    if previewFrame, drawn, current == engine.generation { engine.previewReady = true }
+                    engine.complete(slot, isDrawn: drawn, gpu: gpu)
+                }
+            }
         }
         commands.commit()
     }
@@ -633,7 +749,7 @@ actor CameraEngine {
             lost.undrawn += 1
         }
         if waiting.first?.writer != nil {
-            renderWaiting(leaving: isFinishing || !renderer.needsSubject ? 0 : Self.framesToWait)
+            renderWaiting(leaving: isFinishing || !renderer.needsSubject ? 0 : framesToWait)
         }
         if let drained, movieSlots.allSatisfy({ !pending[$0].busy }) {
             drained.resume()
@@ -645,10 +761,11 @@ actor CameraEngine {
         guard renderer.needsSubject, !isMasking else { return }
         isMasking = true
         let current = generation
-        Task {
+        Task { [masker] in
             let result = try? await masker.mask(in: frame)
+            guard current == generation else { return }
             isMasking = false
-            if let result, current == generation { add(result, at: time) }
+            if let result { add(result, at: time) }
         }
     }
 
@@ -672,27 +789,32 @@ actor CameraEngine {
             throw RendererError.setup
         }
         // Cap retained surfaces if storage stalls. Never block the camera waiting for a buffer.
-        let limit = max(10, 256 * 1024 * 1024 / (resolution.width * resolution.height * 4))
+        let limit = resolution == .ultraHD ? 8 : 16
         poolLimits = [kCVPixelBufferPoolAllocationThresholdKey: limit] as CFDictionary
-        _ = try movieSlots.map { _ in try makePicture() }
     }
 
-    private func makePicture() throws -> Picture {
+    private func makePicture() throws -> Picture? {
         var pixels: CVPixelBuffer?
         guard let pool else { throw RendererError.setup }
-        CVPixelBufferPoolCreatePixelBufferWithAuxAttributes(nil, pool, poolLimits, &pixels)
-        guard let pixels else { throw RendererError.setup }
+        let status = CVPixelBufferPoolCreatePixelBufferWithAuxAttributes(nil, pool, poolLimits, &pixels)
+        if status == kCVReturnWouldExceedAllocationThreshold { return nil }
+        guard status == kCVReturnSuccess, let pixels else {
+            Self.log.error("Recording buffer allocation failed: \(status)")
+            throw RendererError.setup
+        }
         return Picture(pixels)
     }
 
     func startRecording(in folder: URL, withSound: Bool, mark: Bool, trace: RecordingTrace,
                         onFailure: @escaping @Sendable () -> Void = {}) throws {
-        guard recording == nil, pool != nil else { throw Failure.notRecording }
+        guard recording == nil, isRunning else { throw Failure.notRecording }
+        if pool == nil { try preparePool() }
         trace.step("camera queue")
         statistics.beginRecording(trace)
         try renderer.setMark(mark)
         trace.step("watermark ready")
-        lost = (0, 0, 0)
+        blockedSince = nil
+        lost = (0, 0, 0, 0)
         maskAge = (0, 0, 0)
         let url = folder.appending(path: ([UUID().uuidString, look?.sprite].compactMap(\.self) + ["mp4"]).joined(separator: "."))
         recordsMicrophone = withSound && microphoneConnected
@@ -702,7 +824,7 @@ actor CameraEngine {
         let sound = recordsMicrophone ? microphoneSettings ?? effects
             : !soundtrack.isEmpty && renderer.tuning.sound > 0 ? effects : nil
         trace.step("audio settings")
-        recording = MovieRecording(url: url, resolution: resolution, settings: .init(audio: sound), trace: trace, onFailure: onFailure)
+        recording = MovieRecording(url: url, resolution: resolution, settings: .init(audio: sound, frameRate: frameRate), trace: trace, onFailure: onFailure)
         self.onFailure = onFailure
         // Camera delivery and the tap can cross before display or while a mask is computed.
         if let latest, latest.time.seconds >= trace.tap {
@@ -713,7 +835,7 @@ actor CameraEngine {
             waiting[index].writer = recording
             recording?.start(at: waiting[index].time)
         }
-        renderWaiting(leaving: renderer.needsSubject ? Self.framesToWait : 0)
+        renderWaiting(leaving: renderer.needsSubject ? framesToWait : 0)
     }
 
     private func drain() async {
@@ -736,17 +858,30 @@ actor CameraEngine {
         stop.step("stop GPU drained")
         defer {
             stop.step("stop writer finished")
-            Self.log.notice("Lost frames: late \(self.lost.late), GPU busy \(self.lost.busy), not drawn \(self.lost.undrawn); effects mixed \(self.mixesEffects); mask off by \(1000 * self.maskAge.sum / Double(max(1, self.maskAge.count)), format: .fixed(precision: 1)) ms, at most \(1000 * self.maskAge.longest, format: .fixed(precision: 1)); heat \(ProcessInfo.processInfo.thermalState.rawValue)")
+            Self.log.notice("Lost frames: late \(self.lost.late), GPU busy \(self.lost.busy), not drawn \(self.lost.undrawn), pool full \(self.lost.pool); effects mixed \(self.mixesEffects); mask off by \(1000 * self.maskAge.sum / Double(max(1, self.maskAge.count)), format: .fixed(precision: 1)) ms, at most \(1000 * self.maskAge.longest, format: .fixed(precision: 1)); heat \(ProcessInfo.processInfo.thermalState.rawValue)")
         }
         return try await recording.finish()
     }
 
     #if targetEnvironment(simulator)
+    private var silentStarts = 0
+
+    func simulateNotification(_ name: Notification.Name) {
+        NotificationCenter.default.post(name: name, object: session)
+    }
+
+    func simulateMissingFrames(starts: Int) {
+        silentStarts = starts
+    }
+
     private var simulatedCameras: [SimulatedCamera] = []
 
     private func startSimulatedCameras(_ position: AVCaptureDevice.Position) {
+        if silentStarts > 0 { silentStarts -= 1; return }
+        let current = generation
         simulatedCameras = [SimulatedCamera(position: position, resolution: resolution, queue: queue) { [weak self] frame, mask, time in
             self?.assumeIsolated {
+                guard current == $0.generation else { return }
                 if let mask { $0.add(mask, at: time) }
                 $0.isMasking = true
                 $0.consume(frame, at: time)
@@ -754,7 +889,7 @@ actor CameraEngine {
         }]
         guard window != nil else { return }
         simulatedCameras.append(SimulatedCamera(position: position == .front ? .back : .front, queue: queue) { [weak self] frame, _, _ in
-            self?.assumeIsolated { $0.windowFrame = frame }
+            self?.assumeIsolated { if current == $0.generation { $0.windowFrame = frame } }
         })
     }
     #endif

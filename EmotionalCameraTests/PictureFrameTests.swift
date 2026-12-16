@@ -31,7 +31,7 @@ struct PictureFrameTests {
         }
     }
 
-    @Test func onlyOneFrameIsRemembered() throws {
+    @Test func onlyOneFrameIsRemembered() async throws {
         let model = CameraModel()
         model.toggle(museum)
         #expect(model.look(of: museum) == 0)
@@ -46,9 +46,10 @@ struct PictureFrameTests {
         let old = Data(#"{"selfie":true,"looks":[]}"#.utf8)
         model.restore(try JSONDecoder().decode(CameraIntent.AppContext.self, from: old))
         #expect(model.frame == nil)
+        await waitForEngine(model)
     }
 
-    @Test func bellFollowsTheFingersInsideTheFrame() throws {
+    @Test func bellFollowsTheFingersInsideTheFrame() async throws {
         let model = CameraModel()
         model.toggle(museum)
         model.choose(0, of: Effect.bell)
@@ -65,6 +66,7 @@ struct PictureFrameTests {
         #expect(!model.isBellSelected)
         _ = model.tap(at: model.bellPlacement(moved.position(at: CameraModel.now)).center)
         #expect(model.isBellSelected)
+        await waitForEngine(model)
     }
 
     /// Red increases to the right and green increases towards the bottom.

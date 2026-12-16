@@ -24,7 +24,7 @@ struct LaunchTests {
         #expect(update.news.map(\.id) == ["confetti", "snow", "stickers", "words", "frames", "two_cameras", "bell", "sounds", "lock_screen", "save"])
     }
 
-    @Test func aNewsCardNeverTurnsAnEffectOff() throws {
+    @Test func aNewsCardNeverTurnsAnEffectOff() async throws {
         let camera = CameraModel()
         let snow = try #require(Effect.library.first { $0.id == "snow" })
         camera.turnOn("missing")
@@ -35,9 +35,10 @@ struct LaunchTests {
         camera.turnOn("snow")
         #expect(camera.look(of: snow) == 1)
         #expect(camera.active.count == 1)
+        await waitForEngine(camera)
     }
 
-    @Test func controlsKeepTheOrderAndTuningWithinTheContextLimit() throws {
+    @Test func controlsKeepTheOrderAndTuningWithinTheContextLimit() async throws {
         let camera = CameraModel()
         for effect in Effect.library.reversed() { camera.choose(effect.looks.count - 1, of: effect) }
         camera.tuning = EffectTuning(amount: 0.5, size: 1.5, depth: -0.2, sound: 0)
@@ -52,9 +53,10 @@ struct LaunchTests {
         context.selfie = true
         camera.restore(context)
         #expect(camera.position == .front)
+        await waitForEngine(camera)
     }
 
-    @Test func restorationIgnoresMissingAndRepeatedLooks() {
+    @Test func restorationIgnoresMissingAndRepeatedLooks() async {
         let camera = CameraModel()
         camera.restore(.init(selfie: false, looks: [
             .init(id: "missing", index: 0), .init(id: "snow", index: -1),
@@ -62,6 +64,7 @@ struct LaunchTests {
         ], size: 30))
         #expect(camera.context.looks == [.init(id: "snow", index: 1)])
         #expect(camera.tuning == EffectTuning())
+        await waitForEngine(camera)
     }
 
     @Test func theActivitySelectsItsOwnVideoEvenWhenItArrivesFirst() throws {
