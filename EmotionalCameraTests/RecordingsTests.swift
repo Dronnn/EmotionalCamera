@@ -25,6 +25,15 @@ struct RecordingsTests {
         return writer
     }
 
+    @Test func copiesGoAtTheNextStart() throws {
+        let files = FileManager.default, folder = URL.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
+        try files.createDirectory(at: folder.appending(path: "inner"), withIntermediateDirectories: true)
+        try Data([1]).write(to: folder.appending(path: "copy.mp4"))
+        Recordings.removeCopies(in: folder)
+        #expect(try files.contentsOfDirectory(atPath: folder.path()).isEmpty)
+        try files.removeItem(at: folder)
+    }
+
     @Test func anUnfinishedRecordingIsFound() async throws {
         defer { try? FileManager.default.removeItem(at: folder) }
         let writer = try await write(5, to: folder.appending(path: "a.mp4"))

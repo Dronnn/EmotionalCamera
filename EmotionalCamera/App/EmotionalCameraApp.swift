@@ -13,6 +13,7 @@ import TipKit
 @main
 struct EmotionalCameraApp: App {
     init() {
+        Recordings.removeCopies()
         if ProcessInfo.processInfo.environment["DISABLE_TIPS"] == "1" { Tips.hideAllTipsForTesting() }
         try? Tips.configure()
     }

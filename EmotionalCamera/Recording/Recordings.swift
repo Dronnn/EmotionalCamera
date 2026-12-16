@@ -11,6 +11,13 @@ import OSLog
 /// Videos stay in this folder until they are saved or discarded, even if the app is closed in the middle of a recording.
 nonisolated enum Recordings {
     static let folder = URL.applicationSupportDirectory.appending(path: "Recordings", directoryHint: .isDirectory)
+
+    /// The temporary folder has only copies for saving and sharing. Nothing needs them after a new start.
+    static func removeCopies(in folder: URL = .temporaryDirectory) {
+        let files = FileManager.default
+        for url in (try? files.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? [] { try? files.removeItem(at: url) }
+    }
+
     /// Videos that a closed app could not show, the newest first. An unfinished one ends at its last written fragment.
     @concurrent
     static func leftovers(in folder: URL = folder) async -> [URL] {
