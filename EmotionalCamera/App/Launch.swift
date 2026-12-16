@@ -9,16 +9,37 @@ import Foundation
 
 /// Only versions with something to show have a list.
 struct NewsCard: Identifiable {
+    enum Artwork {
+        case picture(String)
+        case symbol(String)
+    }
+
+    enum Action {
+        case effect(String)
+        case stickers
+        case frames
+        case caption
+        case window
+    }
+
     let id: String
-    let picture: String
+    let artwork: Artwork
     let title: LocalizedStringResource
     let text: LocalizedStringResource
+    var action: Action? = nil
 
     static let byVersion: [String: [Self]] = [
         "1.0": [
-            NewsCard(id: "bell", picture: "bell_gold", title: "Bells that ring", text: "Hang a bell, move it, shake your iPhone."),
-            NewsCard(id: "snow", picture: "flake_fern", title: "Real snowflakes", text: "Thirteen kinds fall together."),
-            NewsCard(id: "fairy_lights", picture: "retro_bulb_red", title: "New garlands", text: "Retro bulbs, flags and fir."),
+            NewsCard(id: "confetti", artwork: .picture("foil_heart_red"), title: "Live effects", text: "Confetti, hearts, snow and more, right while you film.", action: .effect("confetti_foil")),
+            NewsCard(id: "snow", artwork: .picture("flake_fern"), title: "In front and behind", text: "Some of it flies behind you.", action: .effect("snow")),
+            NewsCard(id: "stickers", artwork: .picture("sticker_gold_star_1"), title: "Stickers", text: "Move, turn and resize them with your fingers.", action: .stickers),
+            NewsCard(id: "words", artwork: .picture("sticker_greeting_card_1"), title: "Your words", text: "Add a greeting in a beautiful font.", action: .caption),
+            NewsCard(id: "frames", artwork: .picture("frame_christmas_v1_small"), title: "Frames", text: "Put the whole picture in a festive frame.", action: .frames),
+            NewsCard(id: "two_cameras", artwork: .symbol("pip"), title: "Two cameras at once", text: "Show your face in a small window.", action: .window),
+            NewsCard(id: "bell", artwork: .picture("bell_gold"), title: "Bells that ring", text: "Hang a bell, move it, shake your iPhone.", action: .effect("bell")),
+            NewsCard(id: "sounds", artwork: .symbol("speaker.wave.2"), title: "Sounds", text: "Effects ring, rustle and pop in the video."),
+            NewsCard(id: "lock_screen", artwork: .symbol("lock"), title: "From the Lock Screen", text: "Start filming without opening the app."),
+            NewsCard(id: "save", artwork: .symbol("scissors"), title: "Save your way", text: "Trim the video, choose the quality, share it."),
         ],
     ]
 }

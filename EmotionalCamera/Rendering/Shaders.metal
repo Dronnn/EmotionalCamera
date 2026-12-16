@@ -83,6 +83,16 @@ fragment float4 subjectFragment(FrameVertex in [[stage_in]],
     return float4(color, 1) * smoothstep(0.1, 0.9, matte(in.uv, color, frame, mask));
 }
 
+fragment float coverageFragment(FrameVertex in [[stage_in]], texture2d<float> frame [[texture(0)]],
+                                texture2d<float> mask [[texture(1)]]) {
+    return smoothstep(0.1, 0.9, matte(in.uv, frame.sample(smooth, in.uv).rgb, frame, mask));
+}
+
+fragment float4 cachedSubjectFragment(FrameVertex in [[stage_in]], texture2d<float> frame [[texture(0)]],
+                                       texture2d<float> coverage [[texture(1)]]) {
+    return float4(frame.sample(smooth, in.uv).rgb, 1) * coverage.sample(smooth, in.uv).r;
+}
+
 vertex SpriteVertex spriteVertex(uint id [[vertex_id]], uint instance [[instance_id]],
                                  constant Particle *particles [[buffer(0)]],
                                  constant float &height [[buffer(1)]]) {

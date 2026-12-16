@@ -117,7 +117,7 @@ struct RendererTests {
     }
 
     /// Dark hair on a light wall, the mask is much coarser than the picture and its edge is off by some pixels.
-    @Test func outlineFollowsThePicture() throws {
+    @Test(arguments: [false, true]) func outlineFollowsThePicture(reuse: Bool) throws {
         let renderer = try Renderer()
         try renderer.setEmitters([Emitter(mechanic: .prop(x: 0.5, y: Renderer.height / 2), sprites: ["flat_heart_red"], depth: 0.1...0.1, size: 3...3)])
         let frame = try #require(renderer.texture(from: makeBuffer(width: 1080, height: 1920) { x, _ in x < 0.5 ? (0, 0, 60) : (0, 220, 220) }))
@@ -125,10 +125,15 @@ struct RendererTests {
         let descriptor = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: 1080, height: 1920, mipmapped: false)
         descriptor.usage = [.renderTarget, .shaderRead]
         descriptor.storageMode = .shared
-        let target = try #require(renderer.device.makeTexture(descriptor: descriptor)), commands = try #require(renderer.queue.makeCommandBuffer())
-        renderer.draw(frame: CVMetalTextureGetTexture(frame)!, mask: CVMetalTextureGetTexture(mask)!, time: 0, into: target, using: commands)
-        commands.commit()
-        commands.waitUntilCompleted()
+        let target = try #require(renderer.device.makeTexture(descriptor: descriptor))
+        for index in 0...(reuse ? 1 : 0) {
+            let commands = try #require(renderer.queue.makeCommandBuffer())
+            renderer.draw(frame: CVMetalTextureGetTexture(frame)!, mask: CVMetalTextureGetTexture(mask)!,
+                          time: Double(index) / 120, into: target, using: commands, repeated: index > 0, fast: reuse)
+            commands.commit()
+            commands.waitUntilCompleted()
+            try #require(commands.status == .completed)
+        }
         func red(_ x: Int) -> UInt8 {
             var pixel = [UInt8](repeating: 0, count: 4)
             target.getBytes(&pixel, bytesPerRow: 4320, from: MTLRegionMake2D(x, 960, 1, 1), mipmapLevel: 0)

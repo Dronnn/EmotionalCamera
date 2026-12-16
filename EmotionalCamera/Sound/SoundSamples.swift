@@ -79,9 +79,9 @@ nonisolated struct SoundSamples {
         }
     }
 
-    mutating func add(_ soundtrack: Soundtrack, at time: Double, tuning: EffectTuning) {
+    mutating func add(_ soundtrack: Soundtrack, at time: Double, tuning: EffectTuning, timeline: EffectClock.Timeline? = nil) {
         for channel in frames.indices {
-            soundtrack.add(to: &frames[channel], at: time, rate: rate, tuning: tuning)
+            soundtrack.add(to: &frames[channel], at: time, rate: rate, tuning: tuning, timeline: timeline)
             Soundtrack.limit(&frames[channel])
         }
     }

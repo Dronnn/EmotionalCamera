@@ -16,6 +16,7 @@ struct CameraView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var isAdjusting = false
     @State private var isChoosingSticker = false
+    @State private var showsFrames = false
     @State private var editing: Editing?
     #if !targetEnvironment(simulator)
     @State private var contextUpdate: Task<Void, Never>?
@@ -23,6 +24,7 @@ struct CameraView: View {
     #if !LOCKED_CAPTURE
     @State private var showsNews = false
     @State private var checkedNews = false
+    @State private var pendingNews: NewsCard.Action?
     #endif
 
     private struct Editing: Identifiable {
@@ -46,7 +48,7 @@ struct CameraView: View {
                 }
             }
         }
-        .sheet(isPresented: $isChoosingSticker) { StickerTray(model: model) }
+        .sheet(isPresented: $isChoosingSticker) { StickerTray(model: model, showsFrames: showsFrames) }
         .statusBarHidden(model.isRecording)
         .alert("Turn off paid effects to record", isPresented: $model.asksToTurnOffPaid) {
             #if !LOCKED_CAPTURE
@@ -72,14 +74,15 @@ struct CameraView: View {
             showsNews = !model.launch.news.isEmpty
             model.launch.remember()
         }
-        .sheet(isPresented: $showsNews) {
-            WhatsNewView(launch: model.launch, choose: model.turnOn)
+        .sheet(isPresented: $showsNews, onDismiss: openNews) {
+            WhatsNewView(launch: model.launch) { pendingNews = $0 }
         }
         #endif
         .onCameraCaptureEvent(isEnabled: canRecord) { event in
             guard event.phase == .ended else { return }
+            let trace = RecordingTrace()
             Task {
-                if model.isRecording { await model.stopRecording() } else { await model.startRecording() }
+                if model.isRecording { await model.stopRecording() } else { await model.startRecording(trace: trace) }
             }
         }
         #if !targetEnvironment(simulator)
@@ -127,13 +130,34 @@ struct CameraView: View {
         return model.isCameraVisible && editing == nil && !isChoosingSticker && !model.asksToTurnOffPaid
     }
 
+    #if !LOCKED_CAPTURE
+    private func openNews() {
+        guard let action = pendingNews else { return }
+        pendingNews = nil
+        switch action {
+        case let .effect(id):
+            model.turnOn(id)
+        case .stickers:
+            showsFrames = false
+            isChoosingSticker = true
+        case .frames:
+            showsFrames = true
+            isChoosingSticker = true
+        case .caption:
+            editing = Editing(caption: Caption(), isNew: true)
+        case .window:
+            Task { if !model.isWindowOn { await model.toggleWindow() } }
+        }
+    }
+    #endif
+
     private func content(in area: PictureArea) -> some View {
         ZStack {
             if let engine = model.engine {
                 Group {
                     ZStack {
                         CameraPreview(engine: engine)
-                            .opacity(model.isCameraVisible ? 1 : 0)
+                            .opacity(model.isCameraVisible || model.phase == .saving ? 1 : 0)
                             .animation(.easeOut(duration: 0.3), value: model.isCameraVisible)
                         if let cover = model.cover {
                             Image(decorative: cover, scale: 1)
@@ -209,7 +233,10 @@ struct CameraView: View {
             Spacer()
             HStack {
                 HStack(spacing: 10) {
-                    Button("Stickers", systemImage: "face.smiling") { isChoosingSticker = true }
+                    Button("Stickers", systemImage: "face.smiling") {
+                        showsFrames = false
+                        isChoosingSticker = true
+                    }
                     Button("Text", systemImage: "textformat") { editing = Editing(caption: Caption(), isNew: true) }
                 }
                 .labelStyle(.iconOnly)
@@ -219,7 +246,8 @@ struct CameraView: View {
                 .disabled(model.isRecording)
                 Spacer()
                 ShutterButton(isRecording: model.isRecording) {
-                    Task { await model.startRecording() }
+                    let trace = RecordingTrace()
+                    Task { await model.startRecording(trace: trace) }
                 } stop: {
                     Task { await model.stopRecording() }
                 }
@@ -300,6 +328,7 @@ private struct TuningPanel: View {
             row("Amount", value: $tuning.amount, in: EffectTuning.amounts, low: icon("circle"), high: icon("circle.grid.3x3"))
             row("Size", value: $tuning.size, in: EffectTuning.sizes, low: icon("minus"), high: icon("plus"))
             row("Depth", value: $tuning.depth, in: EffectTuning.depths, low: Text("Behind"), high: Text("In front"))
+            row("Speed", value: $tuning.speed, in: EffectTuning.speeds, low: icon("tortoise"), high: icon("hare"))
             row("Sound", value: $tuning.sound, in: EffectTuning.sounds, low: icon("speaker.slash"), high: icon("speaker.wave.2"))
         }
         .padding(.horizontal, 24)

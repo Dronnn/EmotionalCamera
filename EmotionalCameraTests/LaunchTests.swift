@@ -21,7 +21,7 @@ struct LaunchTests {
         #expect(Launch(previous: "1.0", version: "1.1").news.isEmpty)
         let update = Launch(previous: "0.9", version: "1.0")
         #expect(!update.isFirst)
-        #expect(update.news.map(\.id) == ["bell", "snow", "fairy_lights"])
+        #expect(update.news.map(\.id) == ["confetti", "snow", "stickers", "words", "frames", "two_cameras", "bell", "sounds", "lock_screen", "save"])
     }
 
     @Test func aNewsCardNeverTurnsAnEffectOff() throws {

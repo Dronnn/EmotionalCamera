@@ -100,7 +100,7 @@ nonisolated struct ParticleField: Sendable {
     }
 
     func append(at time: Double, tuning: EffectTuning, bell: Placement?, to result: inout [PlacedParticle]) {
-        let seconds = Float(time.truncatingRemainder(dividingBy: 3600))
+        let seconds = Float(time)
         let shift = emitter.isBackdrop ? 0 : tuning.depth * 0.55
         let outset = SpriteStore.outset(blur: emitter.blur)
         func place(_ particle: Particle, _ depth: Float) {
@@ -113,7 +113,7 @@ nonisolated struct ParticleField: Sendable {
         }
         func fixed(_ particle: Particle) { place(particle, emitter.depth.lowerBound) }
         switch emitter.mechanic {
-        case .fall: fall(at: time, seconds: seconds, tuning: tuning, place)
+        case .fall: fall(at: time, tuning: tuning, place)
         case .firework: firework(at: time, tuning: tuning, fixed)
         case .garland, .retro, .flags, .fir: garland(at: seconds, tuning: tuning, fixed)
         case .trees: trees(at: seconds, tuning: tuning, fixed)
@@ -134,15 +134,18 @@ nonisolated struct ParticleField: Sendable {
         }
     }
 
-    private func fall(at time: Double, seconds: Float, tuning: EffectTuning, _ place: (Particle, Float) -> Void) {
+    private func fall(at time: Double, tuning: EffectTuning, _ place: (Particle, Float) -> Void) {
         let margin = emitter.size.upperBound
         let travel = Double(height + 2 * margin)
         let padding = slices.count > 1 ? emitter.sway : 0
+        let spin = Float((Double(emitter.spin) * time).truncatingRemainder(dividingBy: 360))
         for seed in seeds {
             guard seed.rank < tuning.amount else { break }
-            let wave = sin(seed.phase + seconds * 0.9 * seed.pace)
+            // Keep phases continuous across long takes, even at quarter speed.
+            let phase = Double(seed.phase), elapsed = time * Double(seed.pace)
+            let wave = Float(sin(phase + elapsed * 0.9))
             let speed = seed.speed
-            let nearness = emitter.depthSway == 0 ? seed.depth : seed.depth + emitter.depthSway * sin(seed.phase * 2 + seconds * 0.5 * seed.pace)
+            let nearness = emitter.depthSway == 0 ? seed.depth : seed.depth + emitter.depthSway * Float(sin(phase * 2 + elapsed * 0.5))
             let size = max(0.004, lerp(emitter.size.lowerBound, emitter.size.upperBound, nearness)) * tuning.size
 
             let distance = Double(seed.origin.y) + Double(emitter.rises ? -speed : speed) * time
@@ -151,25 +154,28 @@ nonisolated struct ParticleField: Sendable {
             // A new column on every lap, so the pattern does not repeat.
             let column = Double(seed.origin.x) + lap * 0.618_034
             var x = padding + Float(column - column.rounded(.down)) * (1 - 2 * padding) + emitter.sway * wave
+            // At large sizes corners can still be visible when the seed wraps.
+            var visibility = min(1, min(y + margin, height + margin - y) / (margin * 0.25))
             if emitter.drift != 0 {
                 let span = Double(1 + 2 * margin)
-                let offset = Double(seed.origin.x) + time * Double(speed * emitter.drift) / span
-                x = Float((offset - offset.rounded(.down)) * span) - margin + emitter.sway * wave
+                let offset = Double(seed.origin.x) + (time * Double(speed * emitter.drift) + Double(emitter.sway * wave)) / span
+                x = Float((offset - offset.rounded(.down)) * span) - margin
+                visibility = min(visibility, min(x + margin, 1 + margin - x) / (margin * 0.25))
             }
 
-            let turn = emitter.flip == 0 ? 1 : abs(cos(seed.phase + seconds * emitter.flip * 2 * .pi * seed.pace))
+            let turn = emitter.flip == 0 ? 1 : Float(abs(cos(phase + elapsed * Double(emitter.flip) * 2 * .pi)))
             let depth = lerp(emitter.depth.lowerBound, emitter.depth.upperBound, nearness)
             let flutter = emitter.flip > 1 ? 0.18 * wave : 0
             let particle = Particle(
                 center: [x, y + flutter * 0.18],
                 size: [size * max(emitter.flipFloor, turn), size],
-                rotation: (seed.tilt * emitter.tilt + emitter.spin * seconds * (seed.tilt < 0 ? -1 : 1)) * .pi / 180 + flutter,
-                opacity: emitter.isLight ? 0.66 + 0.34 * sin(seed.phase + seconds * seed.pace * 3) : 1,
+                rotation: (seed.tilt * emitter.tilt + spin * (seed.tilt < 0 ? -1 : 1)) * .pi / 180 + flutter,
+                opacity: visibility * (emitter.isLight ? 0.66 + 0.34 * Float(sin(phase + elapsed * 3)) : 1),
                 slice: seed.slice
             )
             place(particle, depth)
             if emitter.hasGlow, let glow = slices.last {
-                place(Particle(center: [x, y + size * 0.18], size: .init(repeating: size * 1.2), opacity: 0.42 + 0.1 * wave, light: 1, slice: glow), depth)
+                place(Particle(center: [x, y + size * 0.18], size: .init(repeating: size * 1.2), opacity: visibility * (0.42 + 0.1 * wave), light: 1, slice: glow), depth)
             }
         }
     }

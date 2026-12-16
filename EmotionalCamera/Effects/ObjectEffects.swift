@@ -31,7 +31,8 @@ nonisolated extension Effect {
     static let bubbles = shower("bubbles", "Bubbles", ["bubbles_bubble"], seed: 57, count: 36, size: 0.175, speed: -0.18, sound: .drops, tilt: 0)
     static let seaBubbles = shower("sea_bubbles", "Under the Sea", ["sea_bubbles_bubble", "sea_bubbles_fish", "sea_bubbles_jellyfish"], seed: 58, count: 24, size: 0.18, speed: -0.135, sound: .drops, tilt: 15, sway: 0.075)
     static let paperPlanes = shower("paper_planes", "Paper Planes", ["paper_planes_paper_plane"], seed: 59, count: 15, size: 0.19, speed: -0.31, sound: .rustle, tilt: 7, sway: 0.02, drift: 1.15)
-    static let balloons = shower("balloons", "Balloons", ["balloons_foil_balloon", "balloons_glossy_balloon"], seed: 60, count: 19, size: 0.22, speed: -0.17, sound: .drops, tilt: 12, sway: 0.055)
+    // A large balloon crossing the subject plane would pop in front of the face in a single frame.
+    static let balloons = shower("balloons", "Balloons", ["balloons_foil_balloon", "balloons_glossy_balloon"], seed: 60, count: 19, size: 0.22, speed: -0.17, sound: .drops, tilt: 12, sway: 0.055, depthSway: 0)
 
     static let leaves = shower("autumn_leaves", "Autumn Leaves", ["leaves_autumn_maple_leaf", "leaves_autumn_oak_leaf"], seed: 61, count: 40, size: 0.15, speed: 0.19, sound: .rustle, spin: 40, sway: 0.075, flip: 0.24)
     static let harvest = shower("harvest", "Harvest", ["harvest_fall_acorn", "harvest_fall_berries", "harvest_fall_wheat_ear"], seed: 62, count: 33, size: 0.145, speed: 0.21, sound: .rustle, spin: 32)
@@ -54,14 +55,14 @@ nonisolated extension Effect {
     private static func shower(_ id: String, _ title: LocalizedStringResource, _ kinds: [String], seed: UInt64,
                                count: Int, size: Float, speed: Float, sound: Soundtrack.Ambience,
                                tilt: Float = 180, spin: Float = 0, sway: Float = 0.04, drift: Float = 0, flip: Float = 0,
-                               light: Bool = false, glow: Bool = false, hearts: Bool = false) -> Effect {
+                               depthSway: Float = 0.36, light: Bool = false, glow: Bool = false, hearts: Bool = false) -> Effect {
         Effect(id: id, title: title, looks: (1...3).map { index in
             var sprites = kinds.map { "\($0)_\(index)" }
             if hearts { sprites.append(["heart_deep", "heart_pearl", "heart_lilac"][index - 1]) }
             if glow { sprites.append("warm_light") }
             func layer(_ number: UInt64, _ amount: Int, _ depth: ClosedRange<Float>, _ scale: ClosedRange<Float>) -> Emitter {
                 let pace = abs(speed)
-                return Emitter(sprites: sprites, count: amount, seed: seed * 3 + number, depth: depth, depthSway: number == 1 ? 0.36 : 0,
+                return Emitter(sprites: sprites, count: amount, seed: seed * 3 + number, depth: depth, depthSway: number == 1 ? depthSway : 0,
                                size: (size * scale.lowerBound)...(size * scale.upperBound), speed: (pace * scale.lowerBound)...(pace * scale.upperBound),
                                rises: speed < 0, drift: drift, hasGlow: glow, sway: sway, spin: spin, flip: flip, flipFloor: 0.32, tilt: tilt,
                                isLight: light, sound: number == 0 ? sound : nil)

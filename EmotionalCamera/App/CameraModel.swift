@@ -202,6 +202,9 @@ final class CameraModel {
         on(AVCaptureSession.interruptionEndedNotification, resumes: true)
         on(AVCaptureSession.runtimeErrorNotification, resumes: true)
         on(AVAudioSession.mediaServicesWereResetNotification, resumes: true)
+        observers.append(NotificationCenter.default.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main) { [weak engine] _ in
+            Task { await engine?.refreshAudioSettings() }
+        })
     }
 
     func suspend() async {
@@ -277,7 +280,7 @@ final class CameraModel {
         if let item = items.last(where: { $0.placement.contains(point, aspect: $0.aspect, slack: 0.04) }) { return .item(item.id) }
         let hitsWindow = isWindowOn && window.contains(point, aspect: SelfieWindow.aspect, slack: 0.04)
         if frame != nil, hitsWindow { return .window }
-        if let bell, frame?.contains(point) != false, bellPlacement(bell.position(at: Self.now)).contains(point, aspect: 1, slack: 0.04) { return .bell }
+        if let bell, frame?.contains(point) != false, bellPlacement(bell.position(at: bellTime)).contains(point, aspect: 1, slack: 0.04) { return .bell }
         return hitsWindow ? .window : nil
     }
 
@@ -347,6 +350,7 @@ final class CameraModel {
     // MARK: - Bell
 
     static var now: Double { CMClockGetTime(CMClockGetHostTimeClock()).seconds }
+    var bellTime: Double { engine?.clock.timeline.effectTime(at: Self.now) ?? 0 }
 
     func bellPlacement(_ placement: Placement) -> Placement {
         frame?.picture(placement) ?? placement
@@ -354,14 +358,14 @@ final class CameraModel {
 
     private func moveBell(to placement: Placement) {
         guard var bell else { return }
-        bell.move(to: frame?.inScene(placement) ?? placement, at: Self.now)
+        bell.move(to: frame?.inScene(placement) ?? placement, at: bellTime)
         self.bell = bell
         Task { [bell] in await engine?.setBell(bell, strike: false) }
     }
 
     func ringBell() {
         guard var bell else { return }
-        bell.strike(at: Self.now)
+        bell.strike(at: bellTime)
         self.bell = bell
         Task { [bell] in await engine?.setBell(bell, strike: true) }
     }
@@ -536,7 +540,7 @@ final class CameraModel {
             #endif
         }
         if effect.id == Effect.bell.id {
-            if bell == nil { bell = Bell(at: Self.now) }
+            if bell == nil { bell = Bell(at: bellTime) }
             selected = .bell
             listenForShakes()
         }
@@ -555,7 +559,7 @@ final class CameraModel {
 
     var context: CameraIntent.AppContext {
         CameraIntent.AppContext(selfie: position == .front, looks: active.map { .init(id: $0.effect.id, index: $0.look) },
-                                amount: tuning.amount, size: tuning.size, depth: tuning.depth, sound: tuning.sound, frame: frameChoice, isPro: isPro ? true : nil)
+                                amount: tuning.amount, size: tuning.size, depth: tuning.depth, sound: tuning.sound, speed: tuning.speed, frame: frameChoice, isPro: isPro ? true : nil)
     }
 
     /// A later version may have different effects and looks.
@@ -570,6 +574,7 @@ final class CameraModel {
         if let size = context.size, EffectTuning.sizes.contains(size) { restored.size = size }
         if let depth = context.depth, EffectTuning.depths.contains(depth) { restored.depth = depth }
         if let sound = context.sound, EffectTuning.sounds.contains(sound) { restored.sound = sound }
+        if let speed = context.speed, EffectTuning.speeds.contains(speed) { restored.speed = speed }
         if tuning != restored { tuning = restored }
         setFrame(context.frame)
         guard self.context.looks != context.looks else { return }
@@ -579,7 +584,7 @@ final class CameraModel {
                   effect.looks.indices.contains(look.index), seen.insert(look.id).inserted else { return nil }
             return (effect, look.index)
         }
-        bell = active.contains { $0.effect.id == Effect.bell.id } ? Bell(at: Self.now) : nil
+        bell = active.contains { $0.effect.id == Effect.bell.id } ? Bell(at: bellTime) : nil
         listenForShakes()
         applyEffects()
     }
@@ -619,37 +624,41 @@ final class CameraModel {
 
     // MARK: - Recording
 
-    func startRecording() async {
+    func startRecording(trace: RecordingTrace = RecordingTrace()) async {
+        trace.step("record tap")
         guard let engine, phase == .ready, !isSwitching, !isPreparing else { return }
         guard !usesPaid else {
             asksToTurnOffPaid = true
             return
         }
-        guard Recordings.canStart else {
-            lostRecording = true
-            return
+        let capacity = Task.detached(priority: .userInitiated) {
+            let available = Recordings.canStart
+            trace.step("storage checked")
+            return available
         }
         isPreparing = true
         stopsWhenPrepared = false
-        await loading?.value
-        await loadingFrame?.value
-        // Something paid may have been turned on meanwhile.
-        guard !usesPaid else {
-            isPreparing = false
-            asksToTurnOffPaid = true
-            return
-        }
         do {
-            try await engine.setMark(!isPro)
             #if LOCKED_CAPTURE
             let folder = session.sessionContentURL
             #else
             let folder = Recordings.folder
             #endif
-            try await engine.startRecording(in: folder, withSound: isSoundOn && hasMicrophone) { [weak self] in
+            try await engine.startRecording(in: folder, withSound: isSoundOn && hasMicrophone, mark: !isPro, trace: trace) { [weak self] in
                 Task { await self?.stopRecording() }
             }
-            phase = .recording(since: .now)
+            // Capture the visible effect immediately, including while a new look loads.
+            let since = Date.now
+            await loading?.value
+            await loadingFrame?.value
+            trace.step("effects ready")
+            guard await capacity.value, !usesPaid else {
+                if let url = try? await engine.finishRecording() { try? FileManager.default.removeItem(at: url) }
+                if usesPaid { asksToTurnOffPaid = true } else { lostRecording = true }
+                isPreparing = false
+                return
+            }
+            phase = .recording(since: since)
             watchSpace()
         } catch {
             lostRecording = true
@@ -688,7 +697,6 @@ final class CameraModel {
         do {
             let url = try await engine.finishRecording()
             motion?.stopAccelerometerUpdates()
-            await engine.stop()
             #if LOCKED_CAPTURE
             savedToPhotos = await saveToPhotos(url) == .saved
             if savedToPhotos {
@@ -696,6 +704,7 @@ final class CameraModel {
                 do {
                     try FileManager.default.moveItem(at: url, to: saved)
                     phase = .result(saved)
+                    await engine.stop()
                     return
                 } catch {
                     // Keep the original when the file cannot be renamed.
@@ -703,6 +712,7 @@ final class CameraModel {
             }
             #endif
             phase = .result(url)
+            await engine.stop()
         } catch CameraEngine.Failure.notRecording {
             phase = .ready
         } catch {
@@ -731,6 +741,7 @@ final class CameraModel {
             phase = .result(previous)
             return
         }
+        Recordings.removeCopies()
         #endif
         phase = .starting
         await start()

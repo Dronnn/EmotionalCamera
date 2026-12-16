@@ -151,9 +151,16 @@ final class CameraUITests: XCTestCase {
     func testNewsCardTurnsOnSnow() {
         launch(previous: "0.9")
         XCTAssertTrue(app.staticTexts["What’s new"].waitForExistence(timeout: 10))
-        let snow = app.buttons["Real snowflakes"]
-        waitUntilStill(snow)
+        waitUntilStill(app.staticTexts["What’s new"])
         keepScreenshot("news")
+        let snow = app.buttons["In front and behind"]
+        let bottom = app.staticTexts["Save your way"]
+        let scroll = app.scrollViews.firstMatch
+        for _ in 0..<6 where !bottom.isHittable { scroll.swipeUp() }
+        waitUntilStill(bottom)
+        keepScreenshot("news2")
+        for _ in 0..<6 where !snow.isHittable { scroll.swipeDown() }
+        waitUntilStill(snow)
         snow.tap()
         XCTAssertTrue(app.staticTexts["What’s new"].waitForNonExistence(timeout: 5))
         expect(app.buttons["Snow Globe"], selected: true)

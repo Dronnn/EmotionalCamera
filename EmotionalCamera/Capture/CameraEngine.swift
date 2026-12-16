@@ -10,6 +10,7 @@ import CoreGraphics
 import CoreMedia
 import CoreVideo
 import Metal
+import MetalPerformanceShaders
 import OSLog
 import QuartzCore
 
@@ -25,6 +26,7 @@ actor CameraEngine {
     nonisolated var unownedExecutor: UnownedSerialExecutor { queue.asUnownedSerialExecutor() }
 
     private let renderer: Renderer
+    nonisolated let clock = EffectClock()
     private let masker = SubjectMasker()
     /// Both cameras can run at once.
     nonisolated static var supportsWindow: Bool {
@@ -48,21 +50,35 @@ actor CameraEngine {
     private var windowOutput = AVCaptureVideoDataOutput()
     private var audioOutput = AVCaptureAudioDataOutput()
     private lazy var delegate = CaptureDelegate(engine: self)
-    private var preview: PreviewPresenter?
+    private weak var preview: PreviewPresenter?
+    private var moving = false
+    private var latest: (frame: Picture, window: Picture?, time: CMTime)?
+    private var live: Input?
+    /// A one-frame reserve absorbs completion jitter during recording. Never queue drawables.
+    private var recorded: [(output: Texture, time: Double, effectTime: Double)] = []
+    private var lastEffectTime = 0.0
+    private var statistics = PreviewStatistics()
+    private let copyQueue: any MTLCommandQueue
+    private let scale: MPSImageBilinearScale
 
     private var firstFrame: CMTime?
+    private var lastFrame: CMTime?
     /// The latest masks. A frame takes the one closest in time.
     private var masks: [(value: SubjectMask, time: CMTime)] = []
     private var isMasking = false
     /// A mask is ready a moment after its frame. Frames wait for it, otherwise the outline lags behind a moving head.
-    private var waiting: [(frame: Picture, window: Picture?, time: CMTime)] = []
+    private var waiting: [(frame: Picture, window: Picture?, time: CMTime, writer: MovieRecording?)] = []
     private static let framesToWait = 2
     private var generation = 0
 
     private var window: Placement?
     private var windowFrame: Picture?
 
-    private var recording: MovieWriter?
+    private var recording: MovieRecording?
+    private var pool: CVPixelBufferPool?
+    private var poolLimits: CFDictionary?
+    private var microphoneConnected = false
+    private var microphoneSettings: [String: Any]?
     private var onFailure: (@Sendable () -> Void)?
     private let loader = SpriteLoader()
     private let soundsReady = Task.detached(priority: .userInitiated) { _ = SoundBank.shared }
@@ -70,13 +86,17 @@ actor CameraEngine {
     private var soundtrack = Soundtrack()
     private var samples = SoundSamples(silenceOf: 0)
     private let liveSound = LiveSound()
+    private var microphoneHearsEffects = false
     private var mixesEffects = true
     private var isRunning = false
     /// Without the microphone the effects are recorded alone: the end of the sound written so far.
     private var soundEnd: CMTime?
     private var recordsMicrophone = false
     private var isFinishing = false
-    private let pending = [PendingFrame(), PendingFrame(), PendingFrame()]
+    // The first three slots belong exclusively to the writer, including during transitions.
+    private let pending = (0..<6).map { _ in PendingFrame() }
+    private let movieSlots = 0..<3
+    private let previewSlots = 3..<6
     private(set) var receivedFrames = 0
     private var framesBeforeStart = 0
     private var stillRequest: CheckedContinuation<CGImage?, Never>?
@@ -87,24 +107,56 @@ actor CameraEngine {
     private static let log = Logger(subsystem: "EmotionalCamera", category: "recording")
     private var drained: CheckedContinuation<Void, Never>?
 
-    /// Keeps everything the GPU reads or writes alive until it is done.
+    /// Retain both the CV wrapper and its backing pixels until the GPU completes.
+    private struct Texture {
+        let picture: Picture
+        let reference: CVMetalTexture
+        let value: any MTLTexture
+
+        init?(_ picture: Picture, renderer: Renderer) {
+            guard let reference = renderer.texture(from: picture), let value = CVMetalTextureGetTexture(reference) else { return nil }
+            self.picture = picture
+            self.reference = reference
+            self.value = value
+        }
+    }
+
+    private struct Input {
+        let time: Double
+        let frame: Texture
+        let mask: Texture?
+        let window: Texture?
+    }
+
     private final class PendingFrame {
-        var frame: Picture?
-        var window: Picture?
-        var textures: [CVMetalTexture] = []
+        var input: Input?
         var time = CMTime.zero
-        var output: Picture?
+        var effectTime = 0.0
+        var writer: MovieRecording?
+        var output: Texture?
         var still: (any MTLTexture)?
+        var busy: Bool { input != nil || output != nil }
     }
 
     init() throws {
         renderer = try Renderer()
+        guard let queue = renderer.device.makeCommandQueue() else { throw RendererError.setup }
+        copyQueue = queue
+        scale = MPSImageBilinearScale(device: renderer.device)
     }
 
     // MARK: - Setup
 
-    func attach(_ layer: sending CAMetalLayer) {
-        preview = PreviewPresenter(layer: layer, device: renderer.device)
+    func attach(_ presenter: PreviewPresenter) {
+        preview = presenter
+        updatePreview()
+    }
+
+    private func updatePreview() {
+        DispatchQueue.main.async { [weak preview, moving, running = isRunning, trace = recording?.trace] in
+            preview?.setRunning(running, moving: moving)
+            trace?.step("display link updated, moving=\(moving)")
+        }
     }
 
     func setEffects(_ emitters: [Emitter], bell: Bell?) async throws {
@@ -114,27 +166,28 @@ actor CameraEngine {
         let update = try await loader.prepare(emitters, keeping: renderer.sprites.slices, loadedTree: renderer.tree?.name, queue: renderer.queue)
         try Task.checkCancellation()
         try renderer.apply(update)
-        soundtrack = Soundtrack(emitters, motion: self.bell, since: firstFrame?.seconds ?? 0, continuing: soundtrack)
+        soundtrack = Soundtrack(emitters, motion: self.bell, since: 0, continuing: soundtrack)
         updateLiveSound()
     }
 
     func setBell(_ motion: Bell, strike: Bool) {
         bell = motion
-        guard let firstFrame, soundtrack.bell != nil else { return }
-        soundtrack.update(motion, since: firstFrame.seconds, strike: strike)
+        guard firstFrame != nil, soundtrack.bell != nil else { return }
+        soundtrack.update(motion, since: 0, strike: strike)
         updateLiveSound()
     }
 
     private func updateLiveSound() {
-        guard isRunning, let firstFrame else { return }
+        guard isRunning, firstFrame != nil else { return }
         // Starting the output takes a moment: not on the camera queue.
-        Task { [soundtrack, liveSound, tuning = renderer.tuning] in
-            await liveSound.play(soundtrack, since: firstFrame.seconds, tuning: tuning)
+        Task { [soundtrack, liveSound, tuning = renderer.tuning, clock] in
+            await liveSound.play(soundtrack, tuning: tuning, clock: clock)
         }
     }
 
     func setTuning(_ tuning: EffectTuning) {
         renderer.tuning = tuning
+        clock.setSpeed(tuning.speed, at: CMClockGetTime(CMClockGetHostTimeClock()).seconds)
         updateLiveSound()
     }
 
@@ -168,6 +221,11 @@ actor CameraEngine {
         if resolution != self.resolution { change(to: resolution) }
         self.window = window
         windowFrame = nil
+        lastFrame = nil
+        latest = nil
+        live = nil
+        recorded.removeAll(keepingCapacity: true)
+        statistics = PreviewStatistics()
         framesBeforeStart = receivedFrames
         try? SoundSession.prepare()
         #if targetEnvironment(simulator)
@@ -176,11 +234,16 @@ actor CameraEngine {
         try configure(position, withMicrophone: withMicrophone)
         if !session.isRunning { session.startRunning() }
         #endif
+        microphoneConnected = session.outputs.contains(audioOutput)
+        refreshAudioSettings()
+        if pool == nil { try preparePool() }
         isRunning = true
+        updatePreview()
         updateLiveSound()
     }
 
     private func change(to resolution: Resolution) {
+        pool = nil
         self.resolution = resolution
         session.stopRunning()
         session = Self.makeSession(for: resolution)
@@ -192,13 +255,25 @@ actor CameraEngine {
     }
 
     func stop() {
+        statistics.endMeasurement()
+        pool = nil
         isRunning = false
+        updatePreview()
+        latest = nil
+        live = nil
+        recorded.removeAll(keepingCapacity: true)
         Task { [liveSound] in await liveSound.stop() }
         session.stopRunning()
         waiting = []
         #if targetEnvironment(simulator)
         simulatedCameras = []
         #endif
+    }
+
+    func refreshAudioSettings() {
+        guard microphoneConnected else { return }
+        microphoneSettings = audioOutput.recommendedAudioSettingsForAssetWriter(writingTo: .mp4)
+        microphoneHearsEffects = SoundSession.microphoneHearsEffects
     }
 
     /// After a call, another app with the camera, or a restart of the media services.
@@ -208,6 +283,7 @@ actor CameraEngine {
         #if !targetEnvironment(simulator)
         if !session.isRunning { session.startRunning() }
         #endif
+        refreshAudioSettings()
         updateLiveSound()
     }
 
@@ -328,32 +404,77 @@ actor CameraEngine {
 
     /// Main camera frames set the pace of the picture.
     private func consume(_ frame: Picture, at time: CMTime) {
+        guard time.isNumeric, lastFrame.map({ time > $0 }) ?? true else { return }
+        if let lastFrame, (time - lastFrame).seconds > 0.025 { statistics.gaps += 1 }
+        lastFrame = time
         receivedFrames += 1
-        guard !isFinishing else { return }
+        statistics.reportIfNeeded(late: lost.late, busy: lost.busy)
+        let writer = isFinishing ? nil : recording.flatMap { time.seconds >= $0.trace.tap ? $0 : nil }
+        writer?.start(at: time)
         updateMask(with: frame, at: time)
-        waiting.append((frame, windowFrame, time))
+        // Keep the mask delay steady across the start of recording. Earlier frames remain preview-only.
+        if writer != nil, waiting.count >= Self.framesToWait + movieSlots.count {
+            lost.busy += 1
+            onFailure.take()?()
+            return
+        }
+        waiting.append((frame, windowFrame, time, writer))
         renderWaiting(leaving: renderer.needsSubject ? Self.framesToWait : 0)
     }
 
     private func renderWaiting(leaving count: Int) {
         while waiting.count > count {
+            // A completion callback can be queued just behind this sample. Retry there.
+            let slot = waiting.first?.writer == nil ? nil : movieSlots.first(where: { !pending[$0].busy })
+            if waiting.first?.writer != nil, slot == nil { return }
             let next = waiting.removeFirst()
-            // Three frames on the GPU is the limit; later ones are dropped.
-            guard let slot = pending.firstIndex(where: { $0.frame == nil }) else {
-                lost.busy += 1
+            let isFirst = firstFrame == nil
+            if isFirst {
+                firstFrame = next.time
+                if let bell { soundtrack.update(bell, since: 0) }
+            }
+            let effectTime = clock.advance(to: next.time.seconds, speed: renderer.tuning.speed)
+            if isFirst { updateLiveSound() }
+
+            let animate = next.writer == nil && renderer.isMoving(at: effectTime, bell: bell)
+            if moving != animate {
+                moving = animate
+                updatePreview()
+            }
+            guard let writer = next.writer, let slot else {
+                if isFinishing { recorded.removeAll(keepingCapacity: true) }
+                latest = (next.frame, next.window, next.time)
                 continue
             }
-            record { try render(next.frame, window: next.window, at: next.time, slot: slot) }
+            record {
+                if writer.firstDraw { writer.trace.step("mask wait complete") }
+                guard let source = input(next.frame, window: next.window, at: next.time),
+                      let output = Texture(try makePicture(), renderer: renderer),
+                      let commands = renderer.queue.makeCommandBuffer() else { throw RendererError.setup }
+                if writer.firstDraw { writer.trace.step("first pool buffer ready") }
+                let frame = pending[slot]
+                frame.writer = writer
+                frame.time = next.time
+                frame.effectTime = effectTime
+                frame.output = output
+                draw(source, at: effectTime, slot: slot, into: output.value, using: commands)
+                if writer.firstDraw {
+                    writer.firstDraw = false
+                    writer.trace.step("first draw encoded")
+                }
+                appendEffectSound(until: next.time)
+                submit(commands, slot: slot)
+            }
         }
     }
 
-    /// A writer that failed once never recovers: say it at once and not at the end of a long recording.
+    /// Stop on a render failure instead of silently losing the rest of the movie.
     private func record(_ write: () throws -> Void) {
         do {
             try write()
         } catch {
             Self.log.error("Recording failed: \(error)")
-            if recording?.hasFailed == true { onFailure.take()?() }
+            onFailure.take()?()
         }
     }
 
@@ -363,105 +484,158 @@ actor CameraEngine {
 
     func consume(sound: Sound, at time: CMTime) {
         guard !isFinishing, let recording, recordsMicrophone else { return }
-        guard let firstFrame, mixesEffects, !soundtrack.isEmpty, renderer.tuning.sound > 0, samples.read(sound) else {
-            record { try recording.append(sound, at: time) }
+        guard firstFrame != nil, mixesEffects, !soundtrack.isEmpty, renderer.tuning.sound > 0, samples.read(sound) else {
+            recording.append(sound, at: time)
             return
         }
-        samples.add(soundtrack, at: (time - firstFrame).seconds, tuning: renderer.tuning)
-        if let mixed = try? samples.buffer(at: time) { record { try recording.append(mixed, at: time) } }
+        samples.add(soundtrack, at: time.seconds, tuning: renderer.tuning, timeline: clock.timeline)
+        if let mixed = try? samples.buffer(at: time) { recording.append(mixed, at: time) }
     }
 
-    private func render(_ frame: Picture, window windowFrame: Picture?, at time: CMTime, slot: Int) throws {
-        let start = firstFrame ?? time
-        if firstFrame == nil {
-            firstFrame = start
-            if let bell { soundtrack.update(bell, since: start.seconds) }
-            updateLiveSound()
-        }
-        let drawable = recording == nil ? preview?.takeDrawable() : nil
-        guard recording != nil || drawable != nil else { return }
-        guard let input = renderer.texture(from: frame), let inputTexture = CVMetalTextureGetTexture(input),
-              let commands = renderer.queue.makeCommandBuffer()
-        else { return }
-        let pending = pending[slot]
-        pending.textures.removeAll(keepingCapacity: true)
-        pending.textures.append(input)
-
-        var maskTexture: (any MTLTexture)?
+    private func input(_ frame: Picture, window: Picture?, at time: CMTime) -> Input? {
+        guard let source = Texture(frame, renderer: renderer) else { return nil }
         func age(_ mask: (value: SubjectMask, time: CMTime)) -> Double { abs((time - mask.time).seconds) }
-        if renderer.needsSubject, let mask = masks.min(by: { age($0) < age($1) }), age(mask) < 0.25, let texture = renderer.texture(from: mask.value.buffer) {
+        var subject: Texture?
+        if renderer.needsSubject, let mask = masks.min(by: { age($0) < age($1) }), age(mask) < 0.25 {
             maskAge = (maskAge.count + 1, maskAge.sum + age(mask), max(maskAge.longest, age(mask)))
-            pending.textures.append(texture)
-            maskTexture = CVMetalTextureGetTexture(texture)
+            subject = Texture(mask.value.buffer, renderer: renderer)
         }
+        return Input(time: time.seconds, frame: source, mask: subject, window: window.flatMap { Texture($0, renderer: renderer) })
+    }
 
-        var windowLayer: Renderer.Window?
-        if let window, let windowFrame, let texture = renderer.texture(from: windowFrame), let picture = CVMetalTextureGetTexture(texture) {
-            pending.textures.append(texture)
-            windowLayer = Renderer.Window(picture: picture, placement: window)
+    nonisolated func display(_ refresh: PreviewPresenter.Refresh, from presenter: PreviewPresenter) {
+        queue.async { [weak self] in
+            self?.assumeIsolated { engine in
+                guard engine.preview === presenter, engine.isRunning else { return }
+                autoreleasepool { engine.display(refresh) }
+            }
         }
+    }
 
-        // While recording, the finished frame goes to the screen from `complete`: waiting for a drawable here would cost frames.
-        var output: Picture?
-        var target = drawable?.texture
-        if let recording {
-            let picture = try recording.makePicture()
-            guard let texture = renderer.texture(from: picture) else { return }
-            pending.textures.append(texture)
-            target = CVMetalTextureGetTexture(texture)
-            output = picture
+    private func display(_ refresh: PreviewPresenter.Refresh) {
+        let start = clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID)
+        statistics.tick(refresh.target)
+        let drawable = refresh.drawable
+        guard let slot = previewSlots.first(where: { !pending[$0].busy }) else {
+            statistics.skips += 1
+            return
         }
-        guard let target else { return }
+        let commands: any MTLCommandBuffer
+        let pts: Double
+        // Keep animating the live picture until the first movie PTS is due.
+        let cutoff = refresh.target - EffectClock.screenDelay + 1.0 / 120
+        let early = recorded.count == 1 && recorded[0].time > cutoff
+        if !recorded.isEmpty && (!early || isFinishing) {
+            if recorded.count == 2 && recorded[1].time <= cutoff {
+                recorded.removeFirst()
+                statistics.skips += 1
+            }
+            let recorded = recorded.removeFirst()
+            pts = recorded.time
+            // Reuse the finished movie frame. Never submit screen work to the writer's queue.
+            guard recorded.effectTime >= lastEffectTime, let copy = copyQueue.makeCommandBuffer() else {
+                statistics.skips += 1
+                return
+            }
+            live = nil
+            latest = nil
+            let source = recorded.output.value
+            if source.width == drawable.texture.width && source.height == drawable.texture.height {
+                guard let blit = copy.makeBlitCommandEncoder() else { statistics.skips += 1; return }
+                blit.copy(from: source, to: drawable.texture)
+                blit.endEncoding()
+            } else {
+                scale.encode(commandBuffer: copy, sourceTexture: source, destinationTexture: drawable.texture)
+            }
+            pending[slot].output = recorded.output
+            lastEffectTime = recorded.effectTime
+            commands = copy
+        } else {
+            let repeated = latest == nil
+            guard !repeated || moving || (live != nil && recording != nil) || stillRequest != nil else { return }
+            if let latest {
+                live = input(latest.frame, window: latest.window, at: latest.time)
+                self.latest = nil
+            }
+            guard let live, let buffer = renderer.queue.makeCommandBuffer() else { statistics.skips += 1; return }
+            pts = live.time
+            let time = clock.timeline.previewTime(at: refresh.target, after: lastEffectTime)
+            guard !repeated || time > lastEffectTime || stillRequest != nil else { return }
+            lastEffectTime = time
+            draw(live, at: time, slot: slot, into: drawable.texture, using: buffer,
+                 repeated: repeated, fast: refresh.fast)
+            commands = buffer
+        }
+        #if !targetEnvironment(simulator)
+        drawable.addPresentedHandler { [weak self] drawable in
+            let time = drawable.presentedTime
+            self?.queue.async { [weak self] in self?.assumeIsolated { $0.statistics.presented(at: time) } }
+        }
+        #endif
+        commands.present(drawable)
+        submit(commands, slot: slot)
+        statistics.encoded(cpu: clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID) - start, age: refresh.target - pts)
+    }
 
-        renderer.draw(frame: inputTexture, mask: maskTexture, time: (time - start).seconds, window: windowLayer,
-                      bell: bell?.position(at: time.seconds), slot: slot, into: target, using: commands)
-        pending.still = stillRequest == nil ? nil : renderer.smallCopy(of: target, using: commands)
-        if let drawable {
-            commands.present(drawable)
-        }
+    private func draw(_ source: Input, at time: Double, slot: Int, into target: any MTLTexture,
+                      using commands: any MTLCommandBuffer, repeated: Bool = false, fast: Bool = false) {
+        var second: Renderer.Window?
+        if let window, let texture = source.window { second = Renderer.Window(picture: texture.value, placement: window) }
+        pending[slot].input = source
+        renderer.draw(frame: source.frame.value, mask: source.mask?.value, time: time, window: second,
+                      bell: bell?.position(at: time), slot: slot, into: target, using: commands,
+                      repeated: repeated, fast: fast)
+        if stillRequest != nil { pending[slot].still = renderer.smallCopy(of: target, using: commands) }
+    }
 
-        if output != nil {
-            recording?.startSessionIfNeeded(at: time)
-            appendEffectSound(until: time)
-        }
-        pending.frame = frame
-        pending.window = windowFrame
-        pending.time = time
-        pending.output = output
+    private func submit(_ commands: any MTLCommandBuffer, slot: Int) {
         commands.addCompletedHandler { [self] commands in
-            // In the background the GPU refuses the work: such a frame has no picture.
-            let isDrawn = commands.error == nil
-            queue.async { self.assumeIsolated { $0.complete(slot, isDrawn: isDrawn) } }
+            let drawn = commands.error == nil
+            let gpu = commands.gpuEndTime - commands.gpuStartTime
+            queue.async { self.assumeIsolated { $0.complete(slot, isDrawn: drawn, gpu: gpu) } }
         }
         commands.commit()
     }
 
     private func appendEffectSound(until time: CMTime) {
-        guard let recording, !recordsMicrophone, recording.hasSound, let firstFrame else { return }
+        guard let recording, !recordsMicrophone, recording.hasSound, firstFrame != nil else { return }
         let start = soundEnd ?? time
         let count = Int(((time - start).seconds * SoundBank.rate).rounded())
         soundEnd = start
         guard count > 0 else { return }
         samples.silence(count)
-        samples.add(soundtrack, at: (start - firstFrame).seconds, tuning: renderer.tuning)
-        if let buffer = try? samples.buffer(at: start) { record { try recording.append(buffer, at: start) } }
+        samples.add(soundtrack, at: start.seconds, tuning: renderer.tuning, timeline: clock.timeline)
+        if let buffer = try? samples.buffer(at: start) { recording.append(buffer, at: start) }
         soundEnd = start + CMTime(value: CMTimeValue(count), timescale: CMTimeScale(SoundBank.rate))
     }
 
-    private func complete(_ number: Int, isDrawn: Bool) {
+    private func complete(_ number: Int, isDrawn: Bool, gpu: Double) {
         let frame = pending[number]
-        frame.frame = nil
-        frame.window = nil
-        frame.textures.removeAll(keepingCapacity: true)
+        frame.input = nil
         if let still = frame.still.take() {
             stillRequest.take()?.resume(returning: isDrawn ? Renderer.image(of: still) : nil)
         }
-        if !isDrawn { lost.undrawn += 1 }
-        if let picture = frame.output.take(), isDrawn {
-            record { try recording?.append(picture, at: frame.time) }
-            preview?.show(picture)
+        let output = frame.output.take()
+        guard let writer = frame.writer.take() else {
+            statistics.completed(gpu: gpu)
+            return
         }
-        if let drained, pending.allSatisfy({ $0.frame == nil }) {
+        if let output, isDrawn {
+            writer.append(output.picture, at: frame.time)
+            if preview != nil, !isFinishing || latest == nil {
+                if recorded.count == 2 {
+                    recorded.removeFirst()
+                    statistics.skips += 1
+                }
+                recorded.append((output, frame.time.seconds, frame.effectTime))
+            }
+        } else {
+            lost.undrawn += 1
+        }
+        if waiting.first?.writer != nil {
+            renderWaiting(leaving: isFinishing || !renderer.needsSubject ? 0 : Self.framesToWait)
+        }
+        if let drained, movieSlots.allSatisfy({ !pending[$0].busy }) {
             drained.resume()
             self.drained = nil
         }
@@ -485,56 +659,86 @@ actor CameraEngine {
 
     // MARK: - Recording
 
-    /// - Parameter onFailure: called once if the video cannot be written any more.
-    func startRecording(in folder: URL, withSound: Bool, onFailure: @escaping @Sendable () -> Void = {}) async throws {
-        await reloadingFrame?.value
-        guard recording == nil else { return }
-        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        // Frames from before the touch are not part of the video.
-        renderWaiting(leaving: 0)
+    // The GPU can render immediately, even while the encoder opens the file.
+    private func preparePool() throws {
+        let attributes: [String: Any] = [
+            kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA,
+            kCVPixelBufferWidthKey as String: resolution.width,
+            kCVPixelBufferHeightKey as String: resolution.height,
+            kCVPixelBufferMetalCompatibilityKey as String: true,
+            kCVPixelBufferIOSurfacePropertiesKey as String: [:] as [String: Any]
+        ]
+        guard CVPixelBufferPoolCreate(nil, nil, attributes as CFDictionary, &pool) == kCVReturnSuccess else {
+            throw RendererError.setup
+        }
+        // Cap retained surfaces if storage stalls. Never block the camera waiting for a buffer.
+        let limit = max(10, 256 * 1024 * 1024 / (resolution.width * resolution.height * 4))
+        poolLimits = [kCVPixelBufferPoolAllocationThresholdKey: limit] as CFDictionary
+        _ = try movieSlots.map { _ in try makePicture() }
+    }
+
+    private func makePicture() throws -> Picture {
+        var pixels: CVPixelBuffer?
+        guard let pool else { throw RendererError.setup }
+        CVPixelBufferPoolCreatePixelBufferWithAuxAttributes(nil, pool, poolLimits, &pixels)
+        guard let pixels else { throw RendererError.setup }
+        return Picture(pixels)
+    }
+
+    func startRecording(in folder: URL, withSound: Bool, mark: Bool, trace: RecordingTrace,
+                        onFailure: @escaping @Sendable () -> Void = {}) throws {
+        guard recording == nil, pool != nil else { throw Failure.notRecording }
+        trace.step("camera queue")
+        statistics.beginRecording(trace)
+        try renderer.setMark(mark)
+        trace.step("watermark ready")
         lost = (0, 0, 0)
         maskAge = (0, 0, 0)
         let url = folder.appending(path: ([UUID().uuidString, look?.sprite].compactMap(\.self) + ["mp4"]).joined(separator: "."))
-        recordsMicrophone = withSound && session.outputs.contains(audioOutput)
-        mixesEffects = !recordsMicrophone || !SoundSession.microphoneHearsEffects
+        recordsMicrophone = withSound && microphoneConnected
+        mixesEffects = !recordsMicrophone || !microphoneHearsEffects
         soundEnd = nil
         let effects: [String: Any] = [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: SoundBank.rate, AVNumberOfChannelsKey: 1]
-        let sound = recordsMicrophone ? audioOutput.recommendedAudioSettingsForAssetWriter(writingTo: .mp4) ?? effects
+        let sound = recordsMicrophone ? microphoneSettings ?? effects
             : !soundtrack.isEmpty && renderer.tuning.sound > 0 ? effects : nil
-        recording = try MovieWriter(url: url, resolution: resolution, audioSettings: sound)
+        trace.step("audio settings")
+        recording = MovieRecording(url: url, resolution: resolution, settings: .init(audio: sound), trace: trace, onFailure: onFailure)
         self.onFailure = onFailure
+        // Camera delivery and the tap can cross before display or while a mask is computed.
+        if let latest, latest.time.seconds >= trace.tap {
+            waiting.insert((latest.frame, latest.window, latest.time, nil), at: 0)
+            self.latest = nil
+        }
+        for index in waiting.indices where waiting[index].time.seconds >= trace.tap {
+            waiting[index].writer = recording
+            recording?.start(at: waiting[index].time)
+        }
+        renderWaiting(leaving: renderer.needsSubject ? Self.framesToWait : 0)
     }
 
     private func drain() async {
-        if pending.contains(where: { $0.frame != nil }) { await withCheckedContinuation { drained = $0 } }
+        if movieSlots.contains(where: { pending[$0].busy }) { await withCheckedContinuation { drained = $0 } }
     }
 
     func finishRecording() async throws -> URL {
         guard let recording, !isFinishing else { throw Failure.notRecording }
         isFinishing = true
+        let stop = RecordingTrace()
+        statistics.beginStop(stop)
         defer {
+            statistics.endStop()
             self.recording = nil
             onFailure = nil
             isFinishing = false
         }
-        // The last frames need a free place on the GPU.
-        await drain()
         renderWaiting(leaving: 0)
         await drain()
-        guard !recording.isEmpty else {
-            Self.log.error("Nothing recorded: writer dropped \(recording.droppedFrames), not drawn \(self.lost.undrawn)")
-            recording.cancel()
-            throw Failure.notRecording
+        stop.step("stop GPU drained")
+        defer {
+            stop.step("stop writer finished")
+            Self.log.notice("Lost frames: late \(self.lost.late), GPU busy \(self.lost.busy), not drawn \(self.lost.undrawn); effects mixed \(self.mixesEffects); mask off by \(1000 * self.maskAge.sum / Double(max(1, self.maskAge.count)), format: .fixed(precision: 1)) ms, at most \(1000 * self.maskAge.longest, format: .fixed(precision: 1)); heat \(ProcessInfo.processInfo.thermalState.rawValue)")
         }
-        Self.log.notice("Lost frames: late \(self.lost.late), GPU busy \(self.lost.busy), writer \(recording.droppedFrames); sounds \(recording.droppedSounds); effects mixed \(self.mixesEffects); mask off by \(1000 * self.maskAge.sum / Double(max(1, self.maskAge.count)), format: .fixed(precision: 1)) ms, at most \(1000 * self.maskAge.longest, format: .fixed(precision: 1)); heat \(ProcessInfo.processInfo.thermalState.rawValue)")
-        do {
-            try await recording.finish()
-        } catch {
-            Self.log.error("Recording ended early: \(error)")
-            // Everything up to the last fragment is in the file.
-            guard await Recordings.isPlayable(recording.url) else { throw error }
-        }
-        return recording.url
+        return try await recording.finish()
     }
 
     #if targetEnvironment(simulator)

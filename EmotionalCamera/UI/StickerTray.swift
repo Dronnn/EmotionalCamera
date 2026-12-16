@@ -16,6 +16,11 @@ struct StickerTray: View {
     @State private var choosingFrame: PictureFrame?
     @Environment(\.dismiss) private var dismiss
 
+    init(model: CameraModel, showsFrames: Bool = false) {
+        self.model = model
+        _showsFrames = State(initialValue: showsFrames)
+    }
+
     var body: some View {
         VStack(spacing: 12) {
             HStack {

@@ -11,26 +11,52 @@ import SwiftUI
 
 /// Shows the frames that the engine renders.
 struct CameraPreview: UIViewRepresentable {
+    @Environment(\.scenePhase) private var phase
     let engine: CameraEngine
 
     func makeUIView(context: Context) -> MetalView {
         let view = MetalView()
         view.backgroundColor = .black
         view.layer.contentsGravity = .resizeAspectFill
-        nonisolated(unsafe) let layer = view.layer as! CAMetalLayer
+        let layer = view.layer as! CAMetalLayer
         // UIKit owns the layer, so everything is set here on the main thread.
         layer.device = MTLCreateSystemDefaultDevice()
         layer.pixelFormat = .bgra8Unorm
         layer.colorspace = CGColorSpace(name: CGColorSpace.sRGB)
         layer.framebufferOnly = false
         layer.drawableSize = CGSize(width: Renderer.width, height: Renderer.heightInPixels)
-        Task { await engine.attach(layer) }
+        view.presenter = PreviewPresenter(layer: layer, engine: engine)
         return view
     }
 
-    func updateUIView(_ view: MetalView, context: Context) {}
+    func updateUIView(_ view: MetalView, context: Context) {
+        view.active = phase == .active
+    }
+
+    static func dismantleUIView(_ view: MetalView, coordinator: ()) {
+        view.presenter?.invalidate()
+        view.presenter = nil
+    }
 
     final class MetalView: UIView {
+        var presenter: PreviewPresenter?
+        var active = false { didSet { updateVisibility() } }
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            updateVisibility()
+        }
+
+        override func layoutSubviews() {
+            super.layoutSubviews()
+            updateVisibility()
+        }
+
+        private func updateVisibility() {
+            let ready = active && window != nil && !bounds.isEmpty
+            presenter?.setVisible(maximum: ready ? window?.windowScene?.screen.maximumFramesPerSecond ?? 60 : 0)
+        }
+
         override class var layerClass: AnyClass { CAMetalLayer.self }
     }
 }

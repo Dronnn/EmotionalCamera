@@ -90,9 +90,12 @@ nonisolated struct EffectTuning: Equatable, Sendable {
     var depth: Float = 0
     /// Loudness of the effects in the video, 0...1. The voice is not changed.
     var sound: Float = 0
+    /// Multiplier of the effect clock. 1 is the normal speed.
+    var speed: Float = 1
 
     static let amounts: ClosedRange<Float> = 0.15...1
     static let sizes: ClosedRange<Float> = 0.5...2
     static let depths: ClosedRange<Float> = -1...1
     static let sounds: ClosedRange<Float> = 0...1
+    static let speeds: ClosedRange<Float> = 0.25...2
 }

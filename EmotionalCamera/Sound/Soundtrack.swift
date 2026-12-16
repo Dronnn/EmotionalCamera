@@ -56,24 +56,26 @@ nonisolated struct Soundtrack: Sendable {
         guard let bell else { return }
         let time = motion.time - start
         let sound = bank.bells[bell.rawValue]
-        events.removeAll { $0.time >= time || $0.time < time - 4 }
+        events.removeAll { $0.time >= time || $0.time < time - 6.4 }
         if strike { events.append(Note(time: time, sound: sound, gain: 0.58)) }
         motion.turns { moment, gain in
             events.append(Note(time: moment - start, sound: sound, gain: gain))
         }
     }
 
-    /// Adds the sound to `samples`, which start at `time`.
-    func add(to samples: inout [Float], at time: Double, rate: Double, tuning: EffectTuning) {
-        samples.withUnsafeMutableBufferPointer { add(to: $0, at: time, rate: rate, tuning: tuning) }
+    /// Buffer times are camera timestamps. Without a timeline, the clocks coincide.
+    func add(to samples: inout [Float], at time: Double, rate: Double, tuning: EffectTuning, timeline: EffectClock.Timeline? = nil) {
+        samples.withUnsafeMutableBufferPointer { add(to: $0, at: time, rate: rate, tuning: tuning, timeline: timeline) }
     }
 
-    func add(to output: UnsafeMutableBufferPointer<Float>, at time: Double, rate: Double, tuning: EffectTuning) {
+    func add(to output: UnsafeMutableBufferPointer<Float>, at time: Double, rate: Double, tuning: EffectTuning, timeline: EffectClock.Timeline? = nil) {
         guard tuning.sound > 0, !isEmpty, let base = output.baseAddress else { return }
-        let end = time + Double(output.count) / rate
+        let stop = time + Double(output.count) / rate
+        let end = timeline?.effectTime(at: stop) ?? stop
         func mix(_ note: Note) {
             guard note.time < end else { return }
-            let offset = Int(((note.time - time) * rate).rounded())
+            let onset = timeline?.cameraTime(at: note.time) ?? note.time
+            let offset = Int(((onset - time) * rate).rounded())
             let from = max(0, -offset), to = max(0, offset)
             let count = min(note.sound.count - from, output.count - to)
             guard count > 0 else { return }
@@ -83,17 +85,19 @@ nonisolated struct Soundtrack: Sendable {
             }
         }
         for event in events { mix(event) }
-        for show in shows { notes(of: show, until: end, from: time, tuning: tuning, mix) }
+        // Include notes still audible at the buffer start, even if the slider moved since onset.
+        func past(_ seconds: Double) -> Double { timeline?.effectTime(at: time - seconds) ?? time - seconds }
+        for show in shows { notes(of: show, until: end, from: past(2.4), tuning: tuning, mix) }
         for field in salutes {
-            field.bursts(in: time - 2..<end, tuning: tuning) { moment, index in
+            field.bursts(in: past(1.8)..<end, tuning: tuning) { moment, index in
                 mix(Note(time: moment, sound: bank.booms[index % 3], gain: 0.5))
             }
         }
-        for ambience in ambiences { notes(of: ambience.kind, seed: ambience.seed, until: end, from: time, rate: rate, tuning: tuning, mix) }
+        for ambience in ambiences { notes(of: ambience.kind, seed: ambience.seed, until: end, from: past, rate: SoundBank.rate, tuning: tuning, mix) }
     }
 
     private func notes(of show: FireworkShow, until end: Double, from start: Double, tuning: EffectTuning, _ mix: (Note) -> Void) {
-        show.forEachLaunch(in: start - 4..<end, tuning: tuning) { shell in
+        show.forEachLaunch(in: start - 3.1..<end, tuning: tuning) { shell in
             let burst = shell.launch + Double(shell.rise), kind = shell.kind
             let loudness = min(1.2, shell.scale)
             mix(Note(time: shell.launch, sound: bank.launch, gain: 0.5))
@@ -114,7 +118,7 @@ nonisolated struct Soundtrack: Sendable {
         }
     }
 
-    private func notes(of kind: Ambience, seed: UInt64, until end: Double, from start: Double, rate: Double, tuning: EffectTuning, _ mix: (Note) -> Void) {
+    private func notes(of kind: Ambience, seed: UInt64, until end: Double, from past: (Double) -> Double, rate: Double, tuning: EffectTuning, _ mix: (Note) -> Void) {
         let (sounds, interval, gain): ([[Float]], Double, Float) = switch kind {
         case .chimes: (bank.chimes, 0.55, 0.07)
         case .glints: (bank.glints, 0.3, 0.035)
@@ -122,7 +126,7 @@ nonisolated struct Soundtrack: Sendable {
         case .drops: (bank.drops, 0.42, 0.062)
         case .breeze: (bank.breeze, 0.92, 0.048)
         }
-        let first = max(0, Int((start - Double(sounds[0].count) / rate) / interval)), last = Int(end / interval)
+        let first = max(0, Int(past(Double(sounds[0].count) / rate) / interval)), last = Int(end / interval)
         guard first <= last else { return }
         for index in first...last {
             var random = SplitMix(state: seed &+ UInt64(index) &* 104_729)

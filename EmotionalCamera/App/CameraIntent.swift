@@ -22,6 +22,7 @@ struct CameraIntent: CameraCaptureIntent {
         var size: Float?
         var depth: Float?
         var sound: Float?
+        var speed: Float?
         var frame: Look?
         var isPro: Bool?
     }

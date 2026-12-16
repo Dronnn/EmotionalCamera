@@ -26,7 +26,7 @@ struct LayerFrames: View {
             }
             if let bell = model.bell {
                 TimelineView(.animation(minimumInterval: 1.0 / 30, paused: model.isRecording || !model.isBellSelected)) { _ in
-                    let placement = model.bellPlacement(bell.position(at: CameraModel.now))
+                    let placement = model.bellPlacement(bell.position(at: model.bellTime))
                     ZStack {
                         frame(placement, aspect: 1, in: geometry)
                             .accessibilityElement()

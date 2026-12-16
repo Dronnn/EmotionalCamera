@@ -10,7 +10,7 @@ import SwiftUI
 
 struct WhatsNewView: View {
     let launch: Launch
-    let choose: (String) -> Void
+    let choose: (NewsCard.Action) -> Void
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var typeSize
     @ScaledMetric private var titleSize = 18
@@ -23,17 +23,20 @@ struct WhatsNewView: View {
                     Text("What’s new").font(.largeTitle.bold())
                     Text("Version \(launch.version)").foregroundStyle(Color.ivory.opacity(0.7))
                     ForEach(launch.news) { card in
-                        Button {
-                            dismiss()
-                            choose(card.id)
-                        } label: {
+                        if let action = card.action {
+                            Button {
+                                dismiss()
+                                choose(action)
+                            } label: {
+                                row(card)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(Text(card.title))
+                            .accessibilityHint(Text(card.text))
+                        } else {
                             row(card)
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(Text(card.title))
-                        .accessibilityHint(Text(card.text))
                     }
-                    Text("Tap a card to try it").font(.footnote).foregroundStyle(Color.ivory.opacity(0.7))
                 }
                 .padding(.top, 30)
             }
@@ -49,7 +52,7 @@ struct WhatsNewView: View {
     private func row(_ card: NewsCard) -> some View {
         let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout()) : AnyLayout(HStackLayout(spacing: 14))
         return layout {
-            PictureView(card.picture).frame(width: 92, height: 92).accessibilityHidden(true)
+            artwork(card.artwork).frame(width: 92, height: 92).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 5) {
                 Text(card.title).font(.system(size: titleSize, weight: .semibold))
                 Text(card.text).font(.system(size: textSize)).foregroundStyle(Color.ivory.opacity(0.78))
@@ -59,5 +62,19 @@ struct WhatsNewView: View {
         }
         .padding(12)
         .background(.white.opacity(0.07), in: .rect(cornerRadius: 22))
+    }
+
+    @ViewBuilder
+    private func artwork(_ artwork: NewsCard.Artwork) -> some View {
+        switch artwork {
+        case let .picture(name):
+            PictureView(name)
+        case let .symbol(name):
+            Image(systemName: name)
+                .resizable()
+                .scaledToFit()
+                .foregroundStyle(Color.blush)
+                .padding(18)
+        }
     }
 }

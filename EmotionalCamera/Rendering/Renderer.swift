@@ -31,6 +31,14 @@ nonisolated final class Renderer {
     private var particles: [PlacedParticle] = []
     private var batches = ParticleBatches()
     private let framePipeline: any MTLRenderPipelineState
+    private var stencil: (any MTLTexture)?
+    private let markFar: any MTLDepthStencilState
+    private let testFar: any MTLDepthStencilState
+    private let noStencil: any MTLDepthStencilState
+    private let coveragePipeline: any MTLRenderPipelineState
+    private let cachedSubjectPipeline: any MTLRenderPipelineState
+    private var coverage: (any MTLTexture)?
+    private var hasCoverage = false
     private let subjectPipeline: any MTLRenderPipelineState
     private let spritePipeline: any MTLRenderPipelineState
     private let overlayPipeline: any MTLRenderPipelineState
@@ -66,6 +74,16 @@ nonisolated final class Renderer {
         }
     }
 
+    func isMoving(at time: Double, bell: Bell?) -> Bool {
+        fields.contains { field in
+            switch field.emitter.mechanic {
+            case .prop, .icicles: false
+            case .bell: time - (bell?.time ?? 0) < 12 // Damping leaves less than a pixel.
+            default: true
+            }
+        }
+    }
+
     struct Window {
         var picture: any MTLTexture
         var placement: Placement
@@ -75,13 +93,14 @@ nonisolated final class Renderer {
         guard let device = MTLCreateSystemDefaultDevice(), let queue = device.makeCommandQueue(), let library = device.makeDefaultLibrary() else {
             throw RendererError.setup
         }
-        func pipeline(_ vertex: String, _ fragment: String, averages: Bool = false) throws -> any MTLRenderPipelineState {
+        func pipeline(_ vertex: String, _ fragment: String, averages: Bool = false, coverage: Bool = false) throws -> any MTLRenderPipelineState {
             let descriptor = MTLRenderPipelineDescriptor()
             descriptor.vertexFunction = library.makeFunction(name: vertex)
             descriptor.fragmentFunction = library.makeFunction(name: fragment)
+            if !averages && !coverage { descriptor.stencilAttachmentPixelFormat = .stencil8 }
             let color = descriptor.colorAttachments[0]!
-            color.pixelFormat = .bgra8Unorm
-            color.isBlendingEnabled = true
+            color.pixelFormat = coverage ? .r8Unorm : .bgra8Unorm
+            color.isBlendingEnabled = !coverage
             color.sourceRGBBlendFactor = .one
             color.sourceAlphaBlendFactor = .one
             color.destinationRGBBlendFactor = .oneMinusSourceAlpha
@@ -93,7 +112,24 @@ nonisolated final class Renderer {
             }
             return try device.makeRenderPipelineState(descriptor: descriptor)
         }
+        func stencilState(writing: Bool) throws -> any MTLDepthStencilState {
+            let face = MTLStencilDescriptor()
+            face.stencilCompareFunction = writing ? .always : .equal
+            face.depthStencilPassOperation = writing ? .replace : .keep
+            let descriptor = MTLDepthStencilDescriptor()
+            descriptor.frontFaceStencil = face
+            descriptor.backFaceStencil = face
+            guard let state = device.makeDepthStencilState(descriptor: descriptor) else { throw RendererError.setup }
+            return state
+        }
+        // SimMetalHost rejects a nil depth-stencil state after the subject pass.
+        guard let disabled = device.makeDepthStencilState(descriptor: MTLDepthStencilDescriptor()) else { throw RendererError.setup }
+        noStencil = disabled
+        markFar = try stencilState(writing: true)
+        testFar = try stencilState(writing: false)
         framePipeline = try pipeline("frameVertex", "frameFragment")
+        coveragePipeline = try pipeline("frameVertex", "coverageFragment", coverage: true)
+        cachedSubjectPipeline = try pipeline("frameVertex", "cachedSubjectFragment")
         subjectPipeline = try pipeline("frameVertex", "subjectFragment")
         spritePipeline = try pipeline("spriteVertex", "spriteFragment")
         overlayPipeline = try pipeline("spriteVertex", "overlayFragment")
@@ -190,17 +226,47 @@ nonisolated final class Renderer {
     }
 
     func draw(frame: any MTLTexture, mask: (any MTLTexture)?, time: Double, window: Window? = nil,
-              bell: Placement? = nil, slot: Int = 0, into target: any MTLTexture, using commands: any MTLCommandBuffer) {
+              bell: Placement? = nil, slot: Int = 0, into target: any MTLTexture, using commands: any MTLCommandBuffer,
+              repeated: Bool = false, fast: Bool = false) {
+        if fields.isEmpty, border == nil, overlay.isEmpty, mark == nil, window == nil,
+           frame.width == target.width, frame.height == target.height, let blit = commands.makeBlitCommandEncoder() {
+            blit.copy(from: frame, to: target)
+            blit.endEncoding()
+            return
+        }
         particles.removeAll(keepingCapacity: true)
         for field in fields { field.append(at: time, tuning: tuning, bell: bell, to: &particles) }
         batches.prepare(particles, slot: slot, device: device)
         if batches.veils.isEmpty && batches.glow.isEmpty && shows.isEmpty {
             isSoftMaskFresh = true
-        } else {
+        } else if !repeated {
             updateSoftMask(with: mask, using: commands)
         }
 
+        // At high refresh the same picture can be sampled twice at different sprite positions.
+        // Refine its matte once. At 60 Hz keep the stencil-only path, especially on A13.
+        if !repeated { hasCoverage = false }
+        if fast, !hasCoverage, let mask, !batches.far.isEmpty {
+            cacheCoverage(frame: frame, mask: mask, using: commands)
+        }
+
+        // Keep coverage on tile memory. Only pixels touched by distant sprites need the expensive matte.
+        if stencil?.width != target.width || stencil?.height != target.height {
+            let descriptor = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .stencil8, width: target.width,
+                                                                      height: target.height, mipmapped: false)
+            descriptor.usage = .renderTarget
+            #if targetEnvironment(simulator)
+            descriptor.storageMode = .private
+            #else
+            descriptor.storageMode = .memoryless
+            #endif
+            stencil = device.makeTexture(descriptor: descriptor)
+        }
+        guard let stencil else { return }
         let pass = framePass
+        pass.stencilAttachment.texture = stencil
+        pass.stencilAttachment.loadAction = .clear
+        pass.stencilAttachment.storeAction = .dontCare
         pass.colorAttachments[0].texture = target
         pass.colorAttachments[0].loadAction = border == nil ? .dontCare : .clear
         pass.colorAttachments[0].clearColor = MTLClearColorMake(0, 0, 0, 1)
@@ -241,6 +307,11 @@ nonisolated final class Renderer {
         encoder.setFragmentTexture(frame, index: 0)
         encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
 
+        let restoreSubject = mask != nil && !batches.far.isEmpty
+        if restoreSubject {
+            encoder.setStencilReferenceValue(1)
+            encoder.setDepthStencilState(markFar)
+        }
         if !batches.veils.isEmpty {
             encoder.setFragmentTexture(softMask, index: 1)
             draw(batches.veils, veilPipeline)
@@ -254,11 +325,13 @@ nonisolated final class Renderer {
         }
         drawTrees(near: false)
         draw(batches.far, spritePipeline)
-        if let mask, !batches.far.isEmpty {
-            encoder.setRenderPipelineState(subjectPipeline)
+        if restoreSubject, let mask {
+            encoder.setDepthStencilState(testFar)
+            encoder.setRenderPipelineState(hasCoverage ? cachedSubjectPipeline : subjectPipeline)
             encoder.setFragmentTexture(frame, index: 0)
-            encoder.setFragmentTexture(mask, index: 1)
+            encoder.setFragmentTexture(hasCoverage ? coverage : mask, index: 1)
             encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
+            encoder.setDepthStencilState(noStencil)
         }
         // Light is added after the subject: it fades out around it and has no cut edge.
         if !batches.glow.isEmpty {
@@ -339,6 +412,27 @@ nonisolated final class Renderer {
         if shell.kind.shape == .palm, age < 1.4 { draw(.trunk, 26) }
     }
 
+    private func cacheCoverage(frame: any MTLTexture, mask: any MTLTexture, using commands: any MTLCommandBuffer) {
+        if coverage == nil {
+            let descriptor = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .r8Unorm, width: Self.width,
+                                                                      height: Self.heightInPixels, mipmapped: false)
+            descriptor.usage = [.renderTarget, .shaderRead]
+            descriptor.storageMode = .private
+            coverage = device.makeTexture(descriptor: descriptor)
+        }
+        guard let coverage else { return }
+        maskPass.colorAttachments[0].texture = coverage
+        maskPass.colorAttachments[0].loadAction = .dontCare
+        maskPass.colorAttachments[0].storeAction = .store
+        guard let encoder = commands.makeRenderCommandEncoder(descriptor: maskPass) else { return }
+        encoder.setRenderPipelineState(coveragePipeline)
+        encoder.setFragmentTexture(frame, index: 0)
+        encoder.setFragmentTexture(mask, index: 1)
+        encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
+        encoder.endEncoding()
+        hasCoverage = true
+    }
+
     private func updateSoftMask(with mask: (any MTLTexture)?, using commands: any MTLCommandBuffer) {
         let pass = maskPass
         pass.colorAttachments[0].texture = softMask
@@ -361,7 +455,7 @@ nonisolated final class Renderer {
 private nonisolated struct ParticleBatches {
     private static let middle = 257, flat = 514
     private var offsets = [Int](repeating: 0, count: flat + 1)
-    private(set) var buffers: [(any MTLBuffer)?] = [nil, nil, nil]
+    private(set) var buffers: [(any MTLBuffer)?] = Array(repeating: nil, count: 6)
 
     var veils: Range<Int> { 0..<offsets[0] }
     var far: Range<Int> { offsets[0]..<offsets[Self.middle - 1] }
