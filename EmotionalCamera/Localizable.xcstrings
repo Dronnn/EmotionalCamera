@@ -15425,66 +15425,66 @@
         }
       }
     },
-    "No watermark" : {
+    "No watermark on new videos" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kein Wasserzeichen"
+            "value" : "Kein Wasserzeichen in neuen Videos"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sin marca de agua"
+            "value" : "Sin marca de agua en los videos nuevos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sans filigrane"
+            "value" : "Sans filigrane sur les nouvelles vidéos"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Senza filigrana"
+            "value" : "Senza filigrana nei nuovi video"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ウォーターマークなし"
+            "value" : "新しいビデオはウォーターマークなし"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "워터마크 없음"
+            "value" : "새 동영상에 워터마크 없음"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sem marca-d'água"
+            "value" : "Sem marca-d'água nos novos vídeos"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Без водяного знака"
+            "value" : "Без водяного знака в новых видео"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Filigran Yok"
+            "value" : "Yeni Videolarda Filigran Yok"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无水印"
+            "value" : "新视频无水印"
           }
         }
       }

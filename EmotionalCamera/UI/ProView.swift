@@ -32,7 +32,7 @@ struct ProView: View {
                 VStack(spacing: 18) {
                     Text("EmotionalCam Pro").font(.system(size: 28, weight: .bold))
                     VStack(alignment: .leading, spacing: 12) {
-                        line("No watermark")
+                        line("No watermark on new videos")
                         line("Every effect, now and later")
                         line("Every sticker, frame and font")
                         line("Record and save in 4K")

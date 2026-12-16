@@ -249,7 +249,7 @@
       "build-settings": {
         "APPLICATION_EXTENSION_API_ONLY": "YES",
         "CODE_SIGN_STYLE": "Automatic",
-        "CURRENT_PROJECT_VERSION": "1",
+        "CURRENT_PROJECT_VERSION": "11",
         "DEVELOPMENT_TEAM": "FP287HDXWV",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_FILE": "Controls/Info.plist",
@@ -291,7 +291,7 @@
       "build-settings": {
         "APPLICATION_EXTENSION_API_ONLY": "YES",
         "CODE_SIGN_STYLE": "Automatic",
-        "CURRENT_PROJECT_VERSION": "1",
+        "CURRENT_PROJECT_VERSION": "11",
         "DEVELOPMENT_TEAM": "FP287HDXWV",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_FILE": "LockedCapture/Info.plist",
@@ -332,7 +332,7 @@
         "APPLICATION_EXTENSION_API_ONLY": "YES",
         "ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOLS": "NO",
         "CODE_SIGN_STYLE": "Automatic",
-        "CURRENT_PROJECT_VERSION": "1",
+        "CURRENT_PROJECT_VERSION": "11",
         "DEFINES_MODULE": "YES",
         "DEVELOPMENT_TEAM": "FP287HDXWV",
         "DYLIB_INSTALL_NAME_BASE": "@rpath",

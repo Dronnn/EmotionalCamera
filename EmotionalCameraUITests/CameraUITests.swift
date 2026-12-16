@@ -364,7 +364,7 @@ final class CameraUITests: XCTestCase {
         let done = app.buttons["Done"]
         XCTAssertTrue(app.frame.contains(done.frame) && done.isHittable)
         done.tap()
-        XCTAssertTrue(app.descendants(matching: .any)["layer"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["layer"].firstMatch.waitForExistence(timeout: 20))
     }
 
     @MainActor

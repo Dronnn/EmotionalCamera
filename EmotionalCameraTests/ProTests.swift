@@ -133,7 +133,9 @@ struct ProTests {
         #expect(PictureFrame.window(of: URL.temporaryDirectory.appending(path: "A.saved.mp4")) == nil)
     }
 
-    @Test func purchaseOpensProAndARefundClosesIt() async throws {
+    // The unsigned app on GitHub gets no purchases from the test store.
+    @Test(.enabled(if: ProcessInfo.processInfo.environment["CI"] == nil))
+    func purchaseOpensProAndARefundClosesIt() async throws {
         let session = try SKTestSession(configurationFileNamed: "Pro")
         session.disableDialogs = true
         session.clearTransactions()
