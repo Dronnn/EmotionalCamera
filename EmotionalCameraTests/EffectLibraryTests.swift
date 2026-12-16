@@ -21,7 +21,7 @@ struct EffectLibraryTests {
         #expect(effect.looks.count == (effect.id == "fairy_lights" ? 4 : 3))
         for look in effect.looks {
             for name in look.emitters.flatMap(\.sprites) + [look.cover] {
-                #expect(UIImage(named: name, in: .pictures, with: nil) != nil, "Missing sprite \(name)")
+                #expect(PictureFile.image(name, side: 96) != nil, "Missing sprite \(name)")
             }
         }
     }

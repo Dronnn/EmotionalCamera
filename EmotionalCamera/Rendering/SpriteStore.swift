@@ -108,7 +108,7 @@ nonisolated final class SpriteStore {
         }
         let tree = try emitters.lazy.compactMap { if case let .trees(picture) = $0.mechanic { picture } else { nil } }.first.map { name in
             if name == loadedTree { return Tree(name: name, texture: nil) }
-            guard let image = UIImage(named: name, in: .pictures, with: nil)?.cgImage else { throw RendererError.sprite(name) }
+            guard let image = PictureFile.image(name, side: CGFloat(side))?.cgImage else { throw RendererError.sprite(name) }
             return Tree(name: name, texture: try Renderer.makeTexture(width: image.width, height: image.height, queue: queue) { $0.draw(image, in: $1) })
         }
         let missing = slices.filter { previous[$0.key] == nil }
@@ -143,7 +143,7 @@ nonisolated final class SpriteStore {
     }
 
     private static func load(_ key: Key, into texture: any MTLTexture, at slice: Int) throws {
-        guard let image = UIImage(named: key.name, in: .pictures, with: nil)?.cgImage else { throw RendererError.sprite(key.name) }
+        guard let image = PictureFile.image(key.name, side: CGFloat(side))?.cgImage else { throw RendererError.sprite(key.name) }
         let content = Double(Self.side) / Double(Self.outset(blur: key.blur))
         let scale = content / Double(max(image.width, image.height))
         let size = CGSize(width: Double(image.width) * scale, height: Double(image.height) * scale)
@@ -175,7 +175,7 @@ nonisolated final class SpriteStore {
 actor SpriteLoader {
     func border(_ look: PictureFrame.Look, width: Int, height: Int, queue: any MTLCommandQueue) throws -> sending Renderer.Border {
         try Task.checkCancellation()
-        guard let image = UIImage(named: look.sprite, in: .pictures, with: nil) else { throw RendererError.sprite(look.sprite) }
+        guard let image = PictureFile.image(look.sprite, side: CGFloat(height)) else { throw RendererError.sprite(look.sprite) }
         let texture = try Renderer.makeTexture(width: width, height: height, queue: queue) { context, rect in
             context.translateBy(x: 0, y: rect.height)
             context.scaleBy(x: 1, y: -1)

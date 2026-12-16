@@ -24,8 +24,14 @@ struct OverlayTests {
         #expect(Set(Sticker.library.map(\.id)).count == Sticker.library.count)
         for sticker in Sticker.library {
             #expect((1...3).contains(sticker.looks.count))
-            for look in sticker.looks { #expect(UIImage(named: look, in: .pictures, with: nil) != nil, "Missing \(look)") }
+            for look in sticker.looks { #expect(PictureFile.image(look, side: 96) != nil, "Missing \(look)") }
         }
+    }
+
+    @Test func aTilePreparedTwiceIsTheSamePicture() async throws {
+        let first = try #require(await PictureFile.tile("flake_fern", side: 288))
+        #expect(await PictureFile.tile("flake_fern", side: 288) === first)
+        #expect(max(first.size.width, first.size.height) * first.scale <= 289)
     }
 
     @Test func tapAddsAndRemovesASticker() {

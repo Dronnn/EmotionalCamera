@@ -1,0 +1,12 @@
+{
+  "data": [
+    {
+      "filename": "flake_web.picture",
+      "idiom": "universal"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

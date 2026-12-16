@@ -22,13 +22,8 @@ struct Sticker: Identifiable {
 
     var isFree: Bool { Self.library.prefix(24).contains { $0.id == id } }
 
-    /// The assets are vectors, so the picture stays sharp when the sticker is made larger.
-    func image(look: Int) -> CGImage? {
-        guard let picture = UIImage(named: looks[look], in: .pictures, with: nil) else { return nil }
-        let size = CGSize(width: 900, height: 900), format = UIGraphicsImageRendererFormat()
-        format.scale = 1
-        return UIGraphicsImageRenderer(size: size, format: format).image { _ in picture.draw(in: CGRect(origin: .zero, size: size)) }.cgImage
-    }
+    /// The drawings are vectors, so the picture stays sharp when the sticker is made larger.
+    func image(look: Int) -> CGImage? { PictureFile.image(looks[look], side: 900)?.cgImage }
 
     static let library = [
         Sticker(id: "red_heart", title: "Heart", looks: 3),

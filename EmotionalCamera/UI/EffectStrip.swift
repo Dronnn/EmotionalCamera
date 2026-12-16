@@ -120,9 +120,7 @@ struct LookTile: View {
     let side: CGFloat
 
     var body: some View {
-        Image(sprite, bundle: .pictures)
-            .resizable()
-            .scaledToFit()
+        PictureView(sprite)
             .padding(side * 0.14)
             .frame(width: side, height: side)
             .background(LinearGradient(colors: [Color.midnight, .black], startPoint: .top, endPoint: .bottom))

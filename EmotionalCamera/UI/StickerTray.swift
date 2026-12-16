@@ -32,6 +32,11 @@ struct StickerTray: View {
             }
             .padding(.horizontal, 14)
             .padding(.top, 22)
+            Text("Hold a picture to choose another look")
+                .font(.system(size: 13))
+                .foregroundStyle(Color.ivory.opacity(0.7))
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 16)
             ScrollView {
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 4), spacing: 10) {
                     if showsFrames {
@@ -136,9 +141,7 @@ private struct StickerTile: View {
     let isSelected: Bool
 
     var body: some View {
-        Image(sprite, bundle: .pictures)
-            .resizable()
-            .scaledToFit()
+        PictureView(sprite)
             .padding(4)
             .aspectRatio(1, contentMode: .fit)
             .background(isSelected ? Color.blush.opacity(0.25) : .clear, in: .rect(cornerRadius: 18))
@@ -163,7 +166,7 @@ private struct FrameTile: View {
                         .frame(width: width * look.window.width, height: height * look.window.height)
                         .clipped()
                         .position(x: width * look.window.midX, y: height * look.window.midY)
-                    Image(look.thumbnail, bundle: .pictures).resizable().frame(width: width, height: height)
+                    PictureView(look.thumbnail, side: 160).frame(width: width, height: height)
                 }
             }
             .padding(3)
