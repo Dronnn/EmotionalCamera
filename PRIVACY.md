@@ -16,7 +16,7 @@ You can change the access to the camera, the microphone and Photos at any time i
 
 ## Your videos
 
-Videos are recorded and processed on your iPhone. They leave it only when you save or share them yourself. After that, the rules of the app or service you chose apply, for example iCloud Photos or a messenger. A video that you discard is deleted.
+Videos are recorded and processed on your iPhone. Lock Screen recordings are automatically saved to Photos if permission was previously granted. Other recordings stay in the app until you save or share them. After that, the rules of the app or service you chose apply, for example iCloud Photos or a messenger. A video that you discard is deleted.
 
 Your settings are also stored only on your iPhone.
 
