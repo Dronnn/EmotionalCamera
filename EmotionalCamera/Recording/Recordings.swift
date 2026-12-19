@@ -30,8 +30,10 @@ nonisolated enum Recordings {
                 try? files.removeItem(at: url)
             } else if await isPlayable(url) {
                 videos.append(url)
+            } else if date(url).timeIntervalSinceNow < -24 * 60 * 60 {
+                // The reason may be temporary, so one that does not open gets a day. Nobody else can remove it.
+                try? files.removeItem(at: url)
             }
-            // One that does not open stays: the reason may be temporary.
         }
         return videos
     }

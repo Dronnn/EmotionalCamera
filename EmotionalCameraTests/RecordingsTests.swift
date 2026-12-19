@@ -62,7 +62,7 @@ struct RecordingsTests {
         #expect(await Recordings.isPlayable(writer.url))
     }
 
-    @Test func savedOnesGoAndDamagedOnesWait() async throws {
+    @Test func savedOnesGoAndDamagedOnesWaitForADay() async throws {
         defer { try? FileManager.default.removeItem(at: folder) }
         let saved = folder.appending(path: "saved.mp4"), damaged = folder.appending(path: "damaged.mp4")
         try await write(0.5, to: saved).finish()
@@ -72,5 +72,12 @@ struct RecordingsTests {
         #expect(await Recordings.leftovers(in: folder).isEmpty)
         #expect(!FileManager.default.fileExists(atPath: saved.path()))
         #expect(FileManager.default.fileExists(atPath: damaged.path()))
+        let old = folder.appending(path: "old.mp4")
+        try await write(0.5, to: old).finish()
+        for url in [damaged, old] {
+            try FileManager.default.setAttributes([.creationDate: Date.now.addingTimeInterval(-90_000)], ofItemAtPath: url.path())
+        }
+        #expect(await Recordings.leftovers(in: folder).map(\.lastPathComponent) == ["old.mp4"])
+        #expect(!FileManager.default.fileExists(atPath: damaged.path()))
     }
 }
