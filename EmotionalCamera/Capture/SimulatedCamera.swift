@@ -20,7 +20,7 @@ nonisolated final class SimulatedCamera {
 
     private let task: Task<Void, Never>
 
-    init(position: AVCaptureDevice.Position, resolution: Resolution = .fullHD, queue: DispatchSerialQueue, handler: @escaping Handler) {
+    init(position: AVCaptureDevice.Position, resolution: Resolution = .fullHD, rate: Int = 60, queue: DispatchSerialQueue, handler: @escaping Handler) {
         let folder = URL(filePath: #filePath).appending(path: "../../../../SimulatorFootage").standardizedFileURL
         let name = position == .front ? "front" : "back"
         let picture = folder.appending(path: "\(name).mp4"), mask = folder.appending(path: "\(name)-mask.mp4")
@@ -28,7 +28,7 @@ nonisolated final class SimulatedCamera {
             queue.async { handler(frame, mask, CMClockGetTime(CMClockGetHostTimeClock())) }
         }
         task = Task.detached {
-            if resolution == .fullHD, FileManager.default.fileExists(atPath: picture.path()) {
+            if resolution == .fullHD, rate == 60, FileManager.default.fileExists(atPath: picture.path()) {
                 while !Task.isCancelled {
                     do {
                         try await Self.play(picture, mask: mask, deliver: deliver)
@@ -40,7 +40,7 @@ nonisolated final class SimulatedCamera {
                 let figure = Self.figure(isFront: position == .front, resolution: resolution)
                 while !Task.isCancelled {
                     deliver(figure.frame, figure.mask)
-                    try? await Task.sleep(for: .seconds(1.0 / 60))
+                    try? await Task.sleep(for: .seconds(1.0 / Double(rate)))
                 }
             }
         }

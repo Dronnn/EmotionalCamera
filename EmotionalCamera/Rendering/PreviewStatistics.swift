@@ -11,6 +11,8 @@ nonisolated struct PreviewStatistics {
     private var ticks = 0, shown = 0
     private var duration = 0.0
     private var cpu = 0.0, gpu = 0.0, age = 0.0
+    /// Capture time of the camera picture on the screen.
+    private(set) var lastPicture = 0.0
     private var encodedCount = 0, completedCount = 0
     var skips = 0, gaps = 0
 
@@ -74,6 +76,7 @@ nonisolated struct PreviewStatistics {
     }
 
     mutating func encoded(cpu nanoseconds: UInt64, age seconds: Double) {
+        lastPicture = CACurrentMediaTime() - seconds
         age += seconds * 1000
         cpu += Double(nanoseconds) / 1e6
         encodedCount += 1

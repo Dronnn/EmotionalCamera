@@ -641,13 +641,15 @@ actor CameraEngine {
             }
             let recorded = recorded.removeFirst()
             pts = recorded.time
+            // Also when this frame comes too late to be shown. Otherwise the live picture moves the effects on,
+            // the next frame is late again, and the old picture stays until the end of the recording.
+            live = nil
+            latest = nil
             // Reuse the finished movie frame. Never submit screen work to the writer's queue.
             guard recorded.effectTime >= lastEffectTime, let copy = copyQueue.makeCommandBuffer() else {
                 statistics.skips += 1
                 return
             }
-            live = nil
-            latest = nil
             let source = recorded.output.value
             if source.width == drawable.texture.width && source.height == drawable.texture.height {
                 guard let blit = copy.makeBlitCommandEncoder() else { statistics.skips += 1; return }
@@ -875,13 +877,24 @@ actor CameraEngine {
     }
 
     private var simulatedCameras: [SimulatedCamera] = []
+    private var simulatedDelay = 0.0
+
+    /// An iPhone that gives 30 frames per second, each of them late.
+    func simulateSlowCamera(delay: Double) {
+        frameRate = 30
+        simulatedDelay = delay
+    }
+
+    /// How old the camera picture on the screen is, in seconds.
+    var shownAge: Double { CACurrentMediaTime() - statistics.lastPicture }
 
     private func startSimulatedCameras(_ position: AVCaptureDevice.Position) {
         if silentStarts > 0 { silentStarts -= 1; return }
         let current = generation
-        simulatedCameras = [SimulatedCamera(position: position, resolution: resolution, queue: queue) { [weak self] frame, mask, time in
+        simulatedCameras = [SimulatedCamera(position: position, resolution: resolution, rate: frameRate, queue: queue) { [weak self] frame, mask, time in
             self?.assumeIsolated {
                 guard current == $0.generation else { return }
+                let time = time - CMTime(seconds: $0.simulatedDelay, preferredTimescale: time.timescale)
                 if let mask { $0.add(mask, at: time) }
                 $0.isMasking = true
                 $0.consume(frame, at: time)
