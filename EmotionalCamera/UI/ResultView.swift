@@ -7,12 +7,14 @@
 
 import AVKit
 import Photos
+import StoreKit
 import SwiftUI
 
 /// Plays the finished clip. From here it can be saved, shared or recorded again.
 struct ResultView: View {
     let model: CameraModel
     let area: PictureArea
+    @Environment(\.requestReview) private var requestReview
     @State private var export: ExportModel
     @State private var player = AVQueuePlayer()
     @State private var looper: AVPlayerLooper?
@@ -225,8 +227,18 @@ struct ResultView: View {
                         isKept = true
                         export.source.markAsSaved()
                     }
+                    let review = ReviewRequest()
+                    review.saved()
                     try? await Task.sleep(for: .seconds(2))
                     showsSaved = false
+                    #if targetEnvironment(simulator)
+                    guard ProcessInfo.processInfo.environment["SKIP_INTRO"] != "1" else { return }
+                    #endif
+                    // Never over the camera or another window. Then the next save asks.
+                    guard review.isTime, UIApplication.shared.applicationState == .active,
+                          case .result(export.source) = model.phase, shared == nil, !isAdjusting, !model.showsPro, !explainsPhotos else { return }
+                    requestReview()
+                    review.requested()
                 case .noAccess: problem = .noAccess
                 case .failed: problem = .failed
                 }

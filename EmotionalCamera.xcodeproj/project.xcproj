@@ -43,6 +43,7 @@
             "App/Launch.swift",
             "App/LockedVideos.swift",
             "App/Pro.swift",
+            "App/ReviewRequest.swift",
             "Export/ExportModel.swift",
             "UI/ExportSheet.swift",
             "UI/OnboardingView.swift",
