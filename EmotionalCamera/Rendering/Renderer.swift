@@ -30,6 +30,9 @@ nonisolated final class Renderer {
     private let maskPass = MTLRenderPassDescriptor()
     private var particles: [PlacedParticle] = []
     private var batches = ParticleBatches()
+
+    /// The GPU may still read the particles of a slot that was given up.
+    func forget(slot: Int) { batches.buffers[slot] = nil }
     private let framePipeline: any MTLRenderPipelineState
     private var stencil: (any MTLTexture)?
     private let markFar: any MTLDepthStencilState
@@ -455,7 +458,7 @@ nonisolated final class Renderer {
 private nonisolated struct ParticleBatches {
     private static let middle = 257, flat = 514
     private var offsets = [Int](repeating: 0, count: flat + 1)
-    private(set) var buffers: [(any MTLBuffer)?] = Array(repeating: nil, count: 6)
+    var buffers: [(any MTLBuffer)?] = Array(repeating: nil, count: 6)
 
     var veils: Range<Int> { 0..<offsets[0] }
     var far: Range<Int> { offsets[0]..<offsets[Self.middle - 1] }

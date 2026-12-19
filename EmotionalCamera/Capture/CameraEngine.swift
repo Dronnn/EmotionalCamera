@@ -48,6 +48,7 @@ actor CameraEngine {
     private var audioOutput = AVCaptureAudioDataOutput()
     private lazy var delegate = CaptureDelegate(engine: self)
     private weak var preview: PreviewPresenter?
+    private var previewGeneration = 0
     private var moving = false
     private var latest: (frame: Picture, window: Picture?, time: CMTime)?
     private var live: Input?
@@ -55,7 +56,7 @@ actor CameraEngine {
     private var recorded: [(output: Texture, time: Double, effectTime: Double)] = []
     private var lastEffectTime = 0.0
     private var statistics = PreviewStatistics()
-    private let copyQueue: any MTLCommandQueue
+    private var copyQueue: any MTLCommandQueue
     private let scale: MPSImageBilinearScale
 
     private var firstFrame: CMTime?
@@ -92,9 +93,13 @@ actor CameraEngine {
     private var recordsMicrophone = false
     private var isFinishing = false
     // The first three slots belong exclusively to the writer, including during transitions.
-    private let pending = (0..<6).map { _ in PendingFrame() }
+    private var pending = (0..<6).map { _ in PendingFrame() }
     private let movieSlots = 0..<3
     private let previewSlots = 3..<6
+    private var recoveryStart: Double?
+    private var lastRecoveryAsk = 0.0
+    private var lastPreviewError: String?
+    private var loggedPreviewError = false
     private(set) var receivedFrames = 0
     private var framesBeforeStart = 0
     private var stillRequest: CheckedContinuation<CGImage?, Never>?
@@ -127,14 +132,24 @@ actor CameraEngine {
         let window: Texture?
     }
 
-    private final class PendingFrame {
+    private final class PendingFrame: @unchecked Sendable {
         var input: Input?
         var time = CMTime.zero
         var effectTime = 0.0
         var writer: MovieRecording?
         var output: Texture?
         var still: (any MTLTexture)?
-        var busy: Bool { input != nil || output != nil }
+        #if targetEnvironment(simulator)
+        var simulatedBusy = false
+        #endif
+        var busy: Bool {
+            if input != nil || output != nil { return true }
+            #if targetEnvironment(simulator)
+            return simulatedBusy
+            #else
+            return false
+            #endif
+        }
     }
 
     init() throws {
@@ -148,6 +163,16 @@ actor CameraEngine {
 
     func attach(_ presenter: PreviewPresenter) {
         preview = presenter
+        previewGeneration += 1
+        if let queue = renderer.device.makeCommandQueue() { copyQueue = queue }
+        // Fresh preview slots keep late completions of the old presenter from touching them.
+        for slot in previewSlots {
+            pending[slot] = PendingFrame()
+            renderer.forget(slot: slot)
+        }
+        recorded.removeAll(keepingCapacity: true)
+        recoveryStart = nil
+        lastRecoveryAsk = 0
         updatePreview()
     }
 
@@ -262,6 +287,8 @@ actor CameraEngine {
         latest = nil
         live = nil
         recorded.removeAll(keepingCapacity: true)
+        recoveryStart = nil
+        lastRecoveryAsk = 0
         Task { [liveSound] in await liveSound.stop() }
         generation += 1
         windowFrame = nil
@@ -678,9 +705,15 @@ actor CameraEngine {
             commands = buffer
         }
         #if !targetEnvironment(simulator)
+        let presenterGeneration = previewGeneration
         drawable.addPresentedHandler { [weak self] drawable in
             let time = drawable.presentedTime
-            self?.queue.async { [weak self] in self?.assumeIsolated { $0.statistics.presented(at: time) } }
+            self?.queue.async { [weak self] in
+                self?.assumeIsolated { engine in
+                    guard engine.previewGeneration == presenterGeneration else { return }
+                    engine.statistics.presented(at: time)
+                }
+            }
         }
         #endif
         commands.present(drawable)
@@ -700,19 +733,52 @@ actor CameraEngine {
     }
 
     private func submit(_ commands: any MTLCommandBuffer, slot: Int) {
+        let frame = pending[slot]
         let current = generation
-        let previewFrame = previewSlots.contains(slot) && pending[slot].input != nil && (window == nil || pending[slot].input?.window != nil)
+        let isPreview = previewSlots.contains(slot)
+        let previewFrame = isPreview && frame.input != nil && (window == nil || frame.input?.window != nil)
         commands.addCompletedHandler { [self] commands in
-            let drawn = commands.error == nil
+            let error = commands.error
+            let drawn = error == nil
+            let failure = error.map { String(describing: $0) }
             let gpu = commands.gpuEndTime - commands.gpuStartTime
             queue.async {
                 self.assumeIsolated { engine in
                     if previewFrame, drawn, current == engine.generation { engine.previewReady = true }
-                    engine.complete(slot, isDrawn: drawn, gpu: gpu)
+                    engine.complete(frame, slot: slot, isPreview: isPreview, isDrawn: drawn, error: failure, gpu: gpu)
                 }
             }
         }
         commands.commit()
+    }
+
+    private func previewFailed(_ error: String) {
+        lastPreviewError = error
+        guard !loggedPreviewError else { return }
+        loggedPreviewError = true
+        Self.log.error("Preview command buffer failed: \(error, privacy: .public)")
+    }
+
+    /// Seconds without a new picture on the screen while movie frames go on.
+    private var quiet: Double {
+        guard recording != nil, !isFinishing, let recoveryStart else { return 0 }
+        return CACurrentMediaTime() - max(recoveryStart, statistics.lastShown)
+    }
+
+    var isPreviewStopped: Bool { quiet > 0.5 }
+
+    private func checkPreviewRecovery() {
+        guard recording != nil, !isFinishing, preview != nil else { return }
+        let now = CACurrentMediaTime()
+        if recoveryStart == nil { recoveryStart = now }
+        guard isPreviewStopped, now - lastRecoveryAsk >= 0.25 else { return }
+        lastRecoveryAsk = now
+        let busy = previewSlots.filter { pending[$0].busy }.count
+        let tickAge = now - statistics.lastTick
+        let shownAge = now - statistics.lastShown
+        let error = lastPreviewError ?? "none"
+        Self.log.error("Preview stopped for \(self.quiet, format: .fixed(precision: 2)) s: last display link tick \(tickAge, format: .fixed(precision: 2)) s ago, last shown picture \(shownAge, format: .fixed(precision: 2)) s ago, busy preview slots \(busy), last preview error \(error, privacy: .public)")
+        Task { [preview] in await preview?.recover() }
     }
 
     private func appendEffectSound(until time: CMTime) {
@@ -727,14 +793,26 @@ actor CameraEngine {
         soundEnd = start + CMTime(value: CMTimeValue(count), timescale: CMTimeScale(SoundBank.rate))
     }
 
-    private func complete(_ number: Int, isDrawn: Bool, gpu: Double) {
-        let frame = pending[number]
+    private func complete(_ frame: PendingFrame, slot: Int, isPreview: Bool, isDrawn: Bool, error: String?, gpu: Double) {
         frame.input = nil
-        if let still = frame.still.take() {
+        let still = frame.still.take()
+        let output = frame.output.take()
+        let writer = frame.writer.take()
+        // A replaced preview frame may only release what it still owns.
+        guard pending[slot] === frame else { return }
+        if let still {
             stillRequest.take()?.resume(returning: isDrawn ? Renderer.image(of: still) : nil)
         }
-        let output = frame.output.take()
-        guard let writer = frame.writer.take() else {
+        if isPreview {
+            if let error {
+                previewFailed(error)
+            } else {
+                #if targetEnvironment(simulator)
+                statistics.pictureShown()
+                #endif
+            }
+        }
+        guard let writer else {
             statistics.completed(gpu: gpu)
             return
         }
@@ -747,6 +825,7 @@ actor CameraEngine {
                 }
                 recorded.append((output, frame.time.seconds, frame.effectTime))
             }
+            checkPreviewRecovery()
         } else {
             lost.undrawn += 1
         }
@@ -818,6 +897,10 @@ actor CameraEngine {
         blockedSince = nil
         lost = (0, 0, 0, 0)
         maskAge = (0, 0, 0)
+        recoveryStart = nil
+        lastRecoveryAsk = 0
+        lastPreviewError = nil
+        loggedPreviewError = false
         let url = folder.appending(path: ([UUID().uuidString, look?.sprite].compactMap(\.self) + ["mp4"]).joined(separator: "."))
         recordsMicrophone = withSound && microphoneConnected
         mixesEffects = !recordsMicrophone || !microphoneHearsEffects
@@ -854,6 +937,8 @@ actor CameraEngine {
             self.recording = nil
             onFailure = nil
             isFinishing = false
+            recoveryStart = nil
+            lastRecoveryAsk = 0
         }
         renderWaiting(leaving: 0)
         await drain()
@@ -887,6 +972,16 @@ actor CameraEngine {
 
     /// How old the camera picture on the screen is, in seconds.
     var shownAge: Double { CACurrentMediaTime() - statistics.lastPicture }
+
+    /// Fault hooks for preview recovery tests.
+    func simulatePreviewStop() async {
+        let presenter = preview
+        await MainActor.run { presenter?.simulateStop() }
+    }
+
+    func simulatePreviewBusy() {
+        for slot in previewSlots { pending[slot].simulatedBusy = true }
+    }
 
     private func startSimulatedCameras(_ position: AVCaptureDevice.Position) {
         if silentStarts > 0 { silentStarts -= 1; return }

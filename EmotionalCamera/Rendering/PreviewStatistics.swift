@@ -6,6 +6,9 @@ nonisolated struct PreviewStatistics {
     private static let log = Logger(subsystem: "EmotionalCamera", category: "recording")
     private var start = CACurrentMediaTime()
     private var lastPresentation: Double?
+    /// Host time of the last display link tick and last picture shown on screen.
+    private(set) var lastTick = CACurrentMediaTime()
+    private(set) var lastShown = CACurrentMediaTime()
     private var intervals: [Double] = []
     private var lastTarget: Double?
     private var ticks = 0, shown = 0
@@ -17,6 +20,7 @@ nonisolated struct PreviewStatistics {
     var skips = 0, gaps = 0
 
     mutating func tick(_ target: Double) {
+        lastTick = CACurrentMediaTime()
         if let lastTarget, target > lastTarget {
             duration += target - lastTarget
             ticks += 1
@@ -60,6 +64,7 @@ nonisolated struct PreviewStatistics {
 
     mutating func presented(at time: Double) {
         guard time > 0 else { skips += 1; return }
+        lastShown = max(lastShown, time)
         shown += 1
         if let lastPresentation {
             guard time > lastPresentation else { return }
@@ -73,6 +78,11 @@ nonisolated struct PreviewStatistics {
             }
         }
         lastPresentation = time
+    }
+
+    /// The simulator has no presented handler; a completed preview frame counts instead.
+    mutating func pictureShown() {
+        lastShown = CACurrentMediaTime()
     }
 
     mutating func encoded(cpu nanoseconds: UInt64, age seconds: Double) {
