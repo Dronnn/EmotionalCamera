@@ -25,6 +25,12 @@ struct RecordingsTests {
         return writer
     }
 
+    @Test func aFullPhoneDoesNotStartWhatItWouldStop() {
+        #expect(!Recordings.canStart(free: 50_000_000, possible: 5_000_000_000))
+        #expect(!Recordings.canStart(free: 200_000_000, possible: 200_000_000))
+        #expect(Recordings.canStart(free: 200_000_000, possible: 5_000_000_000))
+    }
+
     @Test func copiesGoAtTheNextStart() throws {
         let files = FileManager.default, folder = URL.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
         try files.createDirectory(at: folder.appending(path: "inner"), withIntermediateDirectories: true)

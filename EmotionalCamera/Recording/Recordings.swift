@@ -49,9 +49,12 @@ nonisolated enum Recordings {
         return (Int64(free), max(Int64(free), values.volumeAvailableCapacityForImportantUsage ?? 0))
     }
 
-    static var canStart: Bool { space.map { $0.possible > 300_000_000 } ?? true }
+    /// A recording that `mustStop` would end at its first check, after 3 seconds, does not begin.
+    static var canStart: Bool { space.map { canStart(free: $0.free, possible: $0.possible) } ?? true }
+    static func canStart(free: Int64, possible: Int64) -> Bool { possible > 300_000_000 && !mustStop(free: free) }
     /// What is left is needed for the last seconds and for closing the file.
-    static var mustStop: Bool { space.map { $0.free < 100_000_000 } ?? false }
+    static var mustStop: Bool { space.map { mustStop(free: $0.free) } ?? false }
+    static func mustStop(free: Int64) -> Bool { free < 100_000_000 }
 
     /// Asks iOS not to put the app to sleep until the returned semaphore is signalled.
     static func stayAwake() -> DispatchSemaphore {
